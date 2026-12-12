@@ -1,0 +1,86 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Master Web</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(180deg,#7aa88a,#c8e6c9,#8fb89a);color:#fff;text-align:center}
+.top{padding:12px;background:rgba(255,255,255,.15);backdrop-filter:blur(10px);font-size:14px}
+.top span{margin:0 7px}
+.logo{width:90px;height:90px;background:linear-gradient(180deg,#f5d67a,#c9a227);border-radius:50%;margin:18px auto 5px;display:flex;align-items:center;justify-content:center;font-size:48px;color:#7a5c00;border:3px solid #ffeaa7;box-shadow:0 0 20px rgba(255,215,0,.6)}
+.sub{color:#fff8d6;font-size:14px;margin-bottom:18px}
+.card{background:rgba(255,255,255,.35);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:18px;margin:0 16px 15px;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.card h2{color:#fff3b0;margin:0 0 8px}
+.card p{margin:0;font-size:14px;line-height:1.5}
+.boxes{display:flex;gap:10px;justify-content:center;margin:15px 12px}
+.box{flex:1;background:rgba(255,255,255,.25);backdrop-filter:blur(12px);border:1px solid #ffeaa7;border-radius:18px;padding:20px 5px;color:#fff3b0;font-size:14px;cursor:pointer}
+.tool{display:none;background:rgba(255,255,255,.35);backdrop-filter:blur(12px);border-radius:20px;padding:15px;margin:0 16px 15px;color:#fff}
+.tool.active{display:block}
+textarea,input{width:92%;padding:10px;border-radius:10px;border:none;margin:8px 0;font-size:15px}
+button{background:#d4af37;border:none;padding:11px 22px;border-radius:25px;font-weight:bold;margin:5px;cursor:pointer}
+img{max-width:100%;border-radius:12px;margin-top:10px}
+.footer{padding:15px;font-size:13px;background:rgba(0,0,0,.15)}
+.footer span{margin:0 5px}
+</style>
+</head>
+<body>
+<div class="top"><span>Home</span><span>About</span><span>Services</span><span>Products</span><span>Contact</span></div>
+<div class="logo">M</div>
+<div class="sub">Photo Editing - Effortless & Elegant</div>
+<div class="card"><h2>Create Beautiful Edits</h2><p>Retouch, enhance, and transform your photos in seconds with AI-powered tools.</p></div>
+<div class="boxes"><div class="box" onclick="show('photo')">📷<br>Photo Editing</div><div class="box" onclick="show('u2e')">Urdu to<br>English</div><div class="box" onclick="show('e2u')">English to<br>Urdu</div></div>
+
+<div id="photo" class="tool active"><h3>Photo Editing</h3><input type="file" accept="image/*" onchange="loadImg(event)"><br><img id="pic"><br><button onclick="filter('none')">Original</button><button onclick="filter('grayscale(100%)')">Black & White</button><button onclick="filter('sepia(100%)')">Sepia</button><button onclick="filter('contrast(130%) brightness(110%)')">Bright</button><br><button onclick="download()">Download Photo</button></div>
+
+<div id="u2e" class="tool"><h3>Urdu to English</h3><textarea id="uIn" rows="3" placeholder="Urdu me likhen... jaise: mera naam Ali hai"></textarea><br><button onclick="u2e()">Translate</button><textarea id="uOut" rows="3" placeholder="English result"></textarea></div>
+
+<div id="e2u" class="tool"><h3>English to Urdu</h3><textarea id="eIn" rows="3" placeholder="Write in English... e.g: my name is Ali"></textarea><br><button onclick="e2u()">Translate</button><textarea id="eOut" rows="3" placeholder="Urdu result"></textarea></div>
+
+<div class="footer"><span>Home</span><span>About</span><span>Services</span><span>Help</span><span>Settings</span><span>Privacy Policy</span><span>Terms</span><span>Contact Us</span></div>
+<script>
+function show(id){document.querySelectorAll('.tool').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function loadImg(e){document.getElementById('pic').src=URL.createObjectURL(e.target.files[0])}
+function filter(f){document.getElementById('pic').style.filter=f}
+function download(){let a=document.createElement('a');a.href=document.getElementById('pic').src;a.download='my-photo.png';a.click()}
+let d={'mera':'my','naam':'name','hai':'is','kya':'what','tum':'you','mein':'I','main':'I','aaj':'today','kal':'tomorrow','pani':'water','khana':'food','ghar':'home','dost':'friend','mohabbat':'love','dil':'heart','zindagi':'life','acha':'good','bura':'bad','shukriya':'thank you','salam':'hello','allah':'God','bhai':'brother','behen':'sister','amma':'mother','abba':'father','kahan':'where','kab':'when','kaise':'how','kyun':'why','kitna':'how much','chota':'small','bara':'big','naya':'new','purana':'old'};
+let r={};for(let k in d){r[d[k]]=k}
+function u2e(){let t=document.getElementById('uIn').value.toLowerCase().split(/[\s]+/);document.getElementById('uOut').value=t.map(w=>d[w]||w).join(' ')}
+function e2u(){let t=document.getElementById('eIn').value.toLowerCase().split(/[\s]+/);document.getElementById('eOut').value=t.map(w=>r[w]||w).join(' ')}
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Master Web</title>
+</head>
+<body>
+<h1>Master Web</h1>
+<p>Home | About | Services | Products | Contact</p>
+<hr>
+<h2>Welcome to Master Web</h2>
+<p>Home - About Us - Our Services - Our Products - Gallery - Contact Us</p>
+<hr>
+<p>Home | About | Services | Help | Settings | Privacy Policy | Terms | Contact Us</p>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Master Web</title>
+</head>
+<body>
+<h1>Master Web</h1>
+<p>Home | About | Services | Products | Contact</p>
+<hr>
+<h2>Welcome to Master Web</h2>
+<p>Home - About Us - Our Services - Our Products - Gallery - Contact Us</p>
+<hr>
+<p>Home | About | Services | Help | Settings | Privacy Policy | Terms | Contact Us</p>
+</body>
+</html>
