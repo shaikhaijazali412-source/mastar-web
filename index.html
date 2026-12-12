@@ -1546,6 +1546,62 @@
   .yt { background: #FF0000; }
   .fb { background: #1877F2; }
 </style>
+    <!-- توهان جا نوان 5 بٽڻ -->
+<div class="my-new-social">
+  <a href="https://wa.me/?text=هي%20ويب%20سائيٽ%20ڏسو" target="_blank" class="m-btn wa">WhatsApp</a>
+  <a href="https://twitter.com/intent/tweet?text=هي%20ويب%20سائيٽ%20ڏسو" target="_blank" class="m-btn tw">Twitter</a>
+  <a href="https://instagram.com" target="_blank" class="m-btn ig">Instagram</a>
+  <a href="https://youtube.com" target="_blank" class="m-btn yt">YouTube</a>
+  <a href="https://www.facebook.com/sharer/sharer.php?u=https://example.com" target="_blank" class="m-btn fb">Facebook</a>
+</div>
+
+<style>
+  /* پراڻي حصي کي بلڪل ناڪارا ۽ غير فعال بڻائڻ لاءِ */
+  .old-area,
+  .old-area * {
+    pointer-events: none !important;
+    user-select: none !important;
+    opacity: 0.45 !important;
+    cursor: default !important;
+  }
+
+  /* نوان بٽڻ صاف ۽ مڪمل فعال */
+  .my-new-social {
+    position: relative;
+    z-index: 9999;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  .m-btn {
+    text-decoration: none;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: sans-serif;
+  }
+  .wa { background: #25D366; }
+  .tw { background: #1DA1F2; }
+  .ig { background: #E1306C; }
+  .yt { background: #FF0000; }
+  .fb { background: #1877F2; }
+</style>
+
+<script>
+  // پراڻي حصي اندر سڀني لنڪس ۽ بٽڻن جو عمل دخل بند ڪرڻ لاءِ
+  document.querySelectorAll('.old-area a, .old-area button, .old-area input').forEach(function(el) {
+    el.setAttribute('tabindex', '-1');
+    el.setAttribute('aria-disabled', 'true');
+    el.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      return false;
+    }, true);
+  });
+</script>
   </script>
 </body>
   </html>
