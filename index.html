@@ -1,24 +1,64 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pistachio Glass Studio — Global AI Photo, Video & Translation</title>
-  <style>
-    :root {
-      --pistachio-1: #d9f2d9;
-      --pistachio-2: #a8dfb0;
-      --pistachio-3: #68b684;
-      --glass-bg: rgba(255, 255, 255, 0.22);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-shine: rgba(255, 255, 255, 0.85);
-      --petal-pink: #ff7eb3;
-      --petal-soft: #ffc2dc;
-      --text-dark: #102a1c;
-      --text-soft: #1f4731;
-      --danger: #b91c1c;
-      --success: #15803d;
-    }
+<Shaikhrcharset="UTF-8">
+bacbackgroundnear-gradient(1
+
+80deg,#d6eec5 0%, #b8d8a8 45%, #a8d09a 100%);
+    position:relative;overflow:hidden;
+    padding:20px 18px 30px;text-align:center;
+  }
+  /* sheesha chamak */
+  .phone::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:280px;
+    background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0));
+    pointer-events:none;
+  }
+  /* gulabi patiyan */
+  .petal{position:absolute;font-size:22px;opacity:.7;pointer-events:none}
+  .logo{
+    width:96px;height:96px;margin:18px auto 8px;
+    background:radial-gradient(circle at 35% 30%, #ffe98a, #f5c518 55%, #d4a017);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+    position:relative;z-index:2;
+  }
+  .logo span{font-size:62px;font-weight:900;color:#fff3b0;line-height:1;
+    text-shadow:0 2px 0 #b8860b, 0 4px 8px rgba(0,0,0,.3);}
+  h1{font-size:38px;color:#0d3d1e;position:relative;z-index:2}
+  h1 b{color:#0d3d1e}
+  .sub{color:#1a5c2e;font-size:15px;margin:4px 0 18px;position:relative;z-index:2}
+  .card{
+    background:rgba(255,255,255,.45);
+    border:1px solid rgba(255,255,255,.8);
+    backdrop-filter:blur(6px);
+    border-radius:18px;padding:16px;margin:12px 0;
+    text-align:left;position:relative;z-index:2;
+    box-shadow:0 4px 14px rgba(0,0,0,.08);
+  }
+  .card h3{color:#0d3d1e;font-size:18px}
+  .card p{color:#2e4a2e;font-size:14px;margin-top:6px;line-height:1.5}
+  .btn{
+    display:block;width:100%;padding:15px;margin:12px 0;
+    border:none;border-radius:14px;cursor:pointer;
+    font-size:17px;font-weight:800;color:#ffdf00;
+    background:linear-gradient(180deg,#0d3d1e,#123f1e);
+    box-shadow:0 5px 0 #071f0e;
+    position:relative;z-index:2;
+  }
+  .btn:active{transform:translateY(2px);box-shadow:0 3px 0 #071f0e}
+  .footer{font-size:12px;color:#2e4a2e;margin-top:16px;position:relative;z-index:2}
+</style>
+</head>
+<body>
+<div class="phone">
+  <span class="petal" style="top:80px;left:20px">🌸</span>
+  <span class="petal" style="top:140px;right:22px">🌸</span>
+  <span class="petal" style="top:240px;left:12px">🌸</span>
+  <span class="petal" style="top:380px;right:16px">🌸</span>
+  <span class="petal" style="top:520px;left:18px">🌸</span>
 
     * {
       box-sizing: border-box;
@@ -569,21 +609,16 @@
         logEl.className = "status error";
         guardEl.textContent = "System Blocked";
         logEl.textContent = `Blocked: Repeated violation attempt detected. Access is permanently locked.`;
-        setWorkspaceStatus(`Blocked due to violation: "${reason}".`, true);
-      }
-    }
-
+        setWorkspaceStatus(`Blocked due to violation: "${reason}".`, true
     function hasBlockedContent(text) {
       const lower = (text || "").toLowerCase();
       return blockedWords.some((w) => lower.includes(w));
     }
-
     function setWorkspaceStatus(msg, isErr = false) {
       const el = document.getElementById("wsStatus");
       el.className = isErr ? "status error" : "status ok";
       el.textContent = msg;
     }
-
     function openTool(mode) {
       if (isBlocked) {
         setWorkspaceStatus("System is currently blocked.", true);
@@ -631,7 +666,6 @@
         setWorkspaceStatus("Short Video Studio ready.");
       }
     }
-
     function checkAndPreviewPhoto(event) {
       if (isBlocked) return;
       const file = event.target.files && event.target.files[0];
@@ -642,7 +676,6 @@
         triggerSecurityStrike("Restricted file name");
         return;
       }
-
       const reader = new FileReader();
       reader.onload = function (e) {
         const img = document.getElementById("photoPreview");
@@ -654,7 +687,6 @@
       };
       reader.readAsDataURL(file);
     }
-
     function applyFreeFilter(filterCss) {
       if (isBlocked) return;
       const img = document.getElementById("photoPreview");
@@ -663,7 +695,6 @@
       }
       setWorkspaceStatus("Standard filter applied.");
     }
-
     function runTranslate(dir) {
       if (isBlocked) return;
       const txt = (document.getElementById("trInput")?.value || "").trim();
@@ -677,11 +708,9 @@
       }
       setWorkspaceStatus(
         dir === "ur2en"
-          ? `Urdu → English Result: "${txt}"`
-          : `English → Urdu Result: "${txt}"`
+          ? `Urdu → English Result: "${txt}"   : `English → Urdu Result: "${txt}"`
       );
     }
-
     function saveShortVideo() {
       if (isBlocked) return;
       const note = (document.getElementById("vidNote")?.value || "").trim();
@@ -695,7 +724,6 @@
       }
       setWorkspaceStatus(`Short video draft saved: "${note}"`);
     }
-
     function verifyVipAccess() {
       if (isBlocked) return;
       const nameVal = (document.getElementById("vipName")?.value || "").trim();
@@ -708,14 +736,12 @@
         triggerSecurityStrike("Restricted verification details");
         return;
       }
-
       const cleanPhone = phoneVal.replace(/[^\d+]/g, "");
       if (nameVal.length < 2 || cleanPhone.length < 10) {
         vipStatus.className = "status error";
         vipStatus.textContent = "Please enter a valid full name and phone number (at least 10 digits).";
         return;
       }
-
       vipUnlocked = true;
       vipBadge.className = "badge badge-free";
       vipBadge.textContent = "Verified — Personal Event Filters Unlocked";
@@ -725,7 +751,6 @@
       vipStatus.className = "status ok";
       vipStatus.textContent = `Verified: ${nameVal} | ${cleanPhone} | ${feeVal}`;
     }
-
     function useVipFilter(filterName) {
       if (isBlocked || !vipUnlocked) return;
       const img = document.getElementById("photoPreview");
@@ -764,7 +789,6 @@
       padding: 0;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
-
     body {
       min-height: 100vh;
       color: var(--text-dark);
@@ -775,7 +799,6 @@
       overflow-x: hidden;
       position: relative;
     }
-
     .petals-layer {
       position: fixed;
       inset: 0;
@@ -783,7 +806,6 @@
       overflow: hidden;
       z-index: 0;
     }
-
     .petal {
       position: absolute;
       top: -35px;
@@ -795,13 +817,11 @@
       box-shadow: 0 0 12px rgba(255, 126, 179, 0.45);
       animation: petalFall linear infinite;
     }
-
     @keyframes petalFall {
       0% { transform: translateY(-35px) translateX(0) rotate(0deg); }
       50% { transform: translateY(50vh) translateX(26px) rotate(180deg); }
       100% { transform: translateY(108vh) translateX(-22px) rotate(360deg); }
     }
-
     .glass {
       position: relative;
       z-index: 1;
@@ -816,7 +836,6 @@
         inset 0 1px 2px rgba(255, 255, 255, 0.75);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-
     .glass::before {
       content: "";
       position: absolute;
@@ -825,7 +844,6 @@
       background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, transparent 45%);
       pointer-events: none;
     }
-
     .container {
       max-width: 1040px;
       margin: 0 auto;
@@ -833,7 +851,6 @@
       position: relative;
       z-index: 1;
     }
-
     header {
       display: flex;
       flex-wrap: wrap;
@@ -843,13 +860,11 @@
       padding: 16px 20px;
       margin-bottom: 20px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-
     .logo-circle {
       width: 44px;
       height: 44px;
@@ -862,14 +877,12 @@
       background: linear-gradient(135deg, #2e7d52, #ff7eb3);
       box-shadow: 0 6px 18px rgba(46, 125, 82, 0.3);
     }
-
     .header-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-
     .pill {
       padding: 8px 14px;
       border-radius: 999px;
@@ -884,19 +897,16 @@
       padding: 28px 20px;
       margin-bottom: 22px;
     }
-
     .hero h1 {
       font-size: clamp(1.5rem, 3.8vw, 2.25rem);
       margin-bottom: 10px;
     }
-
     .hero p {
       color: var(--text-soft);
       max-width: 760px;
       margin: 0 auto;
       line-height: 1.65;
     }
-
     .local-rate-banner {
       display: inline-block;
       margin-top: 14px;
@@ -907,19 +917,16 @@
       font-size: 0.9rem;
       font-weight: 700;
     }
-
     .section-title {
       font-size: 1.25rem;
       margin: 24px 0 12px;
       padding-left: 4px;
     }
-
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 16px;
     }
-
     .card {
       padding: 20px;
       display: flex;
@@ -927,11 +934,9 @@
       justify-content: space-between;
       gap: 14px;
     }
-
     .card:hover {
       transform: translateY(-3px);
     }
-
     .badge {
       align-self: flex-start;
       padding: 4px 10px;
@@ -939,13 +944,11 @@
       font-size: 0.78rem;
       font-weight: 700;
     }
-
     .badge-free {
       background: rgba(21, 128, 61, 0.16);
       border: 1px solid rgba(21, 128, 61, 0.45);
       color: var(--success);
     }
-
     .badge-vip {
       background: rgba(255, 126, 179, 0.25);
       border: 1px solid rgba(255, 126, 179, 0.7);
@@ -1019,12 +1022,10 @@
       font-size: 0.95rem;
       margin-top: 6px;
     }
-
     textarea {
       min-height: 95px;
       resize: vertical;
     }
-
     .status {
       margin-top: 12px;
       padding: 12px 14px;
@@ -1034,21 +1035,18 @@
       line-height: 1.6;
       font-size: 0.92rem;
     }
-
     .status.error {
       background: rgba(254, 226, 226, 0.85);
       border-color: rgba(185, 28, 28, 0.5);
       color: var(--danger);
       font-weight: 600;
     }
-
     .status.ok {
       background: rgba(220, 252, 231, 0.85);
       border-color: rgba(21, 128, 61, 0.5);
       color: var(--success);
       font-weight: 600;
     }
-
     .preview-img {
       max-width: 100%;
       max-height: 260px;
@@ -1057,14 +1055,12 @@
       display: none;
       border: 1px solid rgba(255, 255, 255, 0.8);
     }
-
     .principles-list {
       padding-left: 22px;
       margin-top: 12px;
       line-height: 1.85;
       color: var(--text-soft);
     }
-
     .principles-list li {
       margin-bottom: 6px;
     }
@@ -1600,7 +1596,170 @@
       e.stopPropagation();
       return false;
     }, true);
-  });
+  <div class="studio-glass-box">
+  <h3>شادي ۽ خاص پروگرام فلٽر اسٽوڊيو</h3>
+
+  <!-- 1. ملڪ ۽ ڪرنسي چونڊ -->
+  <div class="row">
+    <label>ملڪ / ڪرنسي:</label>
+    <select id="currSelect" onchange="updatePrice()">
+      <option value="PKR" data-rate="500">پاڪستان (PKR)</option>
+      <option value="AED" data-rate="15">دبئي / UAE (AED)</option>
+      <option value="SAR" data-rate="15">سعوديه (SAR)</option>
+      <option value="EUR" data-rate="5">يورپ (EUR)</option>
+      <option value="USD" data-rate="5">عالمي (USD)</option>
+    </select>
+  </div>
+
+  <!-- 2. عام بمقابلہ خاص فلٽر -->
+  <div class="row">
+    <label>فلٽر جو قسم:</label>
+    <select id="filterType" onchange="updatePrice()">
+      <option value="free">عام فلٽر (سڀني لاءِ مفت)</option>
+      <option value="vip">خاص شادي / فيملي فلٽر (چارج لاڳو)</option>
+    </select>
+  </div>
+
+  <!-- 3. خاص فلٽر لاءِ نالو ۽ فون نمبر -->
+  <div id="vipBox" class="vip-box" style="display:none;">
+    <input type="text" id="userName" placeholder="اصلي نالو لکو">
+    <input type="tel" id="userPhone" placeholder="فون نمبر لکو (مثال: +92300...)">
+    <div id="priceText" class="price-tag">چارج: 500 PKR</div>
+  </div>
+
+  <!-- 4. فوٽو / ويڊيو اپلوڊ ۽ آٽو بلاڪ چيڪ -->
+  <div class="row">
+    <label>فوٽو يا ويڊيو چونڊيو:</label>
+    <input type="file" id="mediaInput" accept="image/*,video/*" onchange="checkMedia()">
+  </div>
+
+  <button class="glass-btn" onclick="activateFilter()">فلٽر لاڳو ڪريو</button>
+  <div id="statusMsg" class="status-msg"></div>
+</div>
+
+<style>
+  .studio-glass-box {
+    max-width: 420px;
+    margin: 12px auto;
+    padding: 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.45);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+    color: #111;
+    font-family: sans-serif;
+  }
+  .studio-glass-box h3 {
+    margin: 0 0 12px;
+    font-size: 17px;
+    text-align: center;
+  }
+  .row {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .row select, .vip-box input {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(0,0,0,0.2);
+    background: rgba(255,255,255,0.85);
+    font-size: 14px;
+  }
+  .vip-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.35);
+  }
+  .price-tag {
+    font-weight: bold;
+    font-size: 14px;
+    color: #0b5ed7;
+  }
+  .glass-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #0077ff, #00c6ff);
+    color: #fff;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .status-msg {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: bold;
+    text-align: center;
+  }
+</style>
+
+<script>
+  function updatePrice() {
+    const type = document.getElementById("filterType").value;
+    const sel = document.getElementById("currSelect");
+    const curr = sel.value;
+    const rate = sel.options[sel.selectedIndex].getAttribute("data-rate");
+    const vipBox = document.getElementById("vipBox");
+
+    if (type === "vip") {
+      vipBox.style.display = "flex";
+      document.getElementById("priceText").innerText = "چارج: " + rate + " " + curr;
+    } else {
+      vipBox.style.display = "none";
+    }
+  }
+  function checkMedia() {
+    const file = document.getElementById("mediaInput").files[0];
+    const msg = document.getElementById("statusMsg");
+    if (!file) return;
+
+    // شروعاتي فلٽر/ڪيورڊ چيڪ (بلاڪ لسٽ لفظ يا شڪي نالو)
+    const blockedWords = ["nsfw", "xxx", "nude", "adult", "18+"];
+    const lowerName = file.name.toLowerCase();
+    const isBlocked = blockedWords.some(w => lowerName.includes(w));
+
+    if (isBlocked) {
+      document.getElementById("mediaInput").value = "";
+      msg.style.color = "#c62828";
+      msg.innerText = "فحاشي/نامناسب فائل آٽوميٽڪ بلاڪ ڪئي وئي آهي!";
+      return false;
+    }
+    msg.style.color = "#2e7d32";
+    msg.innerText = "فائل محفوظ آهي: " + file.name;
+    return true;
+  }
+  function activateFilter() {
+    const type = document.getElementById("filterType").value;
+    const sel = document.getElementById("currSelect");
+    const curr = sel.value;
+    const rate = sel.options[sel.selectedIndex].getAttribute("data-rate");
+    const msg = document.getElementById("statusMsg");
+
+    if (type === "vip") {
+      const name = document.getElementById("userName").value.trim();
+      const phone = document.getElementById("userPhone").value.trim();
+      if (!name || !phone) {
+        msg.style.color = "#c62828";
+        msg.innerText = "خاص فلٽر لاءِ اصلي نالو ۽ فون نمبر ضروري آهي.";
+        return;
+      }
+      msg.style.color = "#0b5ed7";
+      msg.innerText = name + " (" + phone + ") لاءِ خاص فلٽر تيار — ادائگي: " + rate + " " + curr;
+    } else {
+      msg.style.color = "#2e7d32";
+      msg.innerText = "عام فلٽر سڀني لاءِ مفت فعال ڪيو ويو.";
+    }
+  }
+</script>
 </script>
   </script>
 </body>
