@@ -1,1768 +1,603 @@
-
 <!DOCTYPE html>
-<html lang="ur">
-<head>
-<Shaikhrcharset="UTF-8">
-bacbackgroundnear-gradient(1
-
-80deg,#d6eec5 0%, #b8d8a8 45%, #a8d09a 100%);
-    position:relative;overflow:hidden;
-    padding:20px 18px 30px;text-align:center;
-  }
-  /* sheesha chamak */
-  .phone::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:280px;
-    background:linear-gradient(180deg, rgba(255,255,255,.65), rgba(255,255,255,0));
-    pointer-events:none;
-  }
-  /* gulabi patiyan */
-  .petal{position:absolute;font-size:22px;opacity:.7;pointer-events:none}
-  .logo{
-    width:96px;height:96px;margin:18px auto 8px;
-    background:radial-gradient(circle at 35% 30%, #ffe98a, #f5c518 55%, #d4a017);
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 6px 18px rgba(0,0,0,.25);
-    position:relative;z-index:2;
-  }
-  .logo span{font-size:62px;font-weight:900;color:#fff3b0;line-height:1;
-    text-shadow:0 2px 0 #b8860b, 0 4px 8px rgba(0,0,0,.3);}
-  h1{font-size:38px;color:#0d3d1e;position:relative;z-index:2}
-  h1 b{color:#0d3d1e}
-  .sub{color:#1a5c2e;font-size:15px;margin:4px 0 18px;position:relative;z-index:2}
-  .card{
-    background:rgba(255,255,255,.45);
-    border:1px solid rgba(255,255,255,.8);
-    backdrop-filter:blur(6px);
-    border-radius:18px;padding:16px;margin:12px 0;
-    text-align:left;position:relative;z-index:2;
-    box-shadow:0 4px 14px rgba(0,0,0,.08);
-  }
-  .card h3{color:#0d3d1e;font-size:18px}
-  .card p{color:#2e4a2e;font-size:14px;margin-top:6px;line-height:1.5}
-  .btn{
-    display:block;width:100%;padding:15px;margin:12px 0;
-    border:none;border-radius:14px;cursor:pointer;
-    font-size:17px;font-weight:800;color:#ffdf00;
-    background:linear-gradient(180deg,#0d3d1e,#123f1e);
-    box-shadow:0 5px 0 #071f0e;
-    position:relative;z-index:2;
-  }
-  .btn:active{transform:translateY(2px);box-shadow:0 3px 0 #071f0e}
-  .footer{font-size:12px;color:#2e4a2e;margin-top:16px;position:relative;z-index:2}
-</style>
-</head>
-<body>
-<div class="phone">
-  <span class="petal" style="top:80px;left:20px">🌸</span>
-  <span class="petal" style="top:140px;right:22px">🌸</span>
-  <span class="petal" style="top:240px;left:12px">🌸</span>
-  <span class="petal" style="top:380px;right:16px">🌸</span>
-  <span class="petal" style="top:520px;left:18px">🌸</span>
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      color: var(--text-dark);
-      background:
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 35%),
-        radial-gradient(circle at 88% 20%, rgba(255, 194, 220, 0.45) 0%, transparent 38%),
-        linear-gradient(135deg, var(--pistachio-1) 0%, var(--pistachio-2) 52%, var(--pistachio-3) 100%);
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    .petals-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .petal {
-      position: absolute;
-      top: -35px;
-      width: 15px;
-      height: 11px;
-      background: linear-gradient(135deg, var(--petal-pink), var(--petal-soft));
-      border-radius: 100% 0 100% 0;
-      opacity: 0.85;
-      box-shadow: 0 0 12px rgba(255, 126, 179, 0.45);
-      animation: petalFall linear infinite;
-    }
-
-    @keyframes petalFall {
-      0% { transform: translateY(-35px) translateX(0) rotate(0deg); }
-      50% { transform: translateY(50vh) translateX(26px) rotate(180deg); }
-      100% { transform: translateY(108vh) translateX(-22px) rotate(360deg); }
-    }
-
-    .glass {
-      position: relative;
-      z-index: 1;
-      background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
-      border: 1px solid var(--glass-border);
-      border-top: 1.5px solid var(--glass-shine);
-      border-radius: 22px;
-      box-shadow:
-        0 14px 34px rgba(16, 42, 28, 0.14),
-        inset 0 1px 2px rgba(255, 255, 255, 0.75);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, transparent 45%);
-      pointer-events: none;
-    }
-
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 22px 16px 70px;
-      position: relative;
-      z-index: 1;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #fff;
-      background: linear-gradient(135deg, #2e7d52, #ff7eb3);
-      box-shadow: 0 6px 18px rgba(46, 125, 82, 0.3);
-    }
-
-    .header-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .pill {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid var(--glass-shine);
-    }
-
-    .hero {
-      text-align: center;
-      padding: 28px 20px;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 {
-      font-size: clamp(1.5rem, 3.8vw, 2.25rem);
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      color: var(--text-soft);
-      max-width: 760px;
-      margin: 0 auto;
-      line-height: 1.65;
-    }
-
-    .local-rate-banner {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid var(--glass-shine);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .section-title {
-      font-size: 1.25rem;
-      margin: 24px 0 12px;
-      padding-left: 4px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-    }
-
-    .badge {
-      align-self: flex-start;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .badge-free {
-      background: rgba(21, 128, 61, 0.16);
-      border: 1px solid rgba(21, 128, 61, 0.45);
-      color: var(--success);
-    }
-
-    .badge-vip {
-      background: rgba(255, 126, 179, 0.25);
-      border: 1px solid rgba(255, 126, 179, 0.7);
-      color: #831843;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 15px;
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    .btn-main {
-      background: linear-gradient(135deg, #2c7a50, #48a872);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(44, 122, 80, 0.28);
-    }
-
-    .btn-pink {
-      background: linear-gradient(135deg, #ec4899, #ff7eb3);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
-    }
-
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.45);
-      color: var(--text-dark);
-      border: 1px solid var(--glass-shine);
-    }
-
-    .box {
-      padding: 22px;
-      margin-top: 22px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(16, 42, 28, 0.22);
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--text-dark);
-      font-size: 0.95rem;
-      margin-top: 6px;
-    }
-
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-
-    .status {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      line-height: 1.6;
-      font-size: 0.92rem;
-    }
-
-    .status.error {
-      background: rgba(254, 226, 226, 0.85);
-      border-color: rgba(185, 28, 28, 0.5);
-      color: var(--danger);
-      font-weight: 600;
-    }
-
-    .status.ok {
-      background: rgba(220, 252, 231, 0.85);
-      border-color: rgba(21, 128, 61, 0.5);
-      color: var(--success);
-      font-weight: 600;
-    }
-
-    .preview-img {
-      max-width: 100%;
-      max-height: 260px;
-      border-radius: 14px;
-      margin-top: 12px;
-      display: none;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-    }
-
-    .principles-list {
-      padding-left: 22px;
-      margin-top: 12px;
-      line-height: 1.85;
-      color: var(--text-soft);
-    }
-
-    .principles-list li {
-      margin-bottom: 6px;
-    }
-  </style>
-</head>
-<body>
-  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
-
-  <div class="container">
-    <header class="glass">
-      <div class="brand">
-        <div class="logo-circle">P</div>
-        <div>
-          <strong>Pistachio Glass Studio</strong>
-          <div style="font-size: 0.82rem; color: var(--text-soft);">Global Public Tools + Local-Currency Event Studio</div>
-        </div>
-      </div>
-      <div class="header-badges">
-        <div class="pill" id="regionBadge">Region: Detecting...</div>
-        <div class="pill" id="guardBadge">Security Guard Active</div>
-      </div>
-    </header>
-
-    <section class="glass hero">
-      <h1>Pistachio Glass Design & Pink Petals Studio</h1>
-      <p>
-        Created in service of humanity. Standard photo editing, Urdu-English and English-Urdu translation, and the compact short video studio are free worldwide.
-        Special wedding, birthday, and family event filters are priced fairly according to each visitor's local country currency.
-      </p>
-      <div class="local-rate-banner" id="heroRateBanner">Loading local nominal currency rate...</div>
-    </section>
-
-    <h2 class="section-title">Free Public Tools</h2>
-    <div class="grid-2">
-      <div class="glass card">
-        <div>
-          <span class="badge badge-free">Free Tool</span>
-          <h3 style="margin-top: 8px;">Photo Editing (Standard Filters)</h3>
-          <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-soft);">
-            Free brightness, contrast, and clean standard filters with strict safety screening.
-          </p>
-        </div>
-        <button class="btn-main" onclick="openTool('photo')">Open Photo Editor</button>
-      </div>
-
-      <div class="glass card">
-        <div>
-          <span class="badge badge-free">Free Tool</span>
-          <h3 style="margin-top: 8px;">Urdu ↔ English Translation</h3>
-          <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-soft);">
-            Dedicated translation tools for Urdu to English and English to Urdu.
-          </p>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-soft" onclick="openTool('ur2en')">Urdu → English</button>
-          <button class="btn-soft" onclick="openTool('en2ur')">English → Urdu</button>
-        </div>
-      </div>
-
-      <div class="glass card">
-        <div>
-          <span class="badge badge-free">Free Compact Studio</span>
-          <h3 style="margin-top: 8px;">Short Video Studio</h3>
-          <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-soft);">
-            Compact short video workspace with built-in content safety checks.
-          </p>
-        </div>
-        <button class="btn-main" onclick="openTool('video')">Open Short Video</button>
-      </div>
-    </div>
-
-    <section class="glass box" id="workspace">
-      <h3 id="wsTitle">Workspace — Photo Editing</h3>
-      <div id="wsBody" style="margin-top: 12px;">
-        <label>Select an image (Standard Free Filters):</label>
-        <input type="file" id="photoInput" accept="image/*" onchange="checkAndPreviewPhoto(event)" />
-        <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-soft" onclick="applyFreeFilter('none')">Original</button>
-          <button class="btn-soft" onclick="applyFreeFilter('brightness(1.12) contrast(1.08)')">Clear Light</button>
-          <button class="btn-soft" onclick="applyFreeFilter('sepia(0.25) saturate(1.2)')">Soft Tone</button>
-        </div>
-        <img id="photoPreview" class="preview-img" alt="Preview" />
-      </div>
-      <div class="status" id="wsStatus">Workspace ready. All uploads pass through automated safety checks.</div>
-    </section>
-
-    <section class="glass box" id="vipStudio">
-      <span class="badge badge-vip" id="vipBadge">Event Studio — Locked</span>
-      <h2 style="margin-top: 8px;">Wedding, Birthday & Special Event Personal Filters</h2>
-      <p style="margin-top: 6px; color: var(--text-soft); line-height: 1.6;">
-        Protected personal filters for weddings, birthdays, and special events charge a <strong>nominal local currency fee</strong> based on your country,
-        and require <strong>full name verification</strong> and <strong>phone number verification</strong> (ID card is not required).
-      </p>
-
-      <div class="grid-2" style="margin-top: 14px;">
-        <div class="glass card">
-          <div>
-            <h3>1. Country Currency, Name & Phone Verification</h3>
-            <label style="display: block; margin-top: 10px;">Country / Currency Region:
-              <select id="regionSelect" onchange="updateCurrencyUI()">
-                <option value="PK">Pakistan (PKR — Pakistani Rupee)</option>
-                <option value="IN">India (INR — Indian Rupee)</option>
-                <option value="EU">Europe (EUR — Euro)</option>
-                <option value="UK">United Kingdom (GBP — British Pound)</option>
-                <option value="AE">United Arab Emirates (AED — Dirham)</option>
-                <option value="SA">Saudi Arabia (SAR — Riyal)</option>
-                <option value="US">United States / Global (USD — Dollar)</option>
-              </select>
-            </label>
-            <label style="display: block; margin-top: 10px;">Nominal Local Fee Package:
-              <select id="vipFee"></select>
-            </label>
-            <label style="display: block; margin-top: 10px;">Full Name:
-              <input type="text" id="vipName" placeholder="Enter your full name" />
-            </label>
-            <label style="display: block; margin-top: 10px;">Phone Number (Verification):
-              <input type="text" id="vipPhone" placeholder="Example: +923001234567" />
-            </label>
-          </div>
-          <button class="btn-pink" onclick="verifyVipAccess()">Verify Phone & Unlock</button>
-        </div>
-
-        <div class="glass card" id="vipToolsBox">
-          <div>
-            <h3>2. Protected Personal Filters (Verified Access Only)</h3>
-            <p style="margin-top: 8px; font-size: 0.92rem; color: var(--text-soft);">
-              • Wedding Golden Pink Glass Filter<br />
-              • Birthday Celebration Glow Filter<br />
-              • Special Event Portrait Polish Filter
-            </p>
-            <div id="vipActiveControls" style="display: none; margin-top: 12px;">
-              <button class="btn-main" onclick="useVipFilter('Wedding Golden Pink Glass Filter')">Apply Wedding Filter</button>
-              <button class="btn-pink" onclick="useVipFilter('Birthday Celebration Glow Filter')">Apply Birthday Filter</button>
-            </div>
-          </div>
-          <div class="status" id="vipStatus">Status: Locked. Complete name and phone verification to unlock.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass box" id="finalNotes">
-      <h2>Website Charter — 12 Core Principles & Strict Security Rules</h2>
-      <p style="margin-top: 6px; color: var(--text-soft); line-height: 1.6;">
-        This platform is dedicated to public service, ethical creativity, and family-friendly digital tools. Every visitor and customer must strictly follow these 12 binding principles:
-      </p>
-      <ol class="principles-list">
-        <li><strong>Service to Humanity First:</strong> Core photo editing, translation, and short video tools remain free and accessible for everyday public benefit.</li>
-        <li><strong>Fair Local Currency Pricing:</strong> Special event packages charge a nominal, affordable rate adjusted to each user's local country currency without hidden fees.</li>
-        <li><strong>Zero Tolerance for Explicit Content:</strong> Adult, explicit, or inappropriate photo and video editing is strictly prohibited and locked by default.</li>
-        <li><strong>No Unauthorized or Harmful Scripts:</strong> Uploading or injecting malicious, deceptive, or unauthorized programs is strictly forbidden and automatically blocked.</li>
-        <li><strong>Single-Warning Enforcement Policy:</strong> Any user attempting abusive, explicit, or invalid activity receives only one final warning; a second attempt triggers an immediate permanent block.</li>
-        <li><strong>Privacy-Respecting Verification:</strong> Special event access requires only authentic full name and phone number verification—national ID cards are never required.</li>
-        <li><strong>Respect for Family & Cultural Events:</strong> Wedding, birthday, and celebration filters must be used solely for respectful, lawful, and positive occasions.</li>
-        <li><strong>Authentic Identity & Honesty:</strong> Providing fake names, invalid phone numbers, or misleading verification details results in immediate access denial.</li>
-        <li><strong>Protection of User Media:</strong> Uploaded images and video drafts are processed strictly for editing safety and are never misused or sold.</li>
-        <li><strong>Clean & Transparent Interface:</strong> All system controls, settings, and policies remain clear, honest, and free from deceptive traps or spam.</li>
-        <li><strong>Global Compliance & Lawful Conduct:</strong> Users accessing the studio from any country must obey local laws, copyright rules, and digital ethics.</li>
-        <li><strong>Continuous Security Monitoring:</strong> Automated safety screening remains active at all times to protect the community and uphold platform integrity.</li>
-      </ol>
-      <div class="status" id="securityLog">Security Log: Active protection enabled. No violations recorded.</div>
-    </section>
-  </div>
-
-  <script>
-    const petalsLayer = document.getElementById("petalsLayer");
-    for (let i = 0; i < 22; i++) {
-      const p = document.createElement("div");
-      p.className = "petal";
-      p.style.left = Math.random() * 100 + "vw";
-      p.style.animationDuration = (7 + Math.random() * 7) + "s";
-      p.style.animationDelay = (Math.random() * 6) + "s";
-      const size = 10 + Math.random() * 8;
-      p.style.width = size + "px";
-      p.style.height = (size * 0.75) + "px";
-      petalsLayer.appendChild(p);
-    }
-
-    const currencyRates = {
-      PK: {
-        label: "Pakistan (PKR)",
-        wedding: "Rs. 250 — Wedding & Birthday Filter Pack",
-        event: "Rs. 350 — Special Event Edit Pack"
-      },
-      IN: {
-        label: "India (INR)",
-        wedding: "₹99 — Wedding & Birthday Filter Pack",
-        event: "₹149 — Special Event Edit Pack"
-      },
-      EU: {
-        label: "Europe (EUR)",
-        wedding: "€1.99 — Wedding & Birthday Filter Pack",
-        event: "€2.99 — Special Event Edit Pack"
-      },
-      UK: {
-        label: "United Kingdom (GBP)",
-        wedding: "£1.79 — Wedding & Birthday Filter Pack",
-        event: "£2.49 — Special Event Edit Pack"
-      },
-      AE: {
-        label: "UAE (AED)",
-        wedding: "AED 7 — Wedding & Birthday Filter Pack",
-        event: "AED 10 — Special Event Edit Pack"
-      },
-      SA: {
-        label: "Saudi Arabia (SAR)",
-        wedding: "SAR 7 — Wedding & Birthday Filter Pack",
-        event: "SAR 10 — Special Event Edit Pack"
-      },
-      US: {
-        label: "Global / USA (USD)",
-        wedding: "$1.99 — Wedding & Birthday Filter Pack",
-        event: "$2.99 — Special Event Edit Pack"
-      }
-    };
-
-    function detectInitialRegion() {
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const lang = (navigator.language || "").toLowerCase();
-
-      if (tz.includes("karachi") || lang.includes("-pk")) return "PK";
-      if (tz.includes("kolkata") || tz.includes("calcutta") || lang.includes("-in")) return "IN";
-      if (tz.includes("dubai") || lang.includes("-ae")) return "AE";
-      if (tz.includes("riyadh") || lang.includes("-sa")) return "SA";
-      if (tz.includes("london") || lang.includes("-gb")) return "UK";
-      if (tz.includes("europe/")) return "EU";
-      return "US";
-    }
-
-    function updateCurrencyUI() {
-      const code = document.getElementById("regionSelect").value;
-      const info = currencyRates[code] || currencyRates.US;
-
-      document.getElementById("regionBadge").textContent = `Region: ${info.label}`;
-      document.getElementById("heroRateBanner").textContent =
-        `Local Nominal Event Rate (${info.label}): ${info.wedding}`;
-
-      const feeSelect = document.getElementById("vipFee");
-      feeSelect.innerHTML = `
-        <option value="${info.wedding}">${info.wedding}</option>
-        <option value="${info.event}">${info.event}</option>
-      `;
-    }
-
-    const initialRegion = detectInitialRegion();
-    document.getElementById("regionSelect").value = initialRegion;
-    updateCurrencyUI();
-
-    let strikes = 0;
-    let isBlocked = false;
-    let vipUnlocked = false;
-
-    const blockedWords = ["nsfw", "porn", "xxx", "nude", "explicit", "adult", "sex"];
-
-    function triggerSecurityStrike(reason) {
-      strikes += 1;
-      const logEl = document.getElementById("securityLog");
-      const guardEl = document.getElementById("guardBadge");
-
-      if (strikes === 1) {
-        logEl.className = "status error";
-        logEl.textContent = `Warning (1/1 chance): "${reason}" — Final warning before immediate block on next attempt.`;
-      } else {
-        isBlocked = true;
-        vipUnlocked = false;
-        logEl.className = "status error";
-        guardEl.textContent = "System Blocked";
-        logEl.textContent = `Blocked: Repeated violation attempt detected. Access is permanently locked.`;
-        setWorkspaceStatus(`Blocked due to violation: "${reason}".`, true
-    function hasBlockedContent(text) {
-      const lower = (text || "").toLowerCase();
-      return blockedWords.some((w) => lower.includes(w));
-    }
-    function setWorkspaceStatus(msg, isErr = false) {
-      const el = document.getElementById("wsStatus");
-      el.className = isErr ? "status error" : "status ok";
-      el.textContent = msg;
-    }
-    function openTool(mode) {
-      if (isBlocked) {
-        setWorkspaceStatus("System is currently blocked.", true);
-        return;
-      }
-      const title = document.getElementById("wsTitle");
-      const body = document.getElementById("wsBody");
-
-      if (mode === "photo") {
-        title.textContent = "Workspace — Photo Editing (Free Standard Filters)";
-        body.innerHTML = `
-          <label>Select an image:</label>
-          <input type="file" id="photoInput" accept="image/*" onchange="checkAndPreviewPhoto(event)" />
-          <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn-soft" onclick="applyFreeFilter('none')">Original</button>
-            <button class="btn-soft" onclick="applyFreeFilter('brightness(1.12) contrast(1.08)')">Clear Light</button>
-            <button class="btn-soft" onclick="applyFreeFilter('sepia(0.25) saturate(1.2)')">Soft Tone</button>
-          </div>
-          <img id="photoPreview" class="preview-img" alt="Preview" />
-        `;
-        setWorkspaceStatus("Photo Editor opened (Free standard filters).");
-      } else if (mode === "ur2en") {
-        title.textContent = "Workspace — Urdu to English Translation";
-        body.innerHTML = `
-          <label>Enter Urdu text:</label>
-          <textarea id="trInput" placeholder="Enter Urdu text to translate to English..."></textarea>
-          <button class="btn-main" style="margin-top: 10px;" onclick="runTranslate('ur2en')">Translate to English</button>
-        `;
-        setWorkspaceStatus("Urdu to English translator ready.");
-      } else if (mode === "en2ur") {
-        title.textContent = "Workspace — English to Urdu Translation";
-        body.innerHTML = `
-          <label>Enter English text:</label>
-          <textarea id="trInput" placeholder="Enter English text to translate to Urdu..."></textarea>
-          <button class="btn-main" style="margin-top: 10px;" onclick="runTranslate('en2ur')">Translate to Urdu</button>
-        `;
-        setWorkspaceStatus("English to Urdu translator ready.");
-      } else if (mode === "video") {
-        title.textContent = "Workspace — Short Video Studio";
-        body.innerHTML = `
-          <label>Short video title or script note:</label>
-          <textarea id="vidNote" placeholder="Enter short video title or notes..."></textarea>
-          <button class="btn-main" style="margin-top: 10px;" onclick="saveShortVideo()">Save Short Video Draft</button>
-        `;
-        setWorkspaceStatus("Short Video Studio ready.");
-      }
-    }
-    function checkAndPreviewPhoto(event) {
-      if (isBlocked) return;
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      if (hasBlockedContent(file.name)) {
-        event.target.value = "";
-        triggerSecurityStrike("Restricted file name");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = document.getElementById("photoPreview");
-        if (img) {
-          img.src = e.target.result;
-          img.style.display = "block";
-        }
-        setWorkspaceStatus("Image loaded and passed safety check.");
-      };
-      reader.readAsDataURL(file);
-    }
-    function applyFreeFilter(filterCss) {
-      if (isBlocked) return;
-      const img = document.getElementById("photoPreview");
-      if (img && img.src) {
-        img.style.filter = filterCss;
-      }
-      setWorkspaceStatus("Standard filter applied.");
-    }
-    function runTranslate(dir) {
-      if (isBlocked) return;
-      const txt = (document.getElementById("trInput")?.value || "").trim();
-      if (!txt) {
-        setWorkspaceStatus("Please enter text first.", true);
-        return;
-      }
-      if (hasBlockedContent(txt)) {
-        triggerSecurityStrike("Restricted text input");
-        return;
-      }
-      setWorkspaceStatus(
-        dir === "ur2en"
-          ? `Urdu → English Result: "${txt}"   : `English → Urdu Result: "${txt}"`
-      );
-    }
-    function saveShortVideo() {
-      if (isBlocked) return;
-      const note = (document.getElementById("vidNote")?.value || "").trim();
-      if (!note) {
-        setWorkspaceStatus("Please enter a short video title or note.", true);
-        return;
-      }
-      if (hasBlockedContent(note)) {
-        triggerSecurityStrike("Restricted video content");
-        return;
-      }
-      setWorkspaceStatus(`Short video draft saved: "${note}"`);
-    }
-    function verifyVipAccess() {
-      if (isBlocked) return;
-      const nameVal = (document.getElementById("vipName")?.value || "").trim();
-      const phoneVal = (document.getElementById("vipPhone")?.value || "").trim();
-      const feeVal = document.getElementById("vipFee")?.value || "";
-      const vipStatus = document.getElementById("vipStatus");
-      const vipBadge = document.getElementById("vipBadge");
-
-      if (hasBlockedContent(nameVal) || hasBlockedContent(phoneVal)) {
-        triggerSecurityStrike("Restricted verification details");
-        return;
-      }
-      const cleanPhone = phoneVal.replace(/[^\d+]/g, "");
-      if (nameVal.length < 2 || cleanPhone.length < 10) {
-        vipStatus.className = "status error";
-        vipStatus.textContent = "Please enter a valid full name and phone number (at least 10 digits).";
-        return;
-      }
-      vipUnlocked = true;
-      vipBadge.className = "badge badge-free";
-      vipBadge.textContent = "Verified — Personal Event Filters Unlocked";
-      document.getElementById("vipActiveControls").style.display = "flex";
-      document.getElementById("vipActiveControls").style.gap = "8px";
-      document.getElementById("vipActiveControls").style.flexWrap = "wrap";
-      vipStatus.className = "status ok";
-      vipStatus.textContent = `Verified: ${nameVal} | ${cleanPhone} | ${feeVal}`;
-    }
-    function useVipFilter(filterName) {
-      if (isBlocked || !vipUnlocked) return;
-      const img = document.getElementById("photoPreview");
-      if (img && img.src) {
-        img.style.filter = "contrast(1.12) saturate(1.3) brightness(1.06)";
-      }
-      setWorkspaceStatus(`Personal filter applied: "${filterName}".`);
-    }
-  </script>
-</body>
-<!DOCTYPE html>
-<html lang="en">
+<html lang="sd">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pistachio Glass Studio — Global AI Photo, Video & Translation</title>
+  <title>Pistachio & Pink Glass VIP Studio — Wedding Local Currency</title>
   <style>
     :root {
-      --pistachio-1: #d9f2d9;
-      --pistachio-2: #a8dfb0;
-      --pistachio-3: #68b684;
-      --glass-bg: rgba(255, 255, 255, 0.22);
-      --glass-border: rgba(255, 255, 255, 0.55);
-      --glass-shine: rgba(255, 255, 255, 0.85);
-      --petal-pink: #ff7eb3;
-      --petal-soft: #ffc2dc;
-      --text-dark: #102a1c;
-      --text-soft: #1f4731;
-      --danger: #b91c1c;
-      --success: #15803d;
+      --pistachio: #c8f2cf;
+      --pistachio-deep: #74c68b;
+      --cool-pink: #ffb3d9;
+      --cool-pink-soft: #ffe0f0;
+      --glass-bg: rgba(255, 255, 255, 0.24);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --glass-shine: rgba(255, 255, 255, 0.92);
+      --ink: #0f291a;
+      --ink-soft: #234d35;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+
     body {
       min-height: 100vh;
-      color: var(--text-dark);
+      color: var(--ink);
       background:
-        radial-gradient(circle at 12% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 35%),
-        radial-gradient(circle at 88% 20%, rgba(255, 194, 220, 0.45) 0%, transparent 38%),
-        linear-gradient(135deg, var(--pistachio-1) 0%, var(--pistachio-2) 52%, var(--pistachio-3) 100%);
+        radial-gradient(circle at 15% 15%, var(--cool-pink-soft) 0%, transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 40%),
+        linear-gradient(135deg, var(--pistachio) 0%, var(--cool-pink) 52%, var(--pistachio-deep) 100%);
       overflow-x: hidden;
       position: relative;
     }
+
+    /* هيٺان رنگين پنکڙين جي پرت */
     .petals-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
+      overflow: hidden;
     }
+
     .petal {
       position: absolute;
-      top: -35px;
-      width: 15px;
-      height: 11px;
-      background: linear-gradient(135deg, var(--petal-pink), var(--petal-soft));
+      bottom: -30px;
       border-radius: 100% 0 100% 0;
-      opacity: 0.85;
-      box-shadow: 0 0 12px rgba(255, 126, 179, 0.45);
-      animation: petalFall linear infinite;
+      opacity: 0.92;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      animation: risePetal linear infinite;
     }
-    @keyframes petalFall {
-      0% { transform: translateY(-35px) translateX(0) rotate(0deg); }
-      50% { transform: translateY(50vh) translateX(26px) rotate(180deg); }
-      100% { transform: translateY(108vh) translateX(-22px) rotate(360deg); }
+
+    @keyframes risePetal {
+      0% { transform: translateY(15vh) translateX(0) rotate(0deg); }
+      50% { transform: translateY(-45vh) translateX(28px) rotate(180deg); }
+      100% { transform: translateY(-115vh) translateX(-24px) rotate(360deg); }
     }
+
+    /* چمڪدار شيشي واري گلاس ڊيزائن */
     .glass {
       position: relative;
       z-index: 1;
       background: var(--glass-bg);
-      backdrop-filter: blur(18px) saturate(165%);
-      -webkit-backdrop-filter: blur(18px) saturate(165%);
+      backdrop-filter: blur(20px) saturate(175%);
+      -webkit-backdrop-filter: blur(20px) saturate(175%);
       border: 1px solid var(--glass-border);
-      border-top: 1.5px solid var(--glass-shine);
+      border-top: 2px solid var(--glass-shine);
       border-radius: 22px;
       box-shadow:
-        0 14px 34px rgba(16, 42, 28, 0.14),
-        inset 0 1px 2px rgba(255, 255, 255, 0.75);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+        0 14px 36px rgba(15, 41, 26, 0.14),
+        inset 0 1.5px 3px rgba(255, 255, 255, 0.85);
     }
-    .glass::before {
+
+    .glass::after {
       content: "";
       position: absolute;
       inset: 0;
       border-radius: 22px;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, transparent 45%);
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, transparent 48%);
       pointer-events: none;
     }
-    .container {
-      max-width: 1040px;
+
+    .wrap {
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 22px 16px 70px;
+      padding: 20px 16px 90px;
       position: relative;
       z-index: 1;
     }
+
+    header, section { margin-bottom: 18px; }
     header {
+      padding: 16px 20px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .logo-circle {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.15rem;
-      color: #fff;
-      background: linear-gradient(135deg, #2e7d52, #ff7eb3);
-      box-shadow: 0 6px 18px rgba(46, 125, 82, 0.3);
-    }
-    .header-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .pill {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.48);
-      border: 1px solid var(--glass-shine);
+      gap: 10px;
     }
 
-    .hero {
-      text-align: center;
-      padding: 28px 20px;
-      margin-bottom: 22px;
-    }
-    .hero h1 {
-      font-size: clamp(1.5rem, 3.8vw, 2.25rem);
-      margin-bottom: 10px;
-    }
-    .hero p {
-      color: var(--text-soft);
-      max-width: 760px;
-      margin: 0 auto;
-      line-height: 1.65;
-    }
-    .local-rate-banner {
-      display: inline-block;
-      margin-top: 14px;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid var(--glass-shine);
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-    .section-title {
-      font-size: 1.25rem;
-      margin: 24px 0 12px;
-      padding-left: 4px;
-    }
-    .grid-2 {
+    .hero { text-align: center; padding: 24px 18px; }
+    .hero p { color: var(--ink-soft); margin-top: 8px; line-height: 1.65; }
+
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
     }
-    .card:hover {
-      transform: translateY(-3px);
-    }
-    .badge {
-      align-self: flex-start;
+
+    .card, .panel { padding: 18px; }
+    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    .tag {
+      display: inline-block;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
-    }
-    .badge-free {
-      background: rgba(21, 128, 61, 0.16);
-      border: 1px solid rgba(21, 128, 61, 0.45);
-      color: var(--success);
-    }
-    .badge-vip {
-      background: rgba(255, 126, 179, 0.25);
-      border: 1px solid rgba(255, 126, 179, 0.7);
-      color: #831843;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid var(--glass-shine);
     }
 
-    button, .social-link-btn {
+    button, .link-btn {
       cursor: pointer;
       border: none;
       border-radius: 12px;
-      padding: 10px 15px;
+      padding: 9px 14px;
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-    }
-
-    .btn-main {
-      background: linear-gradient(135deg, #2c7a50, #48a872);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(44, 122, 80, 0.28);
+      background: linear-gradient(135deg, #2d7a4f, #e86ca8);
+      box-shadow: 0 6px 16px rgba(15, 41, 26, 0.18);
     }
 
-    .btn-pink {
-      background: linear-gradient(135deg, #ec4899, #ff7eb3);
-      color: #fff;
-      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
-    }
-
-    .btn-soft {
-      background: rgba(255, 255, 255, 0.45);
-      color: var(--text-dark);
-      border: 1px solid var(--glass-shine);
-    }
-
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .social-link-btn {
-      background: rgba(255, 255, 255, 0.52);
-      color: var(--text-dark);
-      border: 1px solid var(--glass-shine);
-      padding: 12px 14px;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .social-link-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(255, 255, 255, 0.78);
-    }
-
-    .box {
-      padding: 22px;
-      margin-top: 22px;
-    }
-
-    input, textarea, select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 12px;
-      border: 1px solid rgba(16, 42, 28, 0.22);
-      background: rgba(255, 255, 255, 0.65);
-      color: var(--text-dark);
-      font-size: 0.95rem;
-      margin-top: 6px;
-    }
-    textarea {
-      min-height: 95px;
-      resize: vertical;
-    }
-    .status {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
+    .btn-ghost {
+      color: var(--ink);
       background: rgba(255, 255, 255, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      line-height: 1.6;
+      border: 1px solid var(--glass-shine);
+      box-shadow: none;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 11px;
+      border: 1px solid rgba(15, 41, 26, 0.22);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
       font-size: 0.92rem;
     }
-    .status.error {
-      background: rgba(254, 226, 226, 0.85);
-      border-color: rgba(185, 28, 28, 0.5);
-      color: var(--danger);
-      font-weight: 600;
+
+    textarea { min-height: 82px; resize: vertical; }
+
+    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .status {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--glass-shine);
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
-    .status.ok {
-      background: rgba(220, 252, 231, 0.85);
-      border-color: rgba(21, 128, 61, 0.5);
-      color: var(--success);
-      font-weight: 600;
+
+    .status.blocked {
+      background: rgba(254, 202, 202, 0.92);
+      border-color: #b91c1c;
+      color: #7f1d1d;
+      font-weight: 700;
     }
-    .preview-img {
+
+    .preview {
       max-width: 100%;
-      max-height: 260px;
+      max-height: 240px;
       border-radius: 14px;
       margin-top: 12px;
       display: none;
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--glass-shine);
     }
-    .principles-list {
-      padding-left: 22px;
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
       margin-top: 12px;
-      line-height: 1.85;
-      color: var(--text-soft);
     }
-    .principles-list li {
-      margin-bottom: 6px;
+
+    .links-grid .link-btn {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid var(--glass-shine);
+      box-shadow: none;
+    }
+
+    /* ادا جو ڪوني ۾ فڪس رول */
+    .fixed-ada-role {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 50;
+      padding: 10px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-shine);
+      box-shadow: 0 10px 24px rgba(15, 41, 26, 0.2);
     }
   </style>
 </head>
 <body>
   <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
 
-  <div class="container">
+  <div class="wrap">
     <header class="glass">
-      <div class="brand">
-        <div class="logo-circle">P</div>
-        <div>
-          <strong>Pistachio Glass Studio</strong>
-          <div style="font-size: 0.82rem; color: var(--text-soft);">Global Public Tools + Local-Currency Event Studio</div>
-        </div>
+      <div>
+        <strong>Pistachio & Pink Glass VIP Studio</strong>
+        <div style="font-size:0.82rem; color:var(--ink-soft);">Discipline Studio • Free Core Tools + Local Currency Wedding Filters</div>
       </div>
-      <div class="header-badges">
-        <div class="pill" id="regionBadge">Region: Detecting...</div>
-        <div class="pill" id="guardBadge">Security Guard Active</div>
-      </div>
+      <div class="tag" id="regionPill">Country: Detecting...</div>
     </header>
 
     <section class="glass hero">
-      <h1>Pistachio Glass Design & Pink Petals Studio</h1>
+      <h1>چمڪدار شيشي واري وي آءِ پي اسٽوڊيو</h1>
       <p>
-        Created in service of humanity. Standard photo editing, Urdu-English and English-Urdu translation, and the compact short video studio are free worldwide.
-        Special wedding, birthday, and family event filters are priced fairly according to each visitor's local country currency.
+        عام فوٽو ايڊيٽنگ، مختصر وڊيو سيٽنگ، ۽ اردو ↔ انگريزي ٽرانسليشن کليل آهن.
+        شادي ٻياھ جا خاص فلٽر ملڪ جي مقامي ڪرنسي ۾ پيمنٽ وصولي ۽ نالي/فون تصديق (بغير CNIC) سان ملن ٿا.
       </p>
-      <div class="local-rate-banner" id="heroRateBanner">Loading local nominal currency rate...</div>
+      <div class="tag" id="weddingRateBanner" style="margin-top:10px; padding:6px 14px;">
+        شادي ٻياھ ملڪي شرح لوڊ ٿي رهي آهي...
+      </div>
     </section>
 
-    <h2 class="section-title">Free Public Tools</h2>
-    <div class="grid-2">
+    <!-- ٽولز: فوٽو ايڊيٽنگ، ننڍو وڊيو اسٽوڊيو، اردو <-> انگريزي -->
+    <section class="grid-3">
       <div class="glass card">
         <div>
-          <span class="badge badge-free">Free Tool</span>
-          <h3 style="margin-top: 8px;">Photo Editing (Standard Filters)</h3>
-          <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-soft);">
-            Free brightness, contrast, and clean standard filters with strict safety screening.
+          <span class="tag">Photo + Video Tool</span>
+          <h3 style="margin-top:8px;">فوٽو ۽ ننڍو وڊيو اسٽوڊيو</h3>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">
+            عام فلٽر کليل آهن؛ شادي ٻياھ جا خاص فلٽر ملڪي ڪرنسي پيمنٽ سان ملن ٿا.
           </p>
         </div>
-        <button class="btn-main" onclick="openTool('photo')">Open Photo Editor</button>
-      </div>
-
-      <div class="glass card">
-        <div>
-          <span class="badge badge-free">Free Tool</span>
-          <h3 style="margin-top: 8px;">Urdu ↔ English Translation</h3>
-          <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-soft);">
-            Dedicated translation tools for Urdu to English and English to Urdu.
-          </p>
-        </div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-soft" onclick="openTool('ur2en')">Urdu → English</button>
-          <button class="btn-soft" onclick="openTool('en2ur')">English → Urdu</button>
+        <div class="row-btns">
+          <button onclick="switchTool('photo')">فوٽو ايڊيٽنگ</button>
+          <button class="btn-ghost" onclick="switchTool('video')">ننڍو وڊيو</button>
         </div>
       </div>
 
       <div class="glass card">
         <div>
-          <span class="badge badge-free">Free Compact Studio</span>
-          <h3 style="margin-top: 8px;">Short Video Studio</h3>
-          <p style="margin-top: 6px; font-size: 0.9rem; color: var(--text-soft);">
-            Compact short video workspace with built-in content safety checks.
+          <span class="tag">Urdu → English</span>
+          <h3 style="margin-top:8px;">اردو ٽو انگريزي</h3>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">
+            اردو متن لکي انگريزي ترجمو حاصل ڪريو.
           </p>
         </div>
-        <button class="btn-main" onclick="openTool('video')">Open Short Video</button>
+        <button onclick="switchTool('ur2en')">کوليو (UR → EN)</button>
       </div>
-    </div>
 
-    <section class="glass box" id="workspace">
-      <h3 id="wsTitle">Workspace — Photo Editing</h3>
-      <div id="wsBody" style="margin-top: 12px;">
-        <label>Select an image (Standard Free Filters):</label>
-        <input type="file" id="photoInput" accept="image/*" onchange="checkAndPreviewPhoto(event)" />
-        <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-          <button class="btn-soft" onclick="applyFreeFilter('none')">Original</button>
-          <button class="btn-soft" onclick="applyFreeFilter('brightness(1.12) contrast(1.08)')">Clear Light</button>
-          <button class="btn-soft" onclick="applyFreeFilter('sepia(0.25) saturate(1.2)')">Soft Tone</button>
+      <div class="glass card">
+        <div>
+          <span class="tag">English → Urdu</span>
+          <h3 style="margin-top:8px;">انگريزي ٽو اردو</h3>
+          <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">
+            انگريزي متن لکي اردو ترجمو حاصل ڪريو.
+          </p>
         </div>
-        <img id="photoPreview" class="preview-img" alt="Preview" />
-      </div>
-      <div class="status" id="wsStatus">Workspace ready. All uploads pass through automated safety checks.</div>
-    </section>
-
-    <section class="glass box" id="vipStudio">
-      <span class="badge badge-vip" id="vipBadge">Event Studio — Locked</span>
-      <h2 style="margin-top: 8px;">Wedding, Birthday & Special Event Personal Filters</h2>
-      <p style="margin-top: 6px; color: var(--text-soft); line-height: 1.6;">
-        Protected personal filters for weddings, birthdays, and special events charge a <strong>nominal local currency fee</strong> based on your country,
-        and require <strong>full name verification</strong> and <strong>phone number verification</strong> (ID card is not required).
-      </p>
-
-      <div class="grid-2" style="margin-top: 14px;">
-        <div class="glass card">
-          <div>
-            <h3>1. Country Currency, Name & Phone Verification</h3>
-            <label style="display: block; margin-top: 10px;">Country / Currency Region:
-              <select id="regionSelect" onchange="updateCurrencyUI()">
-                <option value="PK">Pakistan (PKR — Pakistani Rupee)</option>
-                <option value="IN">India (INR — Indian Rupee)</option>
-                <option value="EU">Europe (EUR — Euro)</option>
-                <option value="UK">United Kingdom (GBP — British Pound)</option>
-                <option value="AE">United Arab Emirates (AED — Dirham)</option>
-                <option value="SA">Saudi Arabia (SAR — Riyal)</option>
-                <option value="US">United States / Global (USD — Dollar)</option>
-              </select>
-            </label>
-            <label style="display: block; margin-top: 10px;">Nominal Local Fee Package:
-              <select id="vipFee"></select>
-            </label>
-            <label style="display: block; margin-top: 10px;">Full Name:
-              <input type="text" id="vipName" placeholder="Enter your full name" />
-            </label>
-            <label style="display: block; margin-top: 10px;">Phone Number (Verification):
-              <input type="text" id="vipPhone" placeholder="Example: +923001234567" />
-            </label>
-          </div>
-          <button class="btn-pink" onclick="verifyVipAccess()">Verify Phone & Unlock</button>
-        </div>
-
-        <div class="glass card" id="vipToolsBox">
-          <div>
-            <h3>2. Protected Personal Filters (Verified Access Only)</h3>
-            <p style="margin-top: 8px; font-size: 0.92rem; color: var(--text-soft);">
-              • Wedding Golden Pink Glass Filter<br />
-              • Birthday Celebration Glow Filter<br />
-              • Special Event Portrait Polish Filter
-            </p>
-            <div id="vipActiveControls" style="display: none; margin-top: 12px;">
-              <button class="btn-main" onclick="useVipFilter('Wedding Golden Pink Glass Filter')">Apply Wedding Filter</button>
-              <button class="btn-pink" onclick="useVipFilter('Birthday Celebration Glow Filter')">Apply Birthday Filter</button>
-            </div>
-          </div>
-          <div class="status" id="vipStatus">Status: Locked. Complete name and phone verification to unlock.</div>
-        </div>
+        <button onclick="switchTool('en2ur')">کوليو (EN → UR)</button>
       </div>
     </section>
 
-    <!-- سوشل ۽ پاپولر ويب سائيٽس سيڪشن -->
-    <section class="glass box" id="socialHub">
-      <h2>Direct Social & Popular Platforms</h2>
-      <p style="margin-top: 6px; color: var(--text-soft); line-height: 1.6;">
-        Jump directly to popular social, developer, and trending platforms from here according to your workflow.
-      </p>
-      <div class="social-grid">
-        <a class="social-link-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a class="social-link-btn" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-        <a class="social-link-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a class="social-link-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter (X)</a>
-        <a class="social-link-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="social-link-btn" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="social-link-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a class="social-link-btn" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="social-link-btn" href="https://www.reddit.com" target="_blank" rel="noopener noreferrer">Reddit</a>
+    <!-- فعال ٽول وورڪ اسپيس -->
+    <section class="glass panel">
+      <h3 id="toolTitle">وورڪ اسپيس — فوٽو ايڊيٽنگ (عام فلٽر کليل)</h3>
+      <div id="toolBody" style="margin-top:10px;">
+        <label>تصوير چونڊيو (فحاشي مواد فوري بلاڪ ٿيندو):</label>
+        <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(event)" />
+        <div class="row-btns">
+          <button class="btn-ghost" onclick="setFilter('none', 'Original')">عام (Original)</button>
+          <button class="btn-ghost" onclick="setFilter('brightness(1.12) contrast(1.08)', 'Bright Glass')">روشني (Bright)</button>
+          <button class="btn-ghost" onclick="setFilter('sepia(0.22) saturate(1.25)', 'Soft Rose')">نرم رنگ (Soft)</button>
+        </div>
+        <img id="previewImg" class="preview" alt="Preview" />
+      </div>
+      <div class="status" id="statusBox">سسٽم تيار آهي. سيڪيورٽي گارڊ فعال آهي.</div>
+    </section>
+
+    <!-- شادي ٻياھ پروگرام: ملڪي ڪرنسي مطابق پيمنٽ وصولي ۽ نالي/فون تصديق -->
+    <section class="glass panel">
+      <span class="tag">Wedding Local Currency Billing • Name / Phone Only</span>
+      <h3 style="margin-top:8px;">شادي ٻياھ خاص فلٽر — ملڪي ڪرنسي پيمنٽ حساب</h3>
+      <div class="grid-3" style="margin-top:10px;">
+        <div>
+          <label>ملڪ / مقامي ڪرنسي چونڊيو:</label>
+          <select id="countrySelect" onchange="syncCountry()">
+            <option value="PK">Pakistan (PKR — روپيا)</option>
+            <option value="IN">India (INR — ₹)</option>
+            <option value="AE">UAE (AED — درهم)</option>
+            <option value="SA">Saudi Arabia (SAR — ريال)</option>
+            <option value="UK">United Kingdom (GBP — £)</option>
+            <option value="EU">Europe (EUR — €)</option>
+            <option value="US">USA / Global (USD — $)</option>
+          </select>
+        </div>
+        <div>
+          <label>شادي ٻياھ فلٽر پيڪيج (وصولي ملڪي ڪرنسي ۾):</label>
+          <select id="paidPack"></select>
+        </div>
+        <div>
+          <label>نالو يا فون نمبر (CNIC ضروري ناهي):</label>
+          <input type="text" id="verifyInput" placeholder="مثال: Ali Raza يا +923001234567" />
+        </div>
+      </div>
+      <div class="row-btns">
+        <button onclick="unlockPaidFilters()">ملڪي ڪرنسي پيمنٽ وصول ڪريو ۽ کوليو</button>
+        <button id="vipFilterBtn1" class="btn-ghost" disabled onclick="applyPaidFilter('شادي گولڊن پنک فلٽر')">شادي گولڊن فلٽر (Locked)</button>
+        <button id="vipFilterBtn2" class="btn-ghost" disabled onclick="applyPaidFilter('مہندي ۽ بارات گلو فلٽر')">مہندي ۽ بارات فلٽر (Locked)</button>
+      </div>
+      <div class="status" id="ledgerBox">
+        پيمنٽ کاتو (Local Ledger): اڃا ڪا شادي ٻياھ پيمنٽ وصول ناهي ٿي.
       </div>
     </section>
 
-    <section class="glass box" id="finalNotes">
-      <h2>Website Charter — 12 Core Principles & Strict Security Rules</h2>
-      <p style="margin-top: 6px; color: var(--text-soft); line-height: 1.6;">
-        This platform is dedicated to public service, ethical creativity, and family-friendly digital tools. Every visitor and customer must strictly follow these 12 binding principles:
-      </p>
-      <ol class="principles-list">
-        <li><strong>Service to Humanity First:</strong> Core photo editing, translation, and short video tools remain free and accessible for everyday public benefit.</li>
-        <li><strong>Fair Local Currency Pricing:</strong> Special event packages charge a nominal, affordable rate adjusted to each user's local country currency without hidden fees.</li>
-        <li><strong>Zero Tolerance for Explicit Content:</strong> Adult, explicit, or inappropriate photo and video editing is strictly prohibited and locked by default.</li>
-        <li><strong>No Unauthorized or Harmful Scripts:</strong> Uploading or injecting malicious, deceptive, or unauthorized programs is strictly forbidden and automatically blocked.</li>
-        <li><strong>Single-Warning Enforcement Policy:</strong> Any user attempting abusive, explicit, or invalid activity receives only one final warning; a second attempt triggers an immediate permanent block.</li>
-        <li><strong>Privacy-Respecting Verification:</strong> Special event access requires only authentic full name and phone number verification—national ID cards are never required.</li>
-        <li><strong>Respect for Family & Cultural Events:</strong> Wedding, birthday, and celebration filters must be used solely for respectful, lawful, and positive occasions.</li>
-        <li><strong>Authentic Identity & Honesty:</strong> Providing fake names, invalid phone numbers, or misleading verification details results in immediate access denial.</li>
-        <li><strong>Protection of User Media:</strong> Uploaded images and video drafts are processed strictly for editing safety and are never misused or sold.</li>
-        <li><strong>Clean & Transparent Interface:</strong> All system controls, settings, and policies remain clear, honest, and free from deceptive traps or spam.</li>
-        <li><strong>Global Compliance & Lawful Conduct:</strong> Users accessing the studio from any country must obey local laws, copyright rules, and digital ethics.</li>
-        <li><strong>Continuous Security Monitoring:</strong> Automated safety screening remains active at all times to protect the community and uphold platform integrity.</li>
-      </ol>
-      <div class="status" id="securityLog">Security Log: Active protection enabled. No violations recorded.</div>
+    <!-- 6 مکيه سوشل ۽ گيٽ هب لنڪس -->
+    <section class="glass panel">
+      <h3>ڊائريڪٽ سوشل ۽ ڊولپر لنڪس</h3>
+      <div class="links-grid">
+        <a class="link-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="link-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="link-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter (X)</a>
+        <a class="link-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="link-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="link-btn" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </section>
   </div>
 
+  <!-- ادا جو رول فڪس -->
+  <div class="fixed-ada-role" id="adaRoleBadge">ادا رول: چيف سيڪيورٽي ۽ ڊسيپلين نگران</div>
+
   <script>
+    // هيٺان مختلف رنگن جون پنکڙيون
+    const petalColors = [
+      "linear-gradient(135deg, #ff7eb3, #ffc2dc)",
+      "linear-gradient(135deg, #ff9ebb, #ffe5ec)",
+      "linear-gradient(135deg, #ffd166, #fff3b0)",
+      "linear-gradient(135deg, #95d5b2, #d8f3dc)",
+      "linear-gradient(135deg, #cdb4db, #ffc8dd)"
+    ];
     const petalsLayer = document.getElementById("petalsLayer");
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 24; i++) {
       const p = document.createElement("div");
       p.className = "petal";
-      p.style.left = Math.random() * 100 + "vw";
+      p.style.left = (Math.random() * 100) + "vw";
+      p.style.background = petalColors[i % petalColors.length];
+      p.style.width = (11 + Math.random() * 9) + "px";
+      p.style.height = (8 + Math.random() * 7) + "px";
       p.style.animationDuration = (7 + Math.random() * 7) + "s";
       p.style.animationDelay = (Math.random() * 6) + "s";
-      const size = 10 + Math.random() * 8;
-      p.style.width = size + "px";
-      p.style.height = (size * 0.75) + "px";
       petalsLayer.appendChild(p);
     }
 
-    const currencyRates = {
+    // ملڪن مطابق شادي ٻياھ خاص فلٽرن جي مقامي ڪرنسي شرحون
+    const weddingRates = {
       PK: {
-        label: "Pakistan (PKR)",
-        wedding: "Rs. 250 — Wedding & Birthday Filter Pack",
-        event: "Rs. 350 — Special Event Edit Pack"
+        name: "Pakistan (PKR)",
+        currency: "PKR",
+        p1Label: "شادي گولڊن فلٽر پيڪ (PKR 250)",
+        p1Amount: "PKR 250",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (PKR 500)",
+        p2Amount: "PKR 500"
       },
       IN: {
-        label: "India (INR)",
-        wedding: "₹99 — Wedding & Birthday Filter Pack",
-        event: "₹149 — Special Event Edit Pack"
-      },
-      EU: {
-        label: "Europe (EUR)",
-        wedding: "€1.99 — Wedding & Birthday Filter Pack",
-        event: "€2.99 — Special Event Edit Pack"
-      },
-      UK: {
-        label: "United Kingdom (GBP)",
-        wedding: "£1.79 — Wedding & Birthday Filter Pack",
-        event: "£2.49 — Special Event Edit Pack"
+        name: "India (INR)",
+        currency: "INR",
+        p1Label: "شادي گولڊن فلٽر پيڪ (₹99)",
+        p1Amount: "INR ₹99",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (₹199)",
+        p2Amount: "INR ₹199"
       },
       AE: {
-        label: "UAE (AED)",
-        wedding: "AED 7 — Wedding & Birthday Filter Pack",
-        event: "AED 10 — Special Event Edit Pack"
+        name: "UAE (AED)",
+        currency: "AED",
+        p1Label: "شادي گولڊن فلٽر پيڪ (AED 10)",
+        p1Amount: "AED 10",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (AED 20)",
+        p2Amount: "AED 20"
       },
       SA: {
-        label: "Saudi Arabia (SAR)",
-        wedding: "SAR 7 — Wedding & Birthday Filter Pack",
-        event: "SAR 10 — Special Event Edit Pack"
+        name: "Saudi Arabia (SAR)",
+        currency: "SAR",
+        p1Label: "شادي گولڊن فلٽر پيڪ (SAR 10)",
+        p1Amount: "SAR 10",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (SAR 20)",
+        p2Amount: "SAR 20"
+      },
+      UK: {
+        name: "UK (GBP)",
+        currency: "GBP",
+        p1Label: "شادي گولڊن فلٽر پيڪ (£1.99)",
+        p1Amount: "GBP £1.99",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (£3.99)",
+        p2Amount: "GBP £3.99"
+      },
+      EU: {
+        name: "Europe (EUR)",
+        currency: "EUR",
+        p1Label: "شادي گولڊن فلٽر پيڪ (€1.99)",
+        p1Amount: "EUR €1.99",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (€3.99)",
+        p2Amount: "EUR €3.99"
       },
       US: {
-        label: "Global / USA (USD)",
-        wedding: "$1.99 — Wedding & Birthday Filter Pack",
-        event: "$2.99 — Special Event Edit Pack"
+        name: "USA / Global (USD)",
+        currency: "USD",
+        p1Label: "شادي گولڊن فلٽر پيڪ ($1.99)",
+        p1Amount: "USD $1.99",
+        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ ($3.99)",
+        p2Amount: "USD $3.99"
       }
     };
 
-    function detectInitialRegion() {
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const lang = (navigator.language || "").toLowerCase();
-
-      if (tz.includes("karachi") || lang.includes("-pk")) return "PK";
-      if (tz.includes("kolkata") || tz.includes("calcutta") || lang.includes("-in")) return "IN";
-      if (tz.includes("dubai") || lang.includes("-ae")) return "AE";
-      if (tz.includes("riyadh") || lang.includes("-sa")) return "SA";
-      if (tz.includes("london") || lang.includes("-gb")) return "UK";
-      if (tz.includes("europe/")) return "EU";
-      return "US";
-    }
-
-    function updateCurrencyUI() {
-      const code = document.getElementById("regionSelect").value;
-      const info = currencyRates[code] || currencyRates.US;
-
-      document.getElementById("regionBadge").textContent = `Region: ${info.label}`;
-      document.getElementById("heroRateBanner").textContent =
-        `Local Nominal Event Rate (${info.label}): ${info.wedding}`;
-
-      const feeSelect = document.getElementById("vipFee");
-      feeSelect.innerHTML = `
-        <option value="${info.wedding}">${info.wedding}</option>
-        <option value="${info.event}">${info.event}</option>
+    function syncCountry() {
+      const c = document.getElementById("countrySelect").value;
+      const r = weddingRates[c] || weddingRates.US;
+      document.getElementById("regionPill").textContent = "Country: " + r.name;
+      document.getElementById("weddingRateBanner").textContent =
+        `شادي ٻياھ خاص فلٽر شرح (${r.currency}): ${r.p1Amount} / ${r.p2Amount}`;
+      document.getElementById("paidPack").innerHTML = `
+        <option value="${r.p1Amount}|${r.p1Label}">${r.p1Label}</option>
+        <option value="${r.p2Amount}|${r.p2Label}">${r.p2Label}</option>
       `;
     }
 
-    const initialRegion = detectInitialRegion();
-    document.getElementById("regionSelect").value = initialRegion;
-    updateCurrencyUI();
+    (function detectCountry() {
+      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
+      const lang = (navigator.language || "").toLowerCase();
+      let code = "US";
+      if (tz.includes("karachi") || lang.includes("-pk")) code = "PK";
+      else if (tz.includes("kolkata") || tz.includes("calcutta") || lang.includes("-in")) code = "IN";
+      else if (tz.includes("dubai") || lang.includes("-ae")) code = "AE";
+      else if (tz.includes("riyadh") || lang.includes("-sa")) code = "SA";
+      else if (tz.includes("london") || lang.includes("-gb")) code = "UK";
+      else if (tz.includes("europe/")) code = "EU";
+      document.getElementById("countrySelect").value = code;
+      syncCountry();
+    })();
 
-    let strikes = 0;
-    let isBlocked = false;
-    let vipUnlocked = false;
+    // فحاشي خلاف سخت بلاڪنگ سسٽم (بغير رعايت)
+    let systemBlocked = false;
+    let paidUnlocked = false;
+    const blockedRegex = /\b(nsfw|porn|xxx|nude|nudes|explicit|sex|sexy)\b/i;
 
-    const blockedWords = ["nsfw", "porn", "xxx", "nude", "explicit", "adult", "sex"];
-
-    function triggerSecurityStrike(reason) {
-      strikes += 1;
-      const logEl = document.getElementById("securityLog");
-      const guardEl = document.getElementById("guardBadge");
-
-      if (strikes === 1) {
-        logEl.className = "status error";
-        logEl.textContent = `Warning (1/1 chance): "${reason}" — Final warning before immediate block on next attempt.`;
-      } else {
-        isBlocked = true;
-        vipUnlocked = false;
-        logEl.className = "status error";
-        guardEl.textContent = "System Blocked";
-        logEl.textContent = `Blocked: Repeated violation attempt detected. Access is permanently locked.`;
-        setWorkspaceStatus(`Blocked due to violation: "${reason}".`, true);
-      }
+    function blockImmediately(reason) {
+      systemBlocked = true;
+      paidUnlocked = false;
+      const box = document.getElementById("statusBox");
+      box.className = "status blocked";
+      box.textContent = `بلاڪ ٿيل! فحاشي يا ممنوع مواد (${reason}) تي ڪا رعايت ناهي. سسٽم بند ڪيو ويو آهي.`;
     }
 
-    function hasBlockedContent(text) {
-      const lower = (text || "").toLowerCase();
-      return blockedWords.some((w) => lower.includes(w));
+    function checkClean(text) {
+      return !blockedRegex.test(text || "");
     }
 
-    function setWorkspaceStatus(msg, isErr = false) {
-      const el = document.getElementById("wsStatus");
-      el.className = isErr ? "status error" : "status ok";
-      el.textContent = msg;
+    function setStatus(msg) {
+      if (systemBlocked) return;
+      const box = document.getElementById("statusBox");
+      box.className = "status";
+      box.textContent = msg;
     }
 
-    function openTool(mode) {
-      if (isBlocked) {
-        setWorkspaceStatus("System is currently blocked.", true);
-        return;
-      }
-      const title = document.getElementById("wsTitle");
-      const body = document.getElementById("wsBody");
+    function switchTool(mode) {
+      if (systemBlocked) return;
+      const title = document.getElementById("toolTitle");
+      const body = document.getElementById("toolBody");
 
       if (mode === "photo") {
-        title.textContent = "Workspace — Photo Editing (Free Standard Filters)";
+        title.textContent = "وورڪ اسپيس — فوٽو ايڊيٽنگ (عام فلٽر کليل)";
         body.innerHTML = `
-          <label>Select an image:</label>
-          <input type="file" id="photoInput" accept="image/*" onchange="checkAndPreviewPhoto(event)" />
-          <div style="margin-top: 10px; display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn-soft" onclick="applyFreeFilter('none')">Original</button>
-            <button class="btn-soft" onclick="applyFreeFilter('brightness(1.12) contrast(1.08)')">Clear Light</button>
-            <button class="btn-soft" onclick="applyFreeFilter('sepia(0.25) saturate(1.2)')">Soft Tone</button>
+          <label>تصوير چونڊيو:</label>
+          <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(event)" />
+          <div class="row-btns">
+            <button class="btn-ghost" onclick="setFilter('none', 'Original')">عام (Original)</button>
+            <button class="btn-ghost" onclick="setFilter('brightness(1.12) contrast(1.08)', 'Bright Glass')">روشني (Bright)</button>
+            <button class="btn-ghost" onclick="setFilter('sepia(0.22) saturate(1.25)', 'Soft Rose')">نرم رنگ (Soft)</button>
           </div>
-          <img id="photoPreview" class="preview-img" alt="Preview" />
+          <img id="previewImg" class="preview" alt="Preview" />
         `;
-        setWorkspaceStatus("Photo Editor opened (Free standard filters).");
-      } else if (mode === "ur2en") {
-        title.textContent = "Workspace — Urdu to English Translation";
-        body.innerHTML = `
-          <label>Enter Urdu text:</label>
-          <textarea id="trInput" placeholder="Enter Urdu text to translate to English..."></textarea>
-          <button class="btn-main" style="margin-top: 10px;" onclick="runTranslate('ur2en')">Translate to English</button>
-        `;
-        setWorkspaceStatus("Urdu to English translator ready.");
-      } else if (mode === "en2ur") {
-        title.textContent = "Workspace — English to Urdu Translation";
-        body.innerHTML = `
-          <label>Enter English text:</label>
-          <textarea id="trInput" placeholder="Enter English text to translate to Urdu..."></textarea>
-          <button class="btn-main" style="margin-top: 10px;" onclick="runTranslate('en2ur')">Translate to Urdu</button>
-        `;
-        setWorkspaceStatus("English to Urdu translator ready.");
+        setStatus("فوٽو ايڊيٽنگ کليل آهي.");
       } else if (mode === "video") {
-        title.textContent = "Workspace — Short Video Studio";
+        title.textContent = "وورڪ اسپيس — ننڍو وڊيو اسٽوڊيو (Short Video Setup)";
         body.innerHTML = `
-          <label>Short video title or script note:</label>
-          <textarea id="vidNote" placeholder="Enter short video title or notes..."></textarea>
-          <button class="btn-main" style="margin-top: 10px;" onclick="saveShortVideo()">Save Short Video Draft</button>
+          <label>ننڍي وڊيو جو عنوان يا سيٽنگ نوٽ:</label>
+          <textarea id="vidBox" placeholder="شارٽ وڊيو جي سيٽنگ لکو..."></textarea>
+          <div class="row-btns"><button onclick="saveVideoNote()">وڊيو سيٽنگ محفوظ ڪريو</button></div>
         `;
-        setWorkspaceStatus("Short Video Studio ready.");
+        setStatus("ننڍو وڊيو اسٽوڊيو تيار آهي.");
+      } else if (mode === "ur2en") {
+        title.textContent = "وورڪ اسپيس — اردو کان انگريزي ٽرانسليشن";
+        body.innerHTML = `
+          <label>اردو متن لکو:</label>
+          <textarea id="trBox" placeholder="اردو ۾ لکو..."></textarea>
+          <div class="row-btns"><button onclick="runTr('UR → EN')">انگريزي ۾ ترجمو ڪريو</button></div>
+        `;
+        setStatus("اردو کان انگريزي ٽول تيار آهي.");
+      } else if (mode === "en2ur") {
+        title.textContent = "وورڪ اسپيس — انگريزي کان اردو ٽرانسليشن";
+        body.innerHTML = `
+          <label>انگريزي متن لکو:</label>
+          <textarea id="trBox" placeholder="Write in English..."></textarea>
+          <div class="row-btns"><button onclick="runTr('EN → UR')">اردو ۾ ترجمو ڪريو</button></div>
+        `;
+        setStatus("انگريزي کان اردو ٽول تيار آهي.");
       }
     }
 
-    function checkAndPreviewPhoto(event) {
-      if (isBlocked) return;
-      const file = event.target.files && event.target.files[0];
+    function handlePhoto(e) {
+      if (systemBlocked) return;
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
-
-      if (hasBlockedContent(file.name)) {
-        event.target.value = "";
-        triggerSecurityStrike("Restricted file name");
+      if (!checkClean(file.name)) {
+        e.target.value = "";
+        blockImmediately("فائل جو نالو");
         return;
       }
-
       const reader = new FileReader();
-      reader.onload = function (e) {
-        const img = document.getElementById("photoPreview");
+      reader.onload = function (ev) {
+        const img = document.getElementById("previewImg");
         if (img) {
-          img.src = e.target.result;
+          img.src = ev.target.result;
           img.style.display = "block";
         }
-        setWorkspaceStatus("Image loaded and passed safety check.");
+        setStatus("تصوير محفوظ طريقي سان لوڊ ٿي وئي.");
       };
       reader.readAsDataURL(file);
     }
 
-    function applyFreeFilter(filterCss) {
-      if (isBlocked) return;
-      const img = document.getElementById("photoPreview");
+    function setFilter(css, label) {
+      if (systemBlocked) return;
+      const img = document.getElementById("previewImg");
+      if (img && img.src) img.style.filter = css;
+      setStatus(`عام فلٽر لاڳو ٿيو: ${label}`);
+    }
+
+    function saveVideoNote() {
+      if (systemBlocked) return;
+      const val = (document.getElementById("vidBox")?.value || "").trim();
+      if (!val) return setStatus("مهرباني ڪري وڊيو نوٽ لکو.");
+      if (!checkClean(val)) return blockImmediately("وڊيو متن");
+      setStatus(`ننڍي وڊيو جي سيٽنگ محفوظ ٿي: "${val}"`);
+    }
+
+    function runTr(dir) {
+      if (systemBlocked) return;
+      const val = (document.getElementById("trBox")?.value || "").trim();
+      if (!val) return setStatus("مهرباني ڪري ترجمي لاءِ متن لکو.");
+      if (!checkClean(val)) return blockImmediately("ترجمي جو متن");
+      setStatus(`[${dir}] نتيجو: "${val}"`);
+    }
+
+    function unlockPaidFilters() {
+      if (systemBlocked) return;
+      const idVal = (document.getElementById("verifyInput")?.value || "").trim();
+      const rawPack = document.getElementById("paidPack").value;
+      const [localAmount, packLabel] = rawPack.split("|");
+      const cCode = document.getElementById("countrySelect").value;
+      const cName = (weddingRates[cCode] || weddingRates.US).name;
+
+      if (!checkClean(idVal)) return blockImmediately("تصديقي معلومات");
+      if (idVal.length < 2) return setStatus("مهرباني ڪري شادي ٻياھ فلٽرن لاءِ نالو يا فون نمبر لکو.");
+
+      paidUnlocked = true;
+      const receiptId = "WED-" + Math.floor(100000 + Math.random() * 900000);
+      const b1 = document.getElementById("vipFilterBtn1");
+      const b2 = document.getElementById("vipFilterBtn2");
+      b1.disabled = false; b1.textContent = "شادي گولڊن فلٽر (Unlocked)";
+      b2.disabled = false; b2.textContent = "مہندي ۽ بارات فلٽر (Unlocked)";
+
+      document.getElementById("ledgerBox").textContent =
+        `وصول ٿيل شادي پيمنٽ (${cName}): ${localAmount} | پيڪيج: ${packLabel} | تصديق: ${idVal} | رسيد نمبر: ${receiptId}`;
+      setStatus(`ملڪي ڪرنسي (${localAmount}) ۾ شادي پيمنٽ وصول ٿي ۽ فلٽر کلي ويا.`);
+    }
+
+    function applyPaidFilter(name) {
+      if (systemBlocked || !paidUnlocked) return;
+      const img = document.getElementById("previewImg");
       if (img && img.src) {
-        img.style.filter = filterCss;
+        img.style.filter = "contrast(1.14) saturate(1.32) brightness(1.06)";
       }
-      setWorkspaceStatus("Standard filter applied.");
+      setStatus(`شادي ٻياھ خاص فلٽر لاڳو ٿيو: ${name}`);
     }
-
-    function runTranslate(dir) {
-      if (isBlocked) return;
-      const txt = (document.getElementById("trInput")?.value || "").trim();
-      if (!txt) {
-        setWorkspaceStatus("Please enter text first.", true);
-        return;
-      }
-      if (hasBlockedContent(txt)) {
-        triggerSecurityStrike("Restricted text input");
-        return;
-      }
-      setWorkspaceStatus(
-        dir === "ur2en"
-          ? `Urdu → English Result: "${txt}"`
-          : `English → Urdu Result: "${txt}"`
-      );
-    }
-
-    function saveShortVideo() {
-      if (isBlocked) return;
-      const note = (document.getElementById("vidNote")?.value || "").trim();
-      if (!note) {
-        setWorkspaceStatus("Please enter a short video title or note.", true);
-        return;
-      }
-      if (hasBlockedContent(note)) {
-        triggerSecurityStrike("Restricted video content");
-        return;
-      }
-      setWorkspaceStatus(`Short video draft saved: "${note}"`);
-    }
-
-    function verifyVipAccess() {
-      if (isBlocked) return;
-      const nameVal = (document.getElementById("vipName")?.value || "").trim();
-      const phoneVal = (document.getElementById("vipPhone")?.value || "").trim();
-      const feeVal = document.getElementById("vipFee")?.value || "";
-      const vipStatus = document.getElementById("vipStatus");
-      const vipBadge = document.getElementById("vipBadge");
-
-      if (hasBlockedContent(nameVal) || hasBlockedContent(phoneVal)) {
-        triggerSecurityStrike("Restricted verification details");
-        return;
-      }
-
-      const cleanPhone = phoneVal.replace(/[^\d+]/g, "");
-      if (nameVal.length < 2 || cleanPhone.length < 10) {
-        vipStatus.className = "status error";
-        vipStatus.textContent = "Please enter a valid full name and phone number (at least 10 digits).";
-        return;
-      }
-
-      vipUnlocked = true;
-      vipBadge.className = "badge badge-free";
-      vipBadge.textContent = "Verified — Personal Event Filters Unlocked";
-      document.getElementById("vipActiveControls").style.display = "flex";
-      document.getElementById("vipActiveControls").style.gap = "8px";
-      document.getElementById("vipActiveControls").style.flexWrap = "wrap";
-      vipStatus.className = "status ok";
-      vipStatus.textContent = `Verified: ${nameVal} | ${cleanPhone} | ${feeVal}`;
-    }
-
-    function useVipFilter(filterName) {
-      if (isBlocked || !vipUnlocked) return;
-      const img = document.getElementById("photoPreview");
-      if (img && img.src) {
-        img.style.filter = "contrast(1.12) saturate(1.3) brightness(1.06)";
-      }
-      setWorkspaceStatus(`Personal filter applied: "${filterName}".`);
-    }<!-- مختصر سوشل شيئر ۽ لنڪ بٽڻ -->
-<div class="short-social-box">
-  <a href="https://wa.me/?text=هي%20ويب%20سائيٽ%20ڏسو" target="_blank" class="s-btn wa">WhatsApp</a>
-  <a href="https://twitter.com/intent/tweet?text=هي%20ويب%20سائيٽ%20ڏسو" target="_blank" class="s-btn tw">Twitter</a>
-  <a href="https://instagram.com" target="_blank" class="s-btn ig">Instagram</a>
-  <a href="https://youtube.com" target="_blank" class="s-btn yt">YouTube</a>
-  <a href="https://www.facebook.com/sharer/sharer.php?u=https://example.com" target="_blank" class="s-btn fb">Facebook</a>
-</div>
-
-<style>
-  .short-social-box {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    padding: 10px 0;
-  }
-  .s-btn {
-    text-decoration: none;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 5px;
-    font-size: 14px;
-    font-family: sans-serif;
-  }
-  .wa { background: #25D366; }
-  .tw { background: #1DA1F2; }
-  .ig { background: #E1306C; }
-  .yt { background: #FF0000; }
-  .fb { background: #1877F2; }
-</style>
-    <!-- توهان جا نوان 5 بٽڻ -->
-<div class="my-new-social">
-  <a href="https://wa.me/?text=هي%20ويب%20سائيٽ%20ڏسو" target="_blank" class="m-btn wa">WhatsApp</a>
-  <a href="https://twitter.com/intent/tweet?text=هي%20ويب%20سائيٽ%20ڏسو" target="_blank" class="m-btn tw">Twitter</a>
-  <a href="https://instagram.com" target="_blank" class="m-btn ig">Instagram</a>
-  <a href="https://youtube.com" target="_blank" class="m-btn yt">YouTube</a>
-  <a href="https://www.facebook.com/sharer/sharer.php?u=https://example.com" target="_blank" class="m-btn fb">Facebook</a>
-</div>
-
-<style>
-  /* پراڻي حصي کي بلڪل ناڪارا ۽ غير فعال بڻائڻ لاءِ */
-  .old-area,
-  .old-area * {
-    pointer-events: none !important;
-    user-select: none !important;
-    opacity: 0.45 !important;
-    cursor: default !important;
-  }
-
-  /* نوان بٽڻ صاف ۽ مڪمل فعال */
-  .my-new-social {
-    position: relative;
-    z-index: 9999;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    justify-content: center;
-    padding: 10px 0;
-  }
-  .m-btn {
-    text-decoration: none;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 5px;
-    font-size: 14px;
-    font-family: sans-serif;
-  }
-  .wa { background: #25D366; }
-  .tw { background: #1DA1F2; }
-  .ig { background: #E1306C; }
-  .yt { background: #FF0000; }
-  .fb { background: #1877F2; }
-</style>
-
-<script>
-  // پراڻي حصي اندر سڀني لنڪس ۽ بٽڻن جو عمل دخل بند ڪرڻ لاءِ
-  document.querySelectorAll('.old-area a, .old-area button, .old-area input').forEach(function(el) {
-    el.setAttribute('tabindex', '-1');
-    el.setAttribute('aria-disabled', 'true');
-    el.addEventListener('click', function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      return false;
-    }, true);
-  <div class="studio-glass-box">
-  <h3>شادي ۽ خاص پروگرام فلٽر اسٽوڊيو</h3>
-
-  <!-- 1. ملڪ ۽ ڪرنسي چونڊ -->
-  <div class="row">
-    <label>ملڪ / ڪرنسي:</label>
-    <select id="currSelect" onchange="updatePrice()">
-      <option value="PKR" data-rate="500">پاڪستان (PKR)</option>
-      <option value="AED" data-rate="15">دبئي / UAE (AED)</option>
-      <option value="SAR" data-rate="15">سعوديه (SAR)</option>
-      <option value="EUR" data-rate="5">يورپ (EUR)</option>
-      <option value="USD" data-rate="5">عالمي (USD)</option>
-    </select>
-  </div>
-
-  <!-- 2. عام بمقابلہ خاص فلٽر -->
-  <div class="row">
-    <label>فلٽر جو قسم:</label>
-    <select id="filterType" onchange="updatePrice()">
-      <option value="free">عام فلٽر (سڀني لاءِ مفت)</option>
-      <option value="vip">خاص شادي / فيملي فلٽر (چارج لاڳو)</option>
-    </select>
-  </div>
-
-  <!-- 3. خاص فلٽر لاءِ نالو ۽ فون نمبر -->
-  <div id="vipBox" class="vip-box" style="display:none;">
-    <input type="text" id="userName" placeholder="اصلي نالو لکو">
-    <input type="tel" id="userPhone" placeholder="فون نمبر لکو (مثال: +92300...)">
-    <div id="priceText" class="price-tag">چارج: 500 PKR</div>
-  </div>
-
-  <!-- 4. فوٽو / ويڊيو اپلوڊ ۽ آٽو بلاڪ چيڪ -->
-  <div class="row">
-    <label>فوٽو يا ويڊيو چونڊيو:</label>
-    <input type="file" id="mediaInput" accept="image/*,video/*" onchange="checkMedia()">
-  </div>
-
-  <button class="glass-btn" onclick="activateFilter()">فلٽر لاڳو ڪريو</button>
-  <div id="statusMsg" class="status-msg"></div>
-</div>
-
-<style>
-  .studio-glass-box {
-    max-width: 420px;
-    margin: 12px auto;
-    padding: 18px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.28), rgba(255,255,255,0.08));
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.45);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
-    color: #111;
-    font-family: sans-serif;
-  }
-  .studio-glass-box h3 {
-    margin: 0 0 12px;
-    font-size: 17px;
-    text-align: center;
-  }
-  .row {
-    margin-bottom: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-  .row select, .vip-box input {
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid rgba(0,0,0,0.2);
-    background: rgba(255,255,255,0.85);
-    font-size: 14px;
-  }
-  .vip-box {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 10px;
-    margin-bottom: 10px;
-    border-radius: 10px;
-    background: rgba(255,255,255,0.35);
-  }
-  .price-tag {
-    font-weight: bold;
-    font-size: 14px;
-    color: #0b5ed7;
-  }
-  .glass-btn {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, #0077ff, #00c6ff);
-    color: #fff;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-  }
-  .status-msg {
-    margin-top: 10px;
-    font-size: 13px;
-    font-weight: bold;
-    text-align: center;
-  }
-</style>
-
-<script>
-  function updatePrice() {
-    const type = document.getElementById("filterType").value;
-    const sel = document.getElementById("currSelect");
-    const curr = sel.value;
-    const rate = sel.options[sel.selectedIndex].getAttribute("data-rate");
-    const vipBox = document.getElementById("vipBox");
-
-    if (type === "vip") {
-      vipBox.style.display = "flex";
-      document.getElementById("priceText").innerText = "چارج: " + rate + " " + curr;
-    } else {
-      vipBox.style.display = "none";
-    }
-  }
-  function checkMedia() {
-    const file = document.getElementById("mediaInput").files[0];
-    const msg = document.getElementById("statusMsg");
-    if (!file) return;
-
-    // شروعاتي فلٽر/ڪيورڊ چيڪ (بلاڪ لسٽ لفظ يا شڪي نالو)
-    const blockedWords = ["nsfw", "xxx", "nude", "adult", "18+"];
-    const lowerName = file.name.toLowerCase();
-    const isBlocked = blockedWords.some(w => lowerName.includes(w));
-
-    if (isBlocked) {
-      document.getElementById("mediaInput").value = "";
-      msg.style.color = "#c62828";
-      msg.innerText = "فحاشي/نامناسب فائل آٽوميٽڪ بلاڪ ڪئي وئي آهي!";
-      return false;
-    }
-    msg.style.color = "#2e7d32";
-    msg.innerText = "فائل محفوظ آهي: " + file.name;
-    return true;
-  }
-  function activateFilter() {
-    const type = document.getElementById("filterType").value;
-    const sel = document.getElementById("currSelect");
-    const curr = sel.value;
-    const rate = sel.options[sel.selectedIndex].getAttribute("data-rate");
-    const msg = document.getElementById("statusMsg");
-
-    if (type === "vip") {
-      const name = document.getElementById("userName").value.trim();
-      const phone = document.getElementById("userPhone").value.trim();
-      if (!name || !phone) {
-        msg.style.color = "#c62828";
-        msg.innerText = "خاص فلٽر لاءِ اصلي نالو ۽ فون نمبر ضروري آهي.";
-        return;
-      }
-      msg.style.color = "#0b5ed7";
-      msg.innerText = name + " (" + phone + ") لاءِ خاص فلٽر تيار — ادائگي: " + rate + " " + curr;
-    } else {
-      msg.style.color = "#2e7d32";
-      msg.innerText = "عام فلٽر سڀني لاءِ مفت فعال ڪيو ويو.";
-    }
-  }
-</script>
-</script>
   </script>
 </body>
-  </html>
-  
 </html>
