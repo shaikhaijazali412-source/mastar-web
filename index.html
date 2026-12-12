@@ -453,6 +453,7 @@
       document.getElementById("countrySelect").value = code;
       syncCountry();
     })();
+    
 
     // فحاشي خلاف سخت بلاڪنگ سسٽم (بغير رعايت)
     let systemBlocked = false;
@@ -598,6 +599,105 @@
       }
       setStatus(`شادي ٻياھ خاص فلٽر لاڳو ٿيو: ${name}`);
     }
-  </script>
-</body>
-</html>
+
+
+    // blank line separation keeps code blocks clean and prevents accidental merging
+
+import fs from "fs";
+import path from "path";
+
+const STORE_FILE = path.resolve("./payments_store.json");
+let writeQueue = Promise.resolve();
+
+function loadStore() {
+  try {
+    if (!fs.existsSync(STORE_FILE)) {
+      return { balances: {}, processedTxIds: [], auditLog: [] };
+    }
+    const raw = fs.readFileSync(STORE_FILE, "utf8");
+    const parsed = JSON.parse(raw);
+    return {
+      balances: parsed.balances && typeof parsed.balances === "object" ? parsed.balances : {},
+      processedTxIds: Array.isArray(parsed.processedTxIds) ? parsed.processedTxIds : [],
+      auditLog: Array.isArray(parsed.auditLog) ? parsed.auditLog : []
+    };
+  } catch (err) {
+    return { balances: {}, processedTxIds: [], auditLog: [] };
+  }
+}
+
+function saveStore(data) {
+  const tempPath = `${STORE_FILE}.tmp`;
+  fs.writeFileSync(tempPath, JSON.stringify(data, null, 2), "utf8");
+  fs.renameSync(tempPath, STORE_FILE);
+}
+
+function runSerialized(taskFn) {
+  const nextTask = writeQueue.then(taskFn, taskFn);
+  writeQueue = nextTask.catch(() => {});
+  return nextTask;
+}
+
+function creditPaymentSafe(payload) {
+  return runSerialized(() => {
+    const { userId, transactionId, amount, currency = "PKR" } = payload || {};
+    const cleanUserId = String(userId || "").trim();
+    const cleanTxId = String(transactionId || "").trim();
+    const numAmount = Number(amount);
+
+    if (!cleanUserId || !cleanTxId || !Number.isFinite(numAmount) || numAmount <= 0) {
+      return { ok: false, status: 400, reason: "invalid payment data" };
+    }
+
+    const store = loadStore();
+
+    if (store.processedTxIds.includes(cleanTxId)) {
+      return { ok: false, status: 409, reason: "duplicate transaction" };
+    }
+
+    const currentBal = Number(store.balances[cleanUserId] || 0);
+    const nextBal = Number((currentBal + numAmount).toFixed(2));
+
+    store.balances[cleanUserId] = nextBal;
+    store.processedTxIds.push(cleanTxId);
+    if (store.processedTxIds.length > 5000) {
+      store.processedTxIds = store.processedTxIds.slice(-5000);
+    }
+
+    store.auditLog.push({
+      userId: cleanUserId,
+      transactionId: cleanTxId,
+      amount: numAmount,
+      currency: String(currency || "PKR").toUpperCase(),
+      balanceAfter: nextBal,
+      verifiedAt: new Date().toISOString()
+    });
+    if (store.auditLog.length > 2000) {
+      store.auditLog = store.auditLog.slice(-2000);
+    }
+
+    saveStore(store);
+
+    return {
+      ok: true,
+      status: 200,
+      userId: cleanUserId,
+      transactionId: cleanTxId,
+      balance: nextBal
+    };
+    
+ 
+function getAdminPaymentsOverview(limit = 50) {
+  const store = loadStore();
+  const safeLimit = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.min(Number(limit), 200) : 50;
+
+  return {
+    ok: true,
+    totalUsers: Object.keys(store.balances).length,
+    totalProcessedTransactions: store.processedTxIds.length,
+    balances: store.balances,
+    history: store.auditLog.slice(-safeLimit).reverse()
+  };
+}
+    
+ 
