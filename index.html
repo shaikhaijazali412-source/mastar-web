@@ -1,271 +1,154 @@
-<script>
-// tasalli wala paydar code - doosra poora page chhupao
-(function(){
-function fix(){
-try{
-var all = document.querySelectorAll('body *');
-var count = 0;
-var secondStart = null;
-for(var i=0;i<all.length;i++){
-var el = all[i];
-var t = (el.innerText||'').trim();
-if(t === 'Mastar.Web' || t === 'MASTAR.WEB'){
-count++;
-if(count === 2){ secondStart = el; break; }
-}
-}
-if(secondStart){
-var box = secondStart.closest('div,section,header,main');
-if(box){
-box.style.display='none';
-var next = box.nextElementSibling;
-while(next){
-next.style.display='none';
-next = next.nextElementSibling;
-}
-}
-}
-}catch(e){}
-}
-fix();
-setInterval(fix,1000);
-})();
-</script>
-
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mastar.Web - Photo, Video & Translation Studio</title>
+<title>Mastar.Web</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
-body{background:#C5E8A8;overflow-x:hidden}
-.petal{position:fixed;top:-20px;border-radius:50% 0 50% 50%;opacity:.7;animation:fall linear infinite;z-index:0}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0b0b14;overflow-x:hidden;min-height:100vh;color:#fff}
+.line{position:fixed;top:0;width:2px;height:100vh;z-index:1;pointer-events:none}
+.line-yellow{left:16%;background:linear-gradient(180deg,transparent,#fde047,#facc15,transparent);box-shadow:0 0 10px #fde047;animation:upDown 5s ease-in-out infinite}
+.line-green{left:84%;background:linear-gradient(180deg,transparent,#22c55e,#4ade80,transparent);box-shadow:0 0 10px #22c55e;animation:upDown 6s ease-in-out infinite;animation-delay:1s}
+.line-green2{left:50%;background:linear-gradient(180deg,transparent,#a3e635,#22c55e,transparent);box-shadow:0 0 8px #a3e635;animation:upDown 7s ease-in-out infinite;animation-delay:2s}
+@keyframes upDown{0%,100%{transform:translateY(-16px);opacity:.5}50%{transform:translateY(16px);opacity:1}}
+.petal{position:fixed;top:-20px;border-radius:50% 0 50% 50%;z-index:1;pointer-events:none;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-header{text-align:center;padding:35px 15px 10px;position:relative;z-index:2}
-header h1{font-size:42px;color:#FF2E88;letter-spacing:1px}
-header p{font-size:17px;color:#2F4F2F;margin-top:8px}
-.badge{display:inline-block;background:#fff;padding:8px 18px;border-radius:20px;margin-top:12px;font-weight:bold;color:#333;box-shadow:0 4px 12px rgba(0,0,0,.1)}
-.container{max-width:1000px;margin:20px auto;padding:15px;position:relative;z-index:2}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+header{text-align:center;padding:24px 12px 8px;position:relative;z-index:2}
+header h1{font-size:32px;color:#fff}
+header p{font-size:13px;color:#cbd5e1;margin-top:6px}
+.badge{display:inline-block;background:#fde68a;color:#111;padding:7px 14px;border-radius:20px;margin-top:10px;font-size:12px;font-weight:bold}
+.container{max-width:850px;margin:14px auto;padding:12px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}}
-.card{background:rgba(255,255,255,.92);border-radius:20px;padding:22px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.12)}
-.card h2{color:#FF2E88;margin-bottom:8px}
-.card p{color:#444;font-size:15px;line-height:1.5;min-height:45px}
-.btn{display:inline-block;margin-top:14px;background:#FF2E88;color:#fff;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:16px;font-weight:bold;width:100%}
-.btn2{background:#2F7D4F}
-.tool-box{display:none;margin-top:15px;text-align:left;background:#FFF8FB;border:1px solid #FFD0E5;border-radius:14px;padding:15px}
-.tool-box h3{color:#333;margin-bottom:8px}
-.tool-box ul{font-size:14px;color:#444;line-height:1.7;padding-left:18px}
-.tool-box textarea,.tool-box input{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin-top:8px}
-.rules{background:#FFF3CD;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#333;line-height:1.6}
-.links{margin-top:25px;text-align:center}
-.links a{display:inline-block;background:#fff;margin:5px;padding:10px 16px;border-radius:20px;text-decoration:none;color:#333;font-weight:bold;font-size:14px}
-footer{text-align:center;padding:20px;font-size:13px;color:#333}
-.admin{font-size:12px;color:#666;margin-top:8px}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px;text-align:center}
+.card h2{font-size:19px;margin-bottom:6px}
+.card p{color:#cbd5e1;font-size:13px;line-height:1.5;min-height:38px}
+.btn{display:block;width:100%;margin-top:12px;background:#6d28d9;color:#fff;padding:11px;border-radius:11px;border:none;font-size:14px;font-weight:bold}
+.main-patti{background:#fff;color:#111;border-radius:12px;padding:8px 10px;margin-top:12px;text-align:left}
+.main-patti h3{font-size:14px}
+.main-patt
+
+*coding same 
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mastar.web</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:arial,sans-serif}
+body{background:#0b0b14;overflow-x:hidden;min-height:100vh;color:#fff}
+.line{position:fixed;top:0;width:2px;height:100vh;z-index:1;pointer-events:none}
+.line-yellow{left:16%;background:linear-gradient(180deg,transparent,#fde047,#facc15,transparent);box-shadow:0 0 10px #fde047;animation:updown 5s ease-in-out infinite}
+.line-green{left:84%;background:linear-gradient(180deg,transparent,#22c55e,#4ade80,transparent);box-shadow:0 0 10px #22c55e;animation:updown 6s ease-in-out infinite;animation-delay:1s}
+.line-green2{left:50%;background:linear-gradient(180deg,transparent,#a3e635,#22c55e,transparent);box-shadow:0 0 8px #a3e635;animation:updown 7s ease-in-out infinite;animation-delay:2s}
+@keyframes updown{0%,100%{transform:translatey(-16px);opacity:.5}50%{transform:translatey(16px);opacity:1}}
+.petal{position:fixed;top:-20px;border-radius:50% 0 50% 50%;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translatey(110vh) rotate(360deg)}}
+header{text-align:center;padding:24px 12px 8px;position:relative;z-index:2}
+header h1{font-size:32px;color:#fff}
+header p{font-size:13px;color:#cbd5e1;margin-top:6px}
+.badge{display:inline-block;background:#fde68a;color:#111;padding:7px 14px;border-radius:20px;margin-top:10px;font-size:12px;font-weight:bold}
+.container{max-width:850px;margin:14px auto;padding:12px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:16px;text-align:center}
+.card h2{font-size:19px;margin-bottom:6px}
+.card p{color:#cbd5e1;font-size:13px;line-height:1.5;min-height:38px}
+.btn{display:block;width:100%;margin-top:12px;background:#6d28d9;color:#fff;padding:11px;border-radius:11px;border:none;font-size:14px;font-weight:bold}
+.main-patti{background:#fff;color:#111;border-radius:12px;padding:8px 10px;margin-top:12px;text-align:left}
+.main-patti h3{font-size:14px}
+.main-patti p{font-size:11px;color:#475569;margin-top:4px}
+.main-patti .row{display:flex;gap:6px;margin-top:6px}
+.main-patti .row span{flex:1;text-align:center;padding:7px;border-radius:8px;background:#6d28d9;color:#fff;font-size:11px;font-weight:bold}
+.links{margin-top:16px;text-align:center;position:relative;z-index:2}
+.links span{display:inline-block;background:#1e1e2f;margin:4px;padding:8px 12px;border-radius:20px;color:#fff;font-weight:bold;font-size:12px;border:1px solid #2e2e45}
+footer{text-align:center;padding:14px;font-size:11px;color:#94a3b8;position:relative;z-index:2}
 </style>
 </head>
 <body>
+  
+<div class="line line-yellow"></div>
+<div class="line line-green"></div>
+<div class="line line-green2"></div>
 <div id="petals"></div>
 
 <header>
-<h1>🌸 Mastar.Web 🌸</h1>
-<p>Your Premium Creative Studio - Made With Passion, Built For Excellence</p>
-<div class="badge">Trusted • Clean • Professional • Best Experience</div>
+<h1>mastar.web</h1>
+<p>your premium creative studio - made with passion, built for excellence</p>
+<div class="badge">trusted - clean - professional - best experience</div>
 </header>
 
 <div class="container">
 <div class="grid">
-
-<!-- 1 PHOTO -->
 <div class="card">
-<h2>📸 Photo Editing</h2>
-<p>Professional Photo Studio. Enhance, Brighten And Make Your Photos Beautiful.</p>
-<button class="btn" onclick="openTool('photo')">Open Photo Studio</button>
-<div id="tool-photo" class="tool-box">
-<h3>Photo Studio Workspace</h3>
-<input type="file" accept="image/*" onchange="showPreview(event)">
-<img id="previewImg" style="width:100%;border-radius:12px;margin-top:10px;display:none">
-<div style="display:flex;gap:8px;margin-top:10px">
-<button class="btn" onclick="setFilter('none')">Original</button>
-<button class="btn btn2" onclick="setFilter('brightness(1.15) contrast(1.1)')">Bright</button>
-<button class="btn btn2" onclick="setFilter('sepia(0.2) saturate(1.3)')">Soft Rose</button>
+<h2>photo editing</h2>
+<p>professional photo studio. enhance, brighten and make your photos beautiful.</p>
+<div class="btn">open photo studio</div>
 </div>
-<div class="rules"><b>Tool Rules - Please Read:</b><br>
-1. Use only your own photos.<br>
-2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
-3. Dirty or harmful content is not allowed for upload or creation. If found, account will be blocked.<br>
-4. Use this website respectfully and follow the rules for a better environment.</div>
-</div>
-</div>
-
-<!-- 2 VIDEO -->
 <div class="card">
-<h2>🎬 Video Editing</h2>
-<p>Create Short Videos With Style. Clean Setup For Your Best Content.</p>
-<button class="btn" onclick="openTool('video')">Open Video Studio</button>
-<div id="tool-video" class="tool-box">
-<h3>Video Studio Workspace</h3>
-<textarea placeholder="Write your short video idea or setting here..."></textarea>
-<button class="btn btn2" onclick="alert('Video setting saved successfully!')">Save Video Setting</button>
-<div class="rules"><b>Tool Rules - Please Read:</b><br>
-1. Create only clean and respectful videos.<br>
-2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
-3. Dirty or harmful content is not allowed for upload or creation. If found, account will be blocked.<br>
-4. Follow the rules to keep a positive environment.</div>
+<h2>video editing</h2>
+<p>create short videos with style. clean setup for your best content.</p>
+<div class="btn">open video studio</div>
 </div>
-</div>
-
-<!-- 3 UR TO EN -->
 <div class="card">
-<h2>🌐 Urdu to English</h2>
-<p>Translate Urdu Text Into Clear And Simple English Instantly.</p>
-<button class="btn" onclick="openTool('ur2en')">Open Translator</button>
-<div id="tool-ur2en" class="tool-box">
-<h3>Urdu To English Translator</h3>
-<textarea placeholder="Type your text here..."></textarea>
-<button class="btn btn2" onclick="alert('Translation feature ready!')">Translate To English</button>
-<div class="rules"><b>Tool Rules - Please Read:</b><br>
-1. Translate only clean and respectful text.<br>
-2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
-3. Dirty or harmful content is not allowed. If found, account will be blocked.</div>
+<h2>urdu to english</h2>
+<p>translate urdu text into clear and simple english instantly.</p>
+<div class="btn">open translator</div>
 </div>
-</div>
-
-<!-- 4 EN TO UR -->
 <div class="card">
-<h2>🌐 English to Urdu</h2>
-<p>Translate English Text Into Beautiful Urdu Easily.</p>
-<button class="btn" onclick="openTool('en2ur')">Open Translator</button>
-<div id="tool-en2ur" class="tool-box">
-<h3>English To Urdu Translator</h3>
-<textarea placeholder="Write in English here..."></textarea>
-<button class="btn btn2" onclick="alert('Translation feature ready!')">Translate To Urdu</button>
-<div class="rules"><b>Tool Rules - Please Read:</b><br>
-1. Translate only clean and respectful text.<br>
-2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
-3. Dirty or harmful content is not allowed. If found, account will be blocked.</div>
+<h2>english to urdu</h2>
+<p>translate english text into beautiful urdu easily.</p>
+<div class="btn">open translator</div>
 </div>
 </div>
 
-
-  
+<div class="main-patti">
+<h3>photo / video upload</h3>
+<p>choose file - no file chosen</p>
+<div class="row">
+<span>choose file</span>
+<span>upload</span>
+</div>
+</div>
 </div>
 
 <div class="links">
-<a href="https://www.youtube.com" target="_blank">YouTube</a>
-<a href="https://www.instagram.com" target="_blank">Instagram</a>
-<a href="https://x.com" target="_blank">Twitter (X)</a>
-<a href="https://www.tiktok.com" target="_blank">TikTok</a>
-<a href="https://www.facebook.com" target="_blank">Facebook</a>
-<a href="https://github.com" target="_blank">GitHub</a>
-<a href="https://www.pinterest.com" target="_blank">Pinterest</a>
-<a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+<span>youtube</span>
+<span>tiktok</span>
+<span>whatsapp</span>
+<span>instagram</span>
+<span>facebook</span>
 </div>
-  
-  
 
 <footer>
-<b>Mastar.Web</b> - Created For Your Service. You Support Us, We Support You.<br>
-Secure Payments Protected. Admin Access With Google Verification Only.
-<div class="admin">All payments are protected with secure system. No unauthorized access allowed.</div>
+<p>mastar.web - all rights reserved</p>
+<p>admin - ajaz ali</p>
 </footer>
-</div>
-  
 
 <script>
-const colors=["#ff7eb3","#ff9ebb","#ffd166","#95d5b2","#cdb4db"];
-const box=document.getElementById("petals");
-for(let i=0;i<22;i++){let p=document.createElement("div");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.background=colors[i%colors.length];p.style.width=(12+Math.random()*10)+"px";p.style.height=(9+Math.random()*8)+"px";p.style.animationDuration=(7+Math.random()*7)+"s";p.style.animationDelay=(Math.random()*6)+"s";box.appendChild(p);}
-function openTool(id){let el=document.getElementById("tool-"+id);el.style.display=el.style.display==="block"?"none":"block";}
-function showPreview(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=document.getElementById("previewImg");img.src=ev.target.result;img.style.display="block";};r.readAsDataURL(f);}
-function setFilter(v){let img=document.getElementById("previewImg");if(img)img.style.filter=v;}
+var box=document.getelementbyid('petals');
+var colors=['#fde047','#22c55e','#a3e635','#ffffff','#facc15'];
+for(var i=0;i<22;i++){
+var s=document.createelement('div');
+s.classname='petal';
+var size=8+math.random()*8;
+s.style.width=size+'px';
+s.style.height=size+'px';
+s.style.left=math.random()*100+'vw';
+s.style.background=colors[math.floor(math.random()*colors.length)];
+s.style.animationduration=(10+math.random()*8)+'s';
+s.style.animationdelay=(math.random()*6)+'s';
+box.appendchild(s);
+}
 </script>
 </body>
 </html>
 
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mastar.Web - Photo, Video & Translation Studio</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#C5E8A8}
-header{text-align:center;padding:30px 15px 10px}
-header h1{font-size:42px;color:#FF2E88}
-header p{font-size:16px;color:#2F4F2F;margin-top:8px}
-.badge{display:inline-block;background:#fff;padding:8px 18px;border-radius:20px;margin-top:12px;font-weight:bold}
-.lang-box{margin-top:14px}
-.lang-box select{padding:10px 14px;border-radius:12px;border:none;font-size:15px;font-weight:bold}
-.container{max-width:1000px;margin:20px auto;padding:15px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.12)}
-.card h2{color:#FF2E88;margin-bottom:8px}
-.card p{color:#444;font-size:15px;line-height:1.5}
-.btn{display:inline-block;margin-top:14px;background:#FF2E88;color:#fff;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:16px;font-weight:bold;width:100%}
-.btn2{background:#2F7D4F}
-.tool-box{display:none;margin-top:15px;text-align:left;background:#FFF8FB;border:1px solid #FFD0E5;border-radius:14px;padding:15px}
-.tool-box textarea,.tool-box input,.tool-box select{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin-top:8px}
-.rules{background:#FFF3CD;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#333;line-height:1.6}
-.links{margin-top:25px;text-align:center}
-.links a{display:inline-block;background:#fff;margin:5px;padding:10px 16px;border-radius:20px;text-decoration:none;color:#333;font-weight:bold;font-size:14px}
-footer{text-align:center;padding:20px;font-size:13px;color:#333}
-</style>
-</head>
-<body>
-<header>
-<h1>🌸 Mastar.Web 🌸</h1>
-<p id="t-tagline">Your Premium Creative Studio - Made With Passion, Built For Excellence</p>
-<div class="badge" id="t-badge">Trusted • Clean • Professional • Best Experience</div>
-<div class="lang-box">
-<label id="t-langLabel">Select Your Language: </label>
-<select id="langSelect" onchange="changeLang()">
-<option value="en">English - USA / UK</option>
-<option value="ur">Urdu - Pakistan</option>
-<option value="sd">Sindhi - Pakistan</option>
-<option value="hi">Hindi - India</option>
-<option value="bn">Bengali - Bangladesh</option>
-<option value="zh">Chinese - China</option>
-<option value="fr">French - France</option>
-<option value="de">German - Europe</option>
-<option value="es">Spanish - Spain</option>
-<option value="ar">Arabic - Saudi / Dubai</option>
-<option value="ru">Russian - Russia</option>
-<option value="ja">Japanese - Japan</option>
-<option value="ms">Malay - Malaysia</option>
-<option value="ta">Tamil - Sri Lanka</option>
-<option value="sw">Swahili - Africa</option>
-<option value="pt">Portuguese - Brazil</option>
-<option value="tr">Turkish - Turkey</option>
-<option value="ko">Korean - Korea</option>
-<option value="it">Italian - Italy</option>
-<option value="fa">Persian - Iran</option>
-</select>
-</div>
-</header>
-<div class="container">
-<div class="grid">
-<div class="card">
-<h2 id="t-photoTitle">📸 Photo Editing</h2>
-<p id="t-photoDesc">Professional Photo Studio. Enhance, Brighten And Make Your Photos Beautiful.</p>
-<button class="btn" id="t-photoBtn" onclick="openTool('photo')">Open Photo Studio</button>
-<div id="tool-photo" class="tool-box">
-<input type="file" accept="image/*" onchange="showPreview(event)">
-<img id="previewImg" style="width:100%;border-radius:12px;margin-top:10px;display:none">
-<div style="display:flex;gap:8px;margin-top:10px">
-<button class="btn" onclick="setFilter('none')">Original</button>
-<button class="btn btn2" onclick="setFilter('brightness(1.15) contrast(1.1)')">Bright</button>
-<button class="btn btn2" onclick="setFilter('sepia(0.2) saturate(1.3)')">Soft Rose</button>
-</div>
-<button class="btn btn2" onclick="downloadPhoto()">Download Photo</button>
-<div class="rules"><b>Tool Rules:</b><br>1. Use only your own photos.<br>2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>3. Dirty or harmful content is not allowed. If found, account will be blocked.<br>4. Follow rules for a better environment.</div>
-</div>
 </div>
 <div class="card">
 <h2 id="t-videoTitle">🎬 Video Editing</h2>
@@ -313,6 +196,8 @@ footer{text-align:center;padding:20px;font-size:13px;color:#333}
 </div>
 <footer><b>Mastar.Web</b> - Created For Your Service. You Support Us, We Support You.<br>Secure Payments Protected. Admin Access With Google Verification Only.</footer>
 </div>
+
+
 <script>
 const T={
 en:["Your Premium Creative Studio - Made With Passion, Built For Excellence","Trusted • Clean • Professional • Best Experience","Select Your Language: ","📸 Photo Editing","Professional Photo Studio. Enhance, Brighten And Make Your Photos Beautiful.","Open Photo Studio","🎬 Video Editing","Create Short Videos With Style. Clean Setup For Your Best Content.","Open Video Studio","🌐 Urdu to English","Translate Urdu Text Into Clear And Simple English Instantly.","Open Translator","🌐 English to Urdu","Translate English Text Into Beautiful Urdu Easily.","Open Translator"],
@@ -359,59 +244,109 @@ catch(e){document.getElementById(outId).textContent="Translation failed. Check i
 </html>
 
 
+
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mastar.Web - VIP Photo & Video Editor</title>
+<title>Mastar.Web - Language</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f1a;color:#fff}
-header{background:linear-gradient(90deg,#ff00aa,#7b00ff);padding:15px;text-align:center}
-header h1{margin:0;font-size:28px}
-.topbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px;background:#1a1a2e}
-select,button,input{padding:10px;border-radius:10px;border:0;font-size:15px}
-button{background:#ff00aa;color:#fff;font-weight:bold;cursor:pointer}
-button.green{background:#00c853}button.gold{background:gold;color:#000}
-.card{background:#1e1e35;margin:12px;border-radius:15px;padding:15px}
-.badge{background:gold;color:#000;padding:3px 10px;border-radius:20px;font-weight:bold;font-size:12px}
-.badge.free{background:#00e676}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.filter{padding:12px;border-radius:12px;text-align:center;background:#2a2a4a;cursor:pointer}
-.filter.vip{border:2px solid gold}
-img,video,canvas{width:100%;border-radius:12px;background:#000;max-height:320px;object-fit:cover}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);padding:15px;overflow:auto}
-.modal>div{background:#fff;color:#000;max-width:480px;margin:20px auto;padding:18px;border-radius:15px}
-.paybox{background:#f1f1f1;padding:12px;border-radius:12px;margin-top:10px}
-.small{font-size:13px;color:#ccc}.secure{font-size:12px;color:#00e853;font-weight:bold}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#C5E8A8;text-align:center;padding:40px 15px}
+h1{font-size:44px;color:#FF2E88}
+p{font-size:17px;color:#2F4F2F;margin-top:8px}
+.box{background:#fff;max-width:550px;margin:25px auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+label{font-size:19px;font-weight:bold}
+select{width:100%;padding:14px;border-radius:12px;border:2px solid #FF2E88;font-size:16px;font-weight:bold;margin-top:12px}
+.msg{margin-top:18px;font-size:18px;font-weight:bold;color:#2F7D4F}
 </style>
 </head>
+
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mastar.Web - Language</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#C5E8A8;text-align:center;padding:40px 15px}
+h1{font-size:44px;color:#FF2E88}
+p{font-size:17px;color:#2F4F2F;margin-top:8px}
+.box{background:#fff;max-width:550px;margin:25px auto;padding:25px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+label{font-size:19px;font-weight:bold}
+select{width:100%;padding:14px;border-radius:12px;border:2px solid #FF2E88;font-size:16px;font-weight:bold;margin-top:12px}
+.msg{margin-top:18px;font-size:18px;font-weight:bold;color:#2F7D4F}
+</style>
+</head>
+
+  
 <body>
-<header><h1>MASTAR.WEB 👑</h1><p>Photo • Video • VIP Filters • 20 Languages</p><p class="secure">🔒 100% Secure • Strong High VIP Coding • Human Verified</p></header>
-<div class="topbar">
-<select id="lang">
-<option>Urdu - Pakistan</option><option>Hindi - India</option><option>Arabic - Saudi / UAE</option><option>English - USA / UK</option><option>Bengali - Bangladesh</option><option>Persian - Iran</option><option>Turkish - Turkey</option><option>Indonesian - Indonesia</option><option>Malay - Malaysia</option><option>French - France</option><option>German - Germany</option><option>Spanish - Spain</option><option>Portuguese - Brazil</option><option>Russian - Russia</option><option>Chinese - China</option><option>Japanese - Japan</option><option>Korean - Korea</option><option>Thai - Thailand</option><option>Vietnamese - Vietnam</option><option>Italian - Italy</option>
+<h1 id="title">Mastar.Web</h1>
+<p id="tagline">Apni Zuban Select Karo</p>
+<div class="box">
+<label id="langLabel">Select Your Language:</label>
+<select id="langSelect" onchange="changeLang()">
+<option value="en">English - USA / UK</option>
+<option value="ur">Urdu - Pakistan</option>
+<option value="sd">Sindhi - Pakistan</option>
+<option value="pa">Punjabi - Pakistan / India</option>
+<option value="ps">Pashto - Pakistan / Afghanistan</option>
+<option value="hi">Hindi - India</option>
+<option value="bn">Bengali - Bangladesh</option>
+<option value="ta">Tamil - India / Sri Lanka</option>
+<option value="te">Telugu - India</option>
+<option value="mr">Marathi - India</option>
+<option value="ar">Arabic - Saudi Arabia</option>
+<option value="fa">Persian - Iran</option>
+<option value="tr">Turkish - Turkey</option>
+<option value="zh">Chinese - China</option>
+<option value="ja">Japanese - Japan</option>
+<option value="ko">Korean - Korea</option>
+<option value="fr">French - France</option>
+<option value="de">German - Germany</option>
+<option value="es">Spanish - Spain</option>
+<option value="ru">Russian - Russia</option>
 </select>
-<select id="country" onchange="setCountry()">
-<option value="PK">🇵🇰 Pakistan</option><option value="IN">🇮🇳 India</option><option value="SA">🇸🇦 Saudi Arabia</option><option value="AE">🇦🇪 UAE</option><option value="US">🇺🇸 USA</option><option value="GB">🇬🇧 UK</option><option value="BD">🇧🇩 Bangladesh</option><option value="IR">🇮🇷 Iran</option><option value="TR">🇹🇷 Turkey</option><option value="ID">🇮🇩 Indonesia</option><option value="MY">🇲🇾 Malaysia</option><option value="FR">🇫🇷 France</option><option value="DE">🇩🇪 Germany</option><option value="ES">🇪🇸 Spain</option><option value="BR">🇧🇷 Brazil</option><option value="RU">🇷🇺 Russia</option><option value="CN">🇨🇳 China</option><option value="JP">🇯🇵 Japan</option><option value="KR">🇰🇷 Korea</option><option value="TH">🇹🇭 Thailand</option>
-</select>
-<button onclick="openVerify()">🔐 VIP Unlock</button>
+<div class="msg" id="msg">Welcome! Apni zuban select karo.</div>
 </div>
-<div class="card">
-<h3>📸 Photo / 🎥 Video Upload <span class="badge free">FREE</span></h3>
-<input type="file" id="file" accept="image/*,video/*" onchange="loadFile(event)"><br><br>
-<img id="preview" style="display:none"><video id="vprev" controls style="display:none"></video>
-<p class="small">Shadi, Salgirah, Party, Function - Sab Ke Liye Free Tools</p>
-</div>
-<div class="card">
-<h3>🎨 FREE Filters - Sab Ke Liye Free</h3>
-<div class="grid">
-<div class="filter" onclick="applyFilter('none')">Original<br><span class="badge free">FREE</span></div>
-<div class="filter" onclick="applyFilter('brightness(1.2)')">Bright<br><span class="badge free">FREE</span></div>
-<div class="filter" onclick="applyFilter('sepia(0.3)')">Soft Rose<br><span class="badge free">FREE</span></div>
-<div class="filter" onclick="applyFilter('grayscale(0.5)')">Classic<br><span class="badge free">FREE</span></div>
-</div>
-</div>
+<script>
+let data = {
+en:{tag:"Select Your Language",label:"Select Your Language:",msg:"Welcome! You selected: English"},
+ur:{tag:"Apni Zuban Select Karo",label:"Apni Zuban Select Karo:",msg:"Welcome! Aap ne select ki: Urdu"},
+sd:{tag:"Panjhi Boli Chundo",label:"Panjhi Boli Chundo:",msg:"Welcome! Tahan chundyo: Sindhi"},
+pa:{tag:"Apni Bhasha Chuno",label:"Apni Bhasha Chuno:",msg:"Welcome! Tusi chuni: Punjabi"},
+ps:{tag:"Khpala Zhaba Watakai",label:"Khpala Zhaba Watakai:",msg:"Welcome! Taso watakla: Pashto"},
+hi:{tag:"Apni Bhasha Chune",label:"Apni Bhasha Chune:",msg:"Welcome! Aap ne chuni: Hindi"},
+bn:{tag:"Apnar Bhasha Nirbachan Korun",label:"Apnar Bhasha Nirbachan Korun:",msg:"Welcome! Apni nirbachan korechen: Bengali"},
+ta:{tag:"Ungal Mozhiyai Therivu Seiyungal",label:"Ungal Mozhiyai Therivu Seiyungal:",msg:"Welcome! Neengal therivu seithathu: Tamil"},
+te:{tag:"Mee Bhashanu Enchukondi",label:"Mee Bhashanu Enchukondi:",msg:"Welcome! Meeru enchukunnaru: Telugu"},
+mr:{tag:"Tumchi Bhasha Nivda",label:"Tumchi Bhasha Nivda:",msg:"Welcome! Tumhi nivdli: Marathi"},
+ar:{tag:"Ikhtar Lughatak",label:"Ikhtar Lughatak:",msg:"Welcome! Ikhtarta: Arabic"},
+fa:{tag:"Zaban Khod Ra Entekhab Konid",label:"Zaban Khod Ra Entekhab Konid:",msg:"Welcome! Shoma entekhab kardid: Persian"},
+tr:{tag:"Dilinizi Secin",label:"Dilinizi Secin:",msg:"Welcome! Sectiniz: Turkish"},
+zh:{tag:"Xuanze Nin De Yuyan",label:"Xuanze Nin De Yuyan:",msg:"Welcome! Nin xuanzele: Chinese"},
+ja:{tag:"Gengo Wo Sentaku Shite Kudasai",label:"Gengo Wo Sentaku Shite Kudasai:",msg:"Welcome! Sentaku: Japanese"},
+ko:{tag:"Eoneoreul Seontaekhaseyo",label:"Eoneoreul Seontaekhaseyo:",msg:"Welcome! Seontaek: Korean"},
+fr:{tag:"Choisissez Votre Langue",label:"Choisissez Votre Langue:",msg:"Welcome! Vous avez choisi: French"},
+de:{tag:"Wahlen Sie Ihre Sprache",label:"Wahlen Sie Ihre Sprache:",msg:"Welcome! Sie haben gewahlt: German"},
+es:{tag:"Elige Tu Idioma",label:"Elige Tu Idioma:",msg:"Welcome! Elegiste: Spanish"},
+ru:{tag:"Vyberite Svoi Yazyk",label:"Vyberite Svoi Yazyk:",msg:"Welcome! Vy vybrali: Russian"}
+};
+function changeLang(){
+let l = document.getElementById("langSelect").value;
+let d = data[l];
+document.getElementById("tagline").innerText = d.tag;
+document.getElementById("langLabel").innerText = d.label;
+document.getElementById("msg").innerText = d.msg;
+}
+</script>
+</body>
+</htmlhtm
+
+  
 <div class="card">
 <h3>👑 VIP Special Filters - Payment Ke Baad <span class="badge">VIP</span></h3>
 <p class="small" id="vipStatus">🔒 Locked - Pehle Verification + Payment Karein</p>
@@ -772,6 +707,8 @@ input[type=range]{width:100%}
 .statusbar{background:#00c853;color:#000;text-align:center;padding:6px;font-size:12px;font-weight:bold}
 </style>
 </head>
+
+  
 <body>
 <div class="statusbar" id="systemStatus">vvip system on - auto restore on - virus block on - fast mode on</div>
 <header><h1>mastar.web</h1><p>photo video vip filters 20 languages free mp3 vip sound</p><p class="secure">secure strong high vvip coding human verified vip sound</p></header>
@@ -863,6 +800,8 @@ input[type=range]{width:100%}
 <p class="secure">password never saved. payment only on official page.</p>
 </div></div>
 <script>
+
+  
 // urdu blocker - blocks urdu text from showing anywhere - vvip
 (function(){
 function blockUrdu(){
@@ -985,6 +924,7 @@ document.getElementById('player').addEventListener('ended',playNext);
 </body>
 </html
 
+
   <script>
 // double block - vvip - show once not double
 (function(){
@@ -1029,6 +969,7 @@ let obs = new mutationobserver(stopdouble);
 obs.observe(document.body, {childlist:true, subtree:true});
 })();
   </script>
+
 
 <script>
 // auto restore - memory clean - auto delete - vvip - english only
@@ -1080,10 +1021,21 @@ header h1 { font-size: 24px !important; }
   <meta name="description" content="mastar.web - free vip photo video editor, free mp3 songs, vip filters, 20 languages, 20 countries, wedding birthday party filters, fast light website, works on small mobile, auto restore, secure payment">
 <title>mastar.web - free vip photo video editor + free mp3 songs + vip filters</title>
 
-
-
-
   
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mastar.Web</title></head>
+<body style="text-align:center;font-family:Arial;background:#C5E8A8;padding:40px">
+<h1>Mastar.Web</h1>
+<button onclick="showEmail()" style="background:#FF2E88;color:#fff;border:none;padding:13px 20px;border-radius:10px;font-weight:bold">Contact Admin</button>
+<p id="e"></p>
+<script>
+let s="c2hhaWtoYWlqeWF6YWxpNDEyQGdtYWlsLmNvbQ==";
+function showEmail(){document.getElementById("e").innerText=atob(s);}
+</script>
+</body>
+</html>
+
 
   
   
