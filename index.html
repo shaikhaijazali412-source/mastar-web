@@ -1,41 +1,30 @@
 
-
-
-
-
-
-
 <script>
-// fix double show - keep first only - english only
+// paydar fix - sirf 4 tool rakho, double chhupao
 (function(){
 function fix(){
 try{
-let blocks = document.querySelectorAll('div');
-let seen = {};
-blocks.forEach(function(b){
-let t = (b.innerText||'').trim();
-if(t.length < 30) return;
-if(t.indexOf('Photo Editing') > -1 && t.indexOf('Video Editing') > -1){
-if(seen['main']){ b.style.display='none'; }
-else { seen['main']=true; }
-}
-});
-let headers = document.querySelectorAll('h1,h2,h3');
-let seen2 = {};
-headers.forEach(function(h){
-let k = (h.innerText||'').trim().toLowerCase();
-if(k==='photo editing' || k==='video editing' || k==='urdu to english' || k==='english to urdu'){
-if(seen2[k]){ let p=h.closest('div'); if(p) p.style.display='none'; }
-else seen2[k]=true;
+var names = ['photo editing','video editing','urdu to english','english to urdu'];
+var seen = {};
+var all = document.querySelectorAll('a,button,h2,h3,div,p,span');
+all.forEach(function(el){
+var t = (el.innerText||'').trim().toLowerCase();
+if(names.indexOf(t) === -1) return;
+if(el.children.length > 2) return;
+if(!seen[t]){
+seen[t]=true;
+}else{
+var card = el.closest('a,button,div');
+if(card) card.style.display='none';
+else el.style.display='none';
 }
 });
 }catch(e){}
 }
 fix();
-setInterval(fix, 1200);
+setInterval(fix, 1500);
 })();
 </script>
-
 
 
 <!DOCTYPE html>
