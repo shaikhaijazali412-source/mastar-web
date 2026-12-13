@@ -1,4 +1,43 @@
 
+
+
+
+
+
+
+<script>
+// fix double show - keep first only - english only
+(function(){
+function fix(){
+try{
+let blocks = document.querySelectorAll('div');
+let seen = {};
+blocks.forEach(function(b){
+let t = (b.innerText||'').trim();
+if(t.length < 30) return;
+if(t.indexOf('Photo Editing') > -1 && t.indexOf('Video Editing') > -1){
+if(seen['main']){ b.style.display='none'; }
+else { seen['main']=true; }
+}
+});
+let headers = document.querySelectorAll('h1,h2,h3');
+let seen2 = {};
+headers.forEach(function(h){
+let k = (h.innerText||'').trim().toLowerCase();
+if(k==='photo editing' || k==='video editing' || k==='urdu to english' || k==='english to urdu'){
+if(seen2[k]){ let p=h.closest('div'); if(p) p.style.display='none'; }
+else seen2[k]=true;
+}
+});
+}catch(e){}
+}
+fix();
+setInterval(fix, 1200);
+})();
+</script>
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
