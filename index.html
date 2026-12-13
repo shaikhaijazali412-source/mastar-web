@@ -1034,7 +1034,75 @@ let s="c2hhaWtoYWlqeWF6YWxpNDEyQGdtYWlsLmNvbQ==";
 function showEmail(){document.getElementById("e").innerText=atob(s);}
 </script>
 </body>
+</html>+
+
+<body>
+<div class="header"><h2>MASTAR.WEB</h2><p>VIP Photo Video Editor + Free MP3</p></div>
+<div class="topbar"><button>Home</button><button>Photo</button><button>Video</button><button>MP3</button></div>
+<div class="grid">
+<div class="card" onclick="openPhoto()">📷 Photo Editing <br><span class="badge">25 Filters Inside</span></div>
+<div class="card" onclick="openVideo()">🎬 Video Editing <br><span class="badge">12 Filters Inside</span></div>
+<div class="card" onclick="openMp3()">🎵 MP3 Songs <br><span class="badge">FREE</span></div>
+<div class="card" onclick="openVip()">👑 VIP <br><span class="badge">GOLD</span></div>
+</div>
+<div id="photoBox" style="display:none;padding:10px">
+<h3>Photo Filters - Inside Only</h3>
+<button class="songbtn" onclick="applyFilter('Bright')">Bright Free</button>
+<button class="songbtn" onclick="applyFilter('Soft Rose')">Soft Rose Free</button>
+<button class="songbtn" onclick="openVip()">🔒 VIP Filter</button>
+<button class="songbtn" onclick="openVip()">🔒 VIP Filter 2</button>
+</div>
+<div id="videoBox" style="display:none;padding:10px">
+<h3>Video Filters - Inside Only</h3>
+<button class="songbtn" onclick="applyFilter('Video Bright')">Video Bright Free</button>
+<button class="songbtn" onclick="openVip()">🔒 VIP Video Filter</button>
+</div>
+<div class="vip-box" id="vipBox">
+<h2>VIP UNLOCK</h2>
+<p>Unlock All 25 Photo Filters + 12 Video Filters</p>
+<p>Price: JazzCash / EasyPaisa</p>
+<button class="vip-btn" onclick="openPay()">UNLOCK VIP</button>
+</div>
+<div id="payBox" class="paybox">
+<p>Send Payment on JazzCash</p>
+<p>Number: 03XX-XXXXXXX</p>
+<button onclick="closePay()">Close</button>
+</div>
+<div class="mp3box" id="mp3Box">
+<h3>VIP SOUND SYSTEM - Free MP3</h3>
+<p id="nowPlaying">Urdu Song - VIP Sound - Free</p>
+<label>Volume</label><input type="range" id="vol"><br>
+<label>Bass</label><input type="range" id="bass"><br>
+<label>Treble</label><input type="range" id="treble"><br><br>
+<button class="songbtn" onclick="prevSong()">Prev</button>
+<button class="songbtn" onclick="playPause()">Play / Pause</button>
+<button class="songbtn" onclick="nextSong()">Next</button>
+<button class="songbtn" onclick="stopSong()">Stop</button>
+<p>Free Songs No Copyright No Payment</p>
+</div>
+<div style="text-align:center;padding:10px">
+<button class="share-btn" onclick="shareSite()">Share</button>
+<button class="download-btn" onclick="downloadFile()">Download</button>
+</div>
+<div class="statusbar">Auto Restore - Memory Clean - Website Fast</div>
+<script>
+function openPhoto(){document.getElementById('photoBox').style.display='block';document.getElementById('videoBox').style.display='none';}
+function openVideo(){document.getElementById('videoBox').style.display='block';document.getElementById('photoBox').style.display='none';}
+function openMp3(){document.getElementById('mp3Box').scrollIntoView();}
+function openVip(){document.getElementById('vipBox').scrollIntoView();}
+function openPay(){document.getElementById('payBox').style.display='block';}
+function closePay(){document.getElementById('payBox').style.display='none';}
+function applyFilter(f){alert(f+' Applied');}
+function prevSong(){document.getElementById('nowPlaying').innerText='Prev Song';}
+function nextSong(){document.getElementById('nowPlaying').innerText='Next Song';}
+function playPause(){alert('Play / Pause');}
+function stopSong(){alert('Stop');}
+function shareSite(){if(navigator.share){navigator.share({title:'Mastar Web',text:'Free VIP Photo Video Editor',url:location.href});}else{alert('Copy Link: '+location.href);}}
+function downloadFile(){alert('Download Start');}
+</script>
+</body>
 </html>
+
 
 
   
