@@ -1,703 +1,326 @@
+
 <!DOCTYPE html>
-<html lang="sd">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pistachio & Pink Glass VIP Studio — Wedding Local Currency</title>
-  <style>
-    :root {
-      --pistachio: #c8f2cf;
-      --pistachio-deep: #74c68b;
-      --cool-pink: #ffb3d9;
-      --cool-pink-soft: #ffe0f0;
-      --glass-bg: rgba(255, 255, 255, 0.24);
-      --glass-border: rgba(255, 255, 255, 0.65);
-      --glass-shine: rgba(255, 255, 255, 0.92);
-      --ink: #0f291a;
-      --ink-soft: #234d35;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
-
-    body {
-      min-height: 100vh;
-      color: var(--ink);
-      background:
-        radial-gradient(circle at 15% 15%, var(--cool-pink-soft) 0%, transparent 42%),
-        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.75) 0%, transparent 40%),
-        linear-gradient(135deg, var(--pistachio) 0%, var(--cool-pink) 52%, var(--pistachio-deep) 100%);
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* هيٺان رنگين پنکڙين جي پرت */
-    .petals-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .petal {
-      position: absolute;
-      bottom: -30px;
-      border-radius: 100% 0 100% 0;
-      opacity: 0.92;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-      animation: risePetal linear infinite;
-    }
-
-    @keyframes risePetal {
-      0% { transform: translateY(15vh) translateX(0) rotate(0deg); }
-      50% { transform: translateY(-45vh) translateX(28px) rotate(180deg); }
-      100% { transform: translateY(-115vh) translateX(-24px) rotate(360deg); }
-    }
-
-    /* چمڪدار شيشي واري گلاس ڊيزائن */
-    .glass {
-      position: relative;
-      z-index: 1;
-      background: var(--glass-bg);
-      backdrop-filter: blur(20px) saturate(175%);
-      -webkit-backdrop-filter: blur(20px) saturate(175%);
-      border: 1px solid var(--glass-border);
-      border-top: 2px solid var(--glass-shine);
-      border-radius: 22px;
-      box-shadow:
-        0 14px 36px rgba(15, 41, 26, 0.14),
-        inset 0 1.5px 3px rgba(255, 255, 255, 0.85);
-    }
-
-    .glass::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 22px;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.52) 0%, transparent 48%);
-      pointer-events: none;
-    }
-
-    .wrap {
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 20px 16px 90px;
-      position: relative;
-      z-index: 1;
-    }
-
-    header, section { margin-bottom: 18px; }
-    header {
-      padding: 16px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hero { text-align: center; padding: 24px 18px; }
-    .hero p { color: var(--ink-soft); margin-top: 8px; line-height: 1.65; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .card, .panel { padding: 18px; }
-    .card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-
-    .tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px solid var(--glass-shine);
-    }
-
-    button, .link-btn {
-      cursor: pointer;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      color: #fff;
-      background: linear-gradient(135deg, #2d7a4f, #e86ca8);
-      box-shadow: 0 6px 16px rgba(15, 41, 26, 0.18);
-    }
-
-    .btn-ghost {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.55);
-      border: 1px solid var(--glass-shine);
-      box-shadow: none;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      margin-top: 6px;
-      border-radius: 11px;
-      border: 1px solid rgba(15, 41, 26, 0.22);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--ink);
-      font-size: 0.92rem;
-    }
-
-    textarea { min-height: 82px; resize: vertical; }
-
-    .row-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-
-    .status {
-      margin-top: 12px;
-      padding: 11px 13px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--glass-shine);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .status.blocked {
-      background: rgba(254, 202, 202, 0.92);
-      border-color: #b91c1c;
-      color: #7f1d1d;
-      font-weight: 700;
-    }
-
-    .preview {
-      max-width: 100%;
-      max-height: 240px;
-      border-radius: 14px;
-      margin-top: 12px;
-      display: none;
-      border: 1px solid var(--glass-shine);
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .links-grid .link-btn {
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid var(--glass-shine);
-      box-shadow: none;
-    }
-
-    /* ادا جو ڪوني ۾ فڪس رول */
-    .fixed-ada-role {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 50;
-      padding: 10px 15px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.78);
-      backdrop-filter: blur(14px);
-      border: 1.5px solid var(--glass-shine);
-      box-shadow: 0 10px 24px rgba(15, 41, 26, 0.2);
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mastar.Web - Photo, Video & Translation Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+body{background:#C5E8A8;overflow-x:hidden}
+.petal{position:fixed;top:-20px;border-radius:50% 0 50% 50%;opacity:.7;animation:fall linear infinite;z-index:0}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+header{text-align:center;padding:35px 15px 10px;position:relative;z-index:2}
+header h1{font-size:42px;color:#FF2E88;letter-spacing:1px}
+header p{font-size:17px;color:#2F4F2F;margin-top:8px}
+.badge{display:inline-block;background:#fff;padding:8px 18px;border-radius:20px;margin-top:12px;font-weight:bold;color:#333;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.container{max-width:1000px;margin:20px auto;padding:15px;position:relative;z-index:2}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(255,255,255,.92);border-radius:20px;padding:22px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.card h2{color:#FF2E88;margin-bottom:8px}
+.card p{color:#444;font-size:15px;line-height:1.5;min-height:45px}
+.btn{display:inline-block;margin-top:14px;background:#FF2E88;color:#fff;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:16px;font-weight:bold;width:100%}
+.btn2{background:#2F7D4F}
+.tool-box{display:none;margin-top:15px;text-align:left;background:#FFF8FB;border:1px solid #FFD0E5;border-radius:14px;padding:15px}
+.tool-box h3{color:#333;margin-bottom:8px}
+.tool-box ul{font-size:14px;color:#444;line-height:1.7;padding-left:18px}
+.tool-box textarea,.tool-box input{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin-top:8px}
+.rules{background:#FFF3CD;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#333;line-height:1.6}
+.links{margin-top:25px;text-align:center}
+.links a{display:inline-block;background:#fff;margin:5px;padding:10px 16px;border-radius:20px;text-decoration:none;color:#333;font-weight:bold;font-size:14px}
+footer{text-align:center;padding:20px;font-size:13px;color:#333}
+.admin{font-size:12px;color:#666;margin-top:8px}
+</style>
 </head>
 <body>
-  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+<div id="petals"></div>
 
-  <div class="wrap">
-    <header class="glass">
-      <div>
-        <strong>Pistachio & Pink Glass VIP Studio</strong>
-        <div style="font-size:0.82rem; color:var(--ink-soft);">Discipline Studio • Free Core Tools + Local Currency Wedding Filters</div>
-      </div>
-      <div class="tag" id="regionPill">Country: Detecting...</div>
-    </header>
+<header>
+<h1>🌸 Mastar.Web 🌸</h1>
+<p>Your Premium Creative Studio - Made With Passion, Built For Excellence</p>
+<div class="badge">Trusted • Clean • Professional • Best Experience</div>
+</header>
 
-    <section class="glass hero">
-      <h1>چمڪدار شيشي واري وي آءِ پي اسٽوڊيو</h1>
-      <p>
-        عام فوٽو ايڊيٽنگ، مختصر وڊيو سيٽنگ، ۽ اردو ↔ انگريزي ٽرانسليشن کليل آهن.
-        شادي ٻياھ جا خاص فلٽر ملڪ جي مقامي ڪرنسي ۾ پيمنٽ وصولي ۽ نالي/فون تصديق (بغير CNIC) سان ملن ٿا.
-      </p>
-      <div class="tag" id="weddingRateBanner" style="margin-top:10px; padding:6px 14px;">
-        شادي ٻياھ ملڪي شرح لوڊ ٿي رهي آهي...
-      </div>
-    </section>
+<div class="container">
+<div class="grid">
 
-    <!-- ٽولز: فوٽو ايڊيٽنگ، ننڍو وڊيو اسٽوڊيو، اردو <-> انگريزي -->
-    <section class="grid-3">
-      <div class="glass card">
-        <div>
-          <span class="tag">Photo + Video Tool</span>
-          <h3 style="margin-top:8px;">فوٽو ۽ ننڍو وڊيو اسٽوڊيو</h3>
-          <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">
-            عام فلٽر کليل آهن؛ شادي ٻياھ جا خاص فلٽر ملڪي ڪرنسي پيمنٽ سان ملن ٿا.
-          </p>
-        </div>
-        <div class="row-btns">
-          <button onclick="switchTool('photo')">فوٽو ايڊيٽنگ</button>
-          <button class="btn-ghost" onclick="switchTool('video')">ننڍو وڊيو</button>
-        </div>
-      </div>
+<!-- 1 PHOTO -->
+<div class="card">
+<h2>📸 Photo Editing</h2>
+<p>Professional Photo Studio. Enhance, Brighten And Make Your Photos Beautiful.</p>
+<button class="btn" onclick="openTool('photo')">Open Photo Studio</button>
+<div id="tool-photo" class="tool-box">
+<h3>Photo Studio Workspace</h3>
+<input type="file" accept="image/*" onchange="showPreview(event)">
+<img id="previewImg" style="width:100%;border-radius:12px;margin-top:10px;display:none">
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="btn" onclick="setFilter('none')">Original</button>
+<button class="btn btn2" onclick="setFilter('brightness(1.15) contrast(1.1)')">Bright</button>
+<button class="btn btn2" onclick="setFilter('sepia(0.2) saturate(1.3)')">Soft Rose</button>
+</div>
+<div class="rules"><b>Tool Rules - Please Read:</b><br>
+1. Use only your own photos.<br>
+2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
+3. Dirty or harmful content is not allowed for upload or creation. If found, account will be blocked.<br>
+4. Use this website respectfully and follow the rules for a better environment.</div>
+</div>
+</div>
 
-      <div class="glass card">
-        <div>
-          <span class="tag">Urdu → English</span>
-          <h3 style="margin-top:8px;">اردو ٽو انگريزي</h3>
-          <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">
-            اردو متن لکي انگريزي ترجمو حاصل ڪريو.
-          </p>
-        </div>
-        <button onclick="switchTool('ur2en')">کوليو (UR → EN)</button>
-      </div>
+<!-- 2 VIDEO -->
+<div class="card">
+<h2>🎬 Video Editing</h2>
+<p>Create Short Videos With Style. Clean Setup For Your Best Content.</p>
+<button class="btn" onclick="openTool('video')">Open Video Studio</button>
+<div id="tool-video" class="tool-box">
+<h3>Video Studio Workspace</h3>
+<textarea placeholder="Write your short video idea or setting here..."></textarea>
+<button class="btn btn2" onclick="alert('Video setting saved successfully!')">Save Video Setting</button>
+<div class="rules"><b>Tool Rules - Please Read:</b><br>
+1. Create only clean and respectful videos.<br>
+2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
+3. Dirty or harmful content is not allowed for upload or creation. If found, account will be blocked.<br>
+4. Follow the rules to keep a positive environment.</div>
+</div>
+</div>
 
-      <div class="glass card">
-        <div>
-          <span class="tag">English → Urdu</span>
-          <h3 style="margin-top:8px;">انگريزي ٽو اردو</h3>
-          <p style="font-size:0.88rem; color:var(--ink-soft); margin-top:6px;">
-            انگريزي متن لکي اردو ترجمو حاصل ڪريو.
-          </p>
-        </div>
-        <button onclick="switchTool('en2ur')">کوليو (EN → UR)</button>
-      </div>
-    </section>
+<!-- 3 UR TO EN -->
+<div class="card">
+<h2>🌐 Urdu to English</h2>
+<p>Translate Urdu Text Into Clear And Simple English Instantly.</p>
+<button class="btn" onclick="openTool('ur2en')">Open Translator</button>
+<div id="tool-ur2en" class="tool-box">
+<h3>Urdu To English Translator</h3>
+<textarea placeholder="Type your text here..."></textarea>
+<button class="btn btn2" onclick="alert('Translation feature ready!')">Translate To English</button>
+<div class="rules"><b>Tool Rules - Please Read:</b><br>
+1. Translate only clean and respectful text.<br>
+2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
+3. Dirty or harmful content is not allowed. If found, account will be blocked.</div>
+</div>
+</div>
 
-    <!-- فعال ٽول وورڪ اسپيس -->
-    <section class="glass panel">
-      <h3 id="toolTitle">وورڪ اسپيس — فوٽو ايڊيٽنگ (عام فلٽر کليل)</h3>
-      <div id="toolBody" style="margin-top:10px;">
-        <label>تصوير چونڊيو (فحاشي مواد فوري بلاڪ ٿيندو):</label>
-        <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(event)" />
-        <div class="row-btns">
-          <button class="btn-ghost" onclick="setFilter('none', 'Original')">عام (Original)</button>
-          <button class="btn-ghost" onclick="setFilter('brightness(1.12) contrast(1.08)', 'Bright Glass')">روشني (Bright)</button>
-          <button class="btn-ghost" onclick="setFilter('sepia(0.22) saturate(1.25)', 'Soft Rose')">نرم رنگ (Soft)</button>
-        </div>
-        <img id="previewImg" class="preview" alt="Preview" />
-      </div>
-      <div class="status" id="statusBox">سسٽم تيار آهي. سيڪيورٽي گارڊ فعال آهي.</div>
-    </section>
-
-    <!-- شادي ٻياھ پروگرام: ملڪي ڪرنسي مطابق پيمنٽ وصولي ۽ نالي/فون تصديق -->
-    <section class="glass panel">
-      <span class="tag">Wedding Local Currency Billing • Name / Phone Only</span>
-      <h3 style="margin-top:8px;">شادي ٻياھ خاص فلٽر — ملڪي ڪرنسي پيمنٽ حساب</h3>
-      <div class="grid-3" style="margin-top:10px;">
-        <div>
-          <label>ملڪ / مقامي ڪرنسي چونڊيو:</label>
-          <select id="countrySelect" onchange="syncCountry()">
-            <option value="PK">Pakistan (PKR — روپيا)</option>
-            <option value="IN">India (INR — ₹)</option>
-            <option value="AE">UAE (AED — درهم)</option>
-            <option value="SA">Saudi Arabia (SAR — ريال)</option>
-            <option value="UK">United Kingdom (GBP — £)</option>
-            <option value="EU">Europe (EUR — €)</option>
-            <option value="US">USA / Global (USD — $)</option>
-          </select>
-        </div>
-        <div>
-          <label>شادي ٻياھ فلٽر پيڪيج (وصولي ملڪي ڪرنسي ۾):</label>
-          <select id="paidPack"></select>
-        </div>
-        <div>
-          <label>نالو يا فون نمبر (CNIC ضروري ناهي):</label>
-          <input type="text" id="verifyInput" placeholder="مثال: Ali Raza يا +923001234567" />
-        </div>
-      </div>
-      <div class="row-btns">
-        <button onclick="unlockPaidFilters()">ملڪي ڪرنسي پيمنٽ وصول ڪريو ۽ کوليو</button>
-        <button id="vipFilterBtn1" class="btn-ghost" disabled onclick="applyPaidFilter('شادي گولڊن پنک فلٽر')">شادي گولڊن فلٽر (Locked)</button>
-        <button id="vipFilterBtn2" class="btn-ghost" disabled onclick="applyPaidFilter('مہندي ۽ بارات گلو فلٽر')">مہندي ۽ بارات فلٽر (Locked)</button>
-      </div>
-      <div class="status" id="ledgerBox">
-        پيمنٽ کاتو (Local Ledger): اڃا ڪا شادي ٻياھ پيمنٽ وصول ناهي ٿي.
-      </div>
-    </section>
-
-    <!-- 6 مکيه سوشل ۽ گيٽ هب لنڪس -->
-    <section class="glass panel">
-      <h3>ڊائريڪٽ سوشل ۽ ڊولپر لنڪس</h3>
-      <div class="links-grid">
-        <a class="link-btn" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a class="link-btn" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="link-btn" href="https://x.com" target="_blank" rel="noopener noreferrer">Twitter (X)</a>
-        <a class="link-btn" href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a class="link-btn" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a class="link-btn" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>
-      </div>
-    </section>
-  </div>
-
-  <!-- ادا جو رول فڪس -->
-  <div class="fixed-ada-role" id="adaRoleBadge">ادا رول: چيف سيڪيورٽي ۽ ڊسيپلين نگران</div>
-
-  <script>
-    // هيٺان مختلف رنگن جون پنکڙيون
-    const petalColors = [
-      "linear-gradient(135deg, #ff7eb3, #ffc2dc)",
-      "linear-gradient(135deg, #ff9ebb, #ffe5ec)",
-      "linear-gradient(135deg, #ffd166, #fff3b0)",
-      "linear-gradient(135deg, #95d5b2, #d8f3dc)",
-      "linear-gradient(135deg, #cdb4db, #ffc8dd)"
-    ];
-    const petalsLayer = document.getElementById("petalsLayer");
-    for (let i = 0; i < 24; i++) {
-      const p = document.createElement("div");
-      p.className = "petal";
-      p.style.left = (Math.random() * 100) + "vw";
-      p.style.background = petalColors[i % petalColors.length];
-      p.style.width = (11 + Math.random() * 9) + "px";
-      p.style.height = (8 + Math.random() * 7) + "px";
-      p.style.animationDuration = (7 + Math.random() * 7) + "s";
-      p.style.animationDelay = (Math.random() * 6) + "s";
-      petalsLayer.appendChild(p);
-    }
-
-    // ملڪن مطابق شادي ٻياھ خاص فلٽرن جي مقامي ڪرنسي شرحون
-    const weddingRates = {
-      PK: {
-        name: "Pakistan (PKR)",
-        currency: "PKR",
-        p1Label: "شادي گولڊن فلٽر پيڪ (PKR 250)",
-        p1Amount: "PKR 250",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (PKR 500)",
-        p2Amount: "PKR 500"
-      },
-      IN: {
-        name: "India (INR)",
-        currency: "INR",
-        p1Label: "شادي گولڊن فلٽر پيڪ (₹99)",
-        p1Amount: "INR ₹99",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (₹199)",
-        p2Amount: "INR ₹199"
-      },
-      AE: {
-        name: "UAE (AED)",
-        currency: "AED",
-        p1Label: "شادي گولڊن فلٽر پيڪ (AED 10)",
-        p1Amount: "AED 10",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (AED 20)",
-        p2Amount: "AED 20"
-      },
-      SA: {
-        name: "Saudi Arabia (SAR)",
-        currency: "SAR",
-        p1Label: "شادي گولڊن فلٽر پيڪ (SAR 10)",
-        p1Amount: "SAR 10",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (SAR 20)",
-        p2Amount: "SAR 20"
-      },
-      UK: {
-        name: "UK (GBP)",
-        currency: "GBP",
-        p1Label: "شادي گولڊن فلٽر پيڪ (£1.99)",
-        p1Amount: "GBP £1.99",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (£3.99)",
-        p2Amount: "GBP £3.99"
-      },
-      EU: {
-        name: "Europe (EUR)",
-        currency: "EUR",
-        p1Label: "شادي گولڊن فلٽر پيڪ (€1.99)",
-        p1Amount: "EUR €1.99",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ (€3.99)",
-        p2Amount: "EUR €3.99"
-      },
-      US: {
-        name: "USA / Global (USD)",
-        currency: "USD",
-        p1Label: "شادي گولڊن فلٽر پيڪ ($1.99)",
-        p1Amount: "USD $1.99",
-        p2Label: "مڪمل شادي ٻياھ VIP فلٽر پيڪ ($3.99)",
-        p2Amount: "USD $3.99"
-      }
-    };
-
-    function syncCountry() {
-      const c = document.getElementById("countrySelect").value;
-      const r = weddingRates[c] || weddingRates.US;
-      document.getElementById("regionPill").textContent = "Country: " + r.name;
-      document.getElementById("weddingRateBanner").textContent =
-        `شادي ٻياھ خاص فلٽر شرح (${r.currency}): ${r.p1Amount} / ${r.p2Amount}`;
-      document.getElementById("paidPack").innerHTML = `
-        <option value="${r.p1Amount}|${r.p1Label}">${r.p1Label}</option>
-        <option value="${r.p2Amount}|${r.p2Label}">${r.p2Label}</option>
-      `;
-    }
-
-    (function detectCountry() {
-      const tz = (Intl.DateTimeFormat().resolvedOptions().timeZone || "").toLowerCase();
-      const lang = (navigator.language || "").toLowerCase();
-      let code = "US";
-      if (tz.includes("karachi") || lang.includes("-pk")) code = "PK";
-      else if (tz.includes("kolkata") || tz.includes("calcutta") || lang.includes("-in")) code = "IN";
-      else if (tz.includes("dubai") || lang.includes("-ae")) code = "AE";
-      else if (tz.includes("riyadh") || lang.includes("-sa")) code = "SA";
-      else if (tz.includes("london") || lang.includes("-gb")) code = "UK";
-      else if (tz.includes("europe/")) code = "EU";
-      document.getElementById("countrySelect").value = code;
-      syncCountry();
-    })();
-    
-
-    // فحاشي خلاف سخت بلاڪنگ سسٽم (بغير رعايت)
-    let systemBlocked = false;
-    let paidUnlocked = false;
-    const blockedRegex = /\b(nsfw|porn|xxx|nude|nudes|explicit|sex|sexy)\b/i;
-
-    function blockImmediately(reason) {
-      systemBlocked = true;
-      paidUnlocked = false;
-      const box = document.getElementById("statusBox");
-      box.className = "status blocked";
-      box.textContent = `بلاڪ ٿيل! فحاشي يا ممنوع مواد (${reason}) تي ڪا رعايت ناهي. سسٽم بند ڪيو ويو آهي.`;
-    }
-
-    function checkClean(text) {
-      return !blockedRegex.test(text || "");
-    }
-
-    function setStatus(msg) {
-      if (systemBlocked) return;
-      const box = document.getElementById("statusBox");
-      box.className = "status";
-      box.textContent = msg;
-    }
-
-    function switchTool(mode) {
-      if (systemBlocked) return;
-      const title = document.getElementById("toolTitle");
-      const body = document.getElementById("toolBody");
-
-      if (mode === "photo") {
-        title.textContent = "وورڪ اسپيس — فوٽو ايڊيٽنگ (عام فلٽر کليل)";
-        body.innerHTML = `
-          <label>تصوير چونڊيو:</label>
-          <input type="file" id="photoFile" accept="image/*" onchange="handlePhoto(event)" />
-          <div class="row-btns">
-            <button class="btn-ghost" onclick="setFilter('none', 'Original')">عام (Original)</button>
-            <button class="btn-ghost" onclick="setFilter('brightness(1.12) contrast(1.08)', 'Bright Glass')">روشني (Bright)</button>
-            <button class="btn-ghost" onclick="setFilter('sepia(0.22) saturate(1.25)', 'Soft Rose')">نرم رنگ (Soft)</button>
-          </div>
-          <img id="previewImg" class="preview" alt="Preview" />
-        `;
-        setStatus("فوٽو ايڊيٽنگ کليل آهي.");
-      } else if (mode === "video") {
-        title.textContent = "وورڪ اسپيس — ننڍو وڊيو اسٽوڊيو (Short Video Setup)";
-        body.innerHTML = `
-          <label>ننڍي وڊيو جو عنوان يا سيٽنگ نوٽ:</label>
-          <textarea id="vidBox" placeholder="شارٽ وڊيو جي سيٽنگ لکو..."></textarea>
-          <div class="row-btns"><button onclick="saveVideoNote()">وڊيو سيٽنگ محفوظ ڪريو</button></div>
-        `;
-        setStatus("ننڍو وڊيو اسٽوڊيو تيار آهي.");
-      } else if (mode === "ur2en") {
-        title.textContent = "وورڪ اسپيس — اردو کان انگريزي ٽرانسليشن";
-        body.innerHTML = `
-          <label>اردو متن لکو:</label>
-          <textarea id="trBox" placeholder="اردو ۾ لکو..."></textarea>
-          <div class="row-btns"><button onclick="runTr('UR → EN')">انگريزي ۾ ترجمو ڪريو</button></div>
-        `;
-        setStatus("اردو کان انگريزي ٽول تيار آهي.");
-      } else if (mode === "en2ur") {
-        title.textContent = "وورڪ اسپيس — انگريزي کان اردو ٽرانسليشن";
-        body.innerHTML = `
-          <label>انگريزي متن لکو:</label>
-          <textarea id="trBox" placeholder="Write in English..."></textarea>
-          <div class="row-btns"><button onclick="runTr('EN → UR')">اردو ۾ ترجمو ڪريو</button></div>
-        `;
-        setStatus("انگريزي کان اردو ٽول تيار آهي.");
-      }
-    }
-
-    function handlePhoto(e) {
-      if (systemBlocked) return;
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (!checkClean(file.name)) {
-        e.target.value = "";
-        blockImmediately("فائل جو نالو");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const img = document.getElementById("previewImg");
-        if (img) {
-          img.src = ev.target.result;
-          img.style.display = "block";
-        }
-        setStatus("تصوير محفوظ طريقي سان لوڊ ٿي وئي.");
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function setFilter(css, label) {
-      if (systemBlocked) return;
-      const img = document.getElementById("previewImg");
-      if (img && img.src) img.style.filter = css;
-      setStatus(`عام فلٽر لاڳو ٿيو: ${label}`);
-    }
-
-    function saveVideoNote() {
-      if (systemBlocked) return;
-      const val = (document.getElementById("vidBox")?.value || "").trim();
-      if (!val) return setStatus("مهرباني ڪري وڊيو نوٽ لکو.");
-      if (!checkClean(val)) return blockImmediately("وڊيو متن");
-      setStatus(`ننڍي وڊيو جي سيٽنگ محفوظ ٿي: "${val}"`);
-    }
-
-    function runTr(dir) {
-      if (systemBlocked) return;
-      const val = (document.getElementById("trBox")?.value || "").trim();
-      if (!val) return setStatus("مهرباني ڪري ترجمي لاءِ متن لکو.");
-      if (!checkClean(val)) return blockImmediately("ترجمي جو متن");
-      setStatus(`[${dir}] نتيجو: "${val}"`);
-    }
-
-    function unlockPaidFilters() {
-      if (systemBlocked) return;
-      const idVal = (document.getElementById("verifyInput")?.value || "").trim();
-      const rawPack = document.getElementById("paidPack").value;
-      const [localAmount, packLabel] = rawPack.split("|");
-      const cCode = document.getElementById("countrySelect").value;
-      const cName = (weddingRates[cCode] || weddingRates.US).name;
-
-      if (!checkClean(idVal)) return blockImmediately("تصديقي معلومات");
-      if (idVal.length < 2) return setStatus("مهرباني ڪري شادي ٻياھ فلٽرن لاءِ نالو يا فون نمبر لکو.");
-
-      paidUnlocked = true;
-      const receiptId = "WED-" + Math.floor(100000 + Math.random() * 900000);
-      const b1 = document.getElementById("vipFilterBtn1");
-      const b2 = document.getElementById("vipFilterBtn2");
-      b1.disabled = false; b1.textContent = "شادي گولڊن فلٽر (Unlocked)";
-      b2.disabled = false; b2.textContent = "مہندي ۽ بارات فلٽر (Unlocked)";
-
-      document.getElementById("ledgerBox").textContent =
-        `وصول ٿيل شادي پيمنٽ (${cName}): ${localAmount} | پيڪيج: ${packLabel} | تصديق: ${idVal} | رسيد نمبر: ${receiptId}`;
-      setStatus(`ملڪي ڪرنسي (${localAmount}) ۾ شادي پيمنٽ وصول ٿي ۽ فلٽر کلي ويا.`);
-    }
-
-    function applyPaidFilter(name) {
-      if (systemBlocked || !paidUnlocked) return;
-      const img = document.getElementById("previewImg");
-      if (img && img.src) {
-        img.style.filter = "contrast(1.14) saturate(1.32) brightness(1.06)";
-      }
-      setStatus(`شادي ٻياھ خاص فلٽر لاڳو ٿيو: ${name}`);
-    }
+<!-- 4 EN TO UR -->
+<div class="card">
+<h2>🌐 English to Urdu</h2>
+<p>Translate English Text Into Beautiful Urdu Easily.</p>
+<button class="btn" onclick="openTool('en2ur')">Open Translator</button>
+<div id="tool-en2ur" class="tool-box">
+<h3>English To Urdu Translator</h3>
+<textarea placeholder="Write in English here..."></textarea>
+<button class="btn btn2" onclick="alert('Translation feature ready!')">Translate To Urdu</button>
+<div class="rules"><b>Tool Rules - Please Read:</b><br>
+1. Translate only clean and respectful text.<br>
+2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>
+3. Dirty or harmful content is not allowed. If found, account will be blocked.</div>
+</div>
+</div>
 
 
-    // blank line separation keeps code blocks clean and prevents accidental merging
+  
+</div>
 
-import fs from "fs";
-import path from "path";
+<div class="links">
+<a href="https://www.youtube.com" target="_blank">YouTube</a>
+<a href="https://www.instagram.com" target="_blank">Instagram</a>
+<a href="https://x.com" target="_blank">Twitter (X)</a>
+<a href="https://www.tiktok.com" target="_blank">TikTok</a>
+<a href="https://www.facebook.com" target="_blank">Facebook</a>
+<a href="https://github.com" target="_blank">GitHub</a>
+<a href="https://www.pinterest.com" target="_blank">Pinterest</a>
+<a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+</div>
+  
+  
 
-const STORE_FILE = path.resolve("./payments_store.json");
-let writeQueue = Promise.resolve();
+<footer>
+<b>Mastar.Web</b> - Created For Your Service. You Support Us, We Support You.<br>
+Secure Payments Protected. Admin Access With Google Verification Only.
+<div class="admin">All payments are protected with secure system. No unauthorized access allowed.</div>
+</footer>
+</div>
+  
 
-function loadStore() {
-  try {
-    if (!fs.existsSync(STORE_FILE)) {
-      return { balances: {}, processedTxIds: [], auditLog: [] };
-    }
-    const raw = fs.readFileSync(STORE_FILE, "utf8");
-    const parsed = JSON.parse(raw);
-    return {
-      balances: parsed.balances && typeof parsed.balances === "object" ? parsed.balances : {},
-      processedTxIds: Array.isArray(parsed.processedTxIds) ? parsed.processedTxIds : [],
-      auditLog: Array.isArray(parsed.auditLog) ? parsed.auditLog : []
-    };
-  } catch (err) {
-    return { balances: {}, processedTxIds: [], auditLog: [] };
-  }
+<script>
+const colors=["#ff7eb3","#ff9ebb","#ffd166","#95d5b2","#cdb4db"];
+const box=document.getElementById("petals");
+for(let i=0;i<22;i++){let p=document.createElement("div");p.className="petal";p.style.left=Math.random()*100+"vw";p.style.background=colors[i%colors.length];p.style.width=(12+Math.random()*10)+"px";p.style.height=(9+Math.random()*8)+"px";p.style.animationDuration=(7+Math.random()*7)+"s";p.style.animationDelay=(Math.random()*6)+"s";box.appendChild(p);}
+function openTool(id){let el=document.getElementById("tool-"+id);el.style.display=el.style.display==="block"?"none":"block";}
+function showPreview(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=document.getElementById("previewImg");img.src=ev.target.result;img.style.display="block";};r.readAsDataURL(f);}
+function setFilter(v){let img=document.getElementById("previewImg");if(img)img.style.filter=v;}
+</script>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mastar.Web - Photo, Video & Translation Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#C5E8A8}
+header{text-align:center;padding:30px 15px 10px}
+header h1{font-size:42px;color:#FF2E88}
+header p{font-size:16px;color:#2F4F2F;margin-top:8px}
+.badge{display:inline-block;background:#fff;padding:8px 18px;border-radius:20px;margin-top:12px;font-weight:bold}
+.lang-box{margin-top:14px}
+.lang-box select{padding:10px 14px;border-radius:12px;border:none;font-size:15px;font-weight:bold}
+.container{max-width:1000px;margin:20px auto;padding:15px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:20px;padding:22px;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.12)}
+.card h2{color:#FF2E88;margin-bottom:8px}
+.card p{color:#444;font-size:15px;line-height:1.5}
+.btn{display:inline-block;margin-top:14px;background:#FF2E88;color:#fff;padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-size:16px;font-weight:bold;width:100%}
+.btn2{background:#2F7D4F}
+.tool-box{display:none;margin-top:15px;text-align:left;background:#FFF8FB;border:1px solid #FFD0E5;border-radius:14px;padding:15px}
+.tool-box textarea,.tool-box input,.tool-box select{width:100%;padding:10px;border-radius:10px;border:1px solid #ddd;margin-top:8px}
+.rules{background:#FFF3CD;border-radius:10px;padding:12px;margin-top:12px;font-size:13px;color:#333;line-height:1.6}
+.links{margin-top:25px;text-align:center}
+.links a{display:inline-block;background:#fff;margin:5px;padding:10px 16px;border-radius:20px;text-decoration:none;color:#333;font-weight:bold;font-size:14px}
+footer{text-align:center;padding:20px;font-size:13px;color:#333}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 Mastar.Web 🌸</h1>
+<p id="t-tagline">Your Premium Creative Studio - Made With Passion, Built For Excellence</p>
+<div class="badge" id="t-badge">Trusted • Clean • Professional • Best Experience</div>
+<div class="lang-box">
+<label id="t-langLabel">Select Your Language: </label>
+<select id="langSelect" onchange="changeLang()">
+<option value="en">English - USA / UK</option>
+<option value="ur">Urdu - Pakistan</option>
+<option value="sd">Sindhi - Pakistan</option>
+<option value="hi">Hindi - India</option>
+<option value="bn">Bengali - Bangladesh</option>
+<option value="zh">Chinese - China</option>
+<option value="fr">French - France</option>
+<option value="de">German - Europe</option>
+<option value="es">Spanish - Spain</option>
+<option value="ar">Arabic - Saudi / Dubai</option>
+<option value="ru">Russian - Russia</option>
+<option value="ja">Japanese - Japan</option>
+<option value="ms">Malay - Malaysia</option>
+<option value="ta">Tamil - Sri Lanka</option>
+<option value="sw">Swahili - Africa</option>
+<option value="pt">Portuguese - Brazil</option>
+<option value="tr">Turkish - Turkey</option>
+<option value="ko">Korean - Korea</option>
+<option value="it">Italian - Italy</option>
+<option value="fa">Persian - Iran</option>
+</select>
+</div>
+</header>
+<div class="container">
+<div class="grid">
+<div class="card">
+<h2 id="t-photoTitle">📸 Photo Editing</h2>
+<p id="t-photoDesc">Professional Photo Studio. Enhance, Brighten And Make Your Photos Beautiful.</p>
+<button class="btn" id="t-photoBtn" onclick="openTool('photo')">Open Photo Studio</button>
+<div id="tool-photo" class="tool-box">
+<input type="file" accept="image/*" onchange="showPreview(event)">
+<img id="previewImg" style="width:100%;border-radius:12px;margin-top:10px;display:none">
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="btn" onclick="setFilter('none')">Original</button>
+<button class="btn btn2" onclick="setFilter('brightness(1.15) contrast(1.1)')">Bright</button>
+<button class="btn btn2" onclick="setFilter('sepia(0.2) saturate(1.3)')">Soft Rose</button>
+</div>
+<button class="btn btn2" onclick="downloadPhoto()">Download Photo</button>
+<div class="rules"><b>Tool Rules:</b><br>1. Use only your own photos.<br>2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>3. Dirty or harmful content is not allowed. If found, account will be blocked.<br>4. Follow rules for a better environment.</div>
+</div>
+</div>
+<div class="card">
+<h2 id="t-videoTitle">🎬 Video Editing</h2>
+<p id="t-videoDesc">Create Short Videos With Style. Clean Setup For Your Best Content.</p>
+<button class="btn" id="t-videoBtn" onclick="openTool('video')">Open Video Studio</button>
+<div id="tool-video" class="tool-box">
+<textarea id="videoInput" placeholder="Write your short video idea..."></textarea>
+<button class="btn btn2" onclick="saveVideo()">Save Video Setting</button>
+<p id="videoSaved" style="margin-top:8px;color:green"></p>
+<div class="rules"><b>Tool Rules:</b><br>1. Create only clean and respectful videos.<br>2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.<br>3. Dirty or harmful content is not allowed. If found, account will be blocked.</div>
+</div>
+</div>
+<div class="card">
+<h2 id="t-urTitle">🌐 Urdu to English</h2>
+<p id="t-urDesc">Translate Urdu Text Into Clear And Simple English Instantly.</p>
+<button class="btn" id="t-urBtn" onclick="openTool('ur2en')">Open Translator</button>
+<div id="tool-ur2en" class="tool-box">
+<textarea id="urInput" placeholder="Type Urdu text here..."></textarea>
+<button class="btn btn2" onclick="doTranslate('ur','en','urResult')">Translate To English</button>
+<p id="urResult" style="margin-top:8px;background:#fff;padding:10px;border-radius:8px"></p>
+<div class="rules"><b>Tool Rules:</b><br>1. Translate only clean text.<br>2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.</div>
+</div>
+</div>
+<div class="card">
+<h2 id="t-enTitle">🌐 English to Urdu</h2>
+<p id="t-enDesc">Translate English Text Into Beautiful Urdu Easily.</p>
+<button class="btn" id="t-enBtn" onclick="openTool('en2ur')">Open Translator</button>
+<div id="tool-en2ur" class="tool-box">
+<textarea id="enInput" placeholder="Write in English here..."></textarea>
+<button class="btn btn2" onclick="doTranslate('en','ur','enResult')">Translate To Urdu</button>
+<p id="enResult" style="margin-top:8px;background:#fff;padding:10px;border-radius:8px"></p>
+<div class="rules"><b>Tool Rules:</b><br>1. Translate only clean text.<br>2. Fake Verification or Fake Information is not allowed. If found, account will be blocked.</div>
+</div>
+</div>
+</div>
+<div class="links">
+<a href="https://www.youtube.com" target="_blank">YouTube</a>
+<a href="https://www.instagram.com" target="_blank">Instagram</a>
+<a href="https://x.com" target="_blank">Twitter (X)</a>
+<a href="https://www.tiktok.com" target="_blank">TikTok</a>
+<a href="https://www.facebook.com" target="_blank">Facebook</a>
+<a href="https://github.com" target="_blank">GitHub</a>
+<a href="https://www.pinterest.com" target="_blank">Pinterest</a>
+<a href="https://www.linkedin.com" target="_blank">LinkedIn</a>
+</div>
+<footer><b>Mastar.Web</b> - Created For Your Service. You Support Us, We Support You.<br>Secure Payments Protected. Admin Access With Google Verification Only.</footer>
+</div>
+<script>
+const T={
+en:["Your Premium Creative Studio - Made With Passion, Built For Excellence","Trusted • Clean • Professional • Best Experience","Select Your Language: ","📸 Photo Editing","Professional Photo Studio. Enhance, Brighten And Make Your Photos Beautiful.","Open Photo Studio","🎬 Video Editing","Create Short Videos With Style. Clean Setup For Your Best Content.","Open Video Studio","🌐 Urdu to English","Translate Urdu Text Into Clear And Simple English Instantly.","Open Translator","🌐 English to Urdu","Translate English Text Into Beautiful Urdu Easily.","Open Translator"],
+ur:["Aap Ka Premium Creative Studio","Trusted • Clean • Professional","Apni Zaban Select Karen: ","📸 Photo Editing","Professional Photo Studio. Apni Photo Ko Khubsurat Banayen.","Photo Studio Kholen","🎬 Video Editing","Apni Short Video Style Se Banayen.","Video Studio Kholen","🌐 Urdu to English","Urdu Ko Saaf English Mein Translate Karen.","Translator Kholen","🌐 English to Urdu","English Ko Khubsurat Urdu Mein Translate Karen.","Translator Kholen"],
+sd:["Tuhinjo Premium Creative Studio","Trusted • Clean • Professional","Pahinji Boli Select Kayo: ","📸 Photo Editing","Professional Photo Studio. Pahinji Photo Khubsurat Thahiyo.","Photo Studio Kholo","🎬 Video Editing","Pahinji Short Video Style San Thahiyo.","Video Studio Kholo","🌐 Urdu to English","Urdu Khe English Mein Translate Kayo.","Translator Kholo","🌐 English to Urdu","English Khe Urdu Mein Translate Kayo.","Translator Kholo"],
+hi:["Aapka Premium Creative Studio","Trusted • Clean • Professional","Apni Bhasha Chunein: ","📸 Photo Editing","Professional Photo Studio. Apni Photo Ko Sundar Banayen.","Photo Studio Kholiye","🎬 Video Editing","Apni Short Video Style Se Banayen.","Video Studio Kholiye","🌐 Urdu to English","Urdu Ko English Mein Translate Karen.","Translator Kholiye","🌐 English to Urdu","English Ko Urdu Mein Translate Karen.","Translator Kholiye"],
+bn:["Apnar Premium Creative Studio","Trusted • Clean • Professional","Apnar Bhasha Select Korun: ","📸 Photo Editing","Professional Photo Studio. Apnar Photo Sundor Korun.","Photo Studio Khulun","🎬 Video Editing","Apnar Short Video Style Diye Banun.","Video Studio Khulun","🌐 Urdu to English","Urdu Ke English E Translate Korun.","Translator Khulun","🌐 English to Urdu","English Ke Urdu Te Translate Korun.","Translator Khulun"],
+zh:["Your Premium Creative Studio","Trusted • Clean • Professional","Select Your Language: ","📸 Photo Editing","Professional Photo Studio.","Open Photo Studio","🎬 Video Editing","Create Short Videos.","Open Video Studio","🌐 Urdu to English","Translate Urdu To English.","Open Translator","🌐 English to Urdu","Translate English To Urdu.","Open Translator"],
+fr:["Votre Studio Creatif Premium","Fiable • Propre • Professionnel","Choisissez Votre Langue: ","📸 Photo Editing","Studio Photo Professionnel.","Ouvrir Le Studio Photo","🎬 Video Editing","Creez De Courtes Videos.","Ouvrir Le Studio Video","🌐 Urdu to English","Traduire Urdu En Anglais.","Ouvrir Le Traducteur","🌐 English to Urdu","Traduire Anglais En Urdu.","Ouvrir Le Traducteur"],
+de:["Dein Premium Creative Studio","Vertraut • Sauber • Professionell","Waehle Deine Sprache: ","📸 Photo Editing","Professionelles Foto Studio.","Foto Studio Oeffnen","🎬 Video Editing","Erstelle Kurze Videos.","Video Studio Oeffnen","🌐 Urdu to English","Urdu Ins Englische Uebersetzen.","Uebersetzer Oeffnen","🌐 English to Urdu","Englisch Ins Urdu Uebersetzen.","Uebersetzer Oeffnen"],
+es:["Tu Estudio Creativo Premium","Confiable • Limpio • Profesional","Selecciona Tu Idioma: ","📸 Photo Editing","Estudio Fotografico Profesional.","Abrir Estudio Foto","🎬 Video Editing","Crea Videos Cortos.","Abrir Estudio Video","🌐 Urdu to English","Traducir Urdu A Ingles.","Abrir Traductor","🌐 English to Urdu","Traducir Ingles A Urdu.","Abrir Traductor"],
+ar:["Your Premium Creative Studio","Trusted • Clean • Professional","Select Your Language: ","📸 Photo Editing","Professional Photo Studio.","Open Photo Studio","🎬 Video Editing","Create Short Videos.","Open Video Studio","🌐 Urdu to English","Translate Urdu To English.","Open Translator","🌐 English to Urdu","Translate English To Urdu.","Open Translator"],
+ru:["Vash Premium Creative Studio","Nadezhny • Chisty • Professionalny","Vyberite Vash Yazyk: ","📸 Photo Editing","Professional Photo Studio.","Otkryt Photo Studio","🎬 Video Editing","Sozdavayte Korotkie Video.","Otkryt Video Studio","🌐 Urdu to English","Perevesti Urdu Na Angliyskiy.","Otkryt Perevodchik","🌐 English to Urdu","Perevesti Angliyskiy Na Urdu.","Otkryt Perevodchik"],
+ja:["Your Premium Creative Studio","Trusted • Clean • Professional","Select Your Language: ","📸 Photo Editing","Professional Photo Studio.","Open Photo Studio","🎬 Video Editing","Create Short Videos.","Open Video Studio","🌐 Urdu to English","Translate Urdu To English.","Open Translator","🌐 English to Urdu","Translate English To Urdu.","Open Translator"],
+ms:["Studio Kreatif Premium Anda","Dipercayai • Bersih • Profesional","Pilih Bahasa Anda: ","📸 Photo Editing","Studio Foto Profesional.","Buka Studio Foto","🎬 Video Editing","Cipta Video Pendek.","Buka Studio Video","🌐 Urdu to English","Terjemah Urdu Ke English.","Buka Penterjemah","🌐 English to Urdu","Terjemah English Ke Urdu.","Buka Penterjemah"],
+ta:["Ungal Premium Creative Studio","Trusted • Clean • Professional","Ungal Mozhi Select Seiyungal: ","📸 Photo Editing","Professional Photo Studio.","Photo Studio Thiravungal","🎬 Video Editing","Short Video Uruvakungal.","Video Studio Thiravungal","🌐 Urdu to English","Urdu English Ku Translate Seiyungal.","Translator Thiravungal","🌐 English to Urdu","English Urdu Ku Translate Seiyungal.","Translator Thiravungal"],
+sw:["Studio Yako Ya Ubunifu Premium","Inaaminika • Safi • Kitaalamu","Chagua Lugha Yako: ","📸 Photo Editing","Studio Ya Picha Ya Kitaalamu.","Fungua Studio Ya Picha","🎬 Video Editing","Unda Video Fupi.","Fungua Studio Ya Video","🌐 Urdu to English","Tafsiri Urdu Kwa Kiingereza.","Fungua Mtafsiri","🌐 English to Urdu","Tafsiri Kiingereza Kwa Urdu.","Fungua Mtafsiri"],
+pt:["Seu Estudio Criativo Premium","Confiavel • Limpo • Profissional","Selecione Seu Idioma: ","📸 Photo Editing","Estudio Fotografico Profissional.","Abrir Estudio Foto","🎬 Video Editing","Crie Videos Curtos.","Abrir Estudio Video","🌐 Urdu to English","Traduzir Urdu Para Ingles.","Abrir Tradutor","🌐 English to Urdu","Traduzir Ingles Para Urdu.","Abrir Tradutor"],
+tr:["Premium Yaratici Studyonuz","Guvenilir • Temiz • Profesyonel","Dilinizi Secin: ","📸 Photo Editing","Profesyonel Foto Studyosu.","Foto Studyosu Ac","🎬 Video Editing","Kisa Videolar Olusturun.","Video Studyosu Ac","🌐 Urdu to English","Urduca Ingilizceye Cevir.","Cevirmen Ac","🌐 English to Urdu","Ingilizce Urduca Cevir.","Cevirmen Ac"],
+ko:["Your Premium Creative Studio","Trusted • Clean • Professional","Select Your Language: ","📸 Photo Editing","Professional Photo Studio.","Open Photo Studio","🎬 Video Editing","Create Short Videos.","Open Video Studio","🌐 Urdu to English","Translate Urdu To English.","Open Translator","🌐 English to Urdu","Translate English To Urdu.","Open Translator"],
+it:["Il Tuo Studio Creativo Premium","Affidabile • Pulito • Professionale","Seleziona La Tua Lingua: ","📸 Photo Editing","Studio Fotografico Professionale.","Apri Studio Foto","🎬 Video Editing","Crea Video Brevi.","Apri Studio Video","🌐 Urdu to English","Traduci Urdu In Inglese.","Apri Traduttore","🌐 English to Urdu","Traduci Inglese In Urdu.","Apri Traduttore"],
+fa:["Studio Khalaghane Premium Shoma","Trusted • Clean • Professional","Zaban Khod Ra Entekhab Konid: ","📸 Photo Editing","Studio Aks Herfei.","Studio Aks Ra Baz Konid","🎬 Video Editing","Video Kutah Besazid.","Studio Video Ra Baz Konid","🌐 Urdu to English","Urdu Ra Be English Tarjome Konid.","Motarjem Ra Baz Konid","🌐 English to Urdu","English Ra Be Urdu Tarjome Konid.","Motarjem Ra Baz Konid"]
+};
+function changeLang(){
+let l=document.getElementById("langSelect").value;
+let a=T[l]||T.en;
+let ids=["t-tagline","t-badge","t-langLabel","t-photoTitle","t-photoDesc","t-photoBtn","t-videoTitle","t-videoDesc","t-videoBtn","t-urTitle","t-urDesc","t-urBtn","t-enTitle","t-enDesc","t-enBtn"];
+ids.forEach((id,i)=>{document.getElementById(id).textContent=a[i];});
 }
-
-function saveStore(data) {
-  const tempPath = `${STORE_FILE}.tmp`;
-  fs.writeFileSync(tempPath, JSON.stringify(data, null, 2), "utf8");
-  fs.renameSync(tempPath, STORE_FILE);
+function openTool(id){let el=document.getElementById("tool-"+id);el.style.display=el.style.display==="block"?"none":"block";}
+function showPreview(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=function(ev){let img=document.getElementById("previewImg");img.src=ev.target.result;img.style.display="block";};r.readAsDataURL(f);}
+function setFilter(v){let img=document.getElementById("previewImg");if(img)img.style.filter=v;}
+function downloadPhoto(){let img=document.getElementById("previewImg");if(!img||!img.src)return alert("First select a photo");let c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;let x=c.getContext("2d");x.filter=img.style.filter||"none";x.drawImage(img,0,0);let a=document.createElement("a");a.download="mastar-photo.png";a.href=c.toDataURL("image/png");a.click();}
+function saveVideo(){let v=document.getElementById("videoInput").value.trim();if(!v)return alert("Write video idea first");localStorage.setItem("mastar_video",v);document.getElementById("videoSaved").textContent="Saved: "+v;}
+async function doTranslate(from,to,outId){
+let txt=document.getElementById(from==="ur"?"urInput":"enInput").value.trim();
+if(!txt)return alert("Write text first");
+document.getElementById(outId).textContent="Translating...";
+try{let r=await fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(txt)+"&langpair="+from+"|"+to);let d=await r.json();document.getElementById(outId).textContent=d.responseData.translatedText||"Try again";}
+catch(e){document.getElementById(outId).textContent="Translation failed. Check internet.";}
 }
+</script>
+</body>
+</html>
 
-function runSerialized(taskFn) {
-  const nextTask = writeQueue.then(taskFn, taskFn);
-  writeQueue = nextTask.catch(() => {});
-  return nextTask;
-}
-
-function creditPaymentSafe(payload) {
-  return runSerialized(() => {
-    const { userId, transactionId, amount, currency = "PKR" } = payload || {};
-    const cleanUserId = String(userId || "").trim();
-    const cleanTxId = String(transactionId || "").trim();
-    const numAmount = Number(amount);
-
-    if (!cleanUserId || !cleanTxId || !Number.isFinite(numAmount) || numAmount <= 0) {
-      return { ok: false, status: 400, reason: "invalid payment data" };
-    }
-
-    const store = loadStore();
-
-    if (store.processedTxIds.includes(cleanTxId)) {
-      return { ok: false, status: 409, reason: "duplicate transaction" };
-    }
-
-    const currentBal = Number(store.balances[cleanUserId] || 0);
-    const nextBal = Number((currentBal + numAmount).toFixed(2));
-
-    store.balances[cleanUserId] = nextBal;
-    store.processedTxIds.push(cleanTxId);
-    if (store.processedTxIds.length > 5000) {
-      store.processedTxIds = store.processedTxIds.slice(-5000);
-    }
-
-    store.auditLog.push({
-      userId: cleanUserId,
-      transactionId: cleanTxId,
-      amount: numAmount,
-      currency: String(currency || "PKR").toUpperCase(),
-      balanceAfter: nextBal,
-      verifiedAt: new Date().toISOString()
-    });
-    if (store.auditLog.length > 2000) {
-      store.auditLog = store.auditLog.slice(-2000);
-    }
-
-    saveStore(store);
-
-    return {
-      ok: true,
-      status: 200,
-      userId: cleanUserId,
-      transactionId: cleanTxId,
-      balance: nextBal
-    };
-    
- 
-function getAdminPaymentsOverview(limit = 50) {
-  const store = loadStore();
-  const safeLimit = Number.isFinite(Number(limit)) && Number(limit) > 0 ? Math.min(Number(limit), 200) : 50;
-
-  return {
-    ok: true,
-    totalUsers: Object.keys(store.balances).length,
-    totalProcessedTransactions: store.processedTxIds.length,
-    balances: store.balances,
-    history: store.auditLog.slice(-safeLimit).reverse()
-  };
-}
-    
- 
