@@ -1,66 +1,21 @@
-
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mastar.Web - Trusted Photo Video Translator</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b42">
+<title>Advanced Master Web</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#fff0f5;overflow-x:hidden}
-.petals{position:fixed;inset:0;pointer-events:none;z-index:1}
-.petal{position:absolute;animation:fall 8s linear infinite;font-size:22px;opacity:.9}
-@keyframes fall{0%{transform:translateY(-10vh) rotate(0)}100%{transform:translateY(110vh) rotate(360deg)}}
-.lines{position:fixed;inset:0;pointer-events:none;z-index:1}
-.line{position:absolute;width:2px;height:130px;background:linear-gradient(#ff2e9a,#7b2fff);animation:move 5s ease-in-out infinite alternate;border-radius:10px;opacity:.7}
-@keyframes move{from{transform:translateY(0)}to{transform:translateY(45px)}}
-.wrap{position:relative;z-index:2;max-width:500px;margin:auto;padding:16px;text-align:center}
-.monogram{width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#ff2e9a,#7b2fff,#00bfff);color:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;margin:auto;box-shadow:0 0 25px #ff2e9a;font-weight:900}
-.logo{font-size:44px;font-weight:900;letter-spacing:-1px;background:linear-gradient(90deg,#ff2e9a,#7b2fff,#00bfff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.banner{background:#ffe600;padding:9px;border-radius:20px;font-weight:700;font-size:13px;box-shadow:0 4px 12px rgba(0,0,0,.08)}
-select,input,textarea,button{width:100%;padding:13px;margin:6px 0;border-radius:13px;border:1px solid #e5e5e5;font-size:14px}
-button{cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:10px}
-.card{background:rgba(255,255,255,.78);backdrop-filter:blur(12px);border:1px solid #fff;border-radius:22px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.1)}
-.card button{background:linear-gradient(90deg,#ff2e9a,#7b2fff);color:#fff;border:none;font-weight:700}
-.social{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:12px 0}
-.social a{text-decoration:none;background:#fff;padding:9px 11px;border-radius:20px;font-size:12px;color:#333;box-shadow:0 3px 8px rgba(0,0,0,.06)}
-.redlight{width:14px;height:14px;border-radius:50%;background:#ccc;display:inline-block}
-.redlight.on{background:red;box-shadow:0 0 14px red;animation:blink .5s infinite}
-@keyframes blink{50%{opacity:.3}}
-.tool{display:none;text-align:left;background:#fff;padding:14px;border-radius:20px;margin-top:12px;box-shadow:0 10px 25px rgba(0,0,0,.08)}
-.tool.active{display:block}
-.rule{background:#fff3cd;padding:11px;border-radius:13px;font-size:13px}
-.thinline{height:3px;background:#0066ff;width:100%;margin-top:16px;border-radius:10px}
-.vip{background:linear-gradient(90deg,#ff2e9a,#7b2fff);color:#fff;border:none;font-weight:700}
-</style></head><body>
-<div class="petals"><span class="petal" style="left:5%">🌸</span><span class="petal" style="left:25%;animation-delay:1s">🌺</span><span class="petal" style="left:50%;animation-delay:2s">🌸</span><span class="petal" style="left:75%;animation-delay:.5s">🌺</span><span class="petal" style="left:90%;animation-delay:1.5s">🌸</span></div>
-<div class="lines"><div class="line" style="left:8%"></div><div class="line" style="left:92%;animation-delay:1s"></div></div>
-<div class="wrap">
-<div class="monogram">M</div><div class="logo">Mastar.Web</div>
-<div class="banner">Trusted • Clean • Professional • Best Experience</div>
-<label>Select Your Language</label>
-<select id="lang" onchange="setLang(this.value)"><option>English - USA / UK</option><option>Urdu - Pakistan</option><option>Hindi - India</option><option>Arabic</option><option>Turkish</option><option>Persian</option><option>Bengali</option><option>French</option><option>German</option><option>Spanish</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Russian</option><option>Italian</option><option>Portuguese</option><option>Indonesian</option><option>Thai</option><option>Vietnamese</option><option>Swahili</option></select>
-<div style="display:flex;gap:8px"><button onclick="alert('Dashboard Open')">Dashboard</button><button onclick="alert('Setting Open')">Setting</button></div>
-<input id="filterSearch" placeholder="Search Filter..." oninput="filterCards()">
-<div class="grid" id="cards">
-<div class="card" data-n="photo"><h3>Photo Editing</h3><p>40 Filters - 10 Free + 30 VIP</p><button onclick="openTool('photo')">Open Photo Studio</button></div>
-<div class="card" data-n="video"><h3>Video Editing</h3><p>40 Filters - 10 Free + 30 VIP</p><button onclick="openTool('video')">Open Video Studio</button></div>
-<div class="card" data-n="urdu"><h3>Urdu to English</h3><p>Free Translator</p><button onclick="openTool('urdu')">Open Translator</button></div>
-<div class="card" data-n="english"><h3>English to Urdu</h3><p>Free Translator</p><button onclick="openTool('english')">Open Translator</button></div>
-</div>
-<div id="photo" class="tool"><h3>Photo Studio <span id="rl1" class="redlight"></span></h3><div class="rule"><b>Rules:</b> For humans only. Bad content is blocked. First time warning, second time block. Romance allowed, bad content blocked.</div><input type="file" accept="image/*"><select><option>Normal</option><option>Black and White</option><option>Vintage</option><option>Bright</option><option>Blur</option><option>Sepia</option><option>Cool</option><option>Warm</option><option>Neon</option><option>Cinema</option></select><button class="vip" onclick="pay('Photo VIP Filter')">VIP Filter - Payment Required</button><button onclick="alert('Downloading')">Download</button><button onclick="alert('Share Link Copied')">Share</button><button onclick="alert('MP3 List Open')">MP3 - All Languages Free</button><input placeholder="Type here - bad content triggers red light" oninput="checkBad(this.value,'rl1')"></div>
-<div id="video" class="tool"><h3>Video Studio <span id="rl2" class="redlight"></span></h3><div class="rule"><b>Rules:</b> Same rules - Red light + alert on bad content.</div><input type="file" accept="video/*"><button class="vip" onclick="pay('Video VIP Filter')">VIP Filter - Payment Required</button><button onclick="alert('Video Downloading')">Download</button><button onclick="alert('Share Link Copied')">Share</button><button onclick="alert('MP3 List Open')">MP3</button><input placeholder="Type here" oninput="checkBad(this.value,'rl2')"></div>
-<div id="urdu" class="tool"><h3>Urdu to English</h3><div class="rule"><b>Rules:</b> Clean translation only. Bad content blocked.</div><textarea placeholder="Write Urdu text"></textarea><button onclick="alert('Translated')">Translate</button><button>Download</button><button>Share</button><button>MP3</button></div>
-<div id="english" class="tool"><h3>English to Urdu</h3><div class="rule"><b>Rules:</b> Clean translation only. Bad content blocked.</div><textarea placeholder="Write English text"></textarea><button onclick="alert('Translated')">Translate</button><button>Download</button><button>Share</button><button>MP3</button></div>
-<div style="background:#fff;padding:14px;border-radius:20px;margin-top:12px"><h3>Payment - Every Country System</h3><select id="payMethod"><option>JazzCash - Pakistan</option><option>EasyPaisa - Pakistan</option><option>Card - Visa / Mastercard</option><option>PayPal - USA / UK</option><option>UPI - India</option><option>Bank Transfer</option><option>Apple Pay / Google Pay</option></select><button class="vip" onclick="alert('Payment System Open - Select Your Network')">Pay Now</button><p style="font-size:12px">Verification: Number + Google Account. After verification VIP Filters will work.</p><button onclick="alert('Verify with Number / Google')">Verify - Number / Google</button></div>
-<div class="social"><a href="#">YouTube</a><a href="#">Instagram</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">Twitter X</a><a href="#">GitHub</a><a href="#">Pinterest</a><a href="#">LinkedIn</a></div>
-<p>Urdu - Pakistan | Pakistan | <b>VIP Unlock</b></p>
-<div style="background:#eaf2ff;padding:14px;border-radius:20px"><b>Photo / Video Upload FREE</b><input type="file"><button>Choose File</button></div>
-<div class="thinline"></div><p style="font-size:11px;color:#888">Admin is secret - Admin name / email never shows anywhere</p>
-</div>
-<script>
-function openTool(id){document.querySelectorAll('.tool').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active')}
-function filterCards(){let q=document.getElementById('filterSearch').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.dataset.n.includes(q)?'block':'none'})}
-function setLang(v){alert('Language Changed: '+v)}
-let warn=0;
-function checkBad(v,id){let bad=['sex','porn','nude','xxx'];if(bad.some(w=>v.toLowerCase().includes(w))){document.getElementById(id).classList.add('on');warn++;if(warn==1)alert('First Time Warning - Stop Bad Content');if(warn>=2)alert('Blocked - Second Time Bad Content')}else{document.getElementById(id).classList.remove('on')}}
-function pay(x){alert(x+' - VIP will not work without Payment')}
-</script></body></html>
+:root{--navy:#100b42;--blue:#183edb;--purple:#7625d9;--pink:#ed20b5;--gold:#ffd94a;--glass:rgba(111,116,220,.27);--line:rgba(255,255,255,.72);--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--white);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 15% 15%,#5638bd 0,transparent 25%),radial-gradient(circle at 85% 30%,#3028a0 0,transparent 30%),linear-gradient(135deg,#09072d,#17105c 55%,#08072c);min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f7b9e9 2px,transparent 2px);background-size:53px 53px,97px 97px;background-position:0 0,25px 42px}
+.wrap{width:min(1220px,96%);margin:auto;padding:20px 035px;position:relative}.top{border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;background:linear-gradient(110deg,rgba(255,255,255,.22),rgba(65,60,180,.3));box-shadow:0 0 22px #9c8bff,inset 0 0 18px #fff3}
+.brand{font-size:clamp(30px,6vw,58px);font-weight:900;text-shadow:0 3px 0 #39227d,0 0 18px #fff}.brand b{color:var(--gold)}.tag{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#ffe35b,#ffbd21);color:#171039;font-weight:900;border-radius:30px;padding:10px 25px}
+.toolbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:17px 0}.toolbar label{font-weight:bold}.toolbar select,.toolbar input{min-width:180px}
+input,select,textarea{font:inherit;color:#171039;background:#fff;border:1px solid #c7c3ef;border-radius:12px;padding:11px;max-width:100%}
+button,.btn{border:1px solid #fff9;border-radius:13px;padding:11px 16px;color:white;font-weight:800;cursor:pointer;background:linear-gradient(110deg,#ed16ad,#4b20ed);box-shadow:0 4px 12px0005;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}
+.blue{background:linear-gradient(110deg,#087cf0,#2625d8)}.green{background:linear-gradient(110deg,#0aa84d,#00c777)}.gold{background:linear-gradient(110deg,#ffe36a,#eaa900);color:#241747}.orange{background:linear-gradient(110deg,#ff9d17,#e95b00)}.red{background:linear-gradient(110deg,#e51c49,#9b003c)}
+.search{width:100%;margin:8px 0 17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel,.toolcard{border:1px solid var(--line);border-radius:20px;background:linear-gradient(125deg,rgba(255,255,255,.23),rgba(91,79,204,.22));box-shadow:0 5px 18px #0005,inset 0 0 16px #fff2;padding:16px;backdrop-filter:blur(9px)}
+.toolcard{display:flex;align-items:center;gap:14px;min-height:105px}.toolicon{font-size:42px;min-width:55px;text-align:center}.toolcard h3{margin:0 0 5px;font-size:21px}.toolcard p{margin:0 09px;color:#eee}.toolcard .btn{width:100%}
+h2{font-size:22px;margin:0 0 12px}.studio{margin-top:15px}.studiohead{display:flex;gap:14px;align-items:center}.preview{width:230px;max-width:35%;height:165px;object-fit:cover;border-radius:15px;border:2px solid #fff9;background:#21165b}.studioarea{flex:1;min-width:0}.warning{background:#ffe36a;color:#241747;border-radius:12px;padding:10px;font-weight:bold;margin:8px 0}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls>*{flex:0 1 auto}.controls input[type=file]{max-width:245px}.status{font-size:13px;color:#e8e4ff;margin-top:8px}.filterrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.filter{background:#28206e;border:1px solid #bdb6ff;padding:8px 11px}.filter.active{background:linear-gradient(90deg,#ed16ad,#4b20ed);outline:2px solid
