@@ -33,9 +33,36 @@ hmtl
 </head>
 <body>
   
+.
+Normal','Bright','Soft'ters,'Vintage','B&W','Vivid','Warm','Cool','High Contrast'];
+°const vipFilters=['Portrait','Cinematic','Golden Hour','Dream Glow','Neon','HDR','Studio Light','Matte','Retro','Moody','Pastel','Royal','Crystal','Sunset','Night','Wedding','Pro Detail','Skin Tone','Color Pop','Film Grain','Luxury','Ocean','Forest','Rose','Silver','Platinum','Deep Focus','Glow+','Ultra Sharp','Master'];
+=cobuildFiltersters(id,kind){const el=document.getElementById(id);[...freeFilters,...vipFilters].forEach((name,i)=>{const. <footer class="footer">© 2026 Advanced Master Web • Trusted • Clean • Professional<br><span class="muted">Demo interface — connect secure backend services before public launch.</span></footer>
+</div>
+<script>
   
-<div class="main">
-<div class="top">
+°const freeFilters=['Normal','Bright','Soft','Vintage','B&W','Vivid','Warm','Cool','High ConContrast'conconstpFilters=['Portrait','Cinematic','Golden Hour','Dream Glow','Neon','HDR','Studio Light','Matte','Retro','Moody','Pastel','Royal','Crystal','Sunset','Night','Wedding','Pro Detail','Skin Tone','Color Pop','Film Grain','Luxury','Ocean','Forest','Rose','Silver','Platinum','Deep Focus','Glow+','Ultra Sharp','Ma'Master'°function buildFilters(id,kind){const el=document.getElementById(id);[...freeFilters,...vipFilters].forEach((name,i)=>{const b=document.createElement('button');b.className='filter '+(i>=9?'locked':'')+(i===0?'active':'');b.textContent=(i>=9?'🔒 ':'')+name;b.onclick=()=>{if(i>=9){vipNotice();return} [...el.children].forEach(x=>x.classList.remove('active'));b.classList.add('active');if(kind==='photo'){const p=document.getElementById('photoPreview');const map=['none','brightness(1.2)','blur(.5px)','sepia(.8)','grayscale(1)','contrast(1.3) saturate(1.3)','sepia(.25)','saturate(.7)','contrast(1.5)'];p.style.filter=map[i]}else{document.getElementById('videoPreset').selectedIndex=i}};el.appendChild(b)})}
+°buildFilters('photoFilters','photo');buildFilters('videoFilters','vi'video'°constphotoFile=document.getElementById('photoFile');photoFile.addEventListener('change',()=>{const f=photoFile.files[0];if(!f)return;document.getElementById('photoPreview').src=URL.createObjectURL(f);document.getElementById('photoStatus').textContent='Loaded: '+f.name+' — preview filters are local browser effects.'});
+°document.getElementById('photoPreset').addEventListener('change',e=>{document.getElementById('photoPreview').style.filter=e.target.value==='none'?'none':e.target.value});
+°document.getElementById('videoFile').addEvestener(ner('change',()=>{const f=document.getElementById('videoFile').files[0];if(!f)return;const v=document.getElementById('videoPreview');v.src=URL.createObjectURL(f);v.classList.remove('hidden');document.getElementById('videoStatus').textContent='Loaded: '+f.name+' — original video can be previewed.'});
+=document.getElementById('generalUpload').addEventListener('change',e=>{document.getElementById('uploadStatus').textContent=e.target.files.length+' file(s) selected.'});
+°document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;let old=document.getElementById('audioPlayer');if(old)old.remove();const a=document.createElement('audio');a.id='audioPlayer';a.controls=true;a.src=URL.createObjectURL(f);document.getElementById('photoStatus').after(a)});
+=function downloadPreview(id,name){const img=document.getElementById(id);if(!photoFile.files[0]){alert('Please choose a photo first.');return}const c=document.createElement('canvas');const im=new Image();im.onload=()=>{c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.filter=getComputedStyle(img).filter;x.drawImage(im,0,0);const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()};im.src=img.src}
+°function downloadVideo(){const f=document.getElementById('videoFile').files[0];if(!f){alert('Please choose a video first.');return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}                               
+°async functidivsssharePage(){if(navigator.share){try{await navigator.share({title:'Advanced Master Web',text:'Explore Advanced Master Web',url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('Page link copied.')}catch(e){alert('Copy this page URL from your browser address bar.')}}}
+°function vipNotice(){alert('VIP filters are locked in this demo. Connect user accounts and a secure payment backend to unlock them.')}
+°function paymentNotice(){alert('Payment gateway is not connected yet. Do not enter card or wallet details on this demo page.')}
+°function verifyNotice(){alert('Google and phone verification require OAuth / OTP provider setup on a secure backend.')}
+°function translatorNotice()document.getElementById('translateStatus').textContent='Live translation is not connected. Add a translation API to enable this feature.'}
+°function showPanel(id){['settings','translator'].forEach(x=>document.getElementById(x).classList.add('hidden'));if(id!=='dashboard'){const p=document.getElementById(id);p.classList.remove('hidden');p.scrollIntoView({behavior:'smooth'})}else window.scrollTo({top:0,behavior:'smooth'})}
+°function searchTools(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#toolGrid .toolcard').forEach(c=>c.classList.toggle('hidden',!c.dataset.search.includes(q)))}
+°function setCurrency(){const m={PK:'PKR',US:'USD',GB:'GBP',EU:'EUR',IN:'INR',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',BD:'BDT',TR:'TRY',MY:'MYR'};document.getElementById('currencyLabel').textContent='Currency: '+m[document.getElementById('country').value]}
+</script>
+</body>
+</html>
+  
+
+      
+ class="top">
 <div class="title"><span class="red">Advance</span> <span class="green">Master Web</span></div>
 <div class="monogram"><span>M</span></div>
 </div>
