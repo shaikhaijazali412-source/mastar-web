@@ -1,45 +1,59 @@
+hmtl
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b42">
-<title>Advanced Master Web</title>
+<title>Advance Master Web</title>
 <style>
-:root{--navy:#100b42;--blue:#183edb;--purple:#7625d9;--pink:#ed20b5;--gold:#ffd94a;--glass:rgba(111,116,220,.27);--line:rgba(255,255,255,.72);--white:#fff}
-*{box-sizing:border-box}body{margin:0;color:var(--white);font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at 15% 15%,#5638bd 0,transparent 25%),radial-gradient(circle at 85% 30%,#3028a0 0,transparent 30%),linear-gradient(135deg,#09072d,#17105c 55%,#08072c);min-height:100vh}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(#fff 1px,transparent 1px),radial-gradient(#f7b9e9 2px,transparent 2px);background-size:53px 53px,97px 97px;background-position:0 0,25px 42px}
-.wrap{width:min(1220px,96%);margin:auto;padding:20px 035px;position:relative}.top{border:1px solid var(--line);border-radius:22px;padding:18px;text-align:center;background:linear-gradient(110deg,rgba(255,255,255,.22),rgba(65,60,180,.3));box-shadow:0 0 22px #9c8bff,inset 0 0 18px #fff3.brand{font-size:clamp(30px,6vw,58px);font-weight:900;text-shadow:0 3px 0 #39227d,0 0 18px #fff}.brand b{color:var(--gold)}.tag{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#ffe35b,#ffbd21);color:#171039;font-weight:900;border-radius:30px;padding:10px 25px}
-.toolbar{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:17px 0}.toolbar label{font-weight:bold}.toolbar select,.toolbar input{min-width:180px}
-input,select,textarea{font:inherit;color:#171039;background:#fff;border:1px solid #c7c3ef;border-radius:12px;padding:11px;max-width:100%}
-button,.btn{border:1px solid #fff9;border-radius:13px;padding:11px 16px;color:white;font-weight:800;cursor:pointer;background:linear-gradient(110deg,#ed16ad,#4b20ed);box-shadow:0 4px 12px0005;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-button:hover,.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}
-.blue{background:linear-gradient(110deg,#087cf0,#2625d8)}.green{background:linear-gradient(110deg,#0aa84d,#00c777)}.gold{background:linear-gradient(110deg,#ffe36a,#eaa900);color:#241747}.orange{background:linear-gradient(110deg,#ff9d17,#e95b00)}.red{background:linear-gradient(110deg,#e51c49,#9b003c)}
-.search{width:100%;margin:8px 0 17px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel,.toolcard{border:1px solid var(--line);border-radius:20px;background:linear-gradient(125deg,rgba(255,255,255,.23),rgba(91,79,204,.22));box-shadow:0 5px 18px #0005,inset 0 0 16px #fff2;padding:16px;backdrop-filter:blur(9px)}.toolcard{display:flex;align-items:center;gap:14px;min-height:105px}.toolicon{font-size:42px;min-width:55px;text-align:center}.toolcard h3{margin:0 0 5px;font-size:21px}.toolcard p{margin:0 09px;color:#eee}.toolcard .btn{width:100%}
-h2{font-size:22px;margin:0 0 12px}.studio{margin-top:15px}.studiohead{display:flex;gap:14px;align-items:center}.preview{width:230px;max-width:35%;height:165px;object-fit:cover;border-radius:15px;border:2px solid #fff9;background:#21165b}.studioarea{flex:1;min-width:0}.warning{background:#ffe36a;color:#241747;border-radius:12px;padding:10px;font-weight:bold;margin:8px 0}.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}.controls>*{flex:0 1 auto}.controls input[type=file]{max-width:245px}.status{font-size:13px;color:#e8e4ff;margin-top:8px}.filterrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.filter{background:#28206e;border:1px solid #bdb6ff;padding:8px 11px}.filter.active{background:linear-gradient(90deg,#ed16ad,#4b20ed);outline:2px solid
-ffe36a}.locked{background:#38314e;color:#c9c4d9}.locked:after{content:" 🔒"}
-.social{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:14px 0}.social a{border:1px solid #fff9;background:#ffffff22;border-radius:12px;text-align:center;padding:9px 3px;color:white;text-decoration:none;font-size:13px}.social strong{display:block;font-size:23px;margin-bottom:3px}.bottomgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}.muted{color:#dedaff;font-size:13px}.full{grid-column:1/-1}.danger{color:#ff7777;font-weight:bold}.hidden{display:none!important}.footer{text-align:center;border-top:3px solid #648aff;margin-top:22px;padding:15px;color:#d8d4ff}
-@media(max-width:760px){.grid,.bottomgrid{grid-template-columns:1fr}.studiohead{display:block}.preview{max-width:100%;width:100%;height:180px;margin-bottom:10px}.social{grid-template-columns:repeat(4,1fr)}.toolcard{min-height:95px}.wrap{width:94%}}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+°body{background:#f7f7f7;display:flex;justify-content:center}
+.main{width:420px;background:#fff;min-height:100vh;padding-bottom:30px;border-top:6px solid #ff2d55}
+.top{text-align:center;padding:18px 10px 5px}
+.title{font-size:32px;font-weight:900}
+.title .red{color:#ff0000;text-shadow:0 0 8px #ff4d4d}
+.title .green{color:#00c853;text-shadow:0 0 8px #4dff88}
+.monogram{width:68px;height:68px;margin:10px auto;border-radius:50%;background:#fff;border:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900}
+.monogram span{background:linear-gradient(90deg,#ff0000 50%,#00c853 50%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.banner{background:#ffe600;text-align:center;padding:10px;margin:12px;border-radius:8px;font-weight:800;font-size:14px}
+.row{display:flex;gap:10px;padding:0 12px;margin:10px 0}
+.btn{flex:1;padding:12px;border:none;border-radius:10px;color:#fff;font-weight:800}
+.btn-blue{background:linear-gradient(90deg,#007bff,#00c6ff)}
+.btn-pink{background:linear-gradient(90deg,#ff2d55,#ff7a00)}
+°select,input{width:calc(100% - 24px);margin:5px 12px;padding:12px;border:1px solid #ddd;border-radius:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{border:1px solid #eee;border-radius:14px;padding:14px;text-align:center}
+.card button{margin-top:10px;padding:9px 14px;border:none;border-radius:20px;color:#fff;font-weight:800;background:linear-gradient(90deg,#ff2d55,#7b00ff)}
+.pay{margin:12px;border:1px solid #eee;border-radius:14px;padding:14px;text-align:center}
+.pay button{background:#ffe600;border:none;padding:10px 22px;border-radius:20px;font-weight:800;margin-top:8px}
+.social{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.social span{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
 </style>
 </head>
 <body>
-
-div class="wrap">
-<header class="top">  <div class="brand"><b>ADVANCED</b> MASTER WEB</div>
-<div class="tag">TRUSTED • CLEAN • PROFESSIONAL • BEST EXPERIENCE</div>
-</header>
-<div class="toolbar">
-<label for="language">Select Your Language</label>
-<select id="language" aria-label="Select language">   <option>English</option><option>Urdu</option><option>Arabic</option><option>Sindhi</option><option>Hindi</option><option>Punjabi</option><option>Pashto</option><option>Bengali</option><option>Turkish</option><option>Persian</option><option>French</option><option>Spanish</option><option>German</option><option>Italian</option><option>Portuguese</option><option>Russian</option><option>Chinese</option><option>Japanese</option><option>Korean</option><option>Indonesian</option><option>Malay</option><option>Thai</option><option>Vietnamese</option><option>Swahili</option><option>Dutch</option></select>  <button class="blue" onclick="showPanel('dashboard')">⌂ Dashboard</button>   <button class="blue" onclick="showPanel('settings')">⚙ Settings</button>
-</div><input class="search" id="search" placeholder="⌕ Search tools and filters..." oninput="searchTools()" aria-label="Search tools">
-
-<section class="grid" id="toolGrid">
-<article class="toolcard" data-search="photo editing photo studio filters"><div class="toolicon">📸</div><div style="flex:1"><h3>Photo Editing</h3><p>40 Filters • 9 Free + 31 VIP</p><button onclick="document.getElementById('photoStudio').scrollIntoView({behavior:'smooth'})">Open Photo Studio</button></div></article> <article class="toolcard" data-search="video editing video studio filters"><div class="toolicon">🎬</div><div style="flex:1"><h3>Video Editing</h3><p>40 Filters • 9 Free + 31 VIP</p><button onclick="document.getElementById('videoStudio').scrollIntoView({behavior:'smooth'})">Open Video Studio</button></div></article <article class="toolcard" data-search="urdu to english translator"><div class="toolicon">🌐</div><div style="flex:1"><h3>Urdu to English</h3><p>Translator tool</p><buttononclick="showPanel('translator')">Open Translator</button></div></article> <article class="toolcard" data-search="english to urdu translator"><div class="toolicon">🔤</div><div style="flex:1"><h3>English to Urdu</h3><p>Translator tool</p><button onclick="showPanel('translator')">Open Translator</button></div></article>
-</section><section class="panel studio" id="photoStudio"> <div class="studiohead"  <img class="preview" id="photoPreview" alt="Photo preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='260'%3E%3Crect width='100%25' height='100%25' fill='%23251b69'/%3E%3Ctext x='50%25' y='50%25' fill='white' font-size='25' text-anchor='middle'%3EPhoto Studio%3C/text%3E%3C/svg%3E"> <div class="studioarea"><h2>📷 Photo Studio <span class="danger">●</span></h2>  <div class="warning">Safety rules: Do not upload illegal, exploitative, or sexually explicit content. Content checks require a secure moderation service.</div>  <div class="controls"><input type="file" id="photoFile" accept="image/*"><select id="photoPreset"><option value="none">Normal</option><option value="grayscale(1)">Black & White</option><option value="sepia(.8)">Vintage</option><option value="brightness(1.2) saturate(1.4)">Bright</option><option value="contrast(1.3)
-saturate(1.3)">Vivid</option><option value="blur(1px)">Soft</option><option value="hue-rotate(35deg)">Color Shift</option><option value="saturate(.5)">Soft Color</option><option value="contrast(1.5)">High Contrast</option></select><button class="gold" onclick="vipNotice()">👑 VIP Filters</button></div>  <div class="filterrow" id="photoFilters"></div> <div class="controls"><button class="green" onclick="downloadPreview('photoPreview','edited-photo.png')">⬇ Download</button><button class="blue" onclick="sharePage()">↗ Share</button><button class="orange" onclick="document.getElementById('audioFile').click()">♫ MP3 / Audio</button><input id="audioFile" type="file" accept="audio/*" class="hidden"></div>  <div class="status" id="photoStatus">Choose an image to preview and apply a free filter.</div>  </div> </div>
-</section>  <section class="panel studio" id="videoStudio"> <div class="studiohead">   <div class="preview" style="display:grid;place-items:center;font-size:62px">🎞️</div> <div class="studioarea"><h2>🎬 Video Studio <span class="danger">●</span></h2>   <div class="warning">Upload only lawful videos you own or have permission to use.</div> <div class="controls"><input type="file" id="videoFile" accept="video/*"><select id="videoPreset"><option>Normal</option><option>Black & White</option><option>Vintage</option><option>Bright</option><option>Vivid</option><option>Soft</option><option>Color Shift</option><option>Soft Color</option><option>High Contrast</option></select><button class="gold" onclick="vipNotice()">👑 VIP Filters</button></div><div class="filterrow" id="videoFilters"></div  <div class="controls"><button class="green" onclick="downloadVideo()">⬇ Download Original</button><button class="blue" onclick="sharePage()">↗ Share</button><button class="orange" onclick="document.getElementById('audioFile').click()">♫ MP3 / Audio</button></div>  <div class="status" id="videoStatus">Video upload and preview are available. Advanced rendering needs a video-processing backend.</div><video id="videoPreview" controls class="hidden" style="width:100%;max-height:260px;margin-top:10px;border-radius:12px"></video>
-</div  </div>
-</section>
+  
+  
+<div class="main">
+<div class="top">
+<div class="title"><span class="red">Advance</span> <span class="green">Master Web</span></div>
+<div class="monogram"><span>M</span></div>
+</div>
+<div class="banner">Trusted • Clean • Professional • Best Experience</div>
+<div class="row"><button class="btn btn-blue">Dashboard</button><button class="btn btn-pink">Setting</button></div>
+<select><option>Language - English</option><option>Urdu</option></select>
+<input type="text" placeholder="Search...">
+<div class="grid">
+<div class="card"><div>📷</div><h3>Photo Editing</h3><p>40 Filters</p><button>Open</button></div>
+<div class="card"><div>🎬</div><h3>Video Editing</h3><p>40 Filters</p><button>Open</button></div>
+<div class="card"><div>🌐</div><h3>Urdu to English</h3><p>Free Translator</p><button>Open</button></div>
+<div class="card"><div>🌐</div><h3>English to Urdu</h3><p>Free Translator</p><button>Open</button></div>
+</div>
+<div class="pay"><h3>Payment Method</h3><p>EasyPaisa / JazzCash</p><button>Pay Now</button></div>
+<div class="social"><span style="background:#25D366">W</span><span style="background:#1877F2">f</span><span style="background:#E1306C">IG</span><span style="background:#000">T</span></div>
+</div>
+</body>
+^/html^
 
   
 <div class="social" aria-label="Social links">
@@ -51,31 +65,28 @@ saturate(1.3)">Vivid</option><option value="blur(1px)">Soft</option><option valu
 </div>
 <script>
   
-const freeFilters=['Normal','Bright','Soft','Vintage','B&W','Vivid','Warm','Cool','High Contrast'];
-const vipFilters=['Portrait','Cinematic','Golden Hour','Dream Glow','Neon','HDR','Studio Light','Matte','Retro','Moody','Pastel','Royal','Crystal','Sunset','Night','Wedding','Pro Detail','Skin Tone','Color Pop','Film Grain','Luxury','Ocean','Forest','Rose','Silver','Platinum','Deep Focus','Glow+','Ultra Sharp','Master'];
-function buildFilters(id,kind){const el=document.getElementById(id);[...freeFilters,...vipFilters].forEach((name,i)=>{const. <footer class="footer">© 2026 Advanced Master Web • Trusted • Clean • Professional<br><span class="muted">Demo interface — connect secure backend services before public launch.</span></footer>
+°const freeFilters=['Normal','Bright','Soft','Vintage','B&W','Vivid','Warm','Cool','High Contrast'];
+°const vipFilters=['Portrait','Cinematic','Golden Hour','Dream Glow','Neon','HDR','Studio Light','Matte','Retro','Moody','Pastel','Royal','Crystal','Sunset','Night','Wedding','Pro Detail','Skin Tone','Color Pop','Film Grain','Luxury','Ocean','Forest','Rose','Silver','Platinum','Deep Focus','Glow+','Ultra Sharp','Master'];
+=const buildFilters(id,kind){const el=document.getElementById(id);[...freeFilters,...vipFilters].forEach((name,i)=>{const. <footer class="footer">© 2026 Advanced Master Web • Trusted • Clean • Professional<br><span class="muted">Demo interface — connect secure backend services before public launch.</span></footer>
 </div>
 <script>
   
-const freeFilters=['Normal','Bright','Soft','Vintage','B&W','Vivid','Warm','Cool','High Contrast'];
-const vipFilters=['Portrait','Cinematic','Golden Hour','Dream Glow','Neon','HDR','Studio Light','Matte','Retro','Moody','Pastel','Royal','Crystal','Sunset','Night','Wedding','Pro Detail','Skin Tone','Color Pop','Film Grain','Luxury','Ocean','Forest','Rose','Silver','Platinum','Deep Focus','Glow+','Ultra Sharp','Master'];
-function buildFilters(id,kind){const el=document.getElementById(id);[...freeFilters,...vipFilters].forEach((name,i)=>{const b=document.createElement('button');b.className='filter '+(i>=9?'locked':'')+(i===0?'active':'');b.textContent=(i>=9?'🔒 ':'')+name;b.onclick=()=>{if(i>=9){vipNotice();return} [...el.children].forEach(x=>x.classList.remove('active'));b.classList.add('active');if(kind==='photo'){const p=document.getElementById('photoPreview');const map=['none','brightness(1.2)','blur(.5px)','sepia(.8)','grayscale(1)','contrast(1.3) saturate(1.3)','sepia(.25)','saturate(.7)','contrast(1.5)'];p.style.filter=map[i]}else{document.getElementById('videoPreset').selectedIndex=i}};el.appendChild(b)})}
-buildFilters('photoFilters','photo');buildFilters('videoFilters','video');
-constphotoFile=document.getElementById('photoFile');photoFile.addEventListener('change',()=>{const f=photoFile.files[0];if(!f)return;document.getElementById('photoPreview').src=URL.createObjectURL(f);document.getElementById('photoStatus').textContent='Loaded: '+f.name+' — preview filters are local browser effects.'});
-document.getElementById('photoPreset').addEventListener('change',e=>{document.getElementById('photoPreview').style.filter=e.target.value==='none'?'none':e.target.value});
-document.getElementById('videoFile').addEventListener('change',()=>{const f=document.getElementById('videoFile').files[0];if(!f)return;const v=document.getElementById('videoPreview');v.src=URL.createObjectURL(f);v.classList.remove('hidden');document.getElementById('videoStatus').textContent='Loaded: '+f.name+' — original video can be previewed.'});
-document.getElementById('generalUpload').addEventListener('change',e=>{document.getElementById('uploadStatus').textContent=e.target.files.length+' file(s) selected.'});
-document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;let old=document.getElementById('audioPlayer');if(old)old.remove();const a=document.createElement('audio');a.id='audioPlayer';a.controls=true;a.src=URL.createObjectURL(f);document.getElementById('photoStatus').after(a)});
-function downloadPreview(id,name){const img=document.getElementById(id);if(!photoFile.files[0]){alert('Please choose a photo first.');return}const c=document.createElement('canvas');const im=new Image();im.onload=()=>{c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.filter=getComputedStyle(img).filter;x.drawImage(im,0,0);const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()};im.src=img.src}
-function downloadVideo(){const f=document.getElementById('videoFile').files[0];if(!f){alert('Please choose a video first.');return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}                               
-async function sharePage(){if(navigator.share){try{await navigator.share({title:'Advanced Master Web',text:'Explore Advanced Master Web',url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('Page link copied.')}catch(e){alert('Copy this page URL from your browser address bar.')}}}
-function vipNotice(){alert('VIP filters are locked in this demo. Connect user accounts and a secure payment backend to unlock them.')}
-function paymentNotice(){alert('Payment gateway is not connected yet. Do not enter card or wallet details on this demo page.')}
-function verifyNotice(){alert('Google and phone verification require OAuth / OTP provider setup on a secure backend.')}
-function translatorNotice()document.getElementById('translateStatus').textContent='Live translation is not connected. Add a translation API to enable this feature.'}
-function showPanel(id){['settings','translator'].forEach(x=>document.getElementById(x).classList.add('hidden'));if(id!=='dashboard'){const p=document.getElementById(id);p.classList.remove('hidden');p.scrollIntoView({behavior:'smooth'})}else window.scrollTo({top:0,behavior:'smooth'})}
-function searchTools(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#toolGrid .toolcard').forEach(c=>c.classList.toggle('hidden',!c.dataset.search.includes(q)))}
-function setCurrency(){const m={PK:'PKR',US:'USD',GB:'GBP',EU:'EUR',IN:'INR',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',BD:'BDT',TR:'TRY',MY:'MYR'};document.getElementById('currencyLabel').textContent='Currency: '+m[document.getElementById('country').value]}
+°const freeFilters=['Normal','Bright','Soft','Vintage','B&W','Vivid','Warm','Cool','High ConContrast'conconstpFilters=['Portrait','Cinematic','Golden Hour','Dream Glow','Neon','HDR','Studio Light','Matte','Retro','Moody','Pastel','Royal','Crystal','Sunset','Night','Wedding','Pro Detail','Skin Tone','Color Pop','Film Grain','Luxury','Ocean','Forest','Rose','Silver','Platinum','Deep Focus','Glow+','Ultra Sharp','Ma'Master'°function buildFilters(id,kind){const el=document.getElementById(id);[...freeFilters,...vipFilters].forEach((name,i)=>{const b=document.createElement('button');b.className='filter '+(i>=9?'locked':'')+(i===0?'active':'');b.textContent=(i>=9?'🔒 ':'')+name;b.onclick=()=>{if(i>=9){vipNotice();return} [...el.children].forEach(x=>x.classList.remove('active'));b.classList.add('active');if(kind==='photo'){const p=document.getElementById('photoPreview');const map=['none','brightness(1.2)','blur(.5px)','sepia(.8)','grayscale(1)','contrast(1.3) saturate(1.3)','sepia(.25)','saturate(.7)','contrast(1.5)'];p.style.filter=map[i]}else{document.getElementById('videoPreset').selectedIndex=i}};el.appendChild(b)})}
+°buildFilters('photoFilters','photo');buildFilters('videoFilters','vi'video'°constphotoFile=document.getElementById('photoFile');photoFile.addEventListener('change',()=>{const f=photoFile.files[0];if(!f)return;document.getElementById('photoPreview').src=URL.createObjectURL(f);document.getElementById('photoStatus').textContent='Loaded: '+f.name+' — preview filters are local browser effects.'});
+°document.getElementById('photoPreset').addEventListener('change',e=>{document.getElementById('photoPreview').style.filter=e.target.value==='none'?'none':e.target.value});
+°document.getElementById('videoFile').addEventListener('change',()=>{const f=document.getElementById('videoFile').files[0];if(!f)return;const v=document.getElementById('videoPreview');v.src=URL.createObjectURL(f);v.classList.remove('hidden');document.getElementById('videoStatus').textContent='Loaded: '+f.name+' — original video can be previewed.'});
+=document.getElementById('generalUpload').addEventListener('change',e=>{document.getElementById('uploadStatus').textContent=e.target.files.length+' file(s) selected.'});
+°document.getElementById('audioFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;let old=document.getElementById('audioPlayer');if(old)old.remove();const a=document.createElement('audio');a.id='audioPlayer';a.controls=true;a.src=URL.createObjectURL(f);document.getElementById('photoStatus').after(a)});
+=function downloadPreview(id,name){const img=document.getElementById(id);if(!photoFile.files[0]){alert('Please choose a photo first.');return}const c=document.createElement('canvas');const im=new Image();im.onload=()=>{c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.filter=getComputedStyle(img).filter;x.drawImage(im,0,0);const a=document.createElement('a');a.download=name;a.href=c.toDataURL('image/png');a.click()};im.src=img.src}
+°function downloadVideo(){const f=document.getElementById('videoFile').files[0];if(!f){alert('Please choose a video first.');return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()}                               
+°async function sharePage(){if(navigator.share){try{await navigator.share({title:'Advanced Master Web',text:'Explore Advanced Master Web',url:location.href})}catch(e){}}else{try{await navigator.clipboard.writeText(location.href);alert('Page link copied.')}catch(e){alert('Copy this page URL from your browser address bar.')}}}
+°function vipNotice(){alert('VIP filters are locked in this demo. Connect user accounts and a secure payment backend to unlock them.')}
+°function paymentNotice(){alert('Payment gateway is not connected yet. Do not enter card or wallet details on this demo page.')}
+°function verifyNotice(){alert('Google and phone verification require OAuth / OTP provider setup on a secure backend.')}
+°function translatorNotice()document.getElementById('translateStatus').textContent='Live translation is not connected. Add a translation API to enable this feature.'}
+°function showPanel(id){['settings','translator'].forEach(x=>document.getElementById(x).classList.add('hidden'));if(id!=='dashboard'){const p=document.getElementById(id);p.classList.remove('hidden');p.scrollIntoView({behavior:'smooth'})}else window.scrollTo({top:0,behavior:'smooth'})}
+°function searchTools(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('#toolGrid .toolcard').forEach(c=>c.classList.toggle('hidden',!c.dataset.search.includes(q)))}
+°function setCurrency(){const m={PK:'PKR',US:'USD',GB:'GBP',EU:'EUR',IN:'INR',AE:'AED',SA:'SAR',CA:'CAD',AU:'AUD',BD:'BDT',TR:'TRY',MY:'MYR'};document.getElementById('currencyLabel').textContent='Currency: '+m[document.getElementById('country').value]}
 </script>
 </body>
 </html>
