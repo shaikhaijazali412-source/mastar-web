@@ -55,13 +55,13 @@ body{
 </head>
 <body>
 
-function toggleDashboard(){
-var p=document.getElementById('dashboardPanel');
-p.style.display=(p.style.display==='block')?'none':'block';
+<function toggleDashboard(){
+<var p=document.getElementById('dashboardPanel');
+<p.style.display=(p.style.display==='block')?'none':'block';
 }
-function selectCard(el){
+<function selectCard(el){
 document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
-el.classList.add('active');
+<el.classList.add('active');
 }
 </script>
 </body>
@@ -90,11 +90,6 @@ el.classList.add('active');
 </div>
 </section>
   
-<section class="cards">
-<div class="card active" onclick="selectCard(this)"><div class="icon">📷</div><h3>Photo Editing</h3><p>40 Filters</p></div>
-<div class="card" onclick="selectCard(this)"><div class="icon">🎬</div><h3>Video Editing</h3><p>Pro Tools</p></div>
-<div class="card" onclick="selectCard(this)"><div class="icon">🔤</div><h3>Urdu to English</h3><p>Translator</p></div>
-<div class="card" onclick="selectCard(this)"><div class="icon">🔤</div><h3>English to Urdu</h3><p>Translator</p></div>
 </section>
 <section class="studio">
 <h2>Photo Studio</h2>
@@ -303,14 +298,9 @@ function goVip(){alert('VIP Plan - Coming Soon');}
 <button>Search</button>
 </div>
 </section>
-<section class="cards">
-<div class="card active" onclick="selectCard(this)"><div class="icon">📷</div><h3>Photo Editing</h3><p>40 Filters</p></div>
-<div class="card" onclick="selectCard(this)"><div class="icon">🎬</div><h3>Video Editing</h3><p>Pro Tools</p></div>
-<div class="card" onclick="selectCard(this)"><div class="icon">🔤</div><h3>Urdu to English</h3><p>Translator</p></div>
-<div class="card" onclick="selectCard(this)"><div class="icon">🔤</div><h3>English to Urdu</h3><p>Translator</p></div>
-</section>
-
   
+<section class="cards">
+</section>
 <var currentFilter='none';
 <var currentVideoFilter='none';
 <var currentVideoFile=null;
@@ -484,7 +474,7 @@ function goVip(){alert('VIP Plan - Coming Soon');}
 </div>
 
 <div class="box" id="photoSec">
-<h2>Photo Studio - Download + Share + MP3</h2>
+<h2>Photo Studio - Download + Share + MP3 all + wrlld free + sonds.</p>
 <p class="sub">Upload apni photo. Galat photo par Red Light + Block.</p>
 <label style="display:block;border:2px dashed #6a1b9a;border-radius:10px;padding:16px;text-align:center;cursor:pointer">📁 Choose Photo<input type="file" accept="image/*" style="display:none" onchange="photoUp(event)"></label>
 <img id="pImg" class="preview"><canvas id="pCanvas" style="display:none"></canvas>
@@ -578,56 +568,10 @@ showPay();
 </body>
 </html>
 
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="google-site-verification" content="PASTE-GOOGLE-CODE-HERE">
-<title>Advanced Master Web - Full</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#1a0b2e;color:#fff}body.light{background:#f2f2f2;color:#111}body.light .box,body.light .card{background:#fff;border-color:#ddd;color:#111}
-header{text-align:center;padding:18px 12px;background:linear-gradient(180deg,#2b1055,#1a0b2e);position:relative}
-.logo{font-size:58px;font-weight:900}.logo b:first-child{color:#ff2d2d}.logo b:last-child{color:#00c853}
-h1{font-size:24px}.red{color:#ff2d2d}.green{color:#00c853}
-.bell{position:absolute;right:12px;top:12px;background:#fff;color:#000;border:none;padding:8px 10px;border-radius:50%;font-weight:800;cursor:pointer}
-.notif{position:absolute;right:12px;top:48px;background:#fff;color:#000;border-radius:10px;padding:10px;width:220px;display:none;text-align:left;font-size:13px;z-index:9}
-.tag{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px}.tag span{background:#2e1a4d;border:1px solid #4a2b7a;padding:5px 10px;border-radius:20px;font-size:12px}
-.box{margin:12px;background:#2e1a4d;border:1px solid #4a2b7a;border-radius:14px;padding:14px}
-h2{font-size:17px;margin-bottom:6px}.sub{font-size:12px;opacity:.8;margin-bottom:10px}
-.row{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.btn{flex:1;padding:12px;border:none;border-radius:10px;font-weight:700;color:#fff;cursor:pointer}
-.purple{background:#6a1b9a}.blue{background:#283593}.greenb{background:#00c853}.orange{background:#ff9800}.redb{background:#ff2d2d}.grey{background:#555}
-input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #4a2b7a;background:#1a0b2e;color:#fff;outline:none;margin-bottom:8px}
-body.light input,body.light select,body.light textarea{background:#fff;color:#111}
-textarea{min-height:70px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
-.card{background:#1a0b2e;border:1px solid #4a2b7a;border-radius:12px;padding:14px;text-align:center;cursor:pointer}.card.active{border-color:#00c853}
-.preview{width:100%;max-height:200px;object-fit:cover;border-radius:10px;display:none;margin-bottom:10px}
-.frow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.fbtn{padding:7px 12px;border-radius:20px;border:1px solid #4a2b7a;background:#1a0b2e;color:#fff;cursor:pointer;font-size:12px}.fbtn.active{background:#00c853}
-#redLight{width:18px;height:18px;border-radius:50%;background:#333;display:inline-block}.on{background:#ff0000!important;box-shadow:0 0 12px #ff0000;animation:blink .6s infinite}@keyframes blink{50%{opacity:.3}}
-.out{background:#1a0b2e;border:1px solid #4a2b7a;border-radius:10px;padding:10px;min-height:50px;font-size:13px;margin-bottom:8px}
-body.light .out{background:#eee;color:#111}
-.social{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.social a{background:#1a0b2e;border:1px solid #4a2b7a;color:#fff;text-decoration:none;padding:8px 12px;border-radius:20px;font-size:12px}
-.pro{display:flex;gap:10px;align-items:center}.pro img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#fff}
-.hist img{width:60px;height:60px;object-fit:cover;border-radius:8px;margin:3px}
-footer{background:#0d0620;padding:16px;text-align:center;font-size:12px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;justify-content:center;align-items:center;padding:12px;z-index:99}.mbox{background:#2e1a4d;border:1px solid #4a2b7a;border-radius:16px;padding:16px;width:100%;max-width:380px;text-align:center}
-</style>
-</head>
-<body>
-  
-<header>
-<button class="bell" onclick="toggleNotif()">🔔 <span id="notCount">3</span></button>
-<div class="notif" id="notBox"><b>Notifications</b><br><br>✅ Welcome to Master Web<br>👑 VIP Offer - 50% Off<br>🔴 Safety: Galat cheez block hai<br><button class="btn blue" style="margin-top:8px" onclick="toggleNotif()">Close</button></div>
-<div class="logo"><b>M</b><b>M</b></div>
-<h1><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
-<div class="tag"><span>Trusted</span><span>Clean</span><span>Professional</span><span>Popular</span></div>
-<p style="margin-top:10px;font-size:13px">Safety: <span id="redLight"></span> <span id="redText">Safe - Green</span> | <span id="uName">Guest</span> | <span id="uPlan">Free</span></p>
-</header>
-
+ < html>
 <div class="box">
 <div class="pro"><img id="profImg" src="https://via.placeholder.com/100"><div><b id="profName">Guest User</b><br><span style="font-size:12px" id="profSub">Free • 0 Followers</span><br><button class="btn greenb" style="padding:6px 12px;font-size:12px;margin-top:5px" onclick="followMe()">+ Follow</button> <button class="btn blue" style="padding:6px 12px;font-size:12px;margin-top:5px" onclick="openVerify()">Edit Profile</button></div></div>
-<label style="display:block;margin-top:10px;font-size:13px">Profile Photo Badlo: <input type="file" accept="image/*" onchange="profUp(event)"></label>
+<label style="disply:block;margin-top:10px;font-size:13px">Profile Photo Badlo: <input type="file" accept="image/*" onchange="profUp(event)"></label>
 <div class="row" style="margin-top:10px"><button class="btn purple" onclick="toggleDash()">Dashboard / Setting</button><button class="btn grey" onclick="toggleMode()">🌙 / ☀️ Dark-Light</button></div>
 <div id="dash" style="display:none"><p><b>Dashboard Setting</b></p><p style="font-size:13px;margin-top:8px">Google: <span id="dGoogle">Not Verified</span> | Number: <span id="dNum">Not Verified</span> | VIP: <span id="dVip">Free</span></p><div class="row" style="margin-top:10px"><button class="btn orange" onclick="openVip()">Go VIP</button><button class="btn redb" onclick="logout()">Logout</button></div></div>
 <select id="globalLang" onchange="alert('Language: '+this.value)"><option value="en">Language - English</option><option value="ur">Urdu - اردو</option><option value="sd">Sindhi</option><option value="pa">Punjabi</option><option value="ps">Pashto</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="bn">Bangla</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="tr">Turkish</option></select>
