@@ -35,6 +35,7 @@
       text-align: center;
       margin-bottom: 16px;
     }
+    
     .brand-title {
       font-size: clamp(2rem, 6vw, 3.1rem);
       font-weight: 800;
@@ -46,6 +47,7 @@
       color: transparent;
       text-shadow: 0 4px 24px rgba(139, 92, 246, 0.35);
     }
+    
     .badge-m {
       width: 54px;
       height: 54px;
@@ -424,11 +426,13 @@ input[type="submit"],
 textarea,
  select.            
 {
+  
 opacity: 1 !important;
 opacity: visible !important;
 visibility: #ffffff !important;
  background-color: rgba(16, 10, 42, 0.92) !important;
 }
+  
 </style>
 
 <script>
@@ -498,6 +502,7 @@ visibility: #ffffff !important;
      var out = Array.from(document.querySelectorAll("div, p, span")).find(function (el) {
      return el.children.length === 0 && el.textContent && el.textContent.toLowerCase().indexOf("translation will appear") !== -1;
      });
+       
      var res = val ? "Translated preview: " + val : "مهرباني ڪري پهرين متن لکو.";
      if (out) out.textContent = res;
       alert(res);
@@ -506,6 +511,7 @@ visibility: #ffffff !important;
       if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(window.location.href).catch(function () {});
       }
+       
        alert("ڪاپي ٿي ويو.");
       } else if (label.indexOf("speak") !== -1) {
        e.preventDefault();
@@ -543,15 +549,15 @@ visibility: #ffffff !important;
        });
       </script>
 
-<!-- 1. 2x2 آپشنز جو حصو -->
-<div id="safe-tools-wrapper">
-  <div class="tools-2x2-grid">
-    <!-- 1. مٿي کاٻو -->
-    <div class="tool-card">
-      <h3>Photo Editing</h3>
-      <p>40 Filters - 10 Free + 30 VIP</p>
-      <button type="button" class="tool-btn" onclick="openStudio('photo')">Open Photo Studio</button>
-    </div>
+   <!-- 1. 2x2 آپشنز جو حصو -->
+   <div id="safe-tools-wrapper">
+   <div class="tools-2x2-grid">
+   <!-- 1. مٿي کاٻو -->
+   <div class="tool-card">
+   <h3>Photo Editing</h3>
+   p>40 Filters - 10 Free + 30 VIP</p>
+   <button type="button" class="tool-btn" onclick="openStudio('photo')">Open Photo Studio</button>
+   </div>
 
     <!-- 2. مٿي ساڄو -->
     <div class="tool-card">
@@ -601,8 +607,8 @@ visibility: #ffffff !important;
       <img id="imgPreview" alt="Preview" style="display: none; max-width: 100%; max-height: 260px; border-radius: 8px;">
       <video id="vidPreview" controls style="display: none; max-width: 100%; max-height: 260px; border-radius: 8px;"></video>
     </div>
-  </div>
-</div>
+    </div>
+    </div>
 
 <style>
   #safe-tools-wrapper {
@@ -761,6 +767,58 @@ visibility: #ffffff !important;
     vid.style.filter = filterValue;
   }
 </script/>
+
+  <div class="app-container">
+    <!-- Top Brand Header -->
+    <header class="header">
+    <h1 class="brand-title">Advance Master Web</h1>
+    <div class="badge-m">M</div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchFilterInput" placeholder="Search Filter..." aria-label="Search Filter" />
+    </div>
+
+    <!-- 4 Main Tool Cards (2x2 Grid) -->
+    <section class="grid-2x2" aria-label="Main Tools">
+    <div class="tool-tile" data-search="photo editing filters studio">
+    <div class="tool-icon">📷</div>
+    <div class="tool-info">
+    <div class="tool-title">Photo Editing</div>
+    <div class="tool-sub">40 Filters - 10 Free + 30 VIP</div>
+    <button class="pill-btn" type="button" onclick="scrollToSection('photoStudioSection')">Open Photo Studio</button>
+   </div>
+   </div>
+
+    <div class="tool-tile" data-search="video editing filters studio">
+    <div class="tool-icon">🎬</div>
+    <div class="tool-info">
+    <div class="tool-title">Video Editing</div>
+   <div class="tool-sub">40 Filters - 10 Free + 30 VIP</div>
+   <button class="pill-btn" type="button" onclick="scrollToSection('videoStudioSection')">Open Video Studio</button>
+    </div>
+    </div>
+
+    <div class="tool-tile" data-search="urdu to english free translator">
+    <div class="tool-icon">文A</div>
+    div class="tool-info">
+    <div class="tool-title">Urdu to English</div>
+    <div class="tool-sub">Free Translator</div>
+    <button class="pill-btn" type="button" onclick="notifyAction('Urdu to English Translator opened.')">Open Translator</button>
+    </div>
+   </div>
+
+   <div class="tool-tile" data-search="english to urdu free translator">
+    <div class="tool-icon">A اردو</div>
+   <div class="tool-info">
+   <div class="tool-title">English to Urdu</div>
+   <div class="tool-sub">Free Translator</div>
+    <button class="pill-btn" type="button" onclick="notifyAction('English to Urdu Translator opened.')">Open Translator</button>
+    </div>
+    </div>
+    </section>
   
 
     <!-- Photo Studio Card -->
