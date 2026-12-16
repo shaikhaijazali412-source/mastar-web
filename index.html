@@ -125,8 +125,8 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     }
 
-    .tool-icon {
-      width: 52px;
+    .tool-icon 
+  body      width: 52px;
       height: 52px;
       border-radius: 12px;
       flex-shrink: 0;
@@ -544,6 +544,227 @@ visibility: #ffffff !important;
        });
        });
       </script>
+
+<!-- 1. 2x2 آپشنز جو حصو -->
+<div id="safe-tools-wrapper">
+  <div class="tools-2x2-grid">
+    <!-- 1. مٿي کاٻو -->
+    <div class="tool-card">
+      <h3>Photo Editing</h3>
+      <p>40 Filters - 10 Free + 30 VIP</p>
+      <button type="button" class="tool-btn" onclick="openStudio('photo')">Open Photo Studio</button>
+    </div>
+
+    <!-- 2. مٿي ساڄو -->
+    <div class="tool-card">
+      <h3>Video Editing</h3>
+      <p>40 Filters - 10 Free + 30 VIP</p>
+      <button type="button" class="tool-btn" onclick="openStudio('video')">Open Video Studio</button>
+    </div>
+
+    <!-- 3. هيٺ کاٻو -->
+    <div class="tool-card">
+      <h3>Urdu to English</h3>
+      <p>Free Translator</p>
+      <button type="button" class="tool-btn" onclick="openStudio('ur-en')">Open Translator</button>
+    </div>
+
+    <!-- 4. هيٺ ساڄو -->
+    <div class="tool-card">
+      <h3>English to Urdu</h3>
+      <p>Free Translator</p>
+      <button type="button" class="tool-btn" onclick="openStudio('en-ur')">Open Translator</button>
+    </div>
+  </div>
+
+  <!-- 2. لڪيل فائل انپٽ (فوٽو/ويڊيو کڻڻ لاءِ) -->
+  <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display: none;" onchange="handleFileSelected(event)">
+
+  <!-- 3. ڪم ڪندڙ اسٽوڊيو / فلٽر پينل -->
+  <div id="activeStudioBox" class="studio-panel" style="display: none;">
+    <div class="studio-header">
+      <strong id="studioTitle">Studio</strong>
+      <button type="button" onclick="closeStudio()">بند ڪريو</button>
+    </div>
+
+    <div class="studio-actions">
+      <button type="button" onclick="triggerFilePicker()">فائل کڻو (Photo/Video)</button>
+      <select id="filterSelect" onchange="applyLiveFilter()">
+        <option value="none">Normal (بنا فلٽر)</option>
+        <option value="grayscale(100%)">Black & White</option>
+        <option value="sepia(80%)">Warm / Vintage</option>
+        <option value="contrast(140%)">High Contrast</option>
+        <option value="brightness(115%)">Bright</option>
+      </select>
+    </div>
+
+    <div id="previewArea" class="preview-box">
+      <p id="statusText">شروع ڪرڻ لاءِ "فائل کڻو" دٻايو.</p>
+      <img id="imgPreview" alt="Preview" style="display: none; max-width: 100%; max-height: 260px; border-radius: 8px;">
+      <video id="vidPreview" controls style="display: none; max-width: 100%; max-height: 260px; border-radius: 8px;"></video>
+    </div>
+  </div>
+</div>
+
+<style>
+  #safe-tools-wrapper {
+    max-width: 900px;
+    margin: 16px auto;
+    font-family: sans-serif;
+  }
+
+  /* 2x2 چورس ترتيب: ٻه مٿي، ٻه هيٺ */
+  .tools-2x2-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  @media (max-width: 600px) {
+    .tools-2x2-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .tool-card {
+    background: #23154b;
+    color: #ffffff;
+    padding: 18px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .tool-card h3, .tool-card p {
+    margin: 0;
+  }
+
+  .tool-card p {
+    color: #d0c8eb;
+    font-size: 14px;
+  }
+
+  .tool-btn {
+    background: #b832e6;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: 600;
+    align-self: flex-start;
+  }
+
+  .tool-btn:hover {
+    opacity: 0.92;
+  }
+
+  .studio-panel {
+    margin-top: 20px;
+    background: #1a1236;
+    color: #fff;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .studio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .studio-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .studio-actions button,
+  .studio-actions select {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+  }
+
+  .preview-box {
+    background: rgba(0, 0, 0, 0.25);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+  }
+</style>
+
+<script>
+  let currentMode = "photo";
+
+  function openStudio(mode) {
+    currentMode = mode;
+    const box = document.getElementById("activeStudioBox");
+    const title = document.getElementById("studioTitle");
+    const status = document.getElementById("statusText");
+
+    box.style.display = "block";
+    const titles = {
+      "photo": "Photo Studio (فوٽو ايڊيٽنگ ۽ فلٽر)",
+      "video": "Video Studio (ويڊيو ايڊيٽنگ ۽ فلٽر)",
+      "ur-en": "Urdu to English Translator",
+      "en-ur": "English to Urdu Translator"
+    };
+    title.textContent = titles[mode] || "Studio";
+    status.textContent = titles[mode] + " کلي ويو آهي — هاڻي فائل کڻو يا فلٽر چونڊيو.";
+  }
+
+  function closeStudio() {
+    document.getElementById("activeStudioBox").style.display = "none";
+  }
+
+  function triggerFilePicker() {
+    const input = document.getElementById("mediaFileInput");
+    input.accept = currentMode === "video" ? "video/*" : "image/*,video/*";
+    input.value = "";
+    input.click();
+  }
+
+  function handleFileSelected(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+    const img = document.getElementById("imgPreview");
+    const vid = document.getElementById("vidPreview");
+    const status = document.getElementById("statusText");
+
+    status.textContent = "فائل لوڊ ٿي وئي: " + file.name;
+
+    if (file.type.startsWith("video/")) {
+      img.style.display = "none";
+      vid.style.display = "block";
+      vid.src = url;
+      applyLiveFilter();
+    } else {
+      vid.style.display = "none";
+      img.style.display = "block";
+      img.src = url;
+      applyLiveFilter();
+    }
+  }
+
+  function applyLiveFilter() {
+    const filterValue = document.getElementById("filterSelect").value;
+    const img = document.getElementById("imgPreview");
+    const vid = document.getElementById("vidPreview");
+    img.style.filter = filterValue;
+    vid.style.filter = filterValue;
+  }
+</script>
+  
+  
 
 
 
