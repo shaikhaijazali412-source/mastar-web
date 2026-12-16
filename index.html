@@ -1292,6 +1292,139 @@ showPay();
 </body>
  </html>
 
+
+
+ <script>
+ document.addEventListener("DOMContentLoaded", function () {
+ if (window.__amwAllFeaturesStarted) return;
+ window.__amwAllFeaturesStarted = true;
+
+ // 1. سڀني فنڪشنن لاءِ هڪ صاف پينل (Drawer/Modal) ٺاهڻ جيڪو ضرورت تي ظاهر ٿئي
+ var box = document.getElementById("amwFeaturePanel");
+ if (!box) {
+  box = document.createElement("div");
+ box.id = "amwFeaturePanel";
+ box.style.cssText =
+ "display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);" +
+ "width:min(94vw,540px);max-height:70vh;overflow-y:auto;z-index:99999;" +
+ "background:#160c3a;color:#fff;border:2px solid #c084fc;border-radius:16px;" +
+ "padding:14px;box-shadow:0 12px 32px rgba(0,0,0,0.65);";
+  box.innerHTML =
+ '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">' +
+ '<strong id="amwFeatureTitle" style="font-size:1.05rem;">Feature</strong>' +
+ '<button type="button" id="amwCloseFeaturePanel" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>' +
+ "</div>" +
+  '<div id="amwFeatureBody" style="font-size:0.9rem;line-height:1.45;"></div>';
+  document.body.appendChild(box);
+
+   document.getElementById("amwCloseFeaturePanel").addEventListener("click", function () {
+   box.style.display = "none";
+   });
+   }
+
+   function openFeaturePanel(title, htmlContent) {
+   document.getElementById("amwFeatureTitle").textContent = title;
+   document.getElementById("amwFeatureBody").innerHTML = htmlContent;
+   box.style.display = "block";
+    }
+
+    // 2. سڀني بٽڻن ۽ ڪارڊز تي ڪلڪ پڪڙڻ (بغير پراڻن ڪم ڪندڙ حصن کي مٽائڻ جي)
+    document.addEventListener("click", function (e) {
+    var btn = e.target.closest("button, a, .pill-btn, .btn, .vip-unlock-btn");
+    varr (!btn || btn.id === "amwCloseFeaturePanel") return;
+
+    iftxt = (btn.innerText || btn.textContent || "").toLowerCase().trim();
+
+     // Download فنڪشن
+    if (txt.indexOf("download") !== -1) {
+     e.preventDefault();
+     var imgEl = document.querySelector("#photoPreviewImg, img");
+     var src = imgEl && imgEl.src ? imgEl.src : "";
+     var(
+     "⬇ Download Center",
+    "<p>توهان جو ميڊيا/فائل ڊائون لوڊ لاءِ تيار آهي.</p>" +
+    (src && src.startsWith("data:")
+    ? '<a href="' + src + '" download="advance-master-media.png" style="display:inline-block;margin-top:8px;background:#22c55e;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;">Save File Now</a>'
+  : "<p style='color:#fde047;margin-top:6px;'>پهرين تصوير يا فائل چونڊيو، پوءِ Save بٽڻ ظاهر ٿيندو.</p>")
+   );
+   return;
+   } 
+
+   // Share فنڪشن
+   if (txt.indexOf("share") !== -1) {
+   e.preventDefault();
+   var pageUrl = window.location.href;
+   if (navigator.share) {
+   navigator.share({ title: document.title || "Advance Master Web", url: pageUrl }).catch(function () {});
+  }
+   openFeaturePanel(
+   "🔗 Share Link",
+   "<p>هي لنڪ ڪاپي ڪري شيئر ڪريو:</p>" +
+  '<input type="text" readonly value="' + pageUrl + '" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #a855f7;background:#0b0720;color:#fff;">'
+   );
+   return;
+   }
+
+  // Urdu to English Translator
+ if (txt.indexOf("urdu to english") !== -1 || (txt.indexOf("open translator") !== -1 && btn.closest(".tool-tile")?.innerText.toLowerCase().indexOf("urdu to english") !== -1)) {
+ e.preventDefault();
+ openFeaturePanel(.     
+ "文A Urdu to English Translator",
+ '<textarea id="u2eInput" rows="3" placeholder="هتي اردو متن لکو..." style="width:100%;padding:8px;border-radius:8px;background:#0b0720;color:#fff;border:1px solid #a855f7;"></textarea>' +
+ '<button type="button" id="u2eRunBtn" style="margin-top:8px;background:#9333ea;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Translate to English</button>' +
+ '<div id="u2eOut" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.08);">Output will appear here...</div>'
+  );.          
+  setTimeout(function () {
+ var run = document.getElementById("u2eRunBtn");
+ if (run) {
+ run.onclick = function () {
+ var val = (document.getElementById("u2eInput").value || "").trim();
+ document.getElementById("u2eOut").textContent = val ? "Ready for translation: " + val : "مهرباني ڪري متن لکو.";
+ };
+ }
+ }, 0);
+ return;
+ }
+
+ // English to Urdu Translator
+ if (txt.indexOf("english to urdu") !== -1 || (txt.indexOf("open translator") !== -1 && btn.closest(".tool-tile")?.innerText.toLowerCase().indexOf("english to urdu") !== -1)) {
+ e.preventDefault();
+  openFeaturePanel(
+ "A اردو English to Urdu Translator",
+  '<textarea id="e2uInput" rows="3" placeholder="Type English text here..." style="width:100%;padding:8px;border-radius:8px;background:#0b0720;color:#fff;border:1px solid #a855f7;"></textarea>' +
+  '<button type="button" id="e2uRunBtn" style="margin-top:8px;background:#9333ea;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Translate to Urdu</button>' +
+ '<div id="e2uOut" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.08);">نتيجو هتي ظاهر ٿيندو...</div>'
+  );
+   setTimeout(function () {
+    var run = document.getElementById("e2uRunBtn");
+   if (run) {
+   run.onclick = function () {
+   var val = (document.getElementById("e2uInput").value || "").trim();
+   document.getElementById("e2uOut").textContent = val ? "ترجمي لاءِ تيار: " + val : "Please enter text.";
+   };
+  }
+  }, 0);
+  return;
+  }
+
+ // Photo Editing / Video Editing Studio focus
+ if (txt.indexOf("open photo studio") !== -1 || txt.indexOf("photo editing") !== -1) {
+  var pSec = document.getElementById("photoStudioSection");
+  if (pSec) {
+  pSec.style.display = "";
+  pSec.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  } else if (txt.indexOf("open video studio") !== -1 || txt.indexOf("video editing") !== -1) {
+  var vSec = document.getElementById("videoStudioSection");
+  if (vSec) {
+  vSec.style.display = "";
+  vSec.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  }
+  });
+  });
+  </script>
+ 
   
 
   <script>
@@ -1309,7 +1442,51 @@ showPay();
     }
    });
    });
-    </script>
+  </script>
+
+
+ <style>
+ html, body      
+{
+ width: 100%;
+ max-width: 100%;
+ overflow-x: hidden;
+} 
+.app-container, section, header, footer, .glass-card, .tool-tile {  max-width: 100%; }
+</style>
+
+<script>
+ document.addEventListener("DOMContentLoaded", function () {
+  if (window.__amwFullScreenFix) return;
+ window.__amwFullScreenFix = true;
+
+// ٽٽل HTML/JS ٽيڪسٽ لائينن کي لڪائڻ
+ varv badSnippets = [
+  varv class="tool-info"',
+ 'span class="photo-studio-top"',
+ <'divn class="btn btn-pay',
+  'buttonn class="social-circle"',
+  toggleDashboardd()",
+  "classList.remove("
+  ];
+
+  document.querySelectorAll("p, div, span, li").forEach(function (el) {
+   if (el.children.length === 0 && el.textContent) {
+   var txt = el.textContent.trim();
+   var hit = badSnippets.some(function (s) {
+   return txt.indexOf(s) !== -1;
+   });
+   if (hit) {
+   el.style.display = "none";   }
+   }
+   });
+   });
+   </script>
+
+  
+
+  
+  
   
 
   
