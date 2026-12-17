@@ -1,4 +1,63 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<script>
+// ADVANCE MASTER WEB CODING - ALL MONITOR SYSTEM
+window.AllMonitor = {
+  sections: new Map(),
+  errors: [],
+  coverAll(root = document) {
+    root.querySelectorAll('[data-monitor], section, .card, .monitor-card').forEach(el => {
+      const name = el.dataset.monitor || el.id || el.className || 'section';
+      if (!this.sections.has(el)) {
+        this.sections.set(el, name);
+        el.dataset.covered = 'yes';
+        console.log('[Monitor] Covered:', name);
+      }
+    });
+    this.updateCounts();
+  },
+  updateCounts() {
+    document.querySelectorAll('[data-count="sections"]').forEach(el => {
+      el.textContent = this.sections.size;
+    });
+    document.querySelectorAll('[data-count="errors"]').forEach(el => {
+      el.textContent = this.errors.length;
+    });
+    document.querySelectorAll('.monitor-status').forEach(el => {
+      el.textContent = 'Running';
+    });
+  }
+};
+
+window.addEventListener('error', e => {
+  AllMonitor.errors.push(e.message);
+  AllMonitor.updateCounts();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  AllMonitor.coverAll();
+  new MutationObserver(() => AllMonitor.coverAll())
+    .observe(document.body, { childList: true, subtree: true });
+});
+
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <!DOCTYPE html>
 <html lang="en">
