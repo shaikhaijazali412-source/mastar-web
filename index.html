@@ -44,6 +44,1041 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 
 
+<!-- PART 2: FAST MASTER MONITOR -->
+<script>
+window.FastMasterMonitor = {
+  running: false,
+  scanCount: 0,
+  lastScan: null,
+  results: {
+    sections: 0,
+    errors: 0,
+    functions: 0
+  },
+
+  start() {
+    if (this.running) return;
+    this.running = true;
+    this.scan();
+    console.log("[FAST MONITOR] Started");
+  },
+
+  scan() {
+    if (!this.running) return;
+
+    this.scanCount++;
+
+    this.results.sections =
+      document.querySelectorAll(
+        '[data-monitor], section, .card, .monitor-card'
+      ).length;
+
+    this.results.functions =
+      Object.keys(window).filter(key => {
+        try {
+          return typeof window[key] === "function";
+        } catch {
+          return false;
+        }
+      }).length;
+
+    this.results.errors =
+      window.AllMonitor?.errors?.length || 0;
+
+    this.lastScan = new Date().toISOString();
+
+    window.AllMonitor?.coverAll();
+
+    console.log("[FAST MONITOR]", this.results);
+  },
+
+  stop() {
+    this.running = false;
+    console.log("[FAST MONITOR] Stopped");
+  },
+
+  getStatus() {
+    return {
+      running: this.running,
+      scanCount: this.scanCount,
+      lastScan: this.lastScan,
+      results: { ...this.results }
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.FastMasterMonitor.start();
+
+  setInterval(() => {
+    window.FastMasterMonitor.scan();
+  }, 5000);
+});
+</script>
+
+
+<!-- PART 3: ERROR & CODE SCAN MONITOR -->
+<script>
+window.ErrorCodeMonitor = {
+  running: false,
+  scanCount: 0,
+  findings: [],
+
+  scan(root = document) {
+    this.scanCount++;
+    const findings = [];
+
+    // Check JavaScript errors
+    if (window.AllMonitor?.errors) {
+      window.AllMonitor.errors.forEach((error, index) => {
+        findings.push({
+          type: "JavaScript Error",
+          message: String(error),
+          source: "AllMonitor",
+          index
+        });
+      });
+    }
+
+    // Check missing IDs
+    const ids = new Set();
+
+    root.querySelectorAll("[id]").forEach(el => {
+      if (ids.has(el.id)) {
+        findings.push({
+          type: "Duplicate ID",
+          message: el.id
+        });
+      }
+      ids.add(el.id);
+    });
+
+    // Check empty links
+    root.querySelectorAll("a").forEach(link => {
+      if (!link.getAttribute("href")) {
+        findings.push({
+          type: "Missing Link",
+          message: "Anchor has no href"
+        });
+      }
+    });
+
+    this.findings = findings;
+
+    console.log("[ERROR CODE MONITOR]", {
+      scanCount: this.scanCount,
+      findings: this.findings
+    });
+
+    return this.findings;
+  },
+
+  start() {
+    if (this.running) return;
+
+    this.running = true;
+    this.scan();
+
+    console.log("[ERROR CODE MONITOR] Started");
+  },
+
+  stop() {
+    this.running = false;
+    console.log("[ERROR CODE MONITOR] Stopped");
+  },
+
+  getReport() {
+    return {
+      running: this.running,
+      scanCount: this.scanCount,
+      totalErrors: this.findings.length,
+      findings: [...this.findings]
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.ErrorCodeMonitor.start();
+});
+</script>
+
+  
+<!-- PART 4: FUNCTION MASTER MONITOR -->
+<script>
+window.FunctionMasterMonitor = {
+  running: false,
+  scanCount: 0,
+  functions: [],
+  errors: [],
+
+  scan() {
+    this.scanCount++;
+    const found = [];
+
+    // Scan registered monitor functions
+    const monitors = [
+      "AllMonitor",
+      "FastMasterMonitor",
+      "ErrorCodeMonitor"
+    ];
+
+    monitors.forEach(name => {
+      const monitor = window[name];
+
+      if (!monitor) {
+        found.push({
+          monitor: name,
+          status: "Missing"
+        });
+        return;
+      }
+
+      Object.keys(monitor).forEach(key => {
+        if (typeof monitor[key] === "function") {
+          found.push({
+            monitor: name,
+            function: key,
+            status: "Registered"
+          });
+        }
+      });
+    });
+
+    this.functions = found;
+
+    console.log("[FUNCTION MONITOR]", {
+      scanCount: this.scanCount,
+      functions: found
+    });
+
+    return found;
+  },
+
+  start() {
+    if (this.running) return;
+
+    this.running = true;
+    this.scan();
+
+    console.log("[FUNCTION MONITOR] Started");
+  },
+
+  stop() {
+    this.running = false;
+    console.log("[FUNCTION MONITOR] Stopped");
+  },
+
+  getReport() {
+    return {
+      running: this.running,
+      scanCount: this.scanCount,
+      totalFunctions: this.functions.length,
+      functions: [...this.functions]
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.FunctionMasterMonitor.start();
+});
+</script>
+
+  
+<!-- PART 5: DESIGN MASTER MONITOR -->
+<script>
+window.DesignMasterMonitor = {
+  running: false,
+  scanCount: 0,
+  findings: [],
+
+  scan() {
+    this.scanCount++;
+    const results = [];
+
+    // Check CSS stylesheets
+    const stylesheets = Array.from(document.styleSheets);
+
+    results.push({
+      type: "Stylesheets",
+      total: stylesheets.length
+    });
+
+    // Check elements without visible dimensions
+    document.querySelectorAll(
+      "section, .card, .monitor-card, button"
+    ).forEach(el => {
+      const style = getComputedStyle(el);
+      const rect = el.getBoundingClientRect();
+
+      if (
+        style.display !== "none" &&
+        (rect.width === 0 || rect.height === 0)
+      ) {
+        results.push({
+          type: "Zero Dimensions",
+          element: el.tagName,
+          id: el.id || "No ID",
+          className: String(el.className || "")
+        });
+      }
+    });
+
+    // Check missing image sources
+    document.querySelectorAll("img").forEach(img => {
+      if (!img.getAttribute("src")) {
+        results.push({
+          type: "Missing Image Source",
+          alt: img.alt || "No description"
+        });
+      }
+    });
+
+    this.findings = results;
+
+    console.log("[DESIGN MONITOR]", {
+      scanCount: this.scanCount,
+      findings: results
+    });
+
+    return results;
+  },
+
+  start() {
+    if (this.running) return;
+    this.running = true;
+    this.scan();
+    console.log("[DESIGN MONITOR] Started");
+  },
+
+  stop() {
+    this.running = false;
+    console.log("[DESIGN MONITOR] Stopped");
+  },
+
+  getReport() {
+    return {
+      running: this.running,
+      scanCount: this.scanCount,
+      findings: [...this.findings]
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.DesignMasterMonitor.start();
+});
+</script>
+
+  
+<!-- PART 6: REPAIR MASTER MONITOR -->
+<script>
+window.RepairMasterMonitor = {
+  running: false,
+  repairCount: 0,
+  repairHistory: [],
+  pendingRepairs: [],
+
+  scan() {
+    const findings = [];
+
+    // Collect errors without changing original code
+    if (window.AllMonitor?.errors) {
+      window.AllMonitor.errors.forEach(error => {
+        findings.push({
+          type: "JavaScript Error",
+          message: String(error),
+          status: "Needs Review"
+        });
+      });
+    }
+
+    // Collect design issues
+    if (window.DesignMasterMonitor?.findings) {
+      window.DesignMasterMonitor.findings.forEach(item => {
+        findings.push({
+          type: "Design Issue",
+          details: item,
+          status: "Needs Review"
+        });
+      });
+    }
+
+    this.pendingRepairs = findings;
+
+    console.log("[REPAIR MONITOR] Findings:", findings);
+
+    return findings;
+  },
+
+  proposeRepair(index, solution) {
+    const issue = this.pendingRepairs[index];
+
+    if (!issue) {
+      return {
+        success: false,
+        message: "Issue not found"
+      };
+    }
+
+    const proposal = {
+      issue,
+      solution: String(solution),
+      status: "Pending Approval",
+      createdAt: new Date().toISOString()
+    };
+
+    this.repairHistory.push(proposal);
+
+    console.log("[REPAIR PROPOSAL]", proposal);
+
+    return proposal;
+  },
+
+  approveRepair(index) {
+    const repair = this.repairHistory[index];
+
+    if (!repair) {
+      return {
+        success: false,
+        message: "Repair proposal not found"
+      };
+    }
+
+    repair.status = "Approved - Manual Action Required";
+
+    return {
+      success: true,
+      message: "Approved. Original code was not changed.",
+      repair
+    };
+  },
+
+  start() {
+    if (this.running) return;
+
+    this.running = true;
+    this.scan();
+
+    console.log("[REPAIR MONITOR] Started");
+  },
+
+  stop() {
+    this.running = false;
+    console.log("[REPAIR MONITOR] Stopped");
+  },
+
+  getReport() {
+    return {
+      running: this.running,
+      pendingRepairs: this.pendingRepairs.length,
+      totalProposals: this.repairHistory.length,
+      history: [...this.repairHistory]
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.RepairMasterMonitor.start();
+});
+</script>
+  
+
+<!-- PART 7: BACKUP MASTER MONITOR -->
+<script>
+window.BackupMasterMonitor = {
+  running: false,
+  backupCount: 0,
+  history: [],
+
+  createBackup() {
+    try {
+      const pageHTML =
+        "<!DOCTYPE html>\n" +
+        document.documentElement.outerHTML;
+
+      const reports = {
+        date: new Date().toISOString(),
+        pageBackup: pageHTML,
+        monitors: {
+          all: window.AllMonitor?.errors || [],
+          fast: window.FastMasterMonitor?.getStatus(),
+          errors: window.ErrorCodeMonitor?.getReport(),
+          functions: window.FunctionMasterMonitor?.getReport(),
+          design: window.DesignMasterMonitor?.getReport(),
+          repair: window.RepairMasterMonitor?.getReport()
+        }
+      };
+
+      const blob = new Blob(
+        [JSON.stringify(reports, null, 2)],
+        { type: "application/json" }
+      );
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download =
+        "Advanced-Master-Backup-" +
+        Date.now() + ".json";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      this.backupCount++;
+
+      this.history.push({
+        date: reports.date,
+        status: "Downloaded"
+      });
+
+      console.log("[BACKUP MONITOR] Backup created");
+
+      return {
+        success: true,
+        message: "Backup downloaded successfully"
+      };
+
+    } catch (error) {
+      console.error("[BACKUP ERROR]", error);
+
+      return {
+        success: false,
+        message: error.message
+      };
+    }
+  },
+
+  start() {
+    this.running = true;
+    console.log("[BACKUP MONITOR] Ready");
+  },
+
+  stop() {
+    this.running = false;
+  },
+
+  getReport() {
+    return {
+      running: this.running,
+      backupCount: this.backupCount,
+      history: [...this.history]
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.BackupMasterMonitor.start();
+});
+</script>
+
+  
+<!-- PART 8: RESTORE & RECOVERY MASTER MONITOR -->
+<script>
+window.RestoreRecoveryMonitor = {
+  running: false,
+  recoveryCount: 0,
+  backupData: null,
+  history: [],
+
+  loadBackup(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) {
+        reject(new Error("No backup file selected"));
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+
+          if (
+            typeof data.pageBackup !== "string" ||
+            !data.pageBackup.includes("<html")
+          ) {
+            throw new Error("Invalid backup file");
+          }
+
+          this.backupData = data;
+
+          this.history.push({
+            date: new Date().toISOString(),
+            status: "Backup Loaded"
+          });
+
+          resolve({
+            success: true,
+            message: "Backup loaded and verified"
+          });
+
+        } catch (error) {
+          reject(error);
+        }
+      };
+
+      reader.onerror = () => {
+        reject(new Error("Unable to read backup file"));
+      };
+
+      reader.readAsText(file);
+    });
+  },
+
+  previewRecovery() {
+    if (!this.backupData) {
+      return {
+        success: false,
+        message: "Load a valid backup first"
+      };
+    }
+
+    return {
+      success: true,
+      backupDate: this.backupData.date,
+      htmlLength: this.backupData.pageBackup.length,
+      message: "Backup ready for manual recovery review"
+    };
+  },
+
+  downloadRecoveryCopy() {
+    if (!this.backupData) {
+      return {
+        success: false,
+        message: "No backup loaded"
+      };
+    }
+
+    const blob = new Blob(
+      [this.backupData.pageBackup],
+      { type: "text/html" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Advanced-Master-Recovered.html";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    this.recoveryCount++;
+
+    this.history.push({
+      date: new Date().toISOString(),
+      status: "Recovery Copy Downloaded"
+    });
+
+    return {
+      success: true,
+      message: "Recovery copy downloaded"
+    };
+  },
+
+  start() {
+    this.running = true;
+    console.log("[RESTORE RECOVERY] Ready");
+  },
+
+  stop() {
+    this.running = false;
+  },
+
+  getReport() {
+    return {
+      running: this.running,
+      recoveryCount: this.recoveryCount,
+      backupLoaded: !!this.backupData,
+      history: [...this.history]
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.RestoreRecoveryMonitor.start();
+});
+</script>
+
+  
+<!-- PART 9: SETTINGS, REPORTS & ACTIVITY HISTORY MONITOR -->
+<script>
+window.SystemActivityMonitor = {
+  running: false,
+  settings: {
+    autoScan: true,
+    scanInterval: 5000,
+    recordActivity: true
+  },
+
+  activities: [],
+  reports: [],
+
+  log(action, details = {}) {
+    if (!this.settings.recordActivity) return;
+
+    this.activities.push({
+      action,
+      details,
+      time: new Date().toISOString()
+    });
+
+    // Keep the latest 500 activities
+    if (this.activities.length > 500) {
+      this.activities.shift();
+    }
+  },
+
+  updateSettings(newSettings = {}) {
+    const allowed = [
+      "autoScan",
+      "scanInterval",
+      "recordActivity"
+    ];
+
+    allowed.forEach(key => {
+      if (Object.prototype.hasOwnProperty.call(newSettings, key)) {
+        if (key === "autoScan" || key === "recordActivity") {
+          if (typeof newSettings[key] === "boolean") {
+            this.settings[key] = newSettings[key];
+          }
+        }
+
+        if (key === "scanInterval") {
+          const value = Number(newSettings[key]);
+
+          if (Number.isFinite(value) && value >= 1000) {
+            this.settings[key] = Math.min(value, 60000);
+          }
+        }
+      }
+    });
+
+    this.log("Settings Updated", this.settings);
+
+    return this.getSettings();
+  },
+
+  getSettings() {
+    return { ...this.settings };
+  },
+
+  generateReport() {
+    const report = {
+      date: new Date().toISOString(),
+
+      monitors: {
+        all: !!window.AllMonitor,
+        fast: window.FastMasterMonitor?.getStatus(),
+        errors: window.ErrorCodeMonitor?.getReport(),
+        functions: window.FunctionMasterMonitor?.getReport(),
+        design: window.DesignMasterMonitor?.getReport(),
+        repair: window.RepairMasterMonitor?.getReport(),
+        backup: window.BackupMasterMonitor?.getReport(),
+        recovery: window.RestoreRecoveryMonitor?.getReport()
+      },
+
+      totalActivities: this.activities.length
+    };
+
+    this.reports.push(report);
+    this.log("System Report Generated");
+
+    console.log("[SYSTEM REPORT]", report);
+
+    return report;
+  },
+
+  downloadReport() {
+    const report = this.generateReport();
+
+    const blob = new Blob(
+      [JSON.stringify(report, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Advanced-Master-System-Report.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    return {
+      success: true,
+      message: "System report downloaded"
+    };
+  },
+
+  getHistory() {
+    return [...this.activities];
+  },
+
+  getStatus() {
+    return {
+      running: this.running,
+      settings: this.getSettings(),
+      totalActivities: this.activities.length,
+      totalReports: this.reports.length
+    };
+  },
+
+  start() {
+    this.running = true;
+    this.log("Activity Monitor Started");
+    console.log("[SYSTEM ACTIVITY MONITOR] Started");
+  },
+
+  stop() {
+    this.running = false;
+    this.log("Activity Monitor Stopped");
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.SystemActivityMonitor.start();
+});
+</script>
+  
+
+<!-- PART 10: HEAD MANAGER & MASTER CONTROL SYSTEM -->
+<script>
+window.HeadMasterManager = {
+  running: false,
+  scanCount: 0,
+  activityHistory: [],
+  lastScan: null,
+
+  monitors: [
+    "AllMonitor",
+    "FastMasterMonitor",
+    "ErrorCodeMonitor",
+    "FunctionMasterMonitor",
+    "DesignMasterMonitor",
+    "RepairMasterMonitor",
+    "BackupMasterMonitor",
+    "RestoreRecoveryMonitor",
+    "SystemActivityMonitor"
+  ],
+
+  log(action, details = {}) {
+    this.activityHistory.push({
+      action,
+      details,
+      time: new Date().toISOString()
+    });
+
+    if (this.activityHistory.length > 500) {
+      this.activityHistory.shift();
+    }
+  },
+
+  startAll() {
+    this.running = true;
+
+    this.monitors.forEach(name => {
+      try {
+        const monitor = window[name];
+
+        if (monitor && typeof monitor.start === "function") {
+          monitor.start();
+        }
+      } catch (error) {
+        this.log("Start Error", {
+          monitor: name,
+          message: error.message
+        });
+      }
+    });
+
+    this.log("All Monitors Started");
+    return this.getStatus();
+  },
+
+  stopAll() {
+    this.running = false;
+
+    this.monitors.forEach(name => {
+      try {
+        const monitor = window[name];
+
+        if (monitor && typeof monitor.stop === "function") {
+          monitor.stop();
+        }
+      } catch (error) {
+        this.log("Stop Error", {
+          monitor: name,
+          message: error.message
+        });
+      }
+    });
+
+    this.log("All Monitors Stopped");
+    return this.getStatus();
+  },
+
+  scanAll() {
+    const results = {};
+
+    this.scanCount++;
+    this.lastScan = new Date().toISOString();
+
+    this.monitors.forEach(name => {
+      const monitor = window[name];
+
+      if (!monitor) {
+        results[name] = {
+          status: "Missing"
+        };
+        return;
+      }
+
+      try {
+        if (typeof monitor.scan === "function") {
+          results[name] = {
+            status: "Scanned",
+            result: monitor.scan()
+          };
+        } else if (typeof monitor.getReport === "function") {
+          results[name] = {
+            status: "Available",
+            result: monitor.getReport()
+          };
+        } else {
+          results[name] = {
+            status: "Registered"
+          };
+        }
+      } catch (error) {
+        results[name] = {
+          status: "Error",
+          message: error.message
+        };
+      }
+    });
+
+    this.log("Complete System Scan", results);
+
+    return results;
+  },
+
+  getStatus() {
+    const status = {};
+
+    this.monitors.forEach(name => {
+      const monitor = window[name];
+
+      status[name] = monitor
+        ? {
+            available: true,
+            running: monitor.running === true
+          }
+        : {
+            available: false,
+            running: false
+          };
+    });
+
+    return {
+      managerRunning: this.running,
+      totalMonitors: this.monitors.length,
+      scanCount: this.scanCount,
+      lastScan: this.lastScan,
+      monitors: status
+    };
+  },
+
+  generateMasterReport() {
+    const report = {
+      system: "Advanced Master Web",
+      manager: "Head Master Manager",
+      generatedAt: new Date().toISOString(),
+      status: this.getStatus(),
+      scanResults: this.scanAll(),
+      activities: [...this.activityHistory]
+    };
+
+    console.log("[MASTER REPORT]", report);
+
+    return report;
+  },
+
+  downloadMasterReport() {
+    const report = this.generateMasterReport();
+
+    const blob = new Blob(
+      [JSON.stringify(report, null, 2)],
+      { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Advanced-Master-Full-Report.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    return {
+      success: true,
+      message: "Master report downloaded"
+    };
+  }
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  window.HeadMasterManager.startAll();
+  window.HeadMasterManager.scanAll();
+
+  console.log(
+    "[HEAD MASTER] All monitor systems connected."
+  );
+});
+</script>
+
+console.table({
+  AllMonitor: !!window.AllMonitor,
+  FastMasterMonitor: !!window.FastMasterMonitor,
+  ErrorCodeMonitor: !!window.ErrorCodeMonitor,
+  FunctionMasterMonitor: !!window.FunctionMasterMonitor,
+  DesignMasterMonitor: !!window.DesignMasterMonitor,
+  RepairMasterMonitor: !!window.RepairMasterMonitor,
+  BackupMasterMonitor: !!window.BackupMasterMonitor,
+  RestoreRecoveryMonitor: !!window.RestoreRecoveryMonitor,
+  SystemActivityMonitor: !!window.SystemActivityMonitor,
+  HeadMasterManager: !!window.HeadMasterManager
+});
+  
+  
+  
+
+  
+
+
+  
+
+
+
+
+
+
+  
 
 
 
@@ -56,6 +1091,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+
+
+  
 
 
 
