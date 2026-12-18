@@ -4755,7 +4755,85 @@ Ccs wet ss
   </script>
 
 </body>
-</html>
+</html> 
+
+
+  <script>
+(function () {
+  var scheduled = false;
+
+  function normalizeText(str) {
+    return str
+      // < > nishaniyan hatana ya safe space dena
+      .replace(/[<>]/g, "")
+      // multiple dashes ko single dash banana
+      .replace(/\s*[-–—]{2,}\s*/g, " - ")
+      // repeated commas / dots ko clean karna
+      .replace(/,{2,}/g, ",")
+      .replace(/\.{2,}/g, ".")
+      // comma/dot ke baad missing space theek karna (sirf normal words mein)
+      .replace(/([A-Za-z\u0600-\u06FF]),([^\s\d])/g, "$1, $2")
+      // extra spaces ko single space banana
+      .replace(/[ \t]{2,}/g, " ");
+  }
+
+  function cleanSymbols() {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    var updates = [];
+
+    while ((node = walker.nextNode())) {
+      var parent = node.parentElement;
+      if (!parent) continue;
+      if (parent.closest("script, style, noscript, code, pre, textarea, input, select")) continue;
+
+      var oldVal = node.nodeValue;
+      if (!oldVal || !/[<>,-–—.\s]{2,}/.test(oldVal)) continue;
+
+      var newVal = normalizeText(oldVal);
+      if (newVal !== oldVal) {
+        updates.push([node, newVal]);
+      }
+    }
+
+    for (var i = 0; i < updates.length; i++) {
+      updates[i][0].nodeValue = updates[i][1];
+    }
+  }
+
+  function run() {
+    scheduled = false;
+    try {
+      cleanSymbols();
+    } catch (e) {}
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    if (window.requestAnimationFrame) requestAnimationFrame(run);
+    else setTimeout(run, 60);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", schedule);
+  } else {
+    schedule();
+  }
+
+  if (window.MutationObserver && document.body) {
+    var observer = new MutationObserver(function (mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        if (mutations[i].addedNodes && mutations[i].addedNodes.length > 0) {
+          schedule();
+          break;
+        }
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+})();
+</script>
 
   
 <div class="monitor-pending" data-count="pending">Pending: 0</div>
