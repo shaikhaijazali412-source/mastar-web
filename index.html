@@ -4572,11 +4572,324 @@ Ccss wet ss
     scrubLeakedNodes();
   })();
 </script>
+    
 <!-- AMW-ADMIN-PRIVACY-TEAM-AI: END --> 
     
 
-    
+   // AMW-DOWNLOAD-LOCK-START
+function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {}) {
+  const statusEl = document.getElementById("statusToast");
+  const isLocked = options.locked === true || (localStorage.getItem("amw_plan") || "free") === "free";
 
+  // 1. مٿيون لاڪ: جيڪڏهن ويريفيڊ ناهي ته ڊائونلوڊ روڪيو ۽ لاڪ موڊل کوليو
+  if (isLocked && options.allowFree !== true) {
+    if (statusEl) statusEl.textContent = "هي آپشن لاڪ آهي؛ پهرين ويريفيڪيشن مڪمل ڪريو.";
+    if (typeof window.openUnlockModal === "function") {
+      window.openUnlockModal("ڊائونلوڊ ۽ اڳيون آپشن کولڻ لاءِ ويريفيڪيشن ڪريو.", fileName || "download");
+    }
+    return false;
+  }
+
+  // 2. تصوير نه هجي ته ريورس نه ڪريو، پيغام ڏيو
+  if (!imageSrc) {
+    if (statusEl) statusEl.textContent = "پهرين تصوير چونڊيو يا ٺاهيو، پوءِ ڊائونلوڊ ٿيندو.";
+    if (typeof nextStepFn === "function") nextStepFn();
+    return false;
+  }
+
+  // 3. ڊائونلوڊ شروع ڪريو
+  if (statusEl) statusEl.textContent = "Download شروع ٿي رهيو آهي...";
+  const link = document.createElement("a");
+  link.href = imageSrc;
+  link.download = fileName || "edited-image.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  // 4. اڳيون اسٽيپ کوليو
+  if (typeof nextStepFn === "function") {
+    setTimeout(nextStepFn, 300);
+  }
+  return true;
+}
+// AMW-DOWNLOAD-LOCK-END 
+    
+<!-- AMW-GLOBAL-PAYMENT-MODAL-START -->
+<style>
+  .amw-pay-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .amw-pay-backdrop.open { display: flex; }
+  .amw-pay-box {
+    width: 100%;
+    max-width: 420px;
+    max-height: 92vh;
+    overflow-y: auto;
+    background: #141222;
+    border: 1px solid #6d5dfc;
+    border-radius: 18px;
+    padding: 18px;
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .amw-plan-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #1e1b33;
+    border: 1px solid #3c3766;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .amw-plan-card.selected {
+    border-color: #22c55e;
+    background: #172b24;
+  }
+  .amw-method-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .amw-method-btn {
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #3c3766;
+    background: #1e1b33;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .amw-method-btn.active {
+    border-color: #38bdf8;
+    background: #132c44;
+  }
+  .amw-method-details {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #1e1b33;
+    border: 1px solid #4c4488;
+    margin: 8px 0;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .amw-pay-box input,
+  .amw-pay-box select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #3c3766;
+    background: #0d0b16;
+    color: #fff;
+    margin: 6px 0;
+    font-size: 13px;
+  }
+  .amw-pay-btn {
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 999px;
+    background: #6d5dfc;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .amw-verify-note {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-top: 4px;
+  }
+</style>
+
+<div id="amwPayModal" class="amw-pay-backdrop" role="dialog" aria-modal="true">
+  <div class="amw-pay-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:17px;">Upgrade &amp; Verification</strong>
+      <button id="amwPayClose" type="button" style="border:0;border-radius:8px;background:#2d2852;color:#fff;padding:4px 10px;cursor:pointer;">X</button>
+    </div>
+
+    <div class="amw-plan-card selected" data-plan="event" data-price="150">
+      <span><strong>Event Pass</strong> (24h / Events)</span>
+      <strong style="color:#4ade80;">PKR 150</strong>
+    </div>
+
+    <div class="amw-plan-card" data-plan="monthly" data-price="500">
+      <span><strong>Monthly VIP</strong> (30 Days)</span>
+      <strong style="color:#4ade80;">PKR 500</strong>
+    </div>
+
+    <select id="amwPayCountry" aria-label="Region">
+      <option value="PK" selected>South Asia / Local Wallets</option>
+      <option value="GLOBAL">International / Global Cards</option>
+    </select>
+
+    <div class="amw-method-grid">
+      <button type="button" class="amw-method-btn active" data-method="jazzcash">JazzCash</button>
+      <button type="button" class="amw-method-btn" data-method="easypaisa">Easypaisa</button>
+      <button type="button" class="amw-method-btn" data-method="card">Card (Visa/MC)</button>
+      <button type="button" class="amw-method-btn" data-method="global">Global Gateway</button>
+    </div>
+
+    <div id="amwMethodBox" class="amw-method-details"></div>
+
+    <input id="amwPayContact" type="text" placeholder="Email or Mobile (e.g. name@domain.com)" />
+    <input id="amwPayTxn" type="text" placeholder="Transaction / Reference ID (min 6 chars)" />
+
+    <div id="amwPayMsg" style="font-size:12px;color:#93c5fd;min-height:18px;margin-top:4px;"></div>
+
+    <button id="amwPaySubmit" class="amw-pay-btn" type="button">Submit Verification</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const METHODS = {
+      jazzcash: {
+        title: "JazzCash Transfer",
+        line1: "Account: Merchant / Wallet Name",
+        line2: "ID: 03xx-xxxxxxx",
+        note: "Enter the Transaction ID after transfer."
+      },
+      easypaisa: {
+        title: "Easypaisa Transfer",
+        line1: "Account: Merchant / Wallet Name",
+        line2: "ID: 03xx-xxxxxxx",
+        note: "Enter the receipt Reference ID."
+      },
+      card: {
+        title: "Debit / Credit Card",
+        line1: "Hosted gateway checkout required for live card billing.",
+        line2: "Never enter card numbers or CVV in plain forms.",
+        note: "Submit gateway reference after completion."
+      },
+      global: {
+        title: "Global Payment Gateway",
+        line1: "Supports international currencies via connected endpoint.",
+        line2: "Verification status updates from server response.",
+        note: "Configure AMW_PAYMENT_ENDPOINT for automated unlock."
+      }
+    };
+
+    let selectedPlan = "event";
+    let selectedPrice = 150;
+    let selectedMethod = "jazzcash";
+
+    const modal = document.getElementById("amwPayModal");
+    const msgEl = document.getElementById("amwPayMsg");
+    const methodBox = document.getElementById("amwMethodBox");
+    const countrySelect = document.getElementById("amwPayCountry");
+
+    function renderMethod() {
+      const m = METHODS[selectedMethod] || METHODS.jazzcash;
+      methodBox.innerHTML =
+        "<div><strong>" + m.title + "</strong></div>" +
+        "<div>" + m.line1 + "</div>" +
+        "<div>" + m.line2 + "</div>" +
+        '<div class="amw-verify-note">' + m.note + "</div>";
+    }
+
+    window.openPaymentModal = function (reasonText) {
+      if (msgEl) msgEl.textContent = reasonText || "";
+      renderMethod();
+      if (modal) modal.classList.add("open");
+    };
+
+    document.getElementById("amwPayClose")?.addEventListener("click", () => {
+      modal?.classList.remove("open");
+    });
+
+    countrySelect?.addEventListener("change", () => {
+      selectedMethod = countrySelect.value === "GLOBAL" ? "card" : "jazzcash";
+      document.querySelectorAll(".amw-method-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.method === selectedMethod);
+      });
+      renderMethod();
+    });
+
+    document.querySelectorAll(".amw-plan-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        document.querySelectorAll(".amw-plan-card").forEach((c) => c.classList.remove("selected"));
+        card.classList.add("selected");
+        selectedPlan = card.dataset.plan;
+        selectedPrice = Number(card.dataset.price);
+      });
+    });
+
+    document.querySelectorAll(".amw-method-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".amw-method-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMethod = btn.dataset.method;
+        renderMethod();
+      });
+    });
+
+    document.getElementById("amwPaySubmit")?.addEventListener("click", async () => {
+      const contact = (document.getElementById("amwPayContact")?.value || "").trim();
+      const txn = (document.getElementById("amwPayTxn")?.value || "").trim();
+      const region = countrySelect ? countrySelect.value : "PK";
+
+      if (contact.length < 5 || txn.length < 6) {
+        if (msgEl) msgEl.textContent = "Enter valid contact info and a reference ID (6+ chars).";
+        return;
+      }
+
+      const payload = {
+        region,
+        method: selectedMethod,
+        plan: selectedPlan,
+        amountPKR: selectedPrice,
+        contact,
+        transactionId: txn,
+        status: "pending_verification",
+        time: new Date().toISOString()
+      };
+
+      const endpoint = window.AMW_PAYMENT_ENDPOINT || "";
+      if (endpoint) {
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("Network error");
+          const data = await res.json().catch(() => ({}));
+          if (data.verified === true) {
+            localStorage.setItem("amw_plan", "verified");
+            if (msgEl) msgEl.textContent = "Verified. VIP access is now active.";
+          } else {
+            if (msgEl) msgEl.textContent = "Submitted. Awaiting verification.";
+          }
+        } catch (e) {
+          if (msgEl) msgEl.textContent = "Verification service unreachable. Try again.";
+        }
+        return;
+      }
+
+      const list = JSON.parse(localStorage.getItem("amw_pending_payments") || "[]");
+      list.push(payload);
+      localStorage.setItem("amw_pending_payments", JSON.stringify(list));
+      if (msgEl) msgEl.textContent = "Saved for review. Connect AMW_PAYMENT_ENDPOINT for live checks.";
+    });
+  })();
+</script>
+<!-- AMW-GLOBAL-PAYMENT-MODAL-END -->
+
+
+    
     
 
   
