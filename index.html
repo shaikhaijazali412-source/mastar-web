@@ -5579,37 +5579,830 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </html>
 
 
-<style>
-#amw-box{text-align:center;margin:10px auto}
-#amw-logo{width:70px;height:70px;margin:auto;border-radius:50%;background:linear-gradient(90deg,#0a0 50%,#d00 50%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:34px;border:3px solid gold}
-#amw-name{font-size:24px;font-weight:bold;background:linear-gradient(90deg,#0a0,#d00,#00f);-webkit-background-clip:text;color:transparent}
+<style id="amw-final-locked-theme">
+  /* 1. مٿيون هيڊر ۽ مونوگرام */
+  .amw-hero-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 12px 10px;
+  }
+  .amw-brand-title {
+    font-weight: 800;
+    font-size: 22px;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .amw-brand-title .amw-advance {
+    color: #29b6f6 !important; /* ADVANCE MASTER بلو/سيان */
+    display: block;
+  }
+  .amw-brand-title .amw-web {
+    color: #ff7043 !important; /* WEB نارنگي/پيلو */
+    display: block;
+  }
+
+  /* 2. چئن ٽولن جو 2x2 گرڊ (مٿان برابر آمري سامهون) */
+  #amw-master-4-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 10px 0 16px !important;
+    padding: 0 2px !important;
+  }
+
+  /* 3. هر ڪارڊ جو فائنل نرم ۽ اکين کي وڻندڙ ڪلر */
+  .amw-card-locked {
+    border-radius: 14px !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(160deg, #1b1730 0%, #121024 100%) !important;
+    border: 1.5px solid #29b6f6 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    min-height: 120px !important;
+  }
+
+  .amw-card-photo { border-color: #29b6f6 !important; box-shadow: 0 0 12px rgba(41,182,246,0.18) !important; }
+  .amw-card-video { border-color: #ff7043 !important; box-shadow: 0 0 12px rgba(255,112,67,0.18) !important; }
+  .amw-card-u2e   { border-color: #26a69a !important; box-shadow: 0 0 12px rgba(38,166,154,0.18) !important; }
+  .amw-card-e2u   { border-color: #ab47bc !important; box-shadow: 0 0 12px rgba(171,71,188,0.18) !important; }
+
+  .amw-card-photo button, .amw-card-photo a { background: linear-gradient(90deg, #0288d1, #29b6f6) !important; color: #fff !important; border: none !important; border-radius: 8px !important; }
+  .amw-card-video button, .amw-card-video a { background: linear-gradient(90deg, #e53935, #ff7043) !important; color: #fff !important; border: none !important; border-radius: 8px !important; }
+  .amw-card-u2e button,   .amw-card-u2e a   { background: linear-gradient(90deg, #00897b, #26a69a) !important; color: #fff !important; border: none !important; border-radius: 8px !important; }
+  .amw-card-e2u button,   .amw-card-e2u a   { background: linear-gradient(90deg, #8e24aa, #ab47bc) !important; color: #fff !important; border: none !important; border-radius: 8px !important; }
+
+  /* 4. ڊپليڪيٽ ۽ واڌو هيٺيان بلاڪ هميشه لاءِ لڪائڻ */
+  .amw-kill-duplicate {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  html, body {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
 </style>
+
 <script>
-document.getElementById('amw-box')?.remove();
-document.getElementById('amw-logo')?.remove();
-let box=document.createElement('div');
-box.id='amw-box';
-box.innerHTML='<div id="amw-logo">M</div><div id="amw-name">Advance Master Web</div>';
-document.body.prepend(box);
-let names=['photo editing','video editing','urdu to english','english to urdu'];
-let seen={};
-document.querySelectorAll('h1,h2,h3,h4,button,a,span,strong,div').forEach(el=>{
-  if(el.children.length>0)return;
-  let t=(el.innerText||'').toLowerCase().trim();
-  names.forEach(n=>{
-    if(t.includes(n)&&t.length<60){
-      seen[n]=(seen[n]||0)+1;
-      if(seen[n]>1){
-        let p=el;
-        for(let k=0;k<4;k++){
-          if(p.parentElement&&p.parentElement.innerText.length<350)p=p.parentElement;
+(function () {
+  const TOOLS = [
+    { key: "photo editing",   cls: "amw-card-photo" },
+    { key: "video editing",   cls: "amw-card-video" },
+    { key: "urdu to english", cls: "amw-card-u2e"   },
+    { key: "english to urdu", cls: "amw-card-e2u"   }
+  ];
+
+  function norm(t) {
+    return (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function removeBrokenDivText() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const junk = [];
+    let n;
+    while ((n = walker.nextNode())) {
+      const v = n.nodeValue.trim();
+      if (v === "div" || v === "/div" || v === "<div>" || v === "</div>") {
+        junk.push(n);
+      }
+    }
+    junk.forEach((node) => node.parentNode && node.parentNode.removeChild(node));
+  }
+
+  function lockDesignAndKillDuplicates() {
+    removeBrokenDivText();
+
+    const kept = new Map();
+
+    // هر ٽول جو صرف 1 (سڀ کان مٿيون) بلاڪ کڻو ۽ باقي سڀ هيٺيان ختم ڪريو
+    const allBlocks = Array.from(document.querySelectorAll("section, article, div, li"))
+      .filter((el) => {
+        if (el.id === "amw-master-4-grid" || el.closest("#amw-final-locked-theme")) return false;
+        const txt = norm(el.textContent);
+        if (txt.length < 10 || txt.length > 320) return false;
+        // صرف اهو بلاڪ کڻو جنهن ۾ هڪ ئي ٽول جو نالو هجي
+        const matches = TOOLS.filter((tool) => txt.includes(tool.key));
+        return matches.length === 1;
+      });
+
+    for (const el of allBlocks) {
+      const txt = norm(el.textContent);
+      const tool = TOOLS.find((t) => txt.includes(t.key));
+      if (!tool) continue;
+
+      if (!kept.has(tool.key)) {
+        kept.set(tool.key, { el, cls: tool.cls });
+      } else {
+        const original = kept.get(tool.key).el;
+        // جيڪڏهن هي اصل بلاڪ جي اندر يا ٻاهر جو ڊپليڪيٽ آهي ته هٽايو
+        if (el !== original && !original.contains(el) && !el.contains(original)) {
+          el.classList.add("amw-kill-duplicate");
+          el.remove();
         }
-        p.style.display='none';
+      }
+    }
+
+    // چئن ئي اصل ڪارڊن کي هڪ ئي 2x2 گرڊ ۾ لاڪ ڪريو
+    if (kept.size > 0) {
+      let grid = document.getElementById("amw-master-4-grid");
+      if (!grid) {
+        grid = document.createElement("div");
+        grid.id = "amw-master-4-grid";
+        const firstEl = kept.values().next().value.el;
+        firstEl.parentNode.insertBefore(grid, firstEl);
+      }
+
+      TOOLS.forEach((tool) => {
+        const item = kept.get(tool.key);
+        if (!item) return;
+        item.el.classList.remove("amw-kill-duplicate");
+        item.el.classList.add("amw-card-locked", item.cls);
+        if (item.el.parentElement !== grid) {
+          grid.appendChild(item.el);
+        }
+      });
+    }
+
+    // هيٺان ڊبل Download / Share / MP3 بار هجن ته صرف 1 رکو، باقي ختم
+    const bars = Array.from(document.querySelectorAll("div, section"))
+      .filter((el) => {
+        const t = norm(el.textContent);
+        return t.includes("download") && t.includes("share") && t.includes("mp3") && t.length < 150;
+      });
+    if (bars.length > 1) {
+      bars.slice(1).forEach((b) => b.remove());
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", lockDesignAndKillDuplicates);
+  } else {
+    lockDesignAndKillDuplicates();
+  }
+
+  // جيڪڏهن ڪو ٻيو JS بعد ۾ وري ٽول ٺاهي ته پاڻمرادو روڪي ڇڏي
+  let debounce = null;
+  new MutationObserver(() => {
+    clearTimeout(debounce);
+    debounce = setTimeout(lockDesignAndKillDuplicates, 100);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+
+<style id="amw-dash-mp3-only-style">
+  /* 4 ٽولن کي ڪا به روڪ ٽوڪ ناهي — پنهنجي جڳهه تي رهندا */
+
+  #amw-dash-toggle {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 14px 0 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(41, 182, 246, 0.55);
+    background: linear-gradient(90deg, #1b1730, #251d46);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  /* ڊيش بورڊ شروعات ۾ هميشه بند */
+  #amw-dash-panel.is-closed {
+    display: none !important;
+  }
+
+  #amw-mp3-box {
+    display: none;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #151229;
+    border: 1px solid rgba(41, 182, 246, 0.5);
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+  #amw-mp3-box.is-open {
+    display: block !important;
+  }
+  .amw-mp3-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .amw-mp3-btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0288d1;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .amw-mp3-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    margin-bottom: 6px;
+  }
+</style>
+
+<script id="amw-dash-mp3-only-script">
+(function () {
+  if (window.__amwDashMp3Init) return;
+  window.__amwDashMp3Init = true;
+
+  // هر ٻولي/ملڪ لاءِ فري سونگ لسٽ (توهان پنهنجا MP3 URL شامل ڪري سگهو ٿا)
+  const WORLD_SONGS = {
+    sindhi: [
+      { title: "Sindhi Folk Instrumental (Free)", url: "" },
+      { title: "Sufi Flute Ambient (Free)", url: "" }
+    ],
+    urdu: [
+      { title: "Urdu Ghazal Instrumental (Free)", url: "" },
+      { title: "Calm Piano Track (Free)", url: "" }
+    ],
+    english: [
+      { title: "Lo-Fi Study Beat (Free)", url: "" },
+      { title: "Acoustic Chill Loop (Free)", url: "" }
+    ],
+    arabic: [
+      { title: "Oud Calm Instrumental (Free)", url: "" }
+    ],
+    hindi: [
+      { title: "Classical Bansuri Free", url: "" }
+    ],
+    turkish: [
+      { title: "Ney Relaxing Free", url: "" }
+    ],
+    spanish: [
+      { title: "Acoustic Guitar Free", url: "" }
+    ]
+  };
+
+  function norm(t) {
+    return (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function lockDashboardClosed() {
+    const targets = Array.from(document.querySelectorAll("div, section")).filter((el) => {
+      if (
+        el.id === "amw-dash-panel" ||
+        el.id === "amw-mp3-box" ||
+        el.id === "amw-master-4-grid" ||
+        el.closest("#amw-dash-panel") ||
+        el.closest("#amw-mp3-box") ||
+        el.closest("#amw-master-4-grid")
+      ) {
+        return false;
+      }
+      const txt = norm(el.textContent);
+      const isActionRow = txt.includes("download") && txt.includes("share") && txt.includes("mp3") && txt.length < 180;
+      const isDashCard =
+        (txt.includes("rules: same rules") || txt.includes("photo / video upload free") || txt.includes("vip unlock")) &&
+        txt.length < 550;
+      return isActionRow || isDashCard;
+    });
+
+    const roots = targets.filter((el) => !targets.some((p) => p !== el && p.contains(el)));
+    if (!roots.length) return;
+
+    let btn = document.getElementById("amw-dash-toggle");
+    let panel = document.getElementById("amw-dash-panel");
+
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "amw-dash-toggle";
+      btn.innerHTML = '<span>Dashboard</span><span id="amw-dash-state">Open +</span>';
+      roots[0].parentNode.insertBefore(btn, roots[0]);
+    }
+
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "amw-dash-panel";
+      panel.className = "is-closed"; // شروعات ۾ بند
+      btn.insertAdjacentElement("afterend", panel);
+    }
+
+    roots.forEach((el) => {
+      if (el.parentElement !== panel) panel.appendChild(el);
+    });
+
+    if (!btn.dataset.bound) {
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const closed = panel.classList.toggle("is-closed");
+        const st = document.getElementById("amw-dash-state");
+        if (st) st.textContent = closed ? "Open +" : "Close −";
+      });
+    }
+  }
+
+  function openMp3Panel(anchor) {
+    let box = document.getElementById("amw-mp3-box");
+    if (box) {
+      if (anchor && box.previousElementSibling !== anchor) {
+        anchor.insertAdjacentElement("afterend", box);
+      }
+      return box;
+    }
+
+    box = document.createElement("div");
+    box.id = "amw-mp3-box";
+    box.innerHTML = `
+      <div class="amw-mp3-controls">
+        <label for="amw-world-lang">Language / Country:</label>
+        <select id="amw-world-lang" style="padding:6px 10px;border-radius:8px;background:#241f42;color:#fff;border:1px solid #4d477a;">
+          <option value="sindhi">Sindhi (Pakistan)</option>
+          <option value="urdu">Urdu (Pakistan)</option>
+          <option value="english">English (Global)</option>
+          <option value="arabic">Arabic (Middle East)</option>
+          <option value="hindi">Hindi (India)</option>
+          <option value="turkish">Turkish (Turkey)</option>
+          <option value="spanish">Spanish (Global)</option>
+        </select>
+        <button type="button" class="amw-mp3-btn" id="amw-mute">Mute</button>
+        <button type="button" class="amw-mp3-btn" id="amw-reset">Reset Sound</button>
+      </div>
+      <div class="amw-mp3-controls">
+        <label for="amw-vol">Volume:</label>
+        <input id="amw-vol" type="range" min="0" max="100" value="80" style="flex:1;" />
+        <span id="amw-vol-num">80%</span>
+      </div>
+      <div id="amw-song-box"></div>
+      <audio id="amw-player" controls style="width:100%;margin-top:8px;"></audio>
+    `;
+
+    if (anchor) anchor.insertAdjacentElement("afterend", box);
+    else document.body.appendChild(box);
+
+    const player = box.querySelector("#amw-player");
+    const vol = box.querySelector("#amw-vol");
+    const volNum = box.querySelector("#amw-vol-num");
+    const lang = box.querySelector("#amw-world-lang");
+    const mute = box.querySelector("#amw-mute");
+    const reset = box.querySelector("#amw-reset");
+    const songBox = box.querySelector("#amw-song-box");
+
+    function renderList() {
+      const list = WORLD_SONGS[lang.value] || [];
+      songBox.innerHTML = list
+        .map(
+          (s, i) => `
+          <div class="amw-mp3-item">
+            <span>${s.title}</span>
+            <button type="button" class="amw-mp3-btn" data-i="${i}">Play</button>
+          </div>`
+        )
+        .join("");
+
+      songBox.querySelectorAll("[data-i]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = list[Number(b.dataset.i)];
+          if (item && item.url) {
+            player.src = item.url;
+            player.play().catch(() => {});
+          } else {
+            alert("WORLD_SONGS ۾ هن ٻولي لاءِ پنهنجو MP3 لنڪ وجهو.");
+          }
+        });
+      });
+    }
+
+    vol.addEventListener("input", () => {
+      const v = Number(vol.value);
+      player.volume = v / 100;
+      volNum.textContent = v + "%";
+    });
+
+    mute.addEventListener("click", () => {
+      player.muted = !player.muted;
+      mute.textContent = player.muted ? "Unmute" : "Mute";
+    });
+
+    reset.addEventListener("click", () => {
+      player.muted = false;
+      player.volume = 0.8;
+      vol.value = "80";
+      volNum.textContent = "80%";
+      mute.textContent = "Mute";
+    });
+
+    lang.addEventListener("change", renderList);
+    renderList();
+    return box;
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, a");
+    if (!btn || btn.id === "amw-dash-toggle") return;
+    if (norm(btn.textContent).includes("mp3")) {
+      e.preventDefault();
+      const panel = document.getElementById("amw-dash-panel");
+      if (panel) panel.classList.remove("is-closed");
+      const st = document.getElementById("amw-dash-state");
+      if (st) st.textContent = "Close −";
+      const box = openMp3Panel(btn.closest("div") || btn);
+      box.classList.toggle("is-open");
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", lockDashboardClosed);
+  } else {
+    lockDashboardClosed();
+  }
+
+  let timer = null;
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(lockDashboardClosed, 150);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+<style id="amw-dash-mp3-only-style">
+  /* 4 ٽولن کي ڪا به روڪ ٽوڪ ناهي — پنهنجي جڳهه تي رهندا */
+
+  #amw-dash-toggle {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 14px 0 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(41, 182, 246, 0.55);
+    background: linear-gradient(90deg, #1b1730, #251d46);
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    box-sizing: border-box;
+  }
+
+  /* ڊيش بورڊ شروعات ۾ هميشه بند */
+  #amw-dash-panel.is-closed {
+    display: none !important;
+  }
+
+  #amw-mp3-box {
+    display: none;
+    margin-top: 10px;
+    padding: 14px;
+    border-radius: 12px;
+    background: #151229;
+    border: 1px solid rgba(41, 182, 246, 0.5);
+    color: #ffffff;
+    box-sizing: border-box;
+  }
+  #amw-mp3-box.is-open {
+    display: block !important;
+  }
+  .amw-mp3-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .amw-mp3-btn {
+    padding: 7px 12px;
+    border: none;
+    border-radius: 8px;
+    background: #0288d1;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .amw-mp3-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    margin-bottom: 6px;
+  }
+</style>
+
+<script id="amw-dash-mp3-only-script">
+(function () {
+  if (window.__amwDashMp3Init) return;
+  window.__amwDashMp3Init = true;
+
+  // هر ٻولي/ملڪ لاءِ فري سونگ لسٽ (توهان پنهنجا MP3 URL شامل ڪري سگهو ٿا)
+  const WORLD_SONGS = {
+    sindhi: [
+      { title: "Sindhi Folk Instrumental (Free)", url: "" },
+      { title: "Sufi Flute Ambient (Free)", url: "" }
+    ],
+    urdu: [
+      { title: "Urdu Ghazal Instrumental (Free)", url: "" },
+      { title: "Calm Piano Track (Free)", url: "" }
+    ],
+    english: [
+      { title: "Lo-Fi Study Beat (Free)", url: "" },
+      { title: "Acoustic Chill Loop (Free)", url: "" }
+    ],
+    arabic: [
+      { title: "Oud Calm Instrumental (Free)", url: "" }
+    ],
+    hindi: [
+      { title: "Classical Bansuri Free", url: "" }
+    ],
+    turkish: [
+      { title: "Ney Relaxing Free", url: "" }
+    ],
+    spanish: [
+      { title: "Acoustic Guitar Free", url: "" }
+    ]
+  };
+
+  function norm(t) {
+    return (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function lockDashboardClosed() {
+    const targets = Array.from(document.querySelectorAll("div, section")).filter((el) => {
+      if (
+        el.id === "amw-dash-panel" ||
+        el.id === "amw-mp3-box" ||
+        el.id === "amw-master-4-grid" ||
+        el.closest("#amw-dash-panel") ||
+        el.closest("#amw-mp3-box") ||
+        el.closest("#amw-master-4-grid")
+      ) {
+        return false;
+      }
+      const txt = norm(el.textContent);
+      const isActionRow = txt.includes("download") && txt.includes("share") && txt.includes("mp3") && txt.length < 180;
+      const isDashCard =
+        (txt.includes("rules: same rules") || txt.includes("photo / video upload free") || txt.includes("vip unlock")) &&
+        txt.length < 550;
+      return isActionRow || isDashCard;
+    });
+
+    const roots = targets.filter((el) => !targets.some((p) => p !== el && p.contains(el)));
+    if (!roots.length) return;
+
+    let btn = document.getElementById("amw-dash-toggle");
+    let panel = document.getElementById("amw-dash-panel");
+
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.id = "amw-dash-toggle";
+      btn.innerHTML = '<span>Dashboard</span><span id="amw-dash-state">Open +</span>';
+      roots[0].parentNode.insertBefore(btn, roots[0]);
+    }
+
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "amw-dash-panel";
+      panel.className = "is-closed"; // شروعات ۾ بند
+      btn.insertAdjacentElement("afterend", panel);
+    }
+
+    roots.forEach((el) => {
+      if (el.parentElement !== panel) panel.appendChild(el);
+    });
+
+    if (!btn.dataset.bound) {
+      btn.dataset.bound = "1";
+      btn.addEventListener("click", () => {
+        const closed = panel.classList.toggle("is-closed");
+        const st = document.getElementById("amw-dash-state");
+        if (st) st.textContent = closed ? "Open +" : "Close −";
+      });
+    }
+  }
+
+  function openMp3Panel(anchor) {
+    let box = document.getElementById("amw-mp3-box");
+    if (box) {
+      if (anchor && box.previousElementSibling !== anchor) {
+        anchor.insertAdjacentElement("afterend", box);
+      }
+      return box;
+    }
+
+    box = document.createElement("div");
+    box.id = "amw-mp3-box";
+    box.innerHTML = `
+      <div class="amw-mp3-controls">
+        <label for="amw-world-lang">Language / Country:</label>
+        <select id="amw-world-lang" style="padding:6px 10px;border-radius:8px;background:#241f42;color:#fff;border:1px solid #4d477a;">
+          <option value="sindhi">Sindhi (Pakistan)</option>
+          <option value="urdu">Urdu (Pakistan)</option>
+          <option value="english">English (Global)</option>
+          <option value="arabic">Arabic (Middle East)</option>
+          <option value="hindi">Hindi (India)</option>
+          <option value="turkish">Turkish (Turkey)</option>
+          <option value="spanish">Spanish (Global)</option>
+        </select>
+        <button type="button" class="amw-mp3-btn" id="amw-mute">Mute</button>
+        <button type="button" class="amw-mp3-btn" id="amw-reset">Reset Sound</button>
+      </div>
+      <div class="amw-mp3-controls">
+        <label for="amw-vol">Volume:</label>
+        <input id="amw-vol" type="range" min="0" max="100" value="80" style="flex:1;" />
+        <span id="amw-vol-num">80%</span>
+      </div>
+      <div id="amw-song-box"></div>
+      <audio id="amw-player" controls style="width:100%;margin-top:8px;"></audio>
+    `;
+
+    if (anchor) anchor.insertAdjacentElement("afterend", box);
+    else document.body.appendChild(box);
+
+    const player = box.querySelector("#amw-player");
+    const vol = box.querySelector("#amw-vol");
+    const volNum = box.querySelector("#amw-vol-num");
+    const lang = box.querySelector("#amw-world-lang");
+    const mute = box.querySelector("#amw-mute");
+    const reset = box.querySelector("#amw-reset");
+    const songBox = box.querySelector("#amw-song-box");
+
+    function renderList() {
+      const list = WORLD_SONGS[lang.value] || [];
+      songBox.innerHTML = list
+        .map(
+          (s, i) => `
+          <div class="amw-mp3-item">
+            <span>${s.title}</span>
+            <button type="button" class="amw-mp3-btn" data-i="${i}">Play</button>
+          </div>`
+        )
+        .join("");
+
+      songBox.querySelectorAll("[data-i]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = list[Number(b.dataset.i)];
+          if (item && item.url) {
+            player.src = item.url;
+            player.play().catch(() => {});
+          } else {
+            alert("WORLD_SONGS ۾ هن ٻولي لاءِ پنهنجو MP3 لنڪ وجهو.");
+          }
+        });
+      });
+    }
+
+    vol.addEventListener("input", () => {
+      const v = Number(vol.value);
+      player.volume = v / 100;
+      volNum.textContent = v + "%";
+    });
+
+    mute.addEventListener("click", () => {
+      player.muted = !player.muted;
+      mute.textContent = player.muted ? "Unmute" : "Mute";
+    });
+
+    reset.addEventListener("click", () => {
+      player.muted = false;
+      player.volume = 0.8;
+      vol.value = "80";
+      volNum.textContent = "80%";
+      mute.textContent = "Mute";
+    });
+
+    lang.addEventListener("change", renderList);
+    renderList();
+    return box;
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, a");
+    if (!btn || btn.id === "amw-dash-toggle") return;
+    if (norm(btn.textContent).includes("mp3")) {
+      e.preventDefault();
+      const panel = document.getElementById("amw-dash-panel");
+      if (panel) panel.classList.remove("is-closed");
+      const st = document.getElementById("amw-dash-state");
+      if (st) st.textContent = "Close −";
+      const box = openMp3Panel(btn.closest("div") || btn);
+      box.classList.toggle("is-open");
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", lockDashboardClosed);
+  } else {
+    lockDashboardClosed();
+  }
+
+  let timer = null;
+  new MutationObserver(() => {
+    clearTimeout(timer);
+    timer = setTimeout(lockDashboardClosed, 150);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+
+
+<style id="amw-vip-grid-fix">
+  .amw-vip-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    padding-bottom: 72px !important;
+  }
+  .amw-filter-active,
+  .amw-vip-active {
+    outline: 2px solid #29b6f6 !important;
+    filter: brightness(1.12);
+  }
+</style>
+
+<script>
+(function () {
+  if (window.__amwVipFixInit) return;
+  window.__amwVipFixInit = true;
+
+  function norm(t) {
+    return (t || "").replace(/\s+/g, " ").trim().toLowerCase();
+  }
+
+  function fixVipGrid() {
+    const vipBtns = Array.from(document.querySelectorAll("button, a")).filter((el) =>
+      /^vip\s+\d+/i.test(norm(el.textContent))
+    );
+    if (vipBtns.length >= 2) {
+      const parent = vipBtns[0].parentElement;
+      if (parent) parent.classList.add("amw-vip-grid");
+    }
+  }
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button, a");
+    if (!btn) return;
+    const txt = norm(btn.textContent);
+
+    if (txt === "fade" || txt === "bright") {
+      document.querySelectorAll(".amw-filter-active").forEach((el) => el.classList.remove("amw-filter-active"));
+      btn.classList.add("amw-filter-active");
+      const preview = document.querySelector("#amw-photo-preview, img[data-preview='true']");
+      if (preview) {
+        preview.style.filter = txt === "fade" ? "opacity(0.75) contrast(0.9)" : "brightness(1.18) saturate(1.1)";
+      }
+      return;
+    }
+
+    const vipMatch = txt.match(/^vip\s+(\d+)/i);
+    if (vipMatch) {
+      e.preventDefault();
+      const level = "vip_" + vipMatch[1];
+      document.querySelectorAll(".amw-vip-active").forEach((el) => el.classList.remove("amw-vip-active"));
+      btn.classList.add("amw-vip-active");
+      if (typeof window.openUnlockModal === "function") {
+        window.openUnlockModal("vip", level);
+      } else {
+        const statusEl = document.getElementById("statusToast");
+        if (statusEl) statusEl.textContent = "VIP " + vipMatch[1] + " لاءِ ويريفڪيشن گهربل آهي.";
       }
     }
   });
- });  
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", fixVipGrid);
+  } else {
+    fixVipGrid();
+  }
+})();
 </script>
+
+
+    
+    
+    
+    
+
+
+
+    
+
+
 
     
 
