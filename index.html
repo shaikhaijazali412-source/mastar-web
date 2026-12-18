@@ -3804,6 +3804,313 @@ Ccss wet ss
   });
 </script>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Master Web</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      text-decoration: none !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #1b0f36;
+      color: #ffffff;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: #2b1854;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .plan-badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #3d2375;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: #26154b;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: #d6ccf0;
+      font-size: 14px;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      background: #a855f7;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid #9333ea;
+      border-radius: 999px;
+      padding: 8px 14px;
+      background: #331c63;
+      color: #fff;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #22c55e;
+      border-color: #22c55e;
+      color: #0b1910;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: #241347;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #6b46c1;
+      background: #160b2e;
+      color: #fff;
+      margin: 10px 0;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      background: #4c2d8a;
+    }
+  </style>
+</head>
+<body>
+  
+  <header class="topbar">
+    <div class="brand">
+      <div class="monogram" aria-hidden="true">AM</div>
+      <div class="brand-title">Advanced Master Web</div>
+    </div>
+    <div id="planBadge" class="plan-badge">Plan: Free</div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h3>Photo Editing</h3>
+      <p>40 Filters - 10 Free + 30 VIP</p>
+      <button class="btn" type="button" data-open-studio="photo">Open Photo Studio</button>
+    </section>
+
+    <section class="card">
+      <h3>Video Editing</h3>
+      <p>40 Filters - 10 Free + 30 VIP</p>
+      <button class="btn" type="button" data-open-studio="video">Open Video Studio</button>
+    </section>
+
+    <section class="card">
+      <h3>Urdu to English</h3>
+      <p>Free Translator</p>
+      <button class="btn" type="button" data-open-studio="ur-en">Open Translator</button>
+    </section>
+
+    <section class="card">
+      <h3>English to Urdu</h3>
+      <p>Free Translator</p>
+      <button class="btn" type="button" data-open-studio="en-ur">Open Translator</button>
+    </section>
+
+    <section class="card">
+      <h3>Filters</h3>
+      <p id="filterStatus">Active: Normal</p>
+      <div class="filters">
+        <button class="filter-btn active" type="button" data-filter="Normal" data-locked="false">Normal</button>
+        <button class="filter-btn" type="button" data-filter="Black &amp; White" data-locked="true">Black &amp; White</button>
+        <button class="filter-btn" type="button" data-filter="Vintage" data-locked="true">Vintage</button>
+        <button class="filter-btn" type="button" data-filter="HD" data-locked="true">HD</button>
+        <button class="filter-btn" type="button" data-filter="Vivid" data-locked="true">Vivid</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="unlockModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3 style="margin: 0 0 6px;">Unlock VIP / Filter</h3>
+      <p id="modalText" style="margin: 0; color: #d6ccf0; font-size: 14px;"></p>
+      <input id="phoneInput" type="tel" placeholder="+92 3xx xxxxxxx" />
+      <div class="modal-actions">
+        <button id="googleVerifyBtn" class="btn" type="button">Google Verify</button>
+        <button id="phoneVerifyBtn" class="btn" type="button">Phone Verify</button>
+        <button id="closeModalBtn" class="btn btn-secondary" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+  
+
+  <script>
+    (function () {
+      let currentPlan = "free";
+      let pendingFilter = null;
+
+      const planBadge = document.getElementById("planBadge");
+      const filterStatus = document.getElementById("filterStatus");
+      const modal = document.getElementById("unlockModal");
+      const modalText = document.getElementById("modalText");
+      const phoneInput = document.getElementById("phoneInput");
+
+      function openModal(message, filterName = null) {
+        pendingFilter = filterName;
+        modalText.textContent = message;
+        modal.classList.add("open");
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        pendingFilter = null;
+      }
+
+      function setFilter(name) {
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.filter === name);
+        });
+        filterStatus.textContent = `Active: ${name}`;
+      }
+
+      function unlockVerified(method) {
+        currentPlan = "verified";
+        planBadge.textContent = `Plan: Verified (${method})`;
+        document.querySelectorAll(".filter-btn").forEach((btn) => {
+          btn.dataset.locked = "false";
+        });
+        const nextFilter = pendingFilter;
+        closeModal();
+        if (nextFilter) setFilter(nextFilter);
+      }
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const name = btn.dataset.filter;
+          const isLocked = btn.dataset.locked === "true" && currentPlan === "free";
+          if (isLocked) {
+            openModal(`"${name}" is locked on Free plan. Verify with Google or phone number.`, name);
+          } else {
+            setFilter(name);
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-open-studio]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.openStudio;
+          if (target === "photo" || target === "video") {
+            openModal(`Opening ${target} studio. Verify for VIP filters or continue with Free filters.`);
+          } else {
+            filterStatus.textContent = `Translator ready: ${target}`;
+          }
+        });
+      });
+
+      document.getElementById("googleVerifyBtn").addEventListener("click", () => {
+        unlockVerified("Google");
+      });
+
+      document.getElementById("phoneVerifyBtn").addEventListener("click", () => {
+        const phone = phoneInput.value.trim();
+        if (phone.length < 10) {
+          modalText.textContent = "Enter a valid mobile number (e.g. +92 3xx xxxxxxx).";
+          return;
+        }
+        unlockVerified("Phone");
+      });
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    })();
+  </script>
+</body>
+</html>
+
+    
+    
+
     
 
     
