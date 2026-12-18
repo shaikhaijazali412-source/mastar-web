@@ -4889,7 +4889,694 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 <!-- AMW-GLOBAL-PAYMENT-MODAL-END -->
 
 
-    
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Master Web</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      background: #0d0a1a;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    /* Header & Monogram */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(18, 13, 38, 0.96);
+      border-bottom: 1px solid #362966;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .amw-mono {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      color: #fff;
+      background: linear-gradient(135deg, #16a34a 0%, #dc2626 100%);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .plan-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #2b1d54;
+      border: 1px solid #7c3aed;
+      color: #e9d5ff;
+      cursor: pointer;
+    }
+
+    .plan-badge.vip {
+      background: #14532d;
+      border-color: #22c55e;
+      color: #bbf7d0;
+    }
+
+    /* Main Layout */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 18px 14px 48px;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #c4b5fd;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Cards Grid (Mobile 1-col, Desktop 2-col) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: #1a1236;
+      border: 1px solid #3c2b73;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      align-self: flex-start;
+      padding: 9px 16px;
+      border: 0;
+      border-radius: 999px;
+      background: #7c3aed;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn:hover {
+      background: #6d28d9;
+    }
+
+    .btn-secondary {
+      background: #2e2259;
+      border: 1px solid #6d28d9;
+    }
+
+    /* Filters Section */
+    .filters-box {
+      background: #1a1236;
+      border: 1px solid #3c2b73;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid #5b21b6;
+      background: #281c52;
+      color: #f3e8ff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.vip-lock {
+      border-color: #d97706;
+      background: #2e2038;
+      color: #fde68a;
+    }
+
+    .chip.active {
+      background: #7c3aed;
+      border-color: #c4b5fd;
+      color: #fff;
+    }
+
+    .filter-status {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #93c5fd;
+      min-height: 20px;
+    }
+
+    /* Studio Preview */
+    .studio-area {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .upload-label {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    #studioFileInput {
+      display: none;
+    }
+
+    /* Modal Backdrop */
+    .amw-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .amw-modal-backdrop.open {
+      display: flex;
+    }
+
+    .amw-modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #141222;
+      border: 1px solid #6d5dfc;
+      border-radius: 18px;
+      padding: 18px;
+      color: #fff;
+    }
+
+    .amw-modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .amw-close-btn {
+      border: 0;
+      border-radius: 8px;
+      background: #2d2852;
+      color: #fff;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .amw-plan-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #1e1b33;
+      border: 1px solid #3c3766;
+      margin-bottom: 8px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .amw-plan-card.selected {
+      border-color: #22c55e;
+      background: #172b24;
+    }
+
+    .amw-method-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .amw-method-btn {
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #3c3766;
+      background: #1e1b33;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .amw-method-btn.active {
+      border-color: #38bdf8;
+      background: #132c44;
+    }
+
+    .amw-method-details {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #1e1b33;
+      border: 1px solid #4c4488;
+      margin: 8px 0;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .amw-modal-box input,
+    .amw-modal-box select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #3c3766;
+      background: #0d0b16;
+      color: #fff;
+      margin: 6px 0;
+      font-size: 13px;
+    }
+
+    .amw-submit-btn {
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 999px;
+      background: #6d5dfc;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .amw-note {
+      font-size: 11px;
+      color: #cbd5e1;
+      margin-top: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 12px;
+      color: #94a3b8;
+      border-top: 1px solid #261c47;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clean Single Header -->
+  <header>
+    <div class="brand">
+      <div class="amw-mono">AM</div>
+      <div class="brand-title">Advanced Master Web</div>
+    </div>
+    <button id="headerPlanBtn" class="plan-badge" type="button">Plan: Free</button>
+  </header>
+
+  <main>
+    <!-- 4 Main Feature Cards (No Duplicates) -->
+    <div class="section-title">
+      <span>Tools &amp; Studios</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Photo Editing</h3>
+        <p>40 Filters - 10 Free + 30 VIP</p>
+        <button class="btn" type="button" onclick="scrollToSection('filtersSection')">Open Photo Studio</button>
+      </div>
+
+      <div class="card">
+        <h3>Video Editing</h3>
+        <p>40 Filters - 10 Free + 30 VIP</p>
+        <button class="btn" type="button" onclick="scrollToSection('filtersSection')">Open Video Studio</button>
+      </div>
+
+      <div class="card">
+        <h3>Urdu to English</h3>
+        <p>Free Translator</p>
+        <button class="btn btn-secondary" type="button" onclick="openTranslatorMsg('Urdu to English')">Open Translator</button>
+      </div>
+
+      <div class="card">
+        <h3>English to Urdu</h3>
+        <p>Free Translator</p>
+        <button class="btn btn-secondary" type="button" onclick="openTranslatorMsg('English to Urdu')">Open Translator</button>
+      </div>
+    </div>
+
+    <!-- Filters & Upload Section -->
+    <div id="filtersSection" class="section-title">
+      <span>Filters (10 Free + 30 VIP)</span>
+    </div>
+    <div class="filters-box">
+      <div class="studio-area">
+        <label for="studioFileInput" class="upload-label">Upload FREE</label>
+        <input id="studioFileInput" type="file" accept="image/*,video/*" />
+        <button id="downloadBtn" class="btn btn-secondary" type="button">Download</button>
+      </div>
+
+      <div id="filterChips" class="filter-chips"></div>
+      <div id="filterStatus" class="filter-status">Select a filter to preview.</div>
+    </div>
+  </main>
+
+  <footer>
+    Advanced Master Web &bull; Safe &amp; Clean Creative Tools
+  </footer> 
+  
+
+  <!-- Upgrade & Verification Modal (100% English) -->
+  <div id="amwPayModal" class="amw-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="amw-modal-box">
+      <div class="amw-modal-head">
+        <strong style="font-size:17px;">Upgrade &amp; Verification</strong>
+        <button id="amwPayClose" class="amw-close-btn" type="button">X</button>
+      </div>
+
+      <div class="amw-plan-card selected" data-plan="event" data-price="150">
+        <span><strong>Event Pass</strong> (24h / Events)</span>
+        <strong style="color:#4ade80;">PKR 150</strong>
+      </div>
+
+      <div class="amw-plan-card" data-plan="monthly" data-price="500">
+        <span><strong>Monthly VIP</strong> (30 Days)</span>
+        <strong style="color:#4ade80;">PKR 500</strong>
+      </div>
+
+      <select id="amwPayCountry" aria-label="Region">
+        <option value="PK" selected>South Asia / Local Wallets</option>
+        <option value="GLOBAL">International / Global Cards</option>
+      </select>
+
+      <div class="amw-method-grid">
+        <button type="button" class="amw-method-btn active" data-method="jazzcash">JazzCash</button>
+        <button type="button" class="amw-method-btn" data-method="easypaisa">Easypaisa</button>
+        <button type="button" class="amw-method-btn" data-method="card">Card (Visa/MC)</button>
+        <button type="button" class="amw-method-btn" data-method="global">Global Gateway</button>
+      </div>
+
+      <div id="amwMethodBox" class="amw-method-details"></div>
+
+      <input id="amwPayContact" type="text" placeholder="Email or Mobile (e.g. name@domain.com)" />
+      <input id="amwPayTxn" type="text" placeholder="Transaction / Reference ID (min 6 chars)" />
+
+      <div id="amwPayMsg" style="font-size:12px;color:#93c5fd;min-height:18px;margin-top:4px;"></div>
+
+      <button id="amwPaySubmit" class="amw-submit-btn" type="button">Submit Verification</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const FREE_FILTERS = [
+        "Normal", "Black & White", "Vintage", "HD", "Warm",
+        "Cool", "Soft", "Sharp", "Fade", "Bright"
+      ];
+
+      const VIP_FILTERS = Array.from({ length: 30 }, (_, i) => "VIP " + (i + 1));
+
+      const METHODS = {
+        jazzcash: {
+          title: "JazzCash Transfer",
+          line1: "Account: Your Account Name",
+          line2: "Number: 03xx-xxxxxxx",
+          note: "Enter the Transaction ID after transfer."
+        },
+        easypaisa: {
+          title: "Easypaisa Transfer",
+          line1: "Account: Your Account Name",
+          line2: "Number: 03xx-xxxxxxx",
+          note: "Enter the receipt Reference ID."
+        },
+        card: {
+          title: "Debit / Credit Card",
+          line1: "Hosted gateway checkout required for live card billing.",
+          line2: "Never enter card numbers or CVV in plain forms.",
+          note: "Submit gateway reference after completion."
+        },
+        global: {
+          title: "Global Payment Gateway",
+          line1: "Supports international currencies via connected endpoint.",
+          line2: "Verification status updates from server response.",
+          note: "Configure AMW_PAYMENT_ENDPOINT for automated unlock."
+        }
+      };
+
+      let selectedPlan = "event";
+      let selectedPrice = 150;
+      let selectedMethod = "jazzcash";
+      let selectedFilter = "Normal";
+
+      const isVerified = () => localStorage.getItem("amw_plan") === "verified";
+
+      const headerPlanBtn = document.getElementById("headerPlanBtn");
+      const filterChips = document.getElementById("filterChips");
+      const filterStatus = document.getElementById("filterStatus");
+      const modal = document.getElementById("amwPayModal");
+      const msgEl = document.getElementById("amwPayMsg");
+      const methodBox = document.getElementById("amwMethodBox");
+      const countrySelect = document.getElementById("amwPayCountry");
+
+      function updatePlanUI() {
+        if (isVerified()) {
+          headerPlanBtn.textContent = "Plan: VIP";
+          headerPlanBtn.classList.add("vip");
+        } else {
+          headerPlanBtn.textContent = "Plan: Free";
+          headerPlanBtn.classList.remove("vip");
+        }
+      }
+
+      function renderMethod() {
+        const m = METHODS[selectedMethod] || METHODS.jazzcash;
+        methodBox.innerHTML =
+          "<div><strong>" + m.title + "</strong></div>" +
+          "<div>" + m.line1 + "</div>" +
+          "<div>" + m.line2 + "</div>" +
+          '<div class="amw-note">' + m.note + "</div>";
+      }
+
+      function renderFilters() {
+        filterChips.innerHTML = "";
+        FREE_FILTERS.forEach((name) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (selectedFilter === name ? " active" : "");
+          btn.textContent = name;
+          btn.addEventListener("click", () => {
+            selectedFilter = name;
+            filterStatus.textContent = "Active Free filter: " + name;
+            renderFilters();
+          });
+          filterChips.appendChild(btn);
+        });
+
+        VIP_FILTERS.forEach((name) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip vip-lock" + (selectedFilter === name ? " active" : "");
+          btn.textContent = isVerified() ? name : name + " (VIP)";
+          btn.addEventListener("click", () => {
+            if (!isVerified()) {
+              window.openPaymentModal('"' + name + '" is locked on Free plan. Upgrade to unlock.');
+              return;
+            }
+            selectedFilter = name;
+            filterStatus.textContent = "Active VIP filter: " + name;
+            renderFilters();
+          });
+          filterChips.appendChild(btn);
+        });
+      }
+
+      window.openPaymentModal = function (reasonText) {
+        if (msgEl) msgEl.textContent = reasonText || "";
+        renderMethod();
+        modal.classList.add("open");
+      };
+
+      window.scrollToSection = function (id) {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      };
+
+      window.openTranslatorMsg = function (label) {
+        filterStatus.textContent = label + " translator ready.";
+        window.scrollToSection("filtersSection");
+      };
+
+      headerPlanBtn.addEventListener("click", () => {
+        window.openPaymentModal("Select a plan to upgrade or verify.");
+      });
+
+      document.getElementById("downloadBtn").addEventListener("click", () => {
+        if (!isVerified() && selectedFilter.startsWith("VIP")) {
+          window.openPaymentModal("Verify or upgrade to download VIP edits.");
+          return;
+        }
+        filterStatus.textContent = "Ready to download with filter: " + selectedFilter;
+      });
+
+      document.getElementById("studioFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          filterStatus.textContent = "Loaded file: " + file.name;
+        }
+      });
+
+      document.getElementById("amwPayClose").addEventListener("click", () => {
+        modal.classList.remove("open");
+      });
+
+      countrySelect.addEventListener("change", () => {
+        selectedMethod = countrySelect.value === "GLOBAL" ? "card" : "jazzcash";
+        document.querySelectorAll(".amw-method-btn").forEach((b) => {
+          b.classList.toggle("active", b.dataset.method === selectedMethod);
+        });
+        renderMethod();
+      });
+
+      document.querySelectorAll(".amw-plan-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          document.querySelectorAll(".amw-plan-card").forEach((c) => c.classList.remove("selected"));
+          card.classList.add("selected");
+          selectedPlan = card.dataset.plan;
+          selectedPrice = Number(card.dataset.price);
+        });
+      });
+
+      document.querySelectorAll(".amw-method-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".amw-method-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          selectedMethod = btn.dataset.method;
+          renderMethod();
+        });
+      });
+
+      document.getElementById("amwPaySubmit").addEventListener("click", async () => {
+        const contact = (document.getElementById("amwPayContact").value || "").trim();
+        const txn = (document.getElementById("amwPayTxn").value || "").trim();
+
+        if (contact.length < 5 || txn.length < 6) {
+          msgEl.textContent = "Enter valid contact info and a reference ID (6+ chars).";
+          return;
+        }
+
+        const payload = {
+          region: countrySelect.value,
+          method: selectedMethod,
+          plan: selectedPlan,
+          amountPKR: selectedPrice,
+          contact,
+          transactionId: txn,
+          status: "pending_verification",
+          time: new Date().toISOString()
+        };
+
+        const endpoint = window.AMW_PAYMENT_ENDPOINT || "";
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) throw new Error("Network error");
+            const data = await res.json().catch(() => ({}));
+            if (data.verified === true) {
+              localStorage.setItem("amw_plan", "verified");
+              updatePlanUI();
+              renderFilters();
+              msgEl.textContent = "Verified. VIP access is now active.";
+            } else {
+              msgEl.textContent = "Submitted. Awaiting verification.";
+            }
+          } catch (e) {
+            msgEl.textContent = "Verification service unreachable. Try again.";
+          }
+          return;
+        }
+
+        const list = JSON.parse(localStorage.getItem("amw_pending_payments") || "[]");
+        list.push(payload);
+        localStorage.setItem("amw_pending_payments", JSON.stringify(list));
+        msgEl.textContent = "Saved for review. Connect AMW_PAYMENT_ENDPOINT for live checks.";
+      });
+
+      updatePlanUI();
+      renderFilters();
+      renderMethod();
+    })();
+  </script>
+</body>
+</html>
     
 
   
