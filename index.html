@@ -4446,6 +4446,318 @@ Ccs wet ss
   amwBuildVipOptions();
   amwUpdatePrice();
   </script>
+
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Master Web</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      text-decoration: none;
+    }
+
+    s, strike, del {
+      text-decoration: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      background: #140926;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #231140;
+      border: 1px solid #5a2ca0;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mm-logo {
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: #ffffff;
+      background: #3b1d6e;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: #3b1d6e;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #f3d9ff;
+      text-decoration: none;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .option-box {
+      background: #190c2e;
+      border: 1px solid #492385;
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-box h3 {
+      margin: 0;
+      font-size: 17px;
+      text-decoration: none;
+    }
+
+    .option-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ddd2f5;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #a832ff, #ff6a00);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .status-box {
+      padding: 13px 15px;
+      border-radius: 8px;
+      background: #190c2e;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ffd89b;
+      text-decoration: none;
+    }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      background: #231140;
+      border: 1px solid #8c4dff;
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-box h3 {
+      margin: 0;
+      text-decoration: none;
+    }
+
+    .modal-box p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #ddd2f5;
+      text-decoration: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-confirm {
+      flex: 1;
+      background: #19a974;
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-cancel {
+      background: #443166;
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Single Brand & VIP Card -->
+    <div class="card">
+      <div class="header-row">
+        <div class="brand-box">
+          <div class="mm-logo">MM</div>
+          <div>
+            <p class="brand-title">Advanced Master Web</p>
+            <span id="vipBadge" class="badge">Plan: Free</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="openVipBtn" class="btn-primary" type="button">
+        VIP Unlock (No ID / No Phone / No Google)
+      </button>
+
+      <div id="statusText" class="status-box">
+        Status: Standard access active. Click above to open VIP payment panel.
+      </div>
+    </div>
+
+    <!-- Single Options Section (No Duplicates) -->
+    <div class="card">
+      <div class="grid-2">
+        <div class="option-box">
+          <h3>Photo Editing</h3>
+          <p>40 Filters Total (8 Free + 32 VIP)</p>
+        </div>
+
+        <div class="option-box">
+          <h3>Video Editing</h3>
+          <p>40 Filters Total (8 Free + 32 VIP)</p>
+        </div>
+
+        <div class="option-box">
+          <h3>Urdu to English</h3>
+          <p>Free Translator</p>
+        </div>
+
+        <div class="option-box">
+          <h3>English to Urdu</h3>
+          <p>Free Translator</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIP Payment / Unlock Modal -->
+  <div id="vipModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vipTitle">
+    <div class="modal-box">
+      <h3 id="vipTitle">VIP Access</h3>
+      <p>
+        No NIC, phone number, or Google sign-in is required here. Proceed to activate VIP status on this page.
+      </p>
+
+      <div class="modal-actions">
+        <button id="confirmVipBtn" class="btn-confirm" type="button">
+          Confirm &amp; Activate VIP
+        </button>
+        <button id="closeVipBtn" class="btn-cancel" type="button">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openVipBtn = document.getElementById("openVipBtn");
+    const closeVipBtn = document.getElementById("closeVipBtn");
+    const confirmVipBtn = document.getElementById("confirmVipBtn");
+    const vipModal = document.getElementById("vipModal");
+    const vipBadge = document.getElementById("vipBadge");
+    const statusText = document.getElementById("statusText");
+
+    openVipBtn.addEventListener("click", () => {
+      vipModal.classList.add("show");
+    });
+
+    closeVipBtn.addEventListener("click", () => {
+      vipModal.classList.remove("show");
+    });
+
+    vipModal.addEventListener("click", (e) => {
+      if (e.target === vipModal) {
+        vipModal.classList.remove("show");
+      }
+    });
+
+    confirmVipBtn.addEventListener("click", () => {
+      vipBadge.textContent = "Plan: VIP Active";
+      statusText.textContent = "Status: VIP unlocked for this session (no personal login used).";
+      vipModal.classList.remove("show");
+    });
+  </script>
+
+</body>
+</html>
+
+  
 <div class="monitor-pending" data-count="pending">Pending: 0</div>
   
 
