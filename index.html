@@ -3644,8 +3644,170 @@ Ccss wet ss
 })();
 </script>
 
-  
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+  <script>
+(function () {
+  const BRAND_NAME = "Advanced Master Web"; // پنهنجي ويب جو نالو هتي لکو
+
+  function cleanDuplicates() {
+    // 1. ڊپليڪيٽ IDs وارا عنصر هٽايو (صرف پهريون رکو)
+    const seenIds = new Set();
+    document.querySelectorAll("[id]").forEach((el) => {
+      if (seenIds.has(el.id)) {
+        el.remove();
+      } else {
+        seenIds.add(el.id);
+      }
+    });
+
+    // 2. فوٽو، ويڊيو، ٽرانسليشن ۽ اسٽوڊيو آپشنز جي ڊبلنگ ختم ڪريو
+    const keyPhrases = [
+      "فوٽو", "ويڊيو", "اسٽوڊيو", "فلٽر", "ايڊيٽ",
+      "اردو", "انگلش", "translation", "translate",
+      "photo", "video", "studio", "filter", "edit",
+      "toggleDashboard", "Pending:"
+    ];
+
+    const seenKeys = new Set();
+    const targets = document.querySelectorAll(
+      "button, a, label, section, .studio-panel, [class*='studio'], [class*='tool'], [class*='option']"
+    );
+
+    targets.forEach((el) => {
+      // مٿين مونوگرام/هيڊر کي هٿ نه لڳايو
+      if (el.closest("header") && el.getBoundingClientRect().top < 220) return;
+
+      const text = (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (!text) return;
+
+      const matchesFeature = keyPhrases.some((k) => text.includes(k.toLowerCase()));
+      if (!matchesFeature) return;
+
+      const sig = `${el.tagName}|${text}`;
+      if (seenKeys.has(sig)) {
+        el.style.setProperty("display", "none", "important");
+        el.dataset.deduped = "1";
+      } else {
+        seenKeys.add(sig);
+      }
+    });
+
+    // 3. ويب جو نالو صرف مٿئين مونوگرام/هيڊر ۾ رکو، وچ ۽ هيٺان ڊبل نالا لڪايو
+    let keptBrand = false;
+    document.querySelectorAll("h1, h2, h3, strong, span, div, p").forEach((el) => {
+      if (el.children.length > 2) return;
+      const t = (el.textContent || "").trim();
+      if (!t) return;
+
+      const isBrand = t === BRAND_NAME || t === "MM" || t.includes("Advanced Master Web");
+      if (!isBrand) return;
+
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      if (!keptBrand && top < 350) {
+        keptBrand = true;
+      } else if (keptBrand) {
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    cleanDuplicates();
+    setTimeout(cleanDuplicates, 600);
+    setTimeout(cleanDuplicates, 1800);
+  });
+})();
+</script>
+
+    <div id="planBadge">Plan: Free</div>
+
+<div class="filters">
+  <button class="filter-btn" data-filter="normal" data-locked="false">Normal</button>
+  <button class="filter-btn" data-filter="bw" data-locked="true">Black &amp; White</button>
+  <button class="filter-btn" data-filter="vintage" data-locked="true">Vintage</button>
+  <button class="filter-btn" data-filter="hd" data-locked="true">HD</button>
+  <button class="filter-btn" data-filter="vivid" data-locked="true">Vivid</button>
+</div>
+
+<div id="unlockModal" style="display:none;">
+  <p id="modalText">هي فلٽر لاڪ آهي.</p>
+  <button id="googleVerifyBtn">Google سان ويريفيڪيشن</button>
+  <input id="phoneInput" type="tel" placeholder="+92 3xx xxxxxxx" />
+  <button id="phoneVerifyBtn">نمبر ويريفيڪيشن</button>
+  <button id="closeModalBtn">بند ڪريو</button>
+</div>
+
+<script>
+  let currentPlan = "free";
+  let pendingFilter = null;
+
+  const modal = document.getElementById("unlockModal");
+  const modalText = document.getElementById("modalText");
+  const planBadge = document.getElementById("planBadge");
+
+  function applyFilter(filterName) {
+    document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+    const activeBtn = document.querySelector(`.filter-btn[data-filter="${filterName}"]`);
+    if (activeBtn) activeBtn.classList.add("active");
+    // هتي پنهنجي canvas/image فلٽر لاجڪ هلايو
+  }
+
+  function openUnlockModal(filterName) {
+    pendingFilter = filterName;
+    modalText.textContent = `"${filterName}" کولڻ لاءِ گوگل يا نمبر ويريفيڪيشن مڪمل ڪريو.`;
+    modal.style.display = "block";
+  }
+
+  function unlockAllFilters(methodLabel) {
+    currentPlan = "verified";
+    planBadge.textContent = `Plan: Verified (${methodLabel})`;
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.dataset.locked = "false";
+      btn.classList.remove("locked");
+    });
+    modal.style.display = "none";
+    if (pendingFilter) applyFilter(pendingFilter);
+  }
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    const isLocked = btn.dataset.locked === "true" && currentPlan === "free";
+    if (isLocked) btn.classList.add("locked");
+
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      const filterName = btn.dataset.filter;
+      const lockedNow = btn.dataset.locked === "true" && currentPlan === "free";
+      if (lockedNow) {
+        openUnlockModal(filterName);
+      } else {
+        applyFilter(filterName);
+      }
+    });
+  });
+
+  document.getElementById("googleVerifyBtn").addEventListener("click", () => {
+    // حقيقي ايپ ۾ هتي Google OAuth / Firebase Auth سڏيو
+    unlockAllFilters("Google");
+  });
+
+  document.getElementById("phoneVerifyBtn").addEventListener("click", () => {
+    const phone = document.getElementById("phoneInput").value.trim();
+    if (phone.length < 10) {
+      modalText.textContent = "مهرباني ڪري صحيح موبائل نمبر لکو.";
+      return;
+    }
+    // حقيقي ايپ ۾ هتي OTP موڪليو ۽ تصديق کان پوءِ unlockAllFilters سڏيو
+    unlockAllFilters("Phone");
+  });
+
+  document.getElementById("closeModalBtn").addEventListener("click", () => {
+    modal.style.display = "none";
+  });
+</script>
+
+    
+
+    
+
   
 
   
