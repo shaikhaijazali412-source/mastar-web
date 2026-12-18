@@ -5577,28 +5577,39 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
   </script>
 </body>
 </html>
-    
+
 
 <style>
-#amw-logo{width:90px;height:90px;margin:15px auto;border-radius:50%;background:linear-gradient(90deg,#0a0 50%,#d00 50%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;border:3px solid gold}
+#amw-box{text-align:center;margin:10px auto}
+#amw-logo{width:70px;height:70px;margin:auto;border-radius:50%;background:linear-gradient(90deg,#0a0 50%,#d00 50%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:34px;border:3px solid gold}
+#amw-name{font-size:24px;font-weight:bold;background:linear-gradient(90deg,#0a0,#d00,#00f);-webkit-background-clip:text;color:transparent}
 </style>
 <script>
-let logo=document.createElement('div');
-logo.id='amw-logo'; logo.innerText='AMW';
-document.body.prepend(logo);
+document.getElementById('amw-box')?.remove();
+document.getElementById('amw-logo')?.remove();
+let box=document.createElement('div');
+box.id='amw-box';
+box.innerHTML='<div id="amw-logo">M</div><div id="amw-name">Advance Master Web</div>';
+document.body.prepend(box);
+let names=['photo editing','video editing','urdu to english','english to urdu'];
 let seen={};
-document.querySelectorAll('h1,h2,h3,button,a,div').forEach(el=>{
-  let t=el.innerText?.trim();
-  if(['Photo Editing','Video Editing','Urdu to English','English to Urdu'].includes(t)){
-    if(seen[t]){ el.closest('div').style.display='none'; }
-    seen[t]=1;
-  }
-});
+document.querySelectorAll('h1,h2,h3,h4,button,a,span,strong,div').forEach(el=>{
+  if(el.children.length>0)return;
+  let t=(el.innerText||'').toLowerCase().trim();
+  names.forEach(n=>{
+    if(t.includes(n)&&t.length<60){
+      seen[n]=(seen[n]||0)+1;
+      if(seen[n]>1){
+        let p=el;
+        for(let k=0;k<4;k++){
+          if(p.parentElement&&p.parentElement.innerText.length<350)p=p.parentElement;
+        }
+        p.style.display='none';
+      }
+    }
+  });
+ });  
 </script>
-    
-    
 
     
-  
 
-  
