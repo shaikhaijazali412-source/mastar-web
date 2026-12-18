@@ -5579,6 +5579,26 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </html>
     
 
+<style>
+#amw-logo{width:90px;height:90px;margin:15px auto;border-radius:50%;background:linear-gradient(90deg,#0a0 50%,#d00 50%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:22px;border:3px solid gold}
+</style>
+<script>
+let logo=document.createElement('div');
+logo.id='amw-logo'; logo.innerText='AMW';
+document.body.prepend(logo);
+let seen={};
+document.querySelectorAll('h1,h2,h3,button,a,div').forEach(el=>{
+  let t=el.innerText?.trim();
+  if(['Photo Editing','Video Editing','Urdu to English','English to Urdu'].includes(t)){
+    if(seen[t]){ el.closest('div').style.display='none'; }
+    seen[t]=1;
+  }
+});
+</script>
+    
+    
+
+    
   
 
   
