@@ -280,7 +280,9 @@ window.FunctionMasterMonitor = {
   document.addEventListener("DOMContentLoaded", () => {
   window.FunctionMasterMonitor.start();
   });
-  </scripscript
+  </script>
+    
+    
    <!-- PART 5: DESIGN MASTER MONITOR -->
    <script>
    window.DesignMasterMonitor = {
@@ -364,7 +366,7 @@ window.FunctionMasterMonitor = {
 document.addEventListener("DOMContentLoaded", () => {
   window.DesignMasterMonitor.start();
 });
-</scriscridiv
+</script>
 
   
 <!-- PART 6: REPAIR MASTER MONITOR -->
@@ -1047,7 +1049,9 @@ document.addEventListener("DOMContentLoaded", () => {
   );
 });
 </script>
-
+  
+  
+<script>
 console.table({
   AllMonitor: !!window.AllMonitor,
   FastMasterMonitor: !!window.FastMasterMonitor,
@@ -1060,6 +1064,7 @@ console.table({
   SystemActivityMonitor: !!window.SystemActivityMonitor,
   HeadMasterManager: !!window.HeadMasterManager
 });
+ </script>
 
 
 <!DOCTYPE html>
@@ -1461,7 +1466,7 @@ min-height: 18px;
 </style>
 </head>
 <body>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+  
 
 <style>
  html, body {
@@ -1496,7 +1501,7 @@ visibility: #ffffff !important;
 }
   
 </style>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+
 
 
 <script>
@@ -1612,7 +1617,7 @@ visibility: #ffffff !important;
        });
        });
       </script>
-    <div class="monitor-pending" data-count="pending">Pending: 0</div>
+
 
 
    <!-- 1. 2x2 آپشنز جو حصو -->
@@ -1631,6 +1636,7 @@ visibility: #ffffff !important;
       <p>40 Filters - 10 Free + 30 VIP</p>
       <button type="button" class="tool-btn" onclick="openStudio('video')">Open Video Studio</button>
     </div>
+     
 
     <!-- 3. هيٺ کاٻو -->
     <div class="tool-card">
@@ -1638,6 +1644,7 @@ visibility: #ffffff !important;
       <p>Free Translator</p>
       <button type="button" class="tool-btn" onclick="openStudio('ur-en')">Open Translator</button>
     </div>
+     
 
     <!-- 4. هيٺ ساڄو -->
     <div class="tool-card">
@@ -1646,6 +1653,12 @@ visibility: #ffffff !important;
       <button type="button" class="tool-btn" onclick="openStudio('en-ur')">Open Translator</button>
     </div>
   </div>
+ </div>
+  
+  
+  
+    <!-- 1. ميڊيا چونڊڻ لاءِ بٽڻ (فوٽو / ويڊيو) -->
+  <div button type="button" onclick="document.getElementById('mediaFileInput').click()">فوٽو يا ويڊيو چونڊيو</button>
 
   <!-- 2. لڪيل فائل انپٽ (فوٽو/ويڊيو کڻڻ لاءِ) -->
   <input type="file" id="mediaFileInput" accept="image/*,video/*" style="display: none;" onchange="handleFileSelected(event)">
@@ -1656,17 +1669,18 @@ visibility: #ffffff !important;
       <strong id="studioTitle">Studio</strong>
       <button type="button" onclick="closeStudio()">بند ڪريو</button>
     </div>
+    
 
     <div class="studio-actions">
       <button type="button" onclick="triggerFilePicker()">فائل کڻو (Photo/Video)</button>
-      <select id="filterSelect" onchange="applyLiveFilter()">
+       <select id="filterSelect" onchange="applyLiveFilter()">
         <option value="none">Normal (بنا فلٽر)</option>
         <option value="grayscale(100%)">Black & White</option>
         <option value="sepia(80%)">Warm / Vintage</option>
         <option value="contrast(140%)">High Contrast</option>
-        <option value="brightness(115%)">Bright</option>
-      </select>
+        <option value="brightness(115%)">Bright</option>         
     </div>
+    
 
     <div id="previewArea" class="preview-box">
       <p id="statusText">شروع ڪرڻ لاءِ "فائل کڻو" دٻايو.</p>
@@ -1675,11 +1689,10 @@ visibility: #ffffff !important;
     </div>
     </div>
     </div>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-
-<style>
-  #safe-tools-wrapper {
+  
+  
+  <style>
+    afe-tools-wrapper pper {
     max-width: 900px;
     margin: 16px auto;
     font-family: sans-serif;
@@ -1770,9 +1783,9 @@ visibility: #ffffff !important;
     border-radius: 10px;
     text-align: center;
   }
-</style>
+ </style>
 
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+
 
 <script>
   let currentMode = "photo";
@@ -1836,15 +1849,19 @@ visibility: #ffffff !important;
     img.style.filter = filterValue;
     vid.style.filter = filterValue;
   }
-</script/>
-
+</script>
+  
+  
+  <header>
   <div class="app-container">
     <!-- Top Brand Header -->
     <header class="header">
     <h1 class="brand-title">Advance Master Web</h1>
     <div class="badge-m">M</div>
     </header>
-
+  
+  
+    <section>
     <!-- Search Bar -->
     <div class="search-box">
     <span>🔍</span>
@@ -1889,8 +1906,7 @@ visibility: #ffffff !important;
     </div>
     </div>
     </section>
-
-  <div class="monitor-pending" data-count="pending">Pending: 0</div>
+      
   
 
     <!-- Photo Studio Card -->
@@ -1924,7 +1940,9 @@ visibility: #ffffff !important;
      </div>
      </div>
      </div>
-
+        
+        
+     <div>
       <div class="controls-row">
        <button class="btn btn-download" type="button" onclick="notifyAction('Download ready for selected media.')">⬇ Download</button>
       <button class="btn btn-share" type="button" onclick="sharePage()">🔗 Share</button>
@@ -1941,7 +1959,8 @@ visibility: #ffffff !important;
       <div id="photoStatus" class="status-msg"></div>
        </section>
          
-      </section>
+         
+      <section>
        <!-- Video Studio Card -->
        <section id="videoStudioSection" class="glass-card" data-search="video studio rules vip filter download share mp3">
        <div class="video-banner">
@@ -1965,10 +1984,8 @@ visibility: #ffffff !important;
       </section>
          
          
-      <div>
-    <div class="monitor-pending" data-count="pending">Pending: 0</div>
          
-
+      <div>
       <!-- Payment & Social Row -->
       <s
 
@@ -1987,6 +2004,7 @@ visibility: #ffffff !important;
     </label>
      </div>
     /div>
+         
 
    <div class="tool-sub" style="text-align: center; font-weight: 600;">
     Urdu - Pakistan &nbsp;|&nbsp; Pakistan &nbsp;|
@@ -2001,6 +2019,7 @@ visibility: #ffffff !important;
   </div>
   </footer>
   </div>
+     
 
 <script>
   function scrollToSection(id) {
@@ -2085,9 +2104,8 @@ visibility: #ffffff !important;
 </html>
 
 
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
 
-
+<script>
 function toggleDashboard(){
 <var p=document.getElementById('dashboardPanel');
 <p.style.display=(p.style.display==='block')?'none':'block';
@@ -2099,7 +2117,8 @@ document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
 </script>
 </body>
 </html>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+  
+
 
 <header class="site-header">
   <div class="logo-m"><span>M</span><span>M</span></div>
@@ -2127,7 +2146,6 @@ document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
   </div>
 </section>
 
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
 
 <script>
   function toggleDashboard() {
@@ -2135,7 +2153,8 @@ document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
     if (!panel) return;
     panel.style.display = panel.style.display === "none" ? "block" : "none";
   }
-</script>
+ </script>
+  
 
 <section class="studio">
   <h2>Photo Studio</h2>
@@ -2168,105 +2187,17 @@ document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
   </div>
   <p class="rules">Rules: Only upload your own photo. No harmful content. Free version with watermark. VIP unlocks all filters.</p>
 </section>
+  
 
 <script>
   // Photo Studio functions hity rakho
 </script>
 
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced Master Web</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#1a0b2e;color:#fff}
-.top-header{text-align:center;padding:25px 15px 10px;background:linear-gradient(180deg,#2b1055,#1a0b2e)}
-.logo-m{font-size:72px;font-weight:900;line-height:1}
-.logo-m span:first-child{color:#ff2d2d}
-.logo-m span:last-child{color:#00c853}
-.main-title{font-size:28px;font-weight:800;margin-top:8px}
-.main-title .red{color:#ff2d2d}
-.main-title .green{color:#00c853}
-.tagline{margin-top:12px;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.tagline span{background:#2e1a4d;border:1px solid #4a2b7a;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:600}
-.controls{padding:15px}
-.control-row{display:flex;gap:10px;margin-bottom:12px}
-.btn{flex:1;padding:13px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;color:#fff}
-.btn-dashboard{background:#6a1b9a}
-.btn-language{background:#283593}
-.search-box{display:flex;gap:8px;background:#fff;border-radius:12px;padding:6px;align-items:center}
-.search-box input{flex:1;border:none;outline:none;padding:10px;font-size:15px}
-.search-box button{background:#00c853;color:#fff;border:none;padding:10px 18px;border-radius:9px;font-weight:700;cursor:pointer}
-.dashboard-panel{display:none;background:#2e1a4d;border:1px solid #4a2b7a;border-radius:14px;padding:15px;margin-bottom:12px}
-.dashboard-panel h3{margin-bottom:12px;font-size:17px}
-.setting-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #4a2b7a;font-size:14px}
-.setting-item:last-child{border:none}
-.cards{padding:0 15px 15px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#2e1a4d;border:1px solid #4a2b7a;border-radius:16px;padding:18px 12px;text-align:center;cursor:pointer}
-.card .icon{font-size:32px;margin-bottom:10px}
-.card h3{font-size:15px;margin-bottom:6px}
-.card p{font-size:12px;opacity:.8}
-.card.active{border-color:#00c853}
-.studio{margin:0 15px 15px;background:#2e1a4d;border:1px solid #4a2b7a;border-radius:16px;padding:16px}
-.studio h2{font-size:18px;margin-bottom:4px}
-.studio .sub{font-size:12px;opacity:.8;margin-bottom:14px}
-.upload-area{border:2px dashed #6a1b9a;border-radius:12px;padding:22px;text-align:center;margin-bottom:14px;cursor:pointer;background:#1a0b2e}
-.upload-area span{font-size:28px;display:block;margin-bottom:6px}
-.upload-area p{font-size:13px}
-.upload-area input{display:none}
-.preview{width:100%;max-height:220px;object-fit:cover;border-radius:12px;display:none;margin-bottom:14px}
-.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.filter-btn{padding:8px 14px;border-radius:20px;border:1px solid #4a2b7a;background:#1a0b2e;color:#fff;font-size:13px;cursor:pointer}
-.filter-btn.active{background:#00c853;border-color:#00c853}
-.slider-row{margin-bottom:14px}
-.slider-row label{font-size:13px;display:flex;justify-content:space-between;margin-bottom:6px}
-.slider-row input{width:100%}
-.action-row{display:flex;gap:10px}
-.action-btn{flex:1;padding:12px;border:none;border-radius:10px;font-weight:700;cursor:pointer;color:#fff;font-size:14px}
-.btn-download{background:#00c853}
-.btn-share{background:#283593}
-.btn-vip{background:#ff9800}
-.rules{font-size:12px;opacity:.8;line-height:1.6;margin-top:12px}
-.translator{margin:0 15px 15px;background:#2e1a4d;border:1px solid #4a2b7a;border-radius:16px;padding:16px}
-.translator h2{font-size:18px;margin-bottom:4px}
-.translator .sub{font-size:12px;opacity:.8;margin-bottom:14px}
-.lang-switch{display:flex;gap:8px;margin-bottom:12px}
-.lang-btn{flex:1;padding:10px;border:1px solid #4a2b7a;background:#1a0b2e;color:#fff;border-radius:10px;font-weight:700;cursor:pointer;font-size:13px}
-.lang-btn.active{background:#283593}
-.translator textarea{width:100%;min-height:90px;background:#1a0b2e;border:1px solid #4a2b7a;border-radius:12px;color:#fff;padding:12px;font-size:14px;outline:none;resize:none;margin-bottom:10px}
-.translator .output{background:#1a0b2e;border:1px solid #4a2b7a;border-radius:12px;padding:12px;min-height:70px;font-size:14px;margin-bottom:12px}
-.video-studio{margin:0 15px 15px;background:#2e1a4d;border:1px solid #4a2b7a;border-radius:16px;padding:16px}
-.video-studio h2{font-size:18px;margin-bottom:4px}
-.video-studio .sub{font-size:12px;opacity:.8;margin-bottom:14px}
-.video-preview{width:100%;border-radius:12px;display:none;margin-bottom:12px;background:#000}
-.video-controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.video-btn{padding:9px 14px;border-radius:20px;border:1px solid #4a2b7a;background:#1a0b2e;color:#fff;font-size:13px;cursor:pointer}
-.video-btn.active{background:#ff2d2d;border-color:#ff2d2d}
-.vip-banner{margin:0 15px 15px;background:linear-gradient(135deg,#ff9800,#ff5722);border-radius:16px;padding:18px;text-align:center}
-.vip-banner h2{font-size:20px;margin-bottom:6px}
-.vip-banner p{font-size:13px;margin-bottom:12px;opacity:.9}
-.vip-btn{background:#fff;color:#ff5722;border:none;padding:11px 22px;border-radius:20px;font-weight:800;cursor:pointer;font-size:14px}
-.about{margin:0 15px 15px;background:#2e1a4d;border:1px solid #4a2b7a;border-radius:16px;padding:16px}
-.about h2{font-size:17px;margin-bottom:8px}
-.about p{font-size:13px;line-height:1.6;opacity:.9}
-.footer{background:#0d0620;padding:22px 15px 30px;text-align:center}
-.footer-logo{font-size:28px;font-weight:900;margin-bottom:8px}
-.footer-logo span:first-child{color:#ff2d2d}
-.footer-logo span:last-child{color:#00c853}
-.footer-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:13px}
-.footer-links a{color:#fff;text-decoration:none;opacity:.8}
-.footer p{font-size:12px;opacity:.6;line-height:1.6}
-</style>
-</head>  
-
-div class="monitor-pending" data-count="pending">Pending: 0</div>
-
 <header class="top-header">
   <!-- Header content hity rakho -->
 </header>
+  
 
 <section class="translator-box">
   <textarea id="inputText" placeholder="Type here..."></textarea>
@@ -2359,65 +2290,9 @@ function goVip(){
   alert('VIP Plan - Coming Soon');
 }
 </script>
+  
 
-<style>
-  .vvip-wrap { font-family: Arial, sans-serif; color: #fff; background: #160929; padding: 14px; border-radius: 18px; }
-  .vvip-header { text-align: center; padding: 20px 14px; border-radius: 16px; background: linear-gradient(135deg, #2b1055, #4a148c); border: 1px solid #8e24aa; margin-bottom: 18px; }
-  .vvip-logo { font-size: 46px; font-weight: 900; letter-spacing: 2px; }
-  .vvip-logo span:first-child { color: #ff2d2d; }
-  .vvip-logo span:last-child { color: #00e676; }
-  .vvip-title { font-size: 24px; margin-top: 6px; }
-  .vvip-title .red { color: #ff5252; }
-  .vvip-title .green { color: #69f0ae; }
-  .vvip-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-  .vvip-tags span { background: rgba(255,255,255,0.1); padding: 5px 11px; border-radius: 999px; font-size: 12px; }
-  .vvip-status { margin-top: 10px; font-size: 13px; color: #b9f6ca; }
-
-  .vvip-box { background: #241242; border: 1px solid #5e35b1; border-radius: 16px; padding: 16px; margin-bottom: 18px; }
-  .vvip-box h2 { font-size: 18px; margin-bottom: 8px; color: #ffd54f; }
-  .vvip-sub { font-size: 12px; opacity: 0.85; margin-top: 8px; }
-
-  .vvip-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; margin-bottom: 10px; }
-  .vvip-btn { flex: 1; min-width: 110px; padding: 11px 14px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; color: #fff; font-size: 14px; }
-  .btn-purple { background: linear-gradient(135deg, #7b1fa2, #4a148c); }
-  .btn-blue { background: linear-gradient(135deg, #1e88e5, #1565c0); }
-  .btn-orange { background: linear-gradient(135deg, #fb8c00, #ef6c00); }
-  .btn-redb { background: linear-gradient(135deg, #e53935, #b71c1c); }
-  .btn-greenb { background: linear-gradient(135deg, #00c853, #007e33); }
-
-  .vvip-input, .vvip-select, .vvip-textarea {
-    width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #7e57c2;
-    background: #140826; color: #fff; font-size: 14px; margin-top: 8px; margin-bottom: 10px; box-sizing: border-box;
-  }
-  .vvip-out { background: #140826; border: 1px dashed #ab47bc; border-radius: 10px; padding: 12px; margin-top: 8px; margin-bottom: 10px; font-size: 14px; }
-
-  .vvip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 10px; }
-  .vvip-card { background: #1a0b33; border: 1px solid #6a1b9a; border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; }
-  .vvip-card.active { border-color: #00e676; background: #1b2e28; }
-
-  .vvip-upload { display: block; border: 2px dashed #ab47bc; border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; background: #16092b; margin-bottom: 12px; }
-  .vvip-preview { max-width: 100%; max-height: 220px; border-radius: 12px; display: none; margin: 10px auto; }
-  .vvip-frow { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
-  .vvip-fbtn { padding: 8px 12px; border-radius: 999px; border: 1px solid #7e57c2; background: #16092b; color: #fff; font-size: 12px; cursor: pointer; }
-  .vvip-fbtn.active { background: #00c853; border-color: #00c853; font-weight: 700; }
-
-  .vvip-banner { text-align: center; background: linear-gradient(135deg, #ff9800, #ff3d00); border-radius: 16px; padding: 20px 16px; margin-bottom: 18px; }
-  .vvip-footer { text-align: center; padding: 16px; border-radius: 14px; background: #0e051c; font-size: 13px; }
-</style>
-
-<div class="vvip-wrap">
-  <header class="vvip-header">
-    <div class="vvip-logo"><span>M</span><span>M</span></div>
-    <h1 class="vvip-title"><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
-    <div class="vvip-tags">
-      <span>Trusted</span><span>Clean</span><span>Professional</span><span>Best Experience</span>
-    </div>
-    <p class="vvip-status">
-      Safety: <span id="redText">Safe - Green</span> | User: <span id="uName">Guest</span> | Plan: <span id="uPlan">Free</span>
-    </p>
-  </header>
-
-  <section class="vvip-box">
+  <eadersection class="vvip-box">
     <h2>Control &amp; Search</h2>
     <div class="vvip-row">
       <button type="button" class="vvip-btn btn-purple" onclick="toggleDash()">Dashboard</button>
@@ -2450,7 +2325,6 @@ function goVip(){
       <option value="tr">Turkish</option>
       <option value="fa">Persian</option>
     </select>
-
     <input id="searchInput" class="vvip-input" placeholder="Search Filter..." oninput="doSearch()">
   </section>
 
@@ -2464,287 +2338,6 @@ function goVip(){
     </div>
     <p class="vvip-sub">Safety System: Galat / Fahash cheez aayegi to Red Light khud jalegi aur block hoga.</p>
   </section>
-
-  <section class="vvip-box" id="photoSec">
-    <h2>Photo Studio - Download + Share + MP3</h2>
-    <p class="vvip-sub">Upload apni photo. Galat photo par Red Light + Block.</p>
-    <label class="vvip-upload">
-      📁 Choose Photo
-      <input type="file" accept="image/*" style="display:none" onchange="photoUp(event)">
-    </label>
-    <img id="pImg" class="vvip-preview" alt="Photo Preview">
-    <canvas id="pCanvas" style="display:none"></canvas>
-
-    <div class="vvip-frow">
-      <button type="button" class="vvip-fbtn active" onclick="setF(this,'none',0)">Normal</button>
-      <button type="button" class="vvip-fbtn" onclick="setF(this,'grayscale(1)',0)">B&amp;W</button>
-      <button type="button" class="vvip-fbtn" onclick="setF(this,'sepia(1)',0)">Vintage</button>
-      <button type="button" class="vvip-fbtn" onclick="setF(this,'contrast(1.4)',0)">HD</button>
-      <button type="button" class="vvip-fbtn" onclick="setF(this,'saturate(1.8)',0)">Vivid</button>
-      <button type="button" class="vvip-fbtn" onclick="setF(this,'hue-rotate(90deg)',1)">VIP Neon 🔒</button>
-      <button type="button" class="vvip-fbtn" onclick="setF(this,'invert(1)',1)">VIP Invert 🔒</button>
-    </div>
-
-    <label>Brightness <span id="bVal">100%</span></label>
-    <input type="range" id="bR" min="50" max="150" value="100" oninput="updPhoto()" style="width:100%;margin:8px 0 12px;">
-
-    <label>Confirm: Ye meri apni safe photo hai</label>
-    <select id="safeConfirm" class="vvip-select">
-      <option value="">Select</option>
-      <option value="yes">Yes - Meri apni safe photo hai</option>
-      <option value="no">No</option>
-    </select>
-
-    <div class="vvip-row">
-      <button type="button" class="vvip-btn btn-greenb" onclick="downloadPhoto()">⬇ Download</button>
-      <button type="button" class="vvip-btn btn-blue" onclick="sharePhoto()">↗ Share</button>
-      <button type="button" class="vvip-btn btn-orange" onclick="playMp3()">🎵 MP3 Song</button>
-    </div>
-    <audio id="mp3" controls style="width:100%;display:none;margin-top:8px;"></audio>
-    <p class="vvip-sub" id="photoMsg">Free: Watermark. VIP: No Watermark.</p>
-  </section>
-
-  <section class="vvip-box" id="videoSec">
-    <h2>Video Editing - Download + Share</h2>
-    <label class="vvip-upload">
-      🎬 Choose Video
-      <input type="file" accept="video/*" style="display:none" onchange="videoUp(event)">
-    </label>
-    <video id="vVid" controls style="width:100%;border-radius:12px;display:none;margin-bottom:12px;"></video>
-
-    <div class="vvip-frow">
-      <button type="button" class="vvip-fbtn active" onclick="setV(this,'none')">Normal</button>
-      <button type="button" class="vvip-fbtn" onclick="setV(this,'grayscale(1)')">B&amp;W</button>
-      <button type="button" class="vvip-fbtn" onclick="setV(this,'sepia(0.8)')">Vintage</button>
-      <button type="button" class="vvip-fbtn" onclick="setV(this,'saturate(1.8)')">Vivid</button>
-    </div>
-
-    <div class="vvip-row">
-      <button type="button" class="vvip-btn btn-greenb" onclick="downloadVideo()">⬇ Download Video</button>
-      <button type="button" class="vvip-btn btn-blue" onclick="shareVideo()">↗ Share Video</button>
-      <button type="button" class="vvip-btn btn-orange" onclick="playMp3()">🎵 MP3</button>
-    </div>
-  </section>
-
-  <section class="vvip-box" id="transSec">
-    <h2>Translator - All Languages</h2>
-    <div class="vvip-row">
-      <button type="button" class="vvip-btn btn-blue" id="bU2E" onclick="setT('ur','en')">Urdu to English</button>
-      <button type="button" class="vvip-btn btn-purple" id="bE2U" onclick="setT('en','ur')">English to Urdu</button>
-    </div>
-
-    <div class="vvip-row">
-      <select id="fromLang" class="vvip-select">
-        <option value="ur">Urdu</option>
-        <option value="en">English</option>
-        <option value="sd">Sindhi</option>
-        <option value="ar">Arabic</option>
-        <option value="hi">Hindi</option>
-      </select>
-      <select id="toLang" class="vvip-select">
-        <option value="en">English</option>
-        <option value="ur">Urdu</option>
-        <option value="sd">Sindhi</option>
-        <option value="ar">Arabic</option>
-        <option value="hi">Hindi</option>
-      </select>
-    </div>
-
-    <textarea id="tIn" class="vvip-textarea" rows="3" placeholder="Type here..."></textarea>
-
-    <div class="vvip-row">
-      <button type="button" class="vvip-btn btn-greenb" onclick="doTranslate()">Translate</button>
-      <button type="button" class="vvip-btn btn-blue" onclick="copyT()">Copy</button>
-      <button type="button" class="vvip-btn btn-orange" onclick="speakT()">Speak</button>
-    </div>
-
-    <div class="vvip-out" id="tOut">Translation will appear here...</div>
-  </section>
-
-  <section class="vvip-box" id="paySec">
-    <h2>Payment - All Countries &amp; Real Currency</h2>
-    <select id="country" class="vvip-select" onchange="showPay()">
-      <option value="PK">Pakistan - PKR</option>
-      <option value="IN">India - INR</option>
-      <option value="AE">UAE - AED</option>
-      <option value="SA">Saudi - SAR</option>
-      <option value="US">USA - USD</option>
-      <option value="UK">UK - GBP</option>
-      <option value="EU">Europe - EUR</option>
-      <option value="BD">Bangladesh - BDT</option>
-    </select>
-
-    <div class="vvip-out" id="payBox">Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month</div>
-    <input id="payNum" class="vvip-input" placeholder="Apna Number / Card Number">
-
-    <div class="vvip-row">
-      <button type="button" class="vvip-btn btn-greenb" onclick="payNow()">Pay &amp; Become VIP</button>
-      <button type="button" class="vvip-btn btn-blue" onclick="openVerify()">Verify Number</button>
-    </div>
-    <p class="vvip-sub">Payment usi country ki currency me kategi. Fake number par Red Light + Block.</p>
-  </section>
-
-  <section class="vvip-banner">
-    <h2 id="vipTitle">Go VIP - Unlock All</h2>
-    <p style="font-size:13px;margin:8px 0 14px;">All Filters • HD • No Watermark • MP3 • Pro</p>
-    <button type="button" class="vvip-btn" style="background:#fff;color:#e65100;" onclick="openVip()">Upgrade Now</button>
-  </section>
-
-  <footer class="vvip-footer">
-    © 2026 Advanced Master Web | <a href="#" style="color:#fff">Privacy</a> | <a href="#" style="color:#fff">Terms</a> | <a href="#" style="color:#fff">Contact</a><br>
-    <span style="opacity:0.8;">Google Verified • Safe • Trusted</span>
-  </footer>
-</div>
-
-<script>
-  var vvipFilter = "none";
-  var vvipIsVipFilter = 0;
-
-  function toggleDash() {
-    var d = document.getElementById("dash");
-    if (!d) return;
-    d.style.display = (d.style.display === "block") ? "none" : "block";
-  }
-
-  function openVerify() {
-    alert("Verification modal / flow ready");
-  }
-
-  function openVip() {
-    alert("VIP Plans unlocked view ready");
-  }
-
-  function logout() {
-    document.getElementById("uName").innerText = "Guest";
-    document.getElementById("dUser").innerText = "Guest";
-  }
-
-  function changeLang(val) {
-    document.getElementById("tOut").innerText = "Language selected: " + val;
-  }
-
-  function doSearch() {
-    var q = (document.getElementById("searchInput").value || "").toLowerCase();
-    document.querySelectorAll(".vvip-box").forEach(function(box) {
-      var txt = box.innerText.toLowerCase();
-      box.style.display = txt.indexOf(q) !== -1 ? "block" : "none";
-    });
-  }
-
-  function goSec(el, secId) {
-    document.querySelectorAll(".vvip-card").forEach(function(c) { c.classList.remove("active"); });
-    if (el) el.classList.add("active");
-    var target = document.getElementById(secId);
-    if (target) target.scrollIntoView({ behavior: "smooth" });
-  }
-
-  function photoUp(e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    var img = document.getElementById("pImg");
-    img.src = URL.createObjectURL(file);
-    img.style.display = "block";
-    updPhoto();
-  }
-
-  function setF(btn, filterVal, isVip) {
-    vvipFilter = filterVal;
-    vvipIsVipFilter = isVip;
-    document.querySelectorAll("#photoSec .vvip-fbtn").forEach(function(b) { b.classList.remove("active"); });
-    if (btn) btn.classList.add("active");
-    updPhoto();
-  }
-
-  function updPhoto() {
-    var b = document.getElementById("bR").value;
-    document.getElementById("bVal").innerText = b + "%";
-    var img = document.getElementById("pImg");
-    if (img) {
-      var f = (vvipFilter === "none" ? "" : vvipFilter + " ") + "brightness(" + (b / 100) + ")";
-      img.style.filter = f.trim();
-    }
-  }
-
-  function downloadPhoto() {
-    alert("Photo download action triggered");
-  }
-
-  function sharePhoto() {
-    alert("Photo share action triggered");
-  }
-
-  function playMp3() {
-    var a = document.getElementById("mp3");
-    if (a) a.style.display = "block";
-  }
-
-  function videoUp(e) {
-    var file = e.target.files && e.target.files[0];
-    if (!file) return;
-    var v = document.getElementById("vVid");
-    v.src = URL.createObjectURL(file);
-    v.style.display = "block";
-  }
-
-  function setV(btn, val) {
-    document.querySelectorAll("#videoSec .vvip-fbtn").forEach(function(b) { b.classList.remove("active"); });
-    if (btn) btn.classList.add("active");
-    var v = document.getElementById("vVid");
-    if (v) v.style.filter = val;
-  }
-
-  function downloadVideo() {
-    alert("Video download action triggered");
-  }
-
-  function shareVideo() {
-    alert("Video share action triggered");
-  }
-
-  function setT(from, to) {
-    document.getElementById("fromLang").value = from;
-    document.getElementById("toLang").value = to;
-  }
-
-  function doTranslate() {
-    var txt = document.getElementById("tIn").value.trim();
-    var out = document.getElementById("tOut");
-    out.innerText = txt ? ("Translated: " + txt) : "Please type something...";
-  }
-
-  function copyT() {
-    var txt = document.getElementById("tOut").innerText;
-    if (navigator.clipboard) navigator.clipboard.writeText(txt);
-    alert("Copied");
-  }
-
-  function speakT() {
-    var txt = document.getElementById("tOut").innerText;
-    if ("speechSynthesis" in window) {
-      var u = new SpeechSynthesisUtterance(txt);
-      window.speechSynthesis.speak(u);
-    }
-  }
-
-  function showPay() {
-    var c = document.getElementById("country").value;
-    var map = {
-      PK: "Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month",
-      IN: "India: UPI, Card - VIP ₹199 / Month",
-      AE: "UAE: Card, Apple Pay - VIP AED 15 / Month",
-      SA: "Saudi: Mada, Card - VIP SAR 15 / Month",
-      US: "USA: Card, PayPal - VIP $4.99 / Month",
-      UK: "UK: Card - VIP £3.99 / Month",
-      EU: "Europe: Card - VIP €4.99 / Month",
-      BD: "Bangladesh: bKash, Card - VIP ৳399 / Month"
-    };
-    document.getElementById("payBox").innerText = map[c] || "VIP Plan Ready";
-  }
-
-  function payNow() {
-    alert("Payment check & VIP activation ready");
-  }
-     </script>  
 
 
 <div class="monitor-pending" data-count="pending">Pending: 0</div>
@@ -3583,32 +3176,6 @@ function goVip(){
 </html>
   
 
-<style>
-  .net-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 12px 0;
-  }
-  .net-btn {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 8px;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-  }
-  .net-fb { background: #1877f2; }
-  .net-yt { background: #ff0000; }
-  .net-gh { background: #24292f; }
-  .net-x  { background: #0f1419; }
-  .net-ig { background: #e1306c; }
-  .net-tt { background: #111827; border: 1px solid #fe2c55; }
-  .net-wa { background: #25d366; color: #082412; }
-  .net-li { background: #0a66c2; }
-</style>
-
 <div class="net-grid">
   <a class="net-btn net-fb" href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
   <a class="net-btn net-yt" href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
@@ -3619,85 +3186,7 @@ function goVip(){
   <a class="net-btn net-wa" href="https://whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
   <a class="net-btn net-li" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
 </div>
-
-
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-if (window.__amwFullScreenFix) return;
-window.__amwFullScreenFix = true;
-var badSnippets = [
-'class="tool-info"',
-'span class="photo-studio-top"',
-'div class="btn btn-pay',
-'button class="social-circle"',
-'toggleDashboard()',
-'classList.remove('
-];
-document.querySelectorAll("p, div, span, li").forEach(function (el) {
-if (el.children.length === 0 && el.textContent) {
-var txt = el.textContent.trim();
-var hit = badSnippets.some(function (s) {
-return txt.indexOf(s) !== -1;
-});
-if (hit) el.style.display = "none";
-}
-});
-});
-</script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-<div id="amw-chapter1-app">
-<header class="amw-brand-header">
-<h1 class="amw-brand-title">Advance Master Web</h1>
-<div class="amw-logo-circle" aria-label="M Logo">M</div>
-</header>
-<section class="amw-2x2-grid">
-<div class="amw-card">
-<h3>Photo Editing</h3>
-<p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
-<button type="button" class="amw-btn" onclick="amwOpenTool('photo')">Open Photo Studio</button>
-</div>
-<div class="amw-card">
-<h3>Video Editing</h3>
-<p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
-<button type="button" class="amw-btn" onclick="amwOpenTool('video')">Open Video Studio</button>
-</div>
-<div class="amw-card">
-<h3>Urdu to English</h3>
-<p>Free Translator</p>
-<button type="button" class="amw-btn" onclick="amwOpenTool('ur-en')">Open Translator</button>
-</div>
-<div class="amw-card">
-<h3>English to Urdu</h3>
-<p>Free Translator</p>
-<button type="button" class="amw-btn" onclick="amwOpenTool('en-ur')">Open Translator</button>
-</div>
-</section>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-<input type="file" id="amwFileInput" accept="image/*,video/*" style="display:none;" onchange="amwOnFileChange(event)">
-<section id="amwStudioPanel" class="amw-panel" style="display:none;">
-<div class="amw-panel-top">
-<strong id="amwStudioTitle">Photo Studio</strong>
-<button type="button" class="amw-small-btn" onclick="amwClosePanel('amwStudioPanel')">بند ڪريو</button>
-</div>
-<div class="amw-controls-row">
-<button type="button" class="amw-btn" onclick="amwPickFile()">فائل کڻو (Photo/Video)</button>
-<select id="amwFilterSelect" onchange="amwSelectFilter()">
-<optgroup label="8 Free Filters (سڀني لاءِ کليل)">
-<option value="free-0">Free 1: Normal</option>
-<option value="free-1">Free 2: Black & White</option>
-<option value="free-2">Free 3: Warm Sepia</option>
-<option value="free-3">Free 4: High Contrast</option>
-<option value="free-4">Free 5: Bright</option>
-<option value="free-5">Free 6: Soft Cool</option>
-<option value="free-6">Free 7: Vivid</option>
-<option value="free-7">Free 8: Classic Fade</option>
-</optgroup>
-<optgroup id="amwVipGroup" label="32 VIP Filters (Wedding / Party - 🔒 Lock)"></optgroup>
-</select>
-</div>
-</section>
- </div>
-
+  
 
   <button type="button" class="amw-unlock-btn" onclick="amwOpenAccessBox()">🔒 VIP Unlock (Verify + Card)</button>
 </div>
@@ -3749,108 +3238,7 @@ CVC:
 </div>
 
 
-  <style>
-#amw-chapter1-app {
-max-width: 920px;
-margin: 14px auto;
-padding: 0 10px;
-font-family: sans-serif;
-color: #fff;
-}
-.amw-brand-header {
-text-align: center;
-margin-bottom: 18px;
-}
-.amw-brand-title {
-margin: 0 0 10px;
-font-size: 26px;
-font-weight: 800;
-color: #f6d365;
-}
-.amw-logo-circle {
-width: 48px;
-height: 48px;
-margin: 0 auto;
-border-radius: 50%;
-background: linear-gradient(90deg, #d93829 50%, #168a3e 50%);
-display: flex;
-align-items: center;
-justify-content: center;
-font-weight: 800;
-font-size: 20px;
-border: 2px solid #fff;
-}
-.amw-2x2-grid {
-display: grid;
-grid-template-columns: repeat(2, minmax(0, 1fr));
-gap: 14px;
-}
-@media (max-width: 580px) {
-.amw-2x2-grid {
-grid-template-columns: 1fr;
-}
-}
-.amw-card {
-background: #24144e;
-border: 1px solid rgba(255,255,255,0.16);
-border-radius: 14px;
-padding: 16px;
-display: flex;
-flex-direction: column;
-justify-content: space-between;
-gap: 10px;
-}
-.amw-card h3, .amw-card p { margin: 0; }
-.amw-card p { color: #d6cef0; font-size: 13px; }
-.amw-btn, .amw-unlock-btn, .amw-small-btn {
-border: none;
-border-radius: 999px;
-padding: 9px 14px;
-font-weight: 600;
-cursor: pointer;
-color: #fff;
-}
-.amw-btn { background: #b832e6; align-self: flex-start; }
-.amw-unlock-btn { background: #d97706; }
-.amw-small-btn { background: #3b286b; padding: 6px 12px; }
-.amw-panel {
-margin-top: 18px;
-background: #190e38;
-border: 1px solid rgba(255,255,255,0.2);
-border-radius: 14px;
-padding: 16px;
-}
-.amw-panel-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 12px;
-}
-.amw-controls-row {
-display: flex;
-flex-wrap: wrap;
-gap: 10px;
-align-items: center;
-}
-.amw-controls-row select, .amw-form-grid input, .amw-form-grid select {
-padding: 8px 10px;
-border-radius: 8px;
-border: 1px solid rgba(255,255,255,0.2);
-background: #24144e;
-color: #fff;
-}
-</style>
-  
-
-
-
-
-  
-  
-
-
-
-Ccs wet ss
+Ccss wet ss
 <script>
   const amwFreeCss = [
     "none",
@@ -4014,70 +3402,6 @@ Ccs wet ss
   amwUpdatePrice();
 </script>
 
-  <div id="amw-chapter1-app">
-  <!-- 1. Top Brand Header -->
-  <header class="amw-brand-header">
-    <h1 class="amw-brand-title">Advance Master Web</h1>
-    <div class="amw-logo-circle" aria-label="M Logo">M</div>
-  </header>
-
-  <!-- 2. Four Main Options in 2x2 Grid -->
-  <section class="amw-2x2-grid">
-    <div class="amw-card">
-      <h3>Photo Editing</h3>
-      <p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
-      <button type="button" class="amw-btn" onclick="amwOpenTool('photo')">Open Photo Studio</button>
-    </div>
-
-    <div class="amw-card">
-      <h3>Video Editing</h3>
-      <p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
-      <button type="button" class="amw-btn" onclick="amwOpenTool('video')">Open Video Studio</button>
-    </div>
-
-    <div class="amw-card">
-      <h3>Urdu to English</h3>
-      <p>Free Translator</p>
-      <button type="button" class="amw-btn" onclick="amwOpenTool('ur-en')">Open Translator</button>
-    </div>
-
-    <div class="amw-card">
-     <h3>English to Urdu</h3>
-     <p>Free Translator</p>
-     <button type="button" class="amw-btn" onclick="amwOpenTool('en-ur')">Open Translator</button>
-     </div>
-     </section>
-     <div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-
-  <!-- 3. Hidden File Input -->
-  <input type="file" id="amwFileInput" accept="image/*,video/*" style="display:none;" onchange="amwOnFileChange(event)">
-
-  <!-- 4. Active Studio Panel (8 Free + 32 Locked VIP Filters) -->
-  <section id="amwStudioPanel" class="amw-panel" style="display:none;">
-  <div class="amw-panel-top">
-  <strong id="amwStudioTitle">Photo Studio</strong>
-  <button type="button" class="amw-small-btn" onclick="amwClosePanel('amwStudioPanel')">Close</button>
-  </div>
-    
-
-   <div class="amw-controls-row">
-   <button type="button" class="amw-btn" onclick="amwPickFile()">Choose File (Photo/Video)</button>
-
-    <select id="amwFilterSelect" onchange="amwSelectFilter()">
-     <optgroup label="8 Free Filters (Available for All)">
-     <option value="free-0">Free 1: Normal</option>
-     <option value="free-1">Free 2: Black & White</option>
-     <option value="free-2">Free 3: Warm Sepia</option>
-     <option value="free-3">Free 4: High Contrast</option>
-     <option value="free-4">Free 5: Bright</option>
-     <option value="free-5">Free 6: Soft Cool</option>
-     <option value="free-6">Free 7: Vivid</option>
-     <option value="free-7">Free 8: Classic Fade</option>
-     </optgroup>
-     <optgroup id="amwVipGroup" label="32 VIP Filters (Wedding / Party - Locked)">
-     </optgroup>
-     </select>
 
     <button type="button" class="amw-unlock-btn" onclick="amwOpenAccessBox()">Unlock VIP (Verify + Card)</button>
     </div>
@@ -4089,6 +3413,7 @@ Ccs wet ss
     <video id="amwVidOut" controls style="display:none; max-width:100%; max-height:260px; border-radius:8px;"></video>
     </div>
     </section>
+  
     <div class="monitor-pending" data-count="pending">Pending: 0</div>
 
    <!-- 5. Verification + Country-Based 50% Discount Payment Card System -->
@@ -4109,6 +3434,7 @@ Ccs wet ss
    <option value="GB">United Kingdom (GBP)</option>
    </select>
    </label>
+     
 
      <p id="amwPriceText" class="amw-price-tag"></p>
 
@@ -4137,526 +3463,10 @@ Ccs wet ss
     <p id="amwAccessStatus" class="amw-status"></p>
     </div>
     </section>
-    </div>
+  </div>
+  
     <div class="monitor-pending" data-count="pending">Pending: 0</div>
 
-
-   <style>
-    #amw-chapter1-app {
-    max-width: 920px;
-    margin: 14px auto;
-    padding: 0 10px;
-    font-family: sans-serif;
-    color: #fff;
-  }
-  .amw-brand-header {
-    text-align: center;
-    margin-bottom: 18px;
-  }
-  .amw-brand-title {
-    margin: 0 0 10px;
-    font-size: 26px;
-    font-weight: 800;
-    color: #f6d365;
-  }
-  .amw-logo-circle {
-    width: 48px;
-    height: 48px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #d93829 50%, #168a3e 50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 20px;
-    border: 2px solid #fff;
-   }
-  .amw-2x2-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-   }
-    @media (max-width: 580px) {
-   .amw-2x2-grid {
-    grid-template-columns: 1fr;
-    }
-    }
-   .amw-card {
-    background: #24144e;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
-   }
-   .amw-card h3, .amw-card p { margin: 0; }
-   .amw-card p { color: #d6cef0; font-size: 13px; }
-   .amw-btn, .amw-unlock-btn, .amw-small-btn {
-    border: none;
-    border-radius: 999px;
-    padding: 9px 14px;
-    font-weight: 600;
-    cursor: pointer;
-    color: #fff;
-   }
-   .amw-btn { background: #b832e6; align-self: flex-start; }
-   .amw-unlock-btn { background: #d97706; }
-   .amw-small-btn { background: #3b286b; padding: 6px 12px; }
-   .amw-panel {
-    margin-top: 18px;
-    background: #190e38;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 14px;
-    padding: 16px;
-  }
-  .amw-panel-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-  }
-  .amw-controls-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-  }
-  .amw-controls-row select, .amw-form-grid input, .amw-form-grid select {
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid #523b8a;
-    background: #291859;
-    color: #fff;
-  }
-  .amw-form-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .amw-form-grid label {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 13px;
-  }
-  .amw-two-small {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .amw-price-tag {
-    margin: 0;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: rgba(22, 138, 62, 0.25);
-    font-size: 13px;
-  }
-  .amw-preview-box {
-    margin-top: 12px;
-    text-align: center;
-    background: rgba(0,0,0,0.25);
-    padding: 12px;
-    border-radius: 10px;
-  }
-  .amw-status { font-size: 13px; color: #e2dafc; margin: 8px 0 0; }
-</style>
-  
-
-<script>
-  const amwFreeCss = [
-    "none",
-    "grayscale(100%)",
-    "sepia(80%)",
-    "contrast(140%)",
-    "brightness(115%)",
-    "hue-rotate(180deg)",
-    "saturate(170%)",
-    "contrast(85%) brightness(108%)"
-  ];
-
-  const amwVipCss = [
-    "contrast(125%) saturate(145%)",
-    "sepia(45%) contrast(115%)",
-    "brightness(112%) saturate(135%)",
-    "hue-rotate(25deg) saturate(140%)",
-    "contrast(135%) brightness(105%)"
-  ];
-
-  // 50% discount rate compared to standard market rates
-  const amwCountryRates = {
-    PK: { label: "PKR", market: 1000, ourPrice: 500 },
-    AE: { label: "AED", market: 40, ourPrice: 20 },
-    SA: { label: "SAR", market: 40, ourPrice: 20 },
-    US: { label: "USD", market: 10, ourPrice: 5 },
-    GB: { label: "GBP", market: 8, ourPrice: 4 }
-  };
-
-  let amwUnlocked = false;
-  let amwMode = "photo";
-
-  function amwBuildVipOptions() {
-    const vipGroup = document.getElementById("amwVipGroup");
-    vipGroup.innerHTML = "";
-    for (let i = 1; i <= 32; i++) {
-      const opt = document.createElement("option");
-      opt.value = "vip-" + i;
-      opt.textContent = (amwUnlocked ? "VIP " : "Locked VIP ") + i + " (Wedding / Party)";
-      vipGroup.appendChild(opt);
-    }
-  }
-
-  function amwUpdatePrice() {
-    const c = document.getElementById("amwCountrySelect").value;
-    const r = amwCountryRates[c];
-    document.getElementById("amwPriceText").textContent =
-      "Market Rate: " + r.market + " " + r.label +
-      " | Our 50% Discount Rate: " + r.ourPrice + " " + r.label;
-  }
-
-  function amwOpenTool(mode) {
-    amwMode = mode;
-    document.getElementById("amwStudioPanel").style.display = "block";
-    const titles = {
-      "photo": "Photo Studio (8 Free + 32 VIP Filters)",
-      "video": "Video Studio (8 Free + 32 VIP Filters)",
-      "ur-en": "Urdu to English Translator",
-      "en-ur": "English to Urdu Translator"
-    };
-    document.getElementById("amwStudioTitle").textContent = titles[mode] || "Studio";
-  }
-
-  function amwClosePanel(id) {
-    document.getElementById(id).style.display = "none";
-  }
-
-  function amwPickFile() {
-    const input = document.getElementById("amwFileInput");
-    input.accept = amwMode === "video" ? "video/*" : "image/*,video/*";
-    input.value = "";
-    input.click();
-  }
-
-  function amwOnFileChange(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const url = URL.createObjectURL(file);
-    const img = document.getElementById("amwImgOut");
-    const vid = document.getElementById("amwVidOut");
-    document.getElementById("amwStatusMsg").textContent = "Loaded file: " + file.name;
-
-    if (file.type.startsWith("video/")) {
-      img.style.display = "none";
-      vid.style.display = "block";
-      vid.src = url;
-    } else {
-      vid.style.display = "none";
-      img.style.display = "block";
-      img.src = url;
-    }
-    amwSelectFilter();
-  }
-
-  function amwSelectFilter() {
-    const sel = document.getElementById("amwFilterSelect");
-    const val = sel.value;
-    const img = document.getElementById("amwImgOut");
-    const vid = document.getElementById("amwVidOut");
-    const status = document.getElementById("amwStatusMsg");
-
-    if (val.startsWith("free-")) {
-      const idx = parseInt(val.split("-")[1], 10) || 0;
-      const css = amwFreeCss[idx] || "none";
-      img.style.filter = css;
-      vid.style.filter = css;
-      status.textContent = "Free Filter (" + (idx + 1) + "/8) applied.";
-      return;
-    }
-
-    if (!amwUnlocked) {
-      sel.value = "free-0";
-      img.style.filter = "none";
-      vid.style.filter = "none";
-      status.textContent = "This VIP filter (Wedding / Party) is locked. Complete number/Google verification and card payment first.";
-      amwOpenAccessBox();
-      return;
-    }
-
-    const vipIdx = parseInt(val.split("-")[1], 10) || 1;
-    const css = amwVipCss[(vipIdx - 1) % amwVipCss.length];
-    img.style.filter = css;
-    vid.style.filter = css;
-    status.textContent = "VIP Filter #" + vipIdx + " applied.";
-  }
-
-  function amwOpenAccessBox() {
-    amwUpdatePrice();
-    document.getElementById("amwAccessPanel").style.display = "block";
-  }
-
-  function amwVerifyAndUnlock() {
-    const contact = document.getElementById("amwVerifyInput").value.trim();
-    const card = document.getElementById("amwCardNumber").value.replace(/\s+/g, "");
-    const exp = document.getElementById("amwCardExp").value.trim();
-    const cvc = document.getElementById("amwCardCvc").value.trim();
-    const out = document.getElementById("amwAccessStatus");
-
-    const validPhone = /^\+?[0-9]{8,15}$/.test(contact);
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
-
-    if (!validPhone && !validEmail) {
-      out.textContent = "Please enter a valid mobile number or Gmail / Google account.";
-      return;
-    }
-    if (card.length < 12 || !/^[0-9]+$/.test(card)) {
-      out.textContent = "Please enter a valid payment card number.";
-      return;
-    }
-    if (!/^[0-9]{2}\/[0-9]{2}$/.test(exp) || cvc.length < 3) {
-      out.textContent = "Please enter valid card Expiry (MM/YY) and CVC.";
-      return;
-    }
-
-    amwUnlocked = true;
-    amwBuildVipOptions();
-    out.textContent = "Verification and card details completed! All 32 VIP filters are now unlocked.";
-  }
-
-  (function hideLegacyBrokenBlocks() {
-    const legacyPhrases = [
-      'div class="tool-info">',
-      'div class="photo-studio-top">',
-      'Garden / Photo Preview',
-      'button class="btn btn-pay"',
-      'function toggleDashboard('
-    ];
-
-    document.querySelectorAll('body *').forEach((el) => {
-      if (el.closest('#amw-chapter1-app')) return;
-      const text = (el.innerText || el.textContent || '').trim();
-      if (!text) return;
-      if (legacyPhrases.some((phrase) => text.includes(phrase)) && el.children.length <= 6) {
-        el.style.display = 'none';
-      }
-    });
-  })();
-
-  amwBuildVipOptions();
-  amwUpdatePrice();
-  </script>
-
-
-  <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Advanced Master Web</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-      text-decoration: none;
-    }
-
-    s, strike, del {
-      text-decoration: none;
-    }
-
-    body {
-      margin: 0;
-      padding: 24px 16px;
-      background: #140926;
-      color: #ffffff;
-    }
-
-    .container {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .card {
-      background: #231140;
-      border: 1px solid #5a2ca0;
-      border-radius: 14px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .mm-logo {
-      font-size: 28px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      color: #ffffff;
-      background: #3b1d6e;
-      padding: 10px 16px;
-      border-radius: 10px;
-      text-decoration: none;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 20px;
-      font-weight: bold;
-      text-decoration: none;
-    }
-
-    .header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      background: #3b1d6e;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      color: #f3d9ff;
-      text-decoration: none;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .option-box {
-      background: #190c2e;
-      border: 1px solid #492385;
-      border-radius: 12px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .option-box h3 {
-      margin: 0;
-      font-size: 17px;
-      text-decoration: none;
-    }
-
-    .option-box p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #ddd2f5;
-      text-decoration: none;
-    }
-
-    .btn-primary {
-      background: linear-gradient(90deg, #a832ff, #ff6a00);
-      color: #ffffff;
-      border: none;
-      padding: 13px 20px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      text-decoration: none;
-    }
-
-    .btn-primary:hover {
-      opacity: 0.92;
-    }
-
-    .status-box {
-      padding: 13px 15px;
-      border-radius: 8px;
-      background: #190c2e;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #ffd89b;
-      text-decoration: none;
-    }
-
-    /* Modal Backdrop */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.72);
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 999;
-    }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 420px;
-      background: #231140;
-      border: 1px solid #8c4dff;
-      border-radius: 14px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .modal-box h3 {
-      margin: 0;
-      text-decoration: none;
-    }
-
-    .modal-box p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
-      color: #ddd2f5;
-      text-decoration: none;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    .btn-confirm {
-      flex: 1;
-      background: #19a974;
-      color: #ffffff;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-
-    .btn-cancel {
-      background: #443166;
-      color: #ffffff;
-      border: none;
-      padding: 11px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
 
   <div class="container">
     <!-- Single Brand & VIP Card -->
@@ -4705,6 +3515,7 @@ Ccs wet ss
       </div>
     </div>
   </div>
+    
 
   <!-- VIP Payment / Unlock Modal -->
   <div id="vipModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="vipTitle">
@@ -4724,6 +3535,7 @@ Ccs wet ss
       </div>
     </div>
   </div>
+    
 
   <script>
     const openVipBtn = document.getElementById("openVipBtn");
@@ -4753,9 +3565,6 @@ Ccs wet ss
       vipModal.classList.remove("show");
     });
   </script>
-
-</body>
-</html> 
 
 
   <script>
