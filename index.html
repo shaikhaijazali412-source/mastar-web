@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+
 
 <!-- PART 2: FAST MASTER MONITOR -->
 <script>
@@ -115,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }, 5000);
 });
 </script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
 
 <!-- PART 3: ERROR & CODE SCAN MONITOR -->
 <script>
@@ -201,7 +200,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.ErrorCodeMonitor.start();
 });
 </script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+
   
 <!-- PART 4: FUNCTION MASTER MONITOR -->
 <script>
@@ -226,19 +225,19 @@ window.FunctionMasterMonitor = {
       const monitor = window[name];
 
       if (!monitor) {
-        found.push({
-          monitor: name,
-          status: "Missing"
-        });
-        return;
+      found.push({
+      monitor: name,
+     status: "Missing"
+      });
+      if;
       }
 
       Object.keys(monitor).forEach(key => {
         if (typeof monitor[key] === "function") {
           found.push({
-            monitor: name,
-            function: key,
-            status: "Registered"
+           monitor: name,
+          status: key,
+          status: "Registered"
           });
         }
       });
@@ -263,35 +262,33 @@ window.FunctionMasterMonitor = {
     console.log("[FUNCTION MONITOR] Started");
   },
 
-  stop() {
+   monitor() {
     this.running = false;
     console.log("[FUNCTION MONITOR] Stopped");
-  },
-
-  getReport() {
-    return {
+   },
+    getReport() {
+     return {
       running: this.running,
       scanCount: this.scanCount,
-      totalFunctions: this.functions.length,
-      functions: [...this.functions]
+      functions: this.functions.length
     };
+  };
+  };
   }
-};
+  };
 
-document.addEventListener("DOMContentLoaded", () => {
+  document.addEventListener("DOMContentLoaded", () => {
   window.FunctionMasterMonitor.start();
-});
-</script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-  
-<!-- PART 5: DESIGN MASTER MONITOR -->
-<script>
-window.DesignMasterMonitor = {
-  running: false,
-  scanCount: 0,
-  findings: [],
+  });
+  </scripscript
+   <!-- PART 5: DESIGN MASTER MONITOR -->
+   <script>
+   window.DesignMasterMonitor = {
+   running: false,
+   scanCount: 0,
+   findings: [],
 
-  scan() {
+   scan() {
     this.scanCount++;
     const results = [];
 
@@ -299,8 +296,8 @@ window.DesignMasterMonitor = {
     const stylesheets = Array.from(document.styleSheets);
 
     results.push({
-      type: "Stylesheets",
-      total: stylesheets.length
+    total: "Stylesheets",
+     total: stylesheets.length
     });
 
     // Check elements without visible dimensions
@@ -311,37 +308,37 @@ window.DesignMasterMonitor = {
       const rect = el.getBoundingClientRect();
 
       if (
-        style.display !== "none" &&
-        (rect.width === 0 || rect.height === 0)
+      style.display !== "none" &&
+      (rect.width === 0 || rect.height === 0)
       ) {
-        results.push({
-          type: "Zero Dimensions",
-          element: el.tagName,
-          id: el.id || "No ID",
-          className: String(el.className || "")
-        });
+      results.push({
+      type: "Zero Dimensions",
+      element: el.tagName,
+     id: el.id || "No ID",
+    classNamee: String(el.className || "")
+     });
       }
-    });
+     });
 
     // Check missing image sources
     document.querySelectorAll("img").forEach(img => {
-      if (!img.getAttribute("src")) {
-        results.push({
-          type: "Missing Image Source",
-          alt: img.alt || "No description"
-        });
-      }
-    });
+    if (!img.getAttribute("src")) {
+    results.push({
+    type: "Missing Image Source",
+    alt: img.alt || "No description"
+   });
+   }
+   });
 
-    this.findings = results;
+  this.findings = results;
 
-    console.log("[DESIGN MONITOR]", {
-      scanCount: this.scanCount,
-      findings: results
-    });
+  console.log("[DESIGN MONITOR]", {
+  findings: this.scanCount,
+  findings rresults
+  });
 
-    return results;
-  },
+ return results;
+},
 
   start() {
     if (this.running) return;
@@ -367,8 +364,8 @@ window.DesignMasterMonitor = {
 document.addEventListener("DOMContentLoaded", () => {
   window.DesignMasterMonitor.start();
 });
-</script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+</scriscridiv
+
   
 <!-- PART 6: REPAIR MASTER MONITOR -->
 <script>
@@ -481,7 +478,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.RepairMasterMonitor.start();
 });
 </script>
-  <div class="monitor-pending" data-count="pending">Pending: 0</div>
+
 
 <!-- PART 7: BACKUP MASTER MONITOR -->
 <script>
@@ -574,7 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
   window.BackupMasterMonitor.start();
 });
 </script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+
   
 <!-- PART 8: RESTORE & RECOVERY MASTER MONITOR -->
 <script>
@@ -708,7 +705,6 @@ document.addEventListener("DOMContentLoaded", () => {
 </script>
 
   
-<!-- PART 9: SETTINGS, REPORTS & ACTIVITY HISTORY MONITOR -->
 <script>
 window.SystemActivityMonitor = {
   running: false,
@@ -1944,7 +1940,8 @@ visibility: #ffffff !important;
       </div>
       <div id="photoStatus" class="status-msg"></div>
        </section>
-
+         
+      </section>
        <!-- Video Studio Card -->
        <section id="videoStudioSection" class="glass-card" data-search="video studio rules vip filter download share mp3">
        <div class="video-banner">
@@ -1957,7 +1954,7 @@ visibility: #ffffff !important;
        <strong>Rules:</strong> Same rules - Red light + alert on bad content.
        </div>
        </div>
-
+      </section>
       <div class="controls-row">
       <button class="btn btn-vip" type="button" onclick="notifyAction('Video VIP Filter - Payment Required.')">👑 VIP Filter - Payment Required</button>
       <button class="btn btn-download" type="button" onclick="notifyAction('Video Download started.')">⬇ Download</button>
@@ -1966,7 +1963,9 @@ visibility: #ffffff !important;
       </div>div>
        </div>
       </section>
-
+         
+         
+      <div>
     <div class="monitor-pending" data-count="pending">Pending: 0</div>
          
 
@@ -2002,89 +2001,90 @@ visibility: #ffffff !important;
   </div>
   </footer>
   </div>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
 
-
-  <script>
+<script>
   function scrollToSection(id) {
-  const el = document.getElementById(id);
- if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });  
- {
- function notifyAction(msg) {
-  const pStatus = document.getElementById("paymentStatus");
-  const phStatus = document.getElementById("photoStatus");
-  if (phStatus) phStatus.textContent = msg;
-  if (pStatus) pStatus.textContent = msg;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function notifyAction(msg) {
+    const pStatus = document.getElementById("paymentStatus");
+    const phStatus = document.getElementById("photoStatus");
+    if (phStatus) phStatus.textContent = msg;
+    if (pStatus) pStatus.textContent = msg;
   }
 
   function handlePayNow() {
-  const method = document.getElementById("paymentMethodSelect").value;
-  notifyAction("Selected payment method: " + method);
+    const methodSelect = document.getElementById("paymentMethodSelect");
+    const method = methodSelect ? methodSelect.value : "";
+    notifyAction("Selected payment method: " + method);
   }
 
   function sharePage() {
-  if (navigator.share) {
-   navigator.share({ title: "Advance Master Web", url: window.location.href }).catch(() => {});
-   } else {
-  notifyAction("Link ready to share: " + window.location.href);
-   }
+    if (navigator.share) {
+      navigator.share({ title: "Advance Master Web", url: window.location.href }).catch(() => {});
+    } else {
+      notifyAction("Link ready to share: " + window.location.href);
+    }
   }
 
   function checkBadContent(text, lightId) {
-   const light = document.getElementById(lightId);
-   const blockedWords = ["bad", "nsfw", "harm", "abuse"];
-    const lower = text.toLowerCase();
-   const triggered = blockedWords.some((w) => lower.includes(w));
-   if (light) {
-     light.classList.toggle("active", triggered);
+    const light = document.getElementById(lightId);
+    const blockedWords = ["bad", "nsfw", "harm", "abuse"];
+    const lower = String(text || "").toLowerCase();
+    const triggered = blockedWords.some((w) => lower.includes(w));
+    if (light) {
+      light.classList.toggle("active", triggered);
     }
-   if (triggered) {
-
-    notifyAction("Warning: Restricted content detected — Red Light ON.");
+    if (triggered) {
+      notifyAction("Warning: Restricted content detected — Red Light ON.");
+    }
   }
-  }
 
-   // Photo preview & filter
-    const photoInput = document.getElementById("photoFileInput");
-    const photoImg = document.getElementById("photoPreviewImg");
-    const photoPlaceholder = document.getElementById("photoPlaceholder");
-    const photoFilterSelect = document.getElementById("photoFilterSelect");
+  // Photo preview & filter
+  const photoInput = document.getElementById("photoFileInput");
+  const photoImg = document.getElementById("photoPreviewImg");
+  const photoPlaceholder = document.getElementById("photoPlaceholder");
+  const photoFilterSelect = document.getElementById("photoFilterSelect");
 
- if (photoInput && photoImg) {
-   photoInput.addEventListener("change", (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-  photoImg.src = reader.result;
-  photoImg.style.display = "block";
- if (photoPlaceholder) photoPlaceholder.style.display = "none";
-  };
-  reader.readAsDataURL(file);
-   });
+  if (photoInput && photoImg) {
+    photoInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        photoImg.src = reader.result;
+        photoImg.style.display = "block";
+        if (photoPlaceholder) photoPlaceholder.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   if (photoFilterSelect && photoImg) {
-   photoFilterSelect.addEventListener("change", () => {
-   photoImg.style.filter = photoFilterSelect.value;
+    photoFilterSelect.addEventListener("change", () => {
+      photoImg.style.filter = photoFilterSelect.value;
     });
-    }
+  }
 
-   // Search filter across sections
-   const searchInput = document.getElementById("searchFilterInput");
-    if (searchInput) {
-   searchInput.addEventListener("input", () => {
-   const q = searchInput.value.trim().toLowerCase();
-   const items = document.querySelectorAll("[data-search]");
-   items.forEach((el) => {
-   const hay = el.getAttribute("data-search").toLowerCase();
-   el.style.display = !q || hay.includes(q) ? "" : "none";
-   });
-   });
-   }
-  </script>
-   </body>
-   </html>
+  // Search filter across sections
+  const searchInput = document.getElementById("searchFilterInput");
+  if (searchInput) {
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      const items = document.querySelectorAll("[data-search]");
+      items.forEach((el) => {
+        const hay = (el.getAttribute("data-search") || "").toLowerCase();
+        el.style.display = !q || hay.includes(q) ? "" : "none";
+      });
+    });
+  }
+</script>
+</body>
+</html>
+
+
 <div class="monitor-pending" data-count="pending">Pending: 0</div>
 
 
@@ -2101,59 +2101,80 @@ document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
 </html>
 <div class="monitor-pending" data-count="pending">Pending: 0</div>
 
-  
-<header class="top-header">
-<div class="logo-m"><span>M</span><span>M</span></div>
-<h1 class="main-title"><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
-<div class="tagline"><span>Trusted</span><span>Clean</span><span>Professional</span><span>Best Experience</span></div>
+<header class="site-header">
+  <div class="logo-m"><span>M</span><span>M</span></div>
+  <h1 class="main-title"><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
+  <div class="tagline"><span>Trusted</span><span>Clean</span><span>Professional</span><span>Best Experience</span></div>
 </header>
+
 <section class="controls">
-<div class="control-row">
-<button class="btn btn-dashboard" onclick="toggleDashboard()">Dashboard</button>
-<button class="btn btn-language">Select Language</button>
-</div>
-<div id="dashboardPanel" class="dashboard-panel">
-<h3>Dashboard Settings</h3>
-<div class="setting-item"><span>Dark Mode</span><span>ON</span></div>
-<div class="setting-item"><span>Notifications</span><span>ON</span></div>
-<div class="setting-item"><span>Language</span><span>English</span></div>
-<div class="setting-item"><span>Account</span><span>Manage</span></div>
-</div>
-<div class="search-box">
-<input type="text" placeholder="Search Filter...">
-<button>Search</button>
-</div>
+  <div class="control-row">
+    <button type="button" class="btn btn-dashboard" onclick="toggleDashboard()">Dashboard</button>
+    <button type="button" class="btn btn-language">Select Language</button>
+  </div>
+
+  <div id="dashboardPanel" class="dashboard-panel" style="display: none;">
+    <h3>Dashboard Settings</h3>
+    <div class="setting-item"><span>Dark Mode</span><span>ON</span></div>
+    <div class="setting-item"><span>Notifications</span><span>ON</span></div>
+    <div class="setting-item"><span>Language</span><span>English</span></div>
+    <div class="setting-item"><span>Account</span><span>Manage</span></div>
+  </div>
+
+  <div class="search-box">
+    <input type="text" placeholder="Search Filter...">
+    <button type="button">Search</button>
+  </div>
 </section>
+
 <div class="monitor-pending" data-count="pending">Pending: 0</div>
 
-  
-</section>
-<section class="studio">
-<h2>Photo Studio</h2>
-<p class="sub">Edit • Filter • Download • Share</p>
-<label class="upload-area"><span>📁</span><p>Choose File - Photo / Video Upload FREE</p><input type="file" accept="image/*" onchange="previewImage(event)"></label>
-<img id="previewImg" class="preview">
-<div class="filter-row">
-<button class="filter-btn active" onclick="setFilter(this,'none')">Normal</button>
-<button class="filter-btn" onclick="setFilter(this,'grayscale(1)')">Black & White</button>
-<button class="filter-btn" onclick="setFilter(this,'sepia(1)')">Vintage</button>
-<button class="filter-btn" onclick="setFilter(this,'contrast(1.4)')">HD</button>
-<button class="filter-btn" onclick="setFilter(this,'saturate(1.8)')">Vivid</button>
-</div>
-<div class="slider-row"><label><span>Brightness</span><span id="brightVal">100%</span></label><input type="range" min="50" max="150" value="100" oninput="updateEdit()"></div>
-<div class="slider-row"><label><span>Contrast</span><span>100%</span></label><input type="range" min="50" max="150" value="100" oninput="updateEdit()"></div>
-<div class="action-row">
-<button class="action-btn btn-vip">VIP Filter</button>
-<button class="action-btn btn-download" onclick="downloadPhoto()">Download</button>
-<button class="action-btn btn-share">Share</button>
-</div>
-<p class="rules">Rules: Only upload your own photo. No harmful content. Free version with watermark. VIP unlocks all filters.</p>
-</section>
 <script>
-<body>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+  function toggleDashboard() {
+    const panel = document.getElementById("dashboardPanel");
+    if (!panel) return;
+    panel.style.display = panel.style.display === "none" ? "block" : "none";
+  }
+</script>
+
+<section class="studio">
+  <h2>Photo Studio</h2>
+  <p class="sub">Edit • Filter • Download • Share</p>
+  <label class="upload-area">
+    <span>📁</span>
+    <p>Choose File - Photo / Video Upload FREE</p>
+    <input type="file" accept="image/*" onchange="previewImage(event)">
+  </label>
+  <img id="previewImg" class="preview" alt="Preview">
+  <div class="filter-row">
+    <button type="button" class="filter-btn active" onclick="setFilter(this,'none')">Normal</button>
+    <button type="button" class="filter-btn" onclick="setFilter(this,'grayscale(1)')">Black &amp; White</button>
+    <button type="button" class="filter-btn" onclick="setFilter(this,'sepia(1)')">Vintage</button>
+    <button type="button" class="filter-btn" onclick="setFilter(this,'contrast(1.4)')">HD</button>
+    <button type="button" class="filter-btn" onclick="setFilter(this,'saturate(1.8)')">Vivid</button>
+  </div>
+  <div class="slider-row">
+    <label><span>Brightness</span><span id="brightVal">100%</span></label>
+    <input type="range" min="50" max="150" value="100" oninput="updateEdit()">
+  </div>
+  <div class="slider-row">
+    <label><span>Contrast</span><span>100%</span></label>
+    <input type="range" min="50" max="150" value="100" oninput="updateEdit()">
+  </div>
+  <div class="action-row">
+    <button type="button" class="action-btn btn-vip">VIP Filter</button>
+    <button type="button" class="action-btn btn-download" onclick="downloadPhoto()">Download</button>
+    <button type="button" class="action-btn btn-share">Share</button>
+  </div>
+  <p class="rules">Rules: Only upload your own photo. No harmful content. Free version with watermark. VIP unlocks all filters.</p>
+</section>
+
+<script>
+  // Photo Studio functions hity rakho
+</script>
 
 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -2239,906 +2260,1597 @@ body{background:#1a0b2e;color:#fff}
 .footer-links a{color:#fff;text-decoration:none;opacity:.8}
 .footer p{font-size:12px;opacity:.6;line-height:1.6}
 </style>
-</head>
-<body>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+</head>  
 
-  
+div class="monitor-pending" data-count="pending">Pending: 0</div>
+
 <header class="top-header">
-<<textarea id="inputText" placeholder="Type here..."></textarea>
-<div class="action-row">
-<button class="action-btn btn-download" onclick="translateText()">Translate</button>
-<button class="action-btn btn-share" onclick="copyText()">Copy</button>
-</div>
-<div class="output" id="outputText">Translation will appear here...</div>
-</section>
-
-  
-<function toggleDashboard(){
-var p=document.getElementById('dashboardPanel');
-<p.style.display=(p.style.display==='block')?'none':'block';
-}
-<function selectCard(el){
-document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
-<el.classList.add('active');
-}
-<function previewImage(e){
-var img=document.getElementById('previewImg');
-<img.src=URL.createObjectURL(e.target.files[0]);
-img.style.display='block';
-}
-<function setFilter(btn,val){
-<document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-<document.getElementById('previewImg').style.filter=val;
-}
-<function updateEdit(){
-document.getElementById('brightVal').innerText=document.querySelectorAll('input[type=range]')[0].value+'%';
-}
-<function downloadPhoto(){alert('Photo Downloaded');}
-<var currentLang='u2e';
-function setLang(l){
-currentLang=l;
-document.getElementById('btnU2E').classList.toggle('active',l==='u2e');
-<document.getElementById('btnE2U').classList.toggle('active',l==='e2u');
-<document.getElementById('inputText').placeholder=(l==='u2e')?'Urdu likhen...':'Type in English...';
-}
-<function translateText(){
-var t=document.getElementById('inputText').value;
-<if(!t){document.getElementById('outputText').innerText='Please type something...';return;}
-<if(currentLang==='u2e'){
-<var map={'salam':'Hello','shukriya':'Thank you','mohabbat':'Love','dost':'Friend','zindagi':'Life'};
-<document.getElementById('outputText').innerText=map[t.toLowerCase()]||'Translated: '+t;
-}else{
-<var map2={'hello':'Salam','thank you':'Shukriya','love':'Mohabbat','friend':'Dost','life':'Zindagi'};
-<document.getElementById('outputText').innerText=map2[t.toLowerCase()]||'Tarjuma: '+t;
-}
-}
-<function copyText(){
-<var o=document.getElementById('outputText').innerText;
-<navigator.clipboard.writeText(o);alert('Copied');
-}
-<function previewVideo(e){
-<var v=document.getElementById('previewVideo');
-v.src=URL.createObjectURL(e.target.files[0]);
-v.style.display='block';
-}
-<function setVideoFilter(btn,val){
-document.querySelectorAll('.video-btn').forEach(b=>b.classList.remove('active'));
-<btn.classList.add('active');
-<document.getElementById('previewVideo').style.filter=val;
-}
-<function setVolume(val){
-document.getElementById('previewVideo').volume=val/100;
-}
-<function goVip(){alert('VIP Plan - Coming Soon');}
-</script>
-</body>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-  
-<section class="cards">
-</section>
-<var currentFilter='none';
-<var currentVideoFilter='none';
-<var currentVideoFile=null;
-<function toggleDashboard(){
-<var p=document.getElementById('dashboardPanel');
-<p.style.display=(p.style.display==='block')?'none':'block';
-}
-<function selectCard(el){
-<document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
-<el.classList.add('active');
-}
-<function getPhotoFilter(){
-<var b=document.getElementById('brightRange').value;
-<var c=document.getElementById('contrastRange').value;
-<var s=document.getElementById('satRange').value;
-<var extra=currentFilter==='none'?'':currentFilter;
-<return 'brightness('+b+'%) contrast('+c+'%) saturate('+s+'%) '+extra;
-}
-<function previewImage(e){
-<var img=document.getElementById('previewImg');
-<img.src=URL.createObjectURL(e.target.files[0]);
-<img.style.display='block';
-<img.onload=function(){updateEdit();};
-}
-<function setFilter(btn,val){
-<document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-<btn.classList.add('active');
-<currentFilter=val;
-<updateEdit();
-}
-<function updateEdit(){
-<document.getElementById('brightVal').innerText=document.getElementById('brightRange').value+'%';
-<document.getElementById('contrastVal').innerText=document.getElementById('contrastRange').value+'%';
-<document.getElementById('satVal').innerText=document.getElementById('satRange').value+'%';
-<var img=document.getElementById('previewImg');
-<if(img.src) img.style.filter=getPhotoFilter();
-}
-<function resetPhoto(){
-<document.getElementById('brightRange').value=100;
-<document.getElementById('contrastRange').value=100;
-<document.getElementById('satRange').value=100;
-<currentFilter='none';
-<document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-<document.querySelectorAll('.filter-btn')[0].classList.add('active');
-<updateEdit();
-}
-<function downloadPhoto(){
-<var img=document.getElementById('previewImg');
-<if(!img.src||img.style.display==='none'){alert('Please choose photo first');return;}
-<var canvas=document.getElementById('photoCanvas');
-<var ctx=canvas.getContext('2d');
-<canvas.width=img.naturalWidth;
-<canvas.height=img.naturalHeight;
-<ctx.filter=getPhotoFilter();
-<ctx.drawImage(img,0,0,canvas.width,canvas.height);
-<var a=document.createElement('a');
-<a.download='Advanced-Master-Photo.png';
-<a.href=canvas.toDataURL('image/png');
-<a.click();
-<alert('Photo Downloaded - Gallery me check karo');
-}
-<async function sharePhoto(){
-<var img=document.getElementById('previewImg');
-<if(!img.src){alert('Please choose photo first');return;}
-<try{
-<var blob=await fetch(img.src).then(r=>r.blob());
-<var file=new File([blob],'photo.png',{type:'image/png'});
-<if(navigator.share){await navigator.share({files:[file],title:'Advanced Master Web'});}else{alert('Share not supported, Download use karo');}
-}catch(e){alert('Share failed');}
-}
-<var currentLang='u2e';
-<function setLang(l){
-<currentLang=l;
-<document.getElementById('btnU2E').classList.toggle('active',l==='u2e');
-<document.getElementById('btnE2U').classList.toggle('active',l==='e2u');
-<document.getElementById('inputText').placeholder=(l==='u2e')?'Urdu me likhen...':'Type in English...';
-<document.getElementById('outputText').innerText='Translation will appear here...';
-}
-<async function translateText(){
-<var t=document.getElementById('inputText').value.trim();
-<if(!t){document.getElementById('outputText').innerText='Please type something...';return;}
-<document.getElementById('outputText').innerText='Translating... Please wait...';
-<var from=currentLang==='u2e'?'ur':'en';
-<var to=currentLang==='u2e'?'en':'ur';
-<try{
-<var url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+from+'|'+to;
-<var res=await fetch(url);
-<var data=await res.json();
-<document.getElementById('outputText').innerText=data.responseData.translatedText;
-}catch(e){
-<document.getElementById('outputText').innerText='Translation failed. Try again.';
-}
-}
-<function copyText(){
-<var o=document.getElementById('outputText').innerText;
-<navigator.clipboard.writeText(o);alert('Copied');
-}
-<function speakText(){
-<var o=document.getElementById('outputText').innerText;
-<var u=new SpeechSynthesisUtterance(o);
-<u.lang=currentLang==='u2e'?'en-US':'ur-PK';
-<speechSynthesis.speak(u);
-}
-<function previewVideo(e){
-<currentVideoFile=e.target.files[0];
-<var v=document.getElementById('previewVideo');
-<v.src=URL.createObjectURL(currentVideoFile);
-<v.style.display='block';
-}
-<function setVideoFilter(btn,val){
-<document.querySelectorAll('.video-btn').forEach(b=>b.classList.remove('active'));
-<btn.classList.add('active');
-<currentVideoFilter=val;
-<document.getElementById('previewVideo').style.filter=val;
-}
-<function setVolume(val){
-<document.getElementById('volVal').innerText=val+'%';
-<document.getElementById('previewVideo').volume=val/100;
-}
-<function playPauseVideo(){
-<var v=document.getElementById('previewVideo');
-<if(v.paused) v.play(); else v.pause();
-}
-<function downloadVideo(){
-<if(!currentVideoFile){alert('Please choose video first');return;}
-<var a=document.createElement('a');
-<a.href=URL.createObjectURL(currentVideoFile);
-<a.download='Advanced-Master-Video.mp4';
-<a.click();
-<alert('Video Downloaded');
-}
-<async function shareVideo(){
-<if(!currentVideoFile){alert('Please choose video first');return;}
-<try{
-<var file=new File([currentVideoFile],'video.mp4',{type:'video/mp4'});
-<if(navigator.share){await navigator.share({files:[file],title:'Advanced Master Web'});}else{alert('Share not supported');}
-}catch(e){alert('Share failed');}
-}
-<function goVip(){alert('VIP Plan - Coming Soon');}
-</script>
-</body>
-</html>
- <div class="monitor-pending" data-count="pending">Pending: 0</div>  
-                                                                                              
-<header>
-<div class="logo"><b>M</b><b>M</b></div>
-<h1><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
-<div class="tag"><span>Trusted</span><span>Clean</span><span>Professional</span><span>Best Experience</span></div>
-<p style="margin-top:10px;font-size:13px">Safety: <span id="redLight"></span> <span id="redText">Safe - Green</span> | User: <span id="uName">Guest</span> | Plan: <span id="uPlan">Free</span></p>
+  <!-- Header content hity rakho -->
 </header>
 
-<div class="box">
-<div class="row"><button class="btn purple" onclick="toggleDash()">Dashboard</button><button class="btn blue" onclick="openVerify()">Login / Verify</button></div>
-<div id="dash" style="display:none">
-<p><b>Dashboard - Setting Inside</b></p>
-<p style="font-size:13px;margin-top:8px">User: <span id="dUser">Guest</span> | Google: <span id="dGoogle">Not Verified</span> | Number: <span id="dNum">Not Verified</span> | VIP: <span id="dVip">Free</span></p>
-<div class="row" style="margin-top:10px"><button class="btn orange" onclick="openVip()">Go VIP</button><button class="btn redb" onclick="logout()">Logout</button></div>
-</div>
-<select id="globalLang" onchange="changeLang(this.value)"><option value="en">Language - English</option><option value="ur">Urdu - اردو</option><option value="sd">Sindhi - سنڌي</option><option value="pa">Punjabi - پنجابی</option><option value="ps">Pashto - پښتو</option><option value="ar">Arabic - العربية</option><option value="hi">Hindi - हिन्दी</option><option value="bn">Bangla - বাংলা</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="tr">Turkish</option><option value="fa">Persian</option></select>
-<input id="searchInput" placeholder="Search Filter..." oninput="doSearch()">
-</div>
-
-<div class="box">
-<h2>4 Options</h2>
-<div class="grid">
-<div class="card active" onclick="goSec(this,'photoSec')">📷<br><b>Photo Editing</b><br>40 Filters</div>
-<div class="card" onclick="goSec(this,'videoSec')">🎬<br><b>Video Editing</b><br>Pro Tools</div>
-<div class="card" onclick="goSec(this,'transSec')">🔤<br><b>Urdu to English</b><br>Translator</div>
-<div class="card" onclick="goSec(this,'transSec')">🔤<br><b>English to Urdu</b><br>Translator</div>
-</div>
-<p class="sub">Safety System: Galat / Fahash cheez aayegi to Red Light khud jalegi aur block hoga.</p>
-</div>
-
-<div class="box" id="photoSec">
-<h2>Photo Studio - Download + Share + MP3 all + wrlld free + sonds.</p>
-<p class="sub">Upload apni photo. Galat photo par Red Light + Block.</p>
-<label style="display:block;border:2px dashed #6a1b9a;border-radius:10px;padding:16px;text-align:center;cursor:pointer">📁 Choose Photo<input type="file" accept="image/*" style="display:none" onchange="photoUp(event)"></label>
-<img id="pImg" class="preview"><canvas id="pCanvas" style="display:none"></canvas>
-<div class="frow">
-<button class="fbtn active" onclick="setF(this,'none',0)">Normal</button><button class="fbtn" onclick="setF(this,'grayscale(1)',0)">B&W</button><button class="fbtn" onclick="setF(this,'sepia(1)',0)">Vintage</button><button class="fbtn" onclick="setF(this,'contrast(1.4)',0)">HD</button><button class="fbtn" onclick="setF(this,'saturate(1.8)',0)">Vivid</button><button class="fbtn" onclick="setF(this,'hue-rotate(90deg)',1)">VIP Neon 🔒</button><button class="fbtn" onclick="setF(this,'invert(1)',1)">VIP Invert 🔒</button>
-</div>
-<label>Brightness <span id="bVal">100%</span></label><input type="range" id="bR" min="50" max="150" value="100" oninput="updPhoto()">
-<label>Confirm: Ye meri apni safe photo hai</label><select id="safeConfirm"><option value="">Select</option><option value="yes">Yes - Meri apni safe photo hai</option><option value="no">No</option></select>
-<div class="row"><button class="btn greenb" onclick="downloadPhoto()">⬇ Download</button><button class="btn blue" onclick="sharePhoto()">↗ Share</button><button class="btn orange" onclick="playMp3()">🎵 MP3 Song</button></div>
-<audio id="mp3" controls style="width:100%;display:none"></audio>
-<p class="sub" id="photoMsg">Free: Watermark. VIP: No Watermark.</p>
-</div>
-
-<div class="box" id="videoSec">
-<h2>Video Editing - Download + Share</h2>
-<label style="display:block;border:2px dashed #6a1b9a;border-radius:10px;padding:16px;text-align:center;cursor:pointer">🎬 Choose Video<input type="file" accept="video/*" style="display:none" onchange="videoUp(event)"></label>
-<video id="vVid" controls style="width:100%;border-radius:10px;display:none;margin-bottom:10px"></video>
-<div class="frow"><button class="fbtn active" onclick="setV(this,'none')">Normal</button><button class="fbtn" onclick="setV(this,'grayscale(1)')">B&W</button><button class="fbtn" onclick="setV(this,'sepia(0.8)')">Vintage</button><button class="fbtn" onclick="setV(this,'saturate(1.8)')">Vivid</button></div>
-<div class="row"><button class="btn greenb" onclick="downloadVideo()">⬇ Download Video</button><button class="btn blue" onclick="shareVideo()">↗ Share Video</button><button class="btn orange" onclick="playMp3()">🎵 MP3</button></div>
-</div>
-
-<div class="box" id="transSec">
-<h2>Translator - All Languages</h2>
-<div class="row"><button class="btn blue" id="bU2E" onclick="setT('ur','en')">Urdu to English</button><button class="btn purple" id="bE2U" onclick="setT('en','ur')">English to Urdu</button></div>
-<select id="fromLang"><option value="ur">Urdu</option><option value="en">English</option><option value="sd">Sindhi</option><option value="ar">Arabic</option><option value="hi">Hindi</option></select>
-<select id="toLang"><option value="en">English</option><option value="ur">Urdu</option><option value="sd">Sindhi</option><option value="ar">Arabic</option><option value="hi">Hindi</option></select>
-<textarea id="tIn" placeholder="Type here..."></textarea>
-<div class="row"><button class="btn greenb" onclick="doTranslate()">Translate</button><button class="btn blue" onclick="copyT()">Copy</button><button class="btn orange" onclick="speakT()">Speak</button></div>
-<div class="out" id="tOut">Translation will appear here...</div>
-</div>
-
-<div class="box">
-<h2>Payment - all Country - on ,"in. Reall () Currency</h2>
-<select id="country" onchange="showPay()"><option value="PK">Pakistan - PKR</option><option value="IN">India - INR</option><option value="AE">UAE - AED</option><option value="SA">Saudi - SAR</option><option value="US">USA - USD</option><option value="UK">UK - GBP</option><option value="EU">Europe - EUR</option><option value="BD">Bangladesh - BDT</option></select>
-<div class="out" id="payBox">Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month</div>
-<input id="payNum" placeholder="Apna Number / Card Number">
-<div class="row"><button class="btn greenb" onclick="payNow()">Pay & Become VIP</button><button class="btn blue" onclick="openVerify()">Verify Number</button></div>
-<p class="sub">Payment usi country ki currency me kategi. Fake number par Red Light + Block.</p>
-</div>
-
-<div class="box" style="text-align:center;background:linear-gradient(135deg,#ff9800,#ff5722)">
-<h2 id="vipTitle">Go VIP - Unlock All</h2><p class="sub">All Filters • HD • No Watermark • MP3 • Pro</p><button class="btn" style="background:#fff;color:#ff5722">/button><🛑>signal >sex videos and pichars'all</block>
- </div>
-<footer>© 2026 Advanced Master Web | <a href="#" style="color:#fff">Privacy</a> | <a href="#" style="color:#fff">Terms</a> | <a href="#" style="color:#fff">Contact</a><br>Google Verified • Safe • Trusted</footer>
- content mana hai.</p><button class="btn redb" onclick="closeM('alertModal')">OK - Samajh Gaya
-</button>
-</div>
-</div>
-
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-<scripte>
-var curF='none',isVip=localStorage.getItem('mm_vip')==='yes',user=localStorage.getItem('mm_user')||'',gVer=localStorage.getItem('mm_g')==='yes',nVer=localStorage.getItem('mm_n')==='yes',vFile=null,curFrom='ur',curTo='en';
-<function refreshUI(){document.getElementById('uName').innerText=user||'Guest';document.getElementById('uPlan').innerText=isVip?'VIP 👑':'Free';document.getElementById('dUser').innerText=user||'Guest';document.getElementById('dGoogle').innerText=gVer?'Verified ✅':'Not Verified';document.getElementById('dNum').innerText=nVer?'Verified ✅':'Not Verified';document.getElementById('dVip').innerText=isVip?'VIP 👑':'Free';if(isVip)document.getElementById('vipTitle').innerText='You Are VIP 👑';}
-<refreshUI();
-<function redOn(msg){document.getElementById('redLight').classList.add('on');document.getElementById('redText').innerText='RED LIGHT - Blocked';document.getElementById('alertMsg').innerText=msg;document.getElementById('alertModal').style.display='flex';setTimeout(()=>{document.getElementById('redLight').classList.remove('on');document.getElementById('redText').innerText='Safe - Green';},5000);}
-<function checkSafe(){var c=document.getElementById('safeConfirm').value;if(c!=='yes'){redOn('Pehle confirm karo: Ye meri apni safe photo hai. Galat / Fahash photo mana hai.');return false;}return true;}
-<function toggleDash(){var d=document.getElementById('dash');d.style.display=d.style.display==='block'?'none':'block';}
-<function openVerify(){document.getElementById('verifyModal').style.display='flex';}
-<<function closeM(id){document.getElementById(id).style.display='none';}
-<function doVerify(){var n=document.getElementById('vName').value.trim(),e=document.getElementById('vEmail').value.trim(),p=document.getElementById('vPhone').value.trim();if(!n||!e.includes('@')||!e.includes('.')){redOn('Google Email galat hai. Sahi Google Email likhen.');return;}if(p.length<10){redOn('Number galat hai. Apne Country ka Real Number likhen.');return;}user=n;gVer=true;nVer=true;localStorage.setItem('mm_user',n);localStorage.setItem('mm_g','yes');localStorage.setItem('mm_n','yes');closeM('verifyModal');refreshUI();alert('Verified ✅ Google + Number - Welcome '+n);}
-<function logout(){localStorage.clear();location.reload();}
-function openVip(){document.getElementById('vipModal').style.display='flex';}
-<function activateVip(){isVip=true;localStorage.setItem('mm_vip','yes');closeM('vipModal');refreshUI();alert('VIP Activated 👑');}
-<function openSocial(s){alert(s+' - Link yahan apna link lagao');}
-<function changeLang(v){alert('Language changed: '+v+' - Poori website is language me translate hogi');}
-<function doSearch(){var q=document.getElementById('searchInput').value.toLowerCase();['photoSec','videoSec','transSec'].forEach(id=>{var el=document.getElementById(id);if(!q)el.style.display='block';else el.style.display=el.innerText.toLowerCase().includes(q)?'block':'none';});}
-<<function goSec(el,id){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));el.classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-<function photoUp(e){if(!checkSafe()){e.target.value='';return;}var f=e.target.files[0];if(!f)return;if(f.name.toLowerCase().includes('adult')||f.name.toLowerCase().includes('xxx')){redOn('Ye photo mana hai. Fahash photo block hai.');e.target.value='';return;}var img=document.getElementById('pImg');img.src=URL.createObjectURL(f);img.style.display='block';img.onload=updPhoto;}
-<function setF(b,v,needVip){if(needVip&&!isVip){alert('VIP Filter hai. VIP lo.');openVip();return;}document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');curF=v;updPhoto();}
-<function updPhoto(){document.getElementById('bVal').innerText=document.getElementById('bR').value+'%';var img=document.getElementById('pImg');if(img.src)img.style.filter='brightness('+document.getElementById('bR').value+'%) '+curF;}
-<function downloadPhoto(){if(!checkSafe())return;var img=document.getElementById('pImg');if(!img.src||img.style.display==='none'){alert('Pehle photo choose karo');return;}var c=document.getElementById('pCanvas'),ctx=c.getContext('2d');c.width=img.naturalWidth;c.height=img.naturalHeight;ctx.filter=img.style.filter;ctx.drawImage(img,0,0,c.width,c.height);if(!isVip){ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,c.height-40,c.width,40);ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.fillText('Advanced Master Web',10,c.height-12);}var a=document.createElement('a');a.download='Advanced-Master-Photo.png';a.href=c.toDataURL('image/png');a.click();alert('Download Ho Gaya ✅');}
-<async function sharePhoto(){var img=document.getElementById('pImg');if(!img.src){alert('Pehle photo choose karo');return;}try{var blob=await fetch(img.src).then(r=>r.blob());var file=new File([blob],'photo.png',{type:'image/png'});if(navigator.share)await navigator.share({files:[file],title:'Advanced Master Web'});else alert('Share supported nahi - Download karo');}catch(e){alert('Share failed');}}
-<function playMp3(){var a=document.getElementById('mp3');a.style.display='block';a.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';a.play();alert('MP3 Song Chal Raha Hai 🎵 - Apni MP3 file ka link yahan lagao');}
-<function videoUp(e){vFile=e.target.files[0];var v=document.getElementById('vVid');v.src=URL.createObjectURL(vFile);v.style.display='block';}
-<function setV(b,v){document.querySelectorAll('#videoSec .fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('vVid').style.filter=v;}
-<function downloadVideo(){if(!vFile){alert('Pehle video choose karo');return;}var a=document.createElement('a');a.href=URL.createObjectURL(vFile);a.download='Advanced-Master-Video.mp4';a.click();alert('Video Download Ho Gaya ✅');}
-<async function shareVideo(){if(!vFile){alert('Pehle video choose karo');return;}try{var f=new File([vFile],'video.mp4',{type:'video/mp4'});if(navigator.share)await navigator.share({files:[f],title:'Advanced Master Web'});else alert('Share supported nahi');}catch(e){alert('Share failed');}}
-<function setT(f,t){curFrom=f;curTo=t;document.getElementById('fromLang').value=f;document.getElementById('toLang').value=t;}
-<async function doTranslate(){var t=document.getElementById('tIn').value.trim();if(!t){document.getElementById('tOut').innerText='Pehle likhen...';return;}curFrom=document.getElementById('fromLang').value;curTo=document.getElementById('toLang').value;document.getElementById('tOut').innerText='Translating...';try{var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+curFrom+'|'+curTo);var d=await r.json();document.getElementById('tOut').innerText=d.responseData.translatedText;}catch(e){document.getElementById('tOut').innerText='Try again - Internet check karo';}}
-<function copyT(){navigator.clipboard.writeText(document.getElementById('tOut').innerText);alert('Copied ✅');}
-<function speakT(){var u=new SpeechSynthesisUtterance(document.getElementById('tOut').innerText);speechSynthesis.speak(u);}
-<function showPay(){var c=document.getElementById('country').value;var m={PK:'Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month',IN:'India: UPI, Paytm, Visa - VIP ₹399 / Month',AE:'UAE: Visa, Mastercard - VIP AED 25 / Month',SA:'Saudi: Mada, Visa - VIP SAR 25 / Month',US:'USA: Visa, Mastercard, PayPal - VIP $5 / Month',UK:'UK: Visa, Mastercard - VIP £4 / Month',EU:'Europe: Visa, Mastercard - VIP €5 / Month',BD:'Bangladesh: bKash, Visa - VIP ৳500 / Month'};document.getElementById('payBox').innerText=m[c];}
-<function payNow(){var n=document.getElementById('payNum').value.trim();if(n.length<10){redOn('Sahi Number / Card likhen. Fake par Red Light.');return;}if(!gVer||!nVer){alert('Pehle Google + Number Verify karo.');openVerify();return;}alert('Payment Verify Ho Rahi Hai... Apne '+document.getElementById('country').value+' ke method se confirm karo');openVip();}
-<showPay();
-</script>
-</body>
-</html>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-
- < html>
-<div class="box">
-<div class="pro"><img id="profImg" src="https://via.placeholder.com/100"><div><b id="profName">Guest User</b><br><span style="font-size:12px" id="profSub">Free • 0 Followers</span><br><button class="btn greenb" style="padding:6px 12px;font-size:12px;margin-top:5px" onclick="followMe()">+ Follow</button> <button class="btn blue" style="padding:6px 12px;font-size:12px;margin-top:5px" onclick="openVerify()">Edit Profile</button></div></div>
-<label style="disply:block;margin-top:10px;font-size:13px">Profile Photo Badlo: <input type="file" accept="image/*" onchange="profUp(event)"></label>
-<div class="row" style="margin-top:10px"><button class="btn purple" onclick="toggleDash()">Dashboard / Setting</button><button class="btn grey" onclick="toggleMode()">🌙 / ☀️ Dark-Light</button></div>
-<div id="dash" style="display:none"><p><b>Dashboard Setting</b></p><p style="font-size:13px;margin-top:8px">Google: <span id="dGoogle">Not Verified</span> | Number: <span id="dNum">Not Verified</span> | VIP: <span id="dVip">Free</span></p><div class="row" style="margin-top:10px"><button class="btn orange" onclick="openVip()">Go VIP</button><button class="btn redb" onclick="logout()">Logout</button></div></div>
-<select id="globalLang" onchange="alert('Language: '+this.value)"><option value="en">Language - English</option><option value="ur">Urdu - اردو</option><option value="sd">Sindhi</option><option value="pa">Punjabi</option><option value="ps">Pashto</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="bn">Bangla</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="tr">Turkish</option></select>
-<input id="searchInput" placeholder="Search - Photo, Video, Translator..." oninput="doSearch()">
-</div>
-
-
- type="file" accept="video/*" style="display:none" onchange="videoUp(event)"></label><video id="vVid" controls style="width:100%;border-radius:10px;display:none;margin-bottom:10px"></video><div class="frow"><button class="fbtn active" onclick="setV(this,'none')">Normal</button><button class="fbtn" onclick="setV(this,'grayscale(1)')">B&W</button><button class="fbtn" onclick="setV(this,'sepia(.8)')">Vintage</button><button class="fbtn" onclick="setV(this,'saturate(1.8)')">Vivid</button></div><div class="row"><button class="btn greenb" onclick="downloadVideo()">⬇ Download</button><button class="btn blue" onclick="shareVideo()">↗ Share</button><button class="btn orange" onclick="playMp3()">🎵 MP3</button></div><div class="row"><button class="btn redb" onclick="likeIt('video')">❤️ Like <span id="likeVideo">0</span></button><button class="btn blue" onclick="addComment('video')">💬 Comment</button></div><input id="cVideo" placeholder="Comment likhen..."><div class="out" id="comVideo">No comments yet...</div></div>
-
-<div class="box" id="transSec"><h2>Translator - Har Language</h2><select id="fromLang"><option value="ur">Urdu</option><option value="en">English</option><option value="sd">Sindhi</option><option value="ar">Arabic</option><option value="hi">Hindi</option></select><select id="toLang"><option value="en">English</option><option value="ur">Urdu</option><option value="sd">Sindhi</option><option value="ar">Arabic</option><option value="hi">Hindi</option></select><textarea id="tIn" placeholder="Type here..."></textarea><div class="row"><button class="btn greenb" onclick="doTranslate()">Translate</button><button class="btn blue" onclick="copyT()">Copy</button><button class="btn orange" onclick="speakT()">Speak</button></div><div class="out" id="tOut">Translation here...</div></div>
-
-<div class="box hist"><h2>History - Pehle Banaya Hua</h2><p class="sub">Jo photo banayi, wo yahan save rahegi.</p><div id="histBox">Abhi koi history nahi...</div><button class="btn redb" onclick="clearHist()">History Clear</button></div>
-
-<div class="box"><h2>Payment - Har Country - Apni Currency</h2><select id="country" onchange="showPay()"><option value="PK">Pakistan - PKR</option><option value="IN">India - INR</option><option value="AE">UAE - AED</option><option value="SA">Saudi - SAR</option><option value="US">USA - USD</option><option value="UK">UK - GBP</option><option value="EU">Europe - EUR</option><option value="BD">Bangladesh - BDT</option></select><div class="out" id="payBox">Pakistan: JazzCash, Easypaisa - VIP Rs 499</div><input id="payNum" placeholder="Number / Card Number"><div class="row"><button class="btn greenb" onclick="payNow()">Pay & VIP</button><button class="btn blue" onclick="openVerify()">Verify Number</button></div></div>
-
-<div class="box"><h2>Social Links</h2><div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div></div>
-<div class="box" style="text-align:center;background:linear-gradient(135deg,#ff9800,#ff5722)"><h2 id="vipTitle">Go VIP - Unlock All</h2><button class="btn" style="background:#fff;color:#ff5722" onclick="openVip()">Become VIP</button></div>
-<footer>© 2026 Advanced Master Web | Privacy | Terms | Contact<br>Google Verified • Safe • Trusted</footer>
-
-<div class="modal" id="verifyModal"><div class="mbox"><h2>Verification - Google + Number</h2><input id="vName" placeholder="Your Name"><input id="vEmail" placeholder="Google Email"><select id="vCountry"><option value="PK">Pakistan +92</option><option value="IN">India +91</option><option value="AE">UAE +971</option><option value="SA">Saudi +966</option><option value="US">USA +1</option><option value="UK">UK +44</option></select><input id="vPhone" placeholder="Real Mobile Number"><button class="btn greenb" onclick="doVerify()">Verify</button><button class="btn blue" onclick="closeM('verifyModal')">Close</button></div></div>
-<div class="modal" id="vipModal"><div class="mbox"><h2>Become VIP 👑</h2><button class="btn orange" onclick="activateVip()">Activate VIP</button><button class="btn blue" onclick="closeM('vipModal')">Close</button></div></div>
-<div class="modal" id="alertModal"><div class="mbox"><h2 style="color:#ff2d2d">🔴 RED LIGHT - BLOCKED</h2><p id="alertMsg"></p><button class="btn redb" onclick="closeM('alertModal')">OK</button></div></div>
-ass="logo"><b>M</b><b>M</b></div>
-<h1><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
-<div class="tag"><span>Trusted</span><span>Clean</span><span>Professional</span><span>Popular</span></div>
-<p style="margin-top:10px;font-size:13px">Safety: <span id="redLight"></span> <span id="redText">Safe - Green</span> | <span id="uName">Guest</span> | <span id="uPlan">Free</span> | Auto Refresh: ON ✅</p>
-</header>
-
-<div class="box" id="homeSec">
-<div class="pro"><img id="profImg" src="https://via.placeholder.com/100"><div><b id="profName">Guest User</b><br><span style="font-size:12px" id="profSub">Free • 0 Followers</span><br><button class="btn greenb" style="padding:6px 12px;font-size:12px;margin-top:5px" onclick="followMe()">+ Follow</button> <button class="btn blue" style="padding:6px 12px;font-size:12px;margin-top:5px" onclick="openVerify()">Edit Profile</button></div></div>
-<label style="display:block;margin-top:10px;font-size:13px">Profile Photo: <input type="file" accept="image/*" onchange="profUp(event)"></label>
-<div class="row" style="margin-top:10px"><button class="btn purple" onclick="toggleDash()">Dashboard / Setting</button><button class="btn grey" onclick="toggleMode()">🌙 / ☀️ Dark-Light</button><button class="btn blue" onclick="manualRefresh()">🔄 Refresh</button></div>
-<div id="dash" style="display:none"><p><b>Dashboard Setting - Sab Kuch</b></p><p style="font-size:13px;margin-top:8px">Google: <span id="dGoogle">Not Verified</span> | Number: <span id="dNum">Not Verified</span> | VIP: <span id="dVip">Free</span></p><label style="font-size:13px;display:block;margin-top:8px">Auto Refresh: <select id="autoSel" onchange="setAuto(this.value)"><option value="on">ON</option><option value="off">OFF</option></select></label><div class="row" style="margin-top:10px"><button class="btn orange" onclick="openVip()">Go VIP</button><button class="btn redb" onclick="logout()">Logout</button><button class="btn grey" onclick="clearAll()">Memory Clear</button></div><button class="back" onclick="goTop()">⬅ Back to Top</button></div>
-<select onchange="alert('Language: '+this.value)"><option value="en">Language - English</option><option value="ur">Urdu - اردو</option><option value="sd">Sindhi</option><option value="pa">Punjabi</option><option value="ps">Pashto</option><option value="ar">Arabic</option><option value="hi">Hindi</option><option value="bn">Bangla</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="tr">Turkish</option></select>
-<input id="searchInput" placeholder="Search - Photo, Video, Live, Translator..." oninput="doSearch()">
-</div>
-<Back</button><h2>Translator - Har Language</h2><select id="fromLang"><option value="ur">Urdu</option><option value="en">English</option><option value="sd">Sindhi</option><option value="ar">Arabic</option><option value="hi">Hindi</option></select><select id="toLang"><option value="en">English</option><option value="ur">Urdu</option><option value="sd">Sindhi</option><option value="ar">Arabic</option><option value="hi">Hindi</option></select><textarea id="tIn" placeholder="Type here..."></textarea><div class="row"><button class="btn greenb" onclick="doTranslate()">Translate</button><button class="btn blue" onclick="copyT()">Copy</button><button class="btn orange" onclick="speakT()">Speak</button></div><div class="out" id="tOut">Translation here...</div><div class="row"><button class="btn orange" onclick="openPay('Translator')">💳 Payment - Pro Translator</button></div></div>
-
-<div class="box" id="liveSec"><button class="back" onclick="goTop()">⬅ Back</button><h2>🔴 Live Chat - Live + Payment</h2><p class="sub">Live me bhi Payment kaam karegi. Galat likha to Red Light + Block.</p><div class="chatbox" id="chatBox">👋 Welcome to Live Chat<br>Admin: Salam! Kaise ho sab?</div><input id="chatIn" placeholder="Live me likhen..."><div class="row"><button class="btn greenb" onclick="sendChat()">Send Live</button><button class="btn blue" onclick="shareLive()">↗ Share Live</button><button class="btn orange" onclick="openPay('Live')">💳 Payment - Live VIP</button></div><p class="sub">Live VIP: Sirf VIP log Live me bol sakenge.</p></div>
-
-<div class="box hist"><button class="back" onclick="goTop()">⬅ Back</button><h2>History</h2><div id="histBox">Abhi koi history nahi...</div><button class="btn redb" onclick="clearHist()">History Clear</button></div>
-
-<div class="box" id="paySec"><button class="back" onclick="goTop()">⬅ Back</button><h2>Payment - Har Country - Apni Currency - Card Setting</h2><select id="country" onchange="showPay()"><option value="PK">Pakistan - PKR</option><option value="IN">India - INR</option><option value="AE">UAE - AED</option><option value="SA">Saudi - SAR</option><option value="US">USA - USD</option><option value="UK">UK - GBP</option><option value="EU">Europe - EUR</option><option value="BD">Bangladesh - BDT</option></select><div class="out" id="payBox">Pakistan: JazzCash, Easypaisa - VIP Rs 499</div><input id="payName" placeholder="Card par Name"><input id="payNum" placeholder="Card Number / Mobile Number"><input id="payExp" placeholder="Expiry - MM/YY"><input id="payCvv" placeholder="CVV - 3 Digit"><div class="row"><button class="btn greenb" onclick="payNow()">Pay & VIP</button><button class="btn blue" onclick="openVerify()">Verify Number + Google</button></div></div>
-
-<div class="box"><button class="back" onclick="goTop()">⬅ Back</button><h2>Social Links</h2><div class="social"><a href="#">Facebook</a><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">WhatsApp</a></div></div>
-<div class="box" style="text-align:center;background:linear-gradient(135deg,#ff9800,#ff5722)"><button class="back" onclick="goTop()">⬅ Back</button><h2 id="vipTitle">Go VIP - Unlock All</h2><button class="btn" style="background:#fff;color:#ff5722" onclick="openVip()">Become VIP</button></div>
-<footer>© 2026 Advanced Master Web | Privacy | Terms | Contact<br>Google Verified • Safe • Trusted</footer>
-
-<div class="modal" id="verifyModal"><div class="mbox"><h2>Verification - Google + Number</h2><input id="vName" placeholder="Your Name"><input id="vEmail" placeholder="Google Email"><select id="vCountry"><option value="PK">Pakistan +92</option><option value="IN">India +91</option><option value="AE">UAE +971</option><option value="SA">Saudi +966</option><option value="US">USA +1</option><option value="UK">UK +44</option></select><input id="vPhone" placeholder="Real Mobile Number"><button class="btn greenb" onclick="doVerify()">Verify</button><button class="btn blue" onclick="closeM('verifyModal')">Close</button><button class="back" onclick="closeM('verifyModal')">⬅ Back</button></div></div>
-<div class="modal" id="vipModal"><div class="mbox"><h2>Become VIP 👑</h2><button class="btn orange" onclick="activateVip()">Activate VIP</button><button class="btn blue" onclick="closeM('vipModal')">Close</button><button class="back" onclick="closeM('vipModal')">⬅ Back</button></div></div>
-<div class="modal" id="alertModal"><div class="mbox"><h2 style="color:#ff2d2d">🔴 RED LIGHT - BLOCKED</h2><p id="alertMsg"></p><button class="btn redb" onclick="closeM('alertModal')">OK</button></div></div>
-<div class="modal" id="payModal"><div class="mbox"><h2>Payment - <span id="payFor">VIP</span></h2><p class="sub" id="payModalText"></p><button class="btn greenb" onclick="closeM('payModal');document.getElementById('paySec').scrollIntoView({behavior:'smooth'})">Go to Payment Card Setting</button><button class="back" onclick="closeM('payModal')">⬅ Back</button></div></div>
-
-<script>
-var curF='none',isVip=localStorage.getItem('mm_vip')==='yes',user=localStorage.getItem('mm_user')||'',gVer=localStorage.getItem('mm_g')==='yes',nVer=localStorage.getItem('mm_n')==='yes',vFile=null,followers=parseInt(localStorage.getItem('mm_follow')||'0'),likes={photo:parseInt(localStorage.getItem('mm_like_photo')||'0'),video:parseInt(localStorage.getItem('mm_like_video')||'0')},autoOn=true,lastAct=Date.now();
-function refreshUI(){document.getElementById('uName').innerText=user||'Guest';document.getElementById('uPlan').innerText=isVip?'VIP 👑':'Free';document.getElementById('profName').innerText=user||'Guest User';document.getElementById('profSub').innerText=(isVip?'VIP 👑 ':'Free • ')+followers+' Followers';document.getElementById('dGoogle').innerText=gVer?'Verified ✅':'Not Verified';document.getElementById('dNum').innerText=nVer?'Verified ✅':'Not Verified';document.getElementById('dVip').innerText=isVip?'VIP 👑':'Free';document.getElementById('likePhoto').innerText=likes.photo;document.getElementById('likeVideo').innerText=likes.video;loadHist();loadCom();}
-refreshUI();
-function goTop(){document.getElementById('top').scrollIntoView({behavior:'smooth'});}
-function redOn(m){document.getElementById('redLight').classList.add('on');document.getElementById('redText').innerText='RED LIGHT - Blocked';document.getElementById('alertMsg').innerText=m;document.getElementById('alertModal').style.display='flex';setTimeout(()=>{document.getElementById('redLight').classList.remove('on');document.getElementById('redText').innerText='Safe - Green';},5000);}
-function checkSafe(){if(document.getElementById('safeConfirm').value!=='yes'){redOn('Pehle confirm karo: Ye meri apni safe photo hai. Galat / Fahash photo mana hai.');return false;}return true;}
-function toggleNotif(){var n=document.getElementById('notBox');n.style.display=n.style.display==='block'?'none':'block';if(n.style.display==='block')document.getElementById('notCount').innerText='0';}
-function toggleMode(){document.body.classList.toggle('light');}
-function toggleDash(){var d=document.getElementById('dash');d.style.display=d.style.display==='block'?'none':'block';}
-function openVerify(){document.getElementById('verifyModal').style.display='flex';}
-function closeM(id){document.getElementById(id).style.display='none';}
-function doVerify(){var n=document.getElementById('vName').value.trim(),e=document.getElementById('vEmail').value.trim(),p=document.getElementById('vPhone').value.trim();if(!n||!e.includes('@')){redOn('Sahi Google Email likhen.');return;}if(p.length<10){redOn('Apne Country ka Real Number likhen.');return;}user=n;gVer=true;nVer=true;localStorage.setItem('mm_user',n);localStorage.setItem('mm_g','yes');localStorage.setItem('mm_n','yes');closeM('verifyModal');refreshUI();alert('Verified ✅ Welcome '+n);}
-function logout(){localStorage.clear();location.reload();}
-function openVip(){document.getElementById('vipModal').style.display='flex';}
-function activateVip(){isVip=true;localStorage.setItem('mm_vip','yes');closeM('vipModal');refreshUI();alert('VIP Activated 👑');}
-function profUp(e){var f=e.target.files[0];if(!f)return;document.getElementById('profImg').src=URL.createObjectURL(f);alert('Profile Photo Change ✅');}
-function followMe(){followers++;localStorage.setItem('mm_follow',followers);refreshUI();alert('Followed ✅ Total: '+followers);}
-function doSearch(){var q=document.getElementById('searchInput').value.toLowerCase();['photoSec','videoSec','transSec','liveSec'].forEach(id=>{var el=document.getElementById(id);el.style.display=!q||el.innerText.toLowerCase().includes(q)?'block':'none';});}
-function goSec(el,id){document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));if(el)el.classList.add('active');document.getElementById(id).scrollIntoView({behavior:'smooth'});}
-function photoUp(e){if(!checkSafe()){e.target.value='';return;}var f=e.target.files[0];if(!f)return;if(f.name.toLowerCase().includes('xxx')||f.name.toLowerCase().includes('adult')){redOn('Ye photo mana hai. Fahash photo block hai.');return;}var img=document.getElementById('pImg');img.src=URL.createObjectURL(f);img.style.display='block';img.onload=()=>{updPhoto();saveHist(img.src);}}
-function saveHist(src){var h=JSON.parse(localStorage.getItem('mm_hist')||'[]');h.unshift(src);localStorage.setItem('mm_hist',JSON.stringify(h.slice(0,10)));loadHist();}
-function loadHist(){var h=JSON.parse(localStorage.getItem('mm_hist')||'[]');if(!h.length)return;document.getElementById('histBox').innerHTML=h.map(s=>'<img src="'+s+'">').join('');}
-function clearHist(){localStorage.removeItem('mm_hist');document.getElementById('histBox').innerHTML='History Clear ✅';}
-function setF(b,v,need){if(need&&!isVip){alert('VIP Filter hai.');openVip();return;}document.querySelectorAll('#photoSec .fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');curF=v;updPhoto();}
-function updPhoto(){document.getElementById('bVal').innerText=document.getElementById('bR').value+'%';var img=document.getElementById('pImg');if(img.src)img.style.filter='brightness('+document.getElementById('bR').value+'%) '+curF;}
-function downloadPhoto(){if(!checkSafe())return;var img=document.getElementById('pImg');if(!img.src){alert('Pehle photo choose karo');return;}var c=document.getElementById('pCanvas'),ctx=c.getContext('2d');c.width=img.naturalWidth;c.height=img.naturalHeight;ctx.filter=img.style.filter;ctx.drawImage(img,0,0,c.width,c.height);if(!isVip){ctx.fillStyle='rgba(0,0,0,.5)';ctx.fillRect(0,c.height-40,c.width,40);ctx.fillStyle='#fff';ctx.font='bold 20px Arial';ctx.fillText('Advanced Master Web',10,c.height-12);}var a=document.createElement('a');a.download='Master-Photo.png';a.href=c.toDataURL('image/png');a.click();alert('Download Ho Gaya ✅');}
-async function sharePhoto(){var img=document.getElementById('pImg');if(!img.src){alert('Pehle photo choose karo');return;}try{var blob=await fetch(img.src).then(r=>r.blob());var file=new File([blob],'photo.png',{type:'image/png'});await navigator.share({files:[file],title:'Master Web'});}catch(e){alert('Share - Download karo');}}
-function playMp3(){var a=document.getElementById('mp3');a.style.display='block';a.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';a.play();alert('MP3 Song all wrlld :free('songs 🎵 Har Zuban Ka Song Chalega');}
-function videoUp(e){vFile=e.target.files[0];var v=document.getElementById('vVid');v.src=URL.createObjectURL(vFile);v.style.display='block';}
-function setV(b,v){document.querySelectorAll('#videoSec .fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById('vVid').style.filter=v;}
-function downloadVideo(){if(!vFile){alert('Pehle video choose karo');return;}var a=document.createElement('a');a.href=URL.createObjectURL(vFile);a.download='Master-Video.mp4';a.click();alert('Video Download ✅');}
-async function shareVideo(){if(!vFile){alert('Pehle video choose karo');return;}try{var f=new File([vFile],'video.mp4',{type:'video/mp4'});await navigator.share({files:[f],title:'Master Web'});}catch(e){alert('Share failed');}}
-function likeIt(t){likes[t]++;localStorage.setItem('mm_like_'+t,likes[t]);refreshUI();}
-function addComment(t){var inp=document.getElementById(t==='photo'?'cPhoto':'cVideo');var txt=inp.value.trim();if(!txt)return;if(txt.toLowerCase().includes('xxx')){redOn('Ganda comment mana hai. Block.');return;}var key='mm_com_'+t;var arr=JSON.parse(localStorage.getItem(key)||'[]');arr.push((user||'Guest')+': '+txt);localStorage.setItem(key,JSON.stringify(arr));inp.value='';loadCom();alert('Comment Add ✅');}
-function loadCom(){['photo','video'].forEach(t=>{var arr=JSON.parse(localStorage.getItem('mm_com_'+t)||'[]');if(arr.length)document.getElementById(t==='photo'?'comPhoto':'comVideo').innerText=arr.join('\n');});}
-async function doTranslate(){var t=document.getElementById('tIn').value.trim();if(!t){document.getElementById('tOut').innerText='Pehle likhen...';return;}var f=document.getElementById('fromLang').value,to=document.getElementById('toLang').value;document.getElementById('tOut').innerText='Translating...';try{var r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+f+'|'+to);var d=await r.json();document.getElementById('tOut').innerText=d.responseData.translatedText;}catch(e){document.getElementById('tOut').innerText='Try again';}}
-function copyT(){navigator.clipboard.writeText(document.getElementById('tOut').innerText);alert('Copied ✅');}
-function speakT(){speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById('tOut').innerText));}
-function sendChat(){var inp=document.getElementById('chatIn');var txt=inp.value.trim();if(!txt)return;if(txt.toLowerCase().includes('xxx')||txt.toLowerCase().includes('gandi')){redOn('Live me ganda likhna mana hai. Block.');return;}if(!gVer){alert('Live user Verify on all.');openVerify();return;}var box=document.getElementById('chatBox');box.innerHTML+='<br><b>'+(user||'Guest')+':</b> '+txt;inp.value='';box.scrollTop=box.scrollHeight;}
-function shareLive(){if(navigator.share)navigator.share({title:'Master Web Live',text:'Live Chat join karo!'});else alert('Live Link Copy Karo');}
-function openPay(forWhat){document.getElementById('payFor').innerText=forWhat;document.getElementById('payModalText').innerText=forWhat+' ke liye Payment yahan se hogi - Har Country ki Currency me.';document.getElementById('payModal').style.display='flex';}
-function showPay(){var c=document.getElementById('country').value;var m={PK:'Pakistan: JazzCash, Easypaisa, Card - VIP Rs 499',IN:'India: UPI, Paytm, Card - VIP ₹399',AE:'UAE: Visa, Card - VIP AED 25',SA:'Saudi: Mada, Visa - VIP SAR 25',US:'USA: Visa, PayPal - VIP $5',UK:'UK: Visa - VIP £4',EU:'Europe: Visa - VIP €5',BD:'Bangladesh: bKash - VIP ৳500'};document.getElementById('payBox').innerText=m[c];}
-function payNow(){var n=document.getElementById('payNum').value.trim(),nm=document.getElementById('payName').value.trim(),ex=document.getElementById('payExp').value.trim(),cv=document.getElementById('payCvv').value.trim();if(n.length<10||!nm){redOn('Sahi Card / Number + Name likhen.');return;}if(cv.length<3){redOn('Sahi CVV likhen.');return;}if(!gVer||!nVer){alert('Pehle Google + Number Verify karo.');openVerify();return;}alert('Payment Verify Ho Rahi Hai... '+document.getElementById('country').value+' - '+document.getElementById('payBox').innerText);openVip();}
-function setAuto(v){autoOn=(v==='on');document.getElementById('autoStatus').innerText=autoOn?'ON ✅':'OFF';}
-function manualRefresh(){var mp=document.getElementById('mp3');if(mp)mp.pause();var vv=document.getElementById('vVid');if(vv)vv.pause();alert('Refresh Ho Gaya ✅ Refeesh mod on');}
-function clearAll(){var keepUser=localStorage.getItem('mm_user');localStorage.clear();if(keepUser)localStorage.setItem('mm_user',keepUser);alert('Memory Clear ✅ on web fast');location.reload();}
-document.addEventListener('click',()=>{lastAct=Date.now();});document.addEventListener('keydown',()=>{lastAct=Date.now();});
-setInterval(()=>{if(!autoOn)return;if(Date.now()-lastAct>120000){var mp=document.getElementById('mp3');if(mp)mp.pause();document.getElementById('autoStatus').innerText='Auto Refreshed ✅';alert('Auto Refresh - Web halki kar di gayi, hang nahi hogi');lastAct=Date.now();}},60000);
-setInterval(()=>{if(!autoOn)return;try{var h=JSON.parse(localStorage.getItem('mm_hist')||'[]');if(h.length>8){h=h.slice(0,8);localStorage.setItem('mm_hist',JSON.stringify(h));}}catch(e){}},30000);
-showPay();
-</script>
- </body>
- </html>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-
- <script>
- document.addEventListener("DOMContentLoaded", function () {
- if (window.__amwAllFeaturesStarted) return;
- window.__amwAllFeaturesStarted = true;
-
- // 1. سڀني فنڪشنن لاءِ هڪ صاف پينل (Drawer/Modal) ٺاهڻ جيڪو ضرورت تي ظاهر ٿئي
- var box = document.getElementById("amwFeaturePanel");
- if (!box) {
-  box = document.createElement("div");
-  box.id = "amwFeaturePanel";
-  box.style.cssText =
- "display:none;position:fixed;left:50%;bottom:18px;transform:translateX(-50%);" +
- "width:min(94vw,540px);max-height:70vh;overflow-y:auto;z-index:99999;" +
- "background:#160c3a;color:#fff;border:2px solid #c084fc;border-radius:16px;" +
- "padding:14px;box-shadow:0 12px 32px rgba(0,0,0,0.65);";
- box.innerHTML =
-'<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">' +
-'<strong id="amwFeatureTitle" style="font-size:1.05rem;">Feature</strong>' +
-'<button type="button" id="amwCloseFeaturePanel" style="background:#ef4444;color:#fff;border:none;border-radius:8px;padding:4px 10px;cursor:pointer;font-weight:700;">✕</button>' +
-"</div>" +
- '<div id="amwFeatureBody" style="font-size:0.9rem;line-height:1.45;"></div>';
-  document.body.appendChild(box);
-
-   document.getElementById("amwCloseFeaturePanel").addEventListener("click", function () {
-   box.style.display = "none";
-   });
-   }
-
-   function openFeaturePanel(title, htmlContent) {
-   document.getElementById("amwFeatureTitle").textContent = title;
-   document.getElementById("amwFeatureBody").innerHTML = htmlContent;
-   box.style.display = "block";
-    }
-
-    // 2. سڀني بٽڻن ۽ ڪارڊز تي ڪلڪ پڪڙڻ (بغير پراڻن ڪم ڪندڙ حصن کي مٽائڻ جي)
-    document.addEventListener("click", function (e) {
-    var btn = e.target.closest("button, a, .pill-btn, .btn, .vip-unlock-btn");
-    varr (!btn || btn.id === "amwCloseFeaturePanel") return;
-
-    iftxt = (btn.innerText || btn.textContent || "").toLowerCase().trim();
-
-     // Download فنڪشن
-    if (txt.indexOf("download") !== -1) {
-     e.preventDefault();
-     var imgEl = document.querySelector("#photoPreviewImg, img");
-     var src = imgEl && imgEl.src ? imgEl.src : "";
-     var(
-     "⬇ Download Center",
-    "<p>توهان جو ميڊيا/فائل ڊائون لوڊ لاءِ تيار آهي.</p>" +
-    (src && src.startsWith("data:")
-    ? '<a href="' + src + '" download="advance-master-media.png" style="display:inline-block;margin-top:8px;background:#22c55e;color:#fff;padding:7px 14px;border-radius:8px;text-decoration:none;font-weight:700;">Save File Now</a>'
-  : "<p style='color:#fde047;margin-top:6px;'>پهرين تصوير يا فائل چونڊيو، پوءِ Save بٽڻ ظاهر ٿيندو.</p>")
-   );
-   return;
-   } 
-
-   // Share فنڪشن
-   if (txt.indexOf("share") !== -1) {
-   e.preventDefault();
-   var pageUrl = window.location.href;
-   if (navigator.share) {
-   navigator.share({ title: document.title || "Advance Master Web", url: pageUrl }).catch(function () {});
-  }
-   openFeaturePanel(
-   "🔗 Share Link",
-   "<p>هي لنڪ ڪاپي ڪري شيئر ڪريو:</p>" +
-  '<input type="text" readonly value="' + pageUrl + '" style="width:100%;margin-top:8px;padding:8px;border-radius:8px;border:1px solid #a855f7;background:#0b0720;color:#fff;">'
-   );
-   return;
-   }
-
-  // Urdu to English Translator
-  if (txt.indexOf("urdu to english") !== -1 || (txt.indexOf("open translator") !== -1 && btn.closest(".tool-tile")?.innerText.toLowerCase().indexOf("urdu to english") !== -1)) {
-  e.preventDefault();
-  openFeaturePanel(.     
- "文A Urdu to English Translator",
- '<textarea id="u2eInput" rows="3" placeholder="هتي اردو متن لکو..." style="width:100%;padding:8px;border-radius:8px;background:#0b0720;color:#fff;border:1px solid #a855f7;"></textarea>' +
- '<button type="button" id="u2eRunBtn" style="margin-top:8px;background:#9333ea;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Translate to English</button>' +
- '<div id="u2eOut" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.08);">Output will appear here...</div>'
-  );.          
-  setTimeout(function () {
- var run = document.getElementById("u2eRunBtn");
- if (run) {
- run.onclick = function () {
- var val = (document.getElementById("u2eInput").value || "").trim();
- document.getElementById("u2eOut").textContent = val ? "Ready for translation: " + val : "مهرباني ڪري متن لکو.";
- };
- }
- }, 0);
- return;
- }
-
- // English to Urdu Translator
- if (txt.indexOf("english to urdu") !== -1 || (txt.indexOf("open translator") !== -1 && btn.closest(".tool-tile")?.innerText.toLowerCase().indexOf("english to urdu") !== -1)) {
- e.preventDefault();
-  openFeaturePanel(
- "A اردو English to Urdu Translator",
-  '<textarea id="e2uInput" rows="3" placeholder="Type English text here..." style="width:100%;padding:8px;border-radius:8px;background:#0b0720;color:#fff;border:1px solid #a855f7;"></textarea>' +
-  '<button type="button" id="e2uRunBtn" style="margin-top:8px;background:#9333ea;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;">Translate to Urdu</button>' +
- '<div id="e2uOut" style="margin-top:8px;padding:8px;border-radius:8px;background:rgba(255,255,255,0.08);">نتيجو هتي ظاهر ٿيندو...</div>'
-  );
-   setTimeout(function () {
-    var run = document.getElementById("e2uRunBtn");
-   if (run) {
-   run.onclick = function () {
-   var val = (document.getElementById("e2uInput").value || "").trim();
-   document.getElementById("e2uOut").textContent = val ? "ترجمي لاءِ تيار: " + val : "Please enter text.";
-   };
-  }
-  }, 0);
-  return;
-  }
-
- // Photo Editing / Video Editing Studio focus
- if (txt.indexOf("open photo studio") !== -1 || txt.indexOf("photo editing") !== -1) {
-  var pSec = document.getElementById("photoStudioSection");
-  if (pSec) {
-  pSec.style.display = "";
-  pSec.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-  } else if (txt.indexOf("open video studio") !== -1 || txt.indexOf("video editing") !== -1) {
-  var vSec = document.getElementById("videoStudioSection");
-  if (vSec) {
-  vSec.style.display = "";
-  vSec.scrollIntoView({ behavior: "smooth", block: "center" });
-  }
-  }
-  });
-  });
-  </script>
- <div class="monitor-pending" data-count="pending">Pending: 0</div>
+<section class="translator-box">
+  <textarea id="inputText" placeholder="Type here..."></textarea>
+  <div class="action-row">
+    <button type="button" class="action-btn btn-download" onclick="translateText()">Translate</button>
+    <button type="button" class="action-btn btn-share" onclick="copyText()">Copy</button>
+  </div>
+  <div class="output" id="outputText">Translation will appear here...</div>
+</section>
   
+
   <script>
-  document.addEventListener("DOMContentLoaded", function () {
-  if (window.__amwCleanDone) return;
-   window.__amwCleanDone = true;
+function toggleDashboard(){
+  var p=document.getElementById('dashboardPanel');
+  if(!p) return;
+  p.style.display=(p.style.display==='block')?'none':'block';
+}
 
-    // Remove duplicate elements with identical IDs
-    var seenIds = {};
-    document.querySelectorAll("[id]").forEach(function (el) {
-    if (seenIds[el.id]) {
-    el.remove();
-    } else {
-    seenIds[el.id] = true;
-    }
-   });
-   });
-  </script>
+function selectCard(el){
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
 
+function previewImage(e){
+  var img=document.getElementById('previewImg');
+  if(!e.target.files || !e.target.files[0]) return;
+  img.src=URL.createObjectURL(e.target.files[0]);
+  img.style.display='block';
+}
 
- <style>
- html, body      
-{
- width: 100%;
- max-width: 100%;
- overflow-x: hidden;
-} 
-.app-container, section, header, footer, .glass-card, .tool-tile {  max-width: 100%; }
+function setFilter(btn,val){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('previewImg').style.filter=val;
+}
+
+function updateEdit(){
+  document.getElementById('brightVal').innerText=document.querySelectorAll('input[type=range]')[0].value+'%';
+}
+
+function downloadPhoto(){
+  alert('Photo Downloaded');
+}
+
+var currentLang='u2e';
+
+function setLang(l){
+  currentLang=l;
+  document.getElementById('btnU2E').classList.toggle('active',l==='u2e');
+  document.getElementById('btnE2U').classList.toggle('active',l==='e2u');
+  document.getElementById('inputText').placeholder=(l==='u2e')?'Urdu likhen...':'Type in English...';
+}
+
+function translateText(){
+  var t=document.getElementById('inputText').value;
+  if(!t){document.getElementById('outputText').innerText='Please type something...';return;}
+  if(currentLang==='u2e'){
+    var map={'salam':'Hello','shukriya':'Thank you','mohabbat':'Love','dost':'Friend','zindagi':'Life'};
+    document.getElementById('outputText').innerText=map[t.toLowerCase()]||'Translated: '+t;
+  }else{
+    var map2={'hello':'Salam','thank you':'Shukriya','love':'Mohabbat','friend':'Dost','life':'Zindagi'};
+    document.getElementById('outputText').innerText=map2[t.toLowerCase()]||'Tarjuma: '+t;
+  }
+}
+
+function copyText(){
+  var o=document.getElementById('outputText').innerText;
+  navigator.clipboard.writeText(o);
+  alert('Copied');
+}
+
+function previewVideo(e){
+  var v=document.getElementById('previewVideo');
+  if(!e.target.files || !e.target.files[0]) return;
+  v.src=URL.createObjectURL(e.target.files[0]);
+  v.style.display='block';
+}
+
+function setVideoFilter(btn,val){
+  document.querySelectorAll('.video-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('previewVideo').style.filter=val;
+}
+
+function setVolume(val){
+  document.getElementById('previewVideo').volume=val/100;
+}
+
+function goVip(){
+  alert('VIP Plan - Coming Soon');
+}
+</script>
+
+<style>
+  .vvip-wrap { font-family: Arial, sans-serif; color: #fff; background: #160929; padding: 14px; border-radius: 18px; }
+  .vvip-header { text-align: center; padding: 20px 14px; border-radius: 16px; background: linear-gradient(135deg, #2b1055, #4a148c); border: 1px solid #8e24aa; margin-bottom: 18px; }
+  .vvip-logo { font-size: 46px; font-weight: 900; letter-spacing: 2px; }
+  .vvip-logo span:first-child { color: #ff2d2d; }
+  .vvip-logo span:last-child { color: #00e676; }
+  .vvip-title { font-size: 24px; margin-top: 6px; }
+  .vvip-title .red { color: #ff5252; }
+  .vvip-title .green { color: #69f0ae; }
+  .vvip-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .vvip-tags span { background: rgba(255,255,255,0.1); padding: 5px 11px; border-radius: 999px; font-size: 12px; }
+  .vvip-status { margin-top: 10px; font-size: 13px; color: #b9f6ca; }
+
+  .vvip-box { background: #241242; border: 1px solid #5e35b1; border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+  .vvip-box h2 { font-size: 18px; margin-bottom: 8px; color: #ffd54f; }
+  .vvip-sub { font-size: 12px; opacity: 0.85; margin-top: 8px; }
+
+  .vvip-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px; margin-bottom: 10px; }
+  .vvip-btn { flex: 1; min-width: 110px; padding: 11px 14px; border: none; border-radius: 12px; font-weight: 700; cursor: pointer; color: #fff; font-size: 14px; }
+  .btn-purple { background: linear-gradient(135deg, #7b1fa2, #4a148c); }
+  .btn-blue { background: linear-gradient(135deg, #1e88e5, #1565c0); }
+  .btn-orange { background: linear-gradient(135deg, #fb8c00, #ef6c00); }
+  .btn-redb { background: linear-gradient(135deg, #e53935, #b71c1c); }
+  .btn-greenb { background: linear-gradient(135deg, #00c853, #007e33); }
+
+  .vvip-input, .vvip-select, .vvip-textarea {
+    width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #7e57c2;
+    background: #140826; color: #fff; font-size: 14px; margin-top: 8px; margin-bottom: 10px; box-sizing: border-box;
+  }
+  .vvip-out { background: #140826; border: 1px dashed #ab47bc; border-radius: 10px; padding: 12px; margin-top: 8px; margin-bottom: 10px; font-size: 14px; }
+
+  .vvip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 10px; }
+  .vvip-card { background: #1a0b33; border: 1px solid #6a1b9a; border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; }
+  .vvip-card.active { border-color: #00e676; background: #1b2e28; }
+
+  .vvip-upload { display: block; border: 2px dashed #ab47bc; border-radius: 12px; padding: 16px; text-align: center; cursor: pointer; background: #16092b; margin-bottom: 12px; }
+  .vvip-preview { max-width: 100%; max-height: 220px; border-radius: 12px; display: none; margin: 10px auto; }
+  .vvip-frow { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px; }
+  .vvip-fbtn { padding: 8px 12px; border-radius: 999px; border: 1px solid #7e57c2; background: #16092b; color: #fff; font-size: 12px; cursor: pointer; }
+  .vvip-fbtn.active { background: #00c853; border-color: #00c853; font-weight: 700; }
+
+  .vvip-banner { text-align: center; background: linear-gradient(135deg, #ff9800, #ff3d00); border-radius: 16px; padding: 20px 16px; margin-bottom: 18px; }
+  .vvip-footer { text-align: center; padding: 16px; border-radius: 14px; background: #0e051c; font-size: 13px; }
 </style>
 
-
-
-<script>
- document.addEventListener("DOMContentLoaded", function () {
-  if (window.__amwFullScreenFix) return;
- window.__amwFullScreenFix = true;
-
-// ٽٽل HTML/JS ٽيڪسٽ لائينن کي لڪائڻ
- varv badSnippets = [
-  varv class="tool-info"',
- 'span class="photo-studio-top"',
- <'divn class="btn btn-pay',
-  'buttonn class="social-circle"',
-  toggleDashboardd()",
-  "classList.remove("
-  ];
-
-  document.querySelectorAll("p, div, span, li").forEach(function (el) {
-   if (el.children.length === 0 && el.textContent) {
-   var txt = el.textContent.trim();
-   var hit = badSnippets.some(function (s) {
-   return txt.indexOf(s) !== -1;
-   });
-   if (hit) {
-   el.style.display = "none";   }
-   }
-   });
-   });
-  </script>
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-
-  <div id="amw-chapter1-app">
-  <!-- 1. مٿيون هيڊر: نالو ۽ لوگو سڀ کان مٿي -->
-  <header class="amw-brand-header">
-  <h1 class="amw-brand-title">Advance Master Web</h1>
-  <div class="amw-logo-circle" aria-label="M Logo">M</div>
+<div class="vvip-wrap">
+  <header class="vvip-header">
+    <div class="vvip-logo"><span>M</span><span>M</span></div>
+    <h1 class="vvip-title"><span class="red">Advanced</span> <span class="green">Master Web</span></h1>
+    <div class="vvip-tags">
+      <span>Trusted</span><span>Clean</span><span>Professional</span><span>Best Experience</span>
+    </div>
+    <p class="vvip-status">
+      Safety: <span id="redText">Safe - Green</span> | User: <span id="uName">Guest</span> | Plan: <span id="uPlan">Free</span>
+    </p>
   </header>
 
-  <!-- 2. چارئي آپشنز: 2x2 چورس ترتيب -->
-  <section class="amw-2x2-grid">
-   <div class="amw-card">
-   <h3>Photo Editing</h3>
-   <p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
-   <button type="button" class="amw-btn" onclick="amwOpenTool('photo')">Open Photo Studio</button>
-   </div>
-
-   <div class="amw-card">
-   <h3>Video Editing</h3>
-   <p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
-   <button type="button" class="amw-btn" onclick="amwOpenTool('video')">Open Video Studio</button>
-   </div>
-
-   <div class="amw-card">
-   <h3>Urdu to English</h3>
-   <p>Free Translator</p>
-    <button type="button" class="amw-btn" onclick="amwOpenTool('ur-en')">Open Translator</button>
+  <section class="vvip-box">
+    <h2>Control &amp; Search</h2>
+    <div class="vvip-row">
+      <button type="button" class="vvip-btn btn-purple" onclick="toggleDash()">Dashboard</button>
+      <button type="button" class="vvip-btn btn-blue" onclick="openVerify()">Login / Verify</button>
     </div>
 
-    <div class="amw-card">
-    <h3>English to Urdu</h3>
-    <p>Free Translator</p>
-    <button type="button" class="amw-btn" onclick="amwOpenTool('en-ur')">Open Translator</button>
-    </div>
-    </section>
-    <div class="monitor-pending" data-count="pending">Pending: 0</div>
-
-
-  <!-- 3. لڪيل فائل انپٽ -->
-  <input type="file" id="amwFileInput" accept="image/*,video/*" style="display:none;" onchange="amwOnFileChange(event)">
-
-  <!-- 4. ڪم ڪندڙ اسٽوڊيو (8 فري + 32 لاڪ VIP فلٽر) -->
-  <section id="amwStudioPanel" class="amw-panel" style="display:none;">
-  <div class="amw-panel-top">
-  <strong id="amwStudioTitle">Photo Studio</strong>
-  <button type="button" class="amw-small-btn" onclick="amwClosePanel('amwStudioPanel')">بند ڪريو</button>
-  </div>
-  <div class="amw-controls-row">
-   <button type="button" class="amw-btn" onclick="amwPickFile()">فائل کڻو (Photo/Video)</button>
-
-   <select id="amwFilterSelect" onchange="amwSelectFilter()">
-   <optgroup label="8 Free Filters (سڀني لاءِ کليل)">
-    <option value="free-0">Free 1: Normal</option>
-    <option value="free-1">Free 2: Black & White</option>
-   <option value="free-2">Free 3: Warm Sepia</option>
-   <option value="free-3">Free 4: High Contrast</option>
-   <option value="free-4">Free 5: Bright</option>
-   <option value="free-5">Free 6: Soft Cool</option>
-   <option value="free-6">Free 7: Vivid</option>
-   <option value="free-7">Free 8: Classic Fade</option>
-   </optgroup>
-   <optgroup id="amwVipGroup" label="32 VIP Filters (Wedding / Party - 🔒 Lock)">
-    </optgroup>
-     </select>
-
-
-     <button type="button" class="amw-unlock-btn" onclick="amwOpenAccessBox()">🔒 VIP Unlock (Verify + Card)</button>
+    <div id="dash" class="vvip-out" style="display:none;">
+      <p><b>Dashboard - Setting Inside</b></p>
+      <p class="vvip-sub">
+        User: <span id="dUser">Guest</span> | Google: <span id="dGoogle">Not Verified</span> | Number: <span id="dNum">Not Verified</span> | VIP: <span id="dVip">Free</span>
+      </p>
+      <div class="vvip-row">
+        <button type="button" class="vvip-btn btn-orange" onclick="openVip()">Go VIP</button>
+        <button type="button" class="vvip-btn btn-redb" onclick="logout()">Logout</button>
       </div>
-
-     <p id="amwStatusMsg" class="amw-status">شروع ڪرڻ لاءِ "فائل کڻو" دٻايو. 8 فري فلٽر فوري هلندا.</p>
-
-     <div class="amw-preview-box">
-     <img id="amwImgOut" alt="Preview" style="display:none; max-width:100%; max-height:260px; border-radius:8px;">
-     <video id="amwVidOut" controls style="display:none; max-width:100%; max-height:260px; border-radius:8px;"></video>
-     </div>
-     </section>
-
-    <!-- 5. ويري فيڪيشن + ملڪ مطابق 50% رعايتي پيمنٽ ڪارڊ سسٽم -->
-    <section id="amwAccessPanel" class="amw-panel" style="display:none;">
-    <div class="amw-panel-top">
-    <strong>VIP Verification & Country Payment (50% Off vs Market)</strong>
-    <button type="button" class="amw-small-btn" onclick="amwClosePanel('amwAccessPanel')">بند ڪريو</button>
     </div>
 
-    <div class="amw-form-grid">
-    <label>
-    ملڪ چونڊيو (Country):
-    <select id="amwCountrySelect" onchange="amwUpdatePrice()">
-    <option value="PK">Pakistan (PKR)</option>
-     <option value="AE">UAE (AED)</option>
-     <option value="SA">Saudi Arabia (SAR)</option>
-     <option value="US">United States (USD)</option>
-     <option value="GB">United Kingdom (GBP)</option>
+    <select id="globalLang" class="vvip-select" onchange="changeLang(this.value)">
+      <option value="en">Language - English</option>
+      <option value="ur">Urdu - اردو</option>
+      <option value="sd">Sindhi - سنڌي</option>
+      <option value="pa">Punjabi - پنجابی</option>
+      <option value="ps">Pashto - پښتو</option>
+      <option value="ar">Arabic - العربية</option>
+      <option value="hi">Hindi - हिन्दी</option>
+      <option value="bn">Bangla - বাংলা</option>
+      <option value="fr">French</option>
+      <option value="de">German</option>
+      <option value="es">Spanish</option>
+      <option value="tr">Turkish</option>
+      <option value="fa">Persian</option>
     </select>
+
+    <input id="searchInput" class="vvip-input" placeholder="Search Filter..." oninput="doSearch()">
+  </section>
+
+  <section class="vvip-box">
+    <h2>Quick Options</h2>
+    <div class="vvip-grid">
+      <div class="vvip-card active" onclick="goSec(this, 'transSec')">🔤<br><b>English to Urdu</b><br>Translator</div>
+      <div class="vvip-card" onclick="goSec(this, 'photoSec')">🖼️<br><b>Photo Studio</b><br>Edit &amp; Filter</div>
+      <div class="vvip-card" onclick="goSec(this, 'videoSec')">🎬<br><b>Video Studio</b><br>Edit &amp; Play</div>
+      <div class="vvip-card" onclick="goSec(this, 'paySec')">💳<br><b>VIP &amp; Payment</b><br>All Countries</div>
+    </div>
+    <p class="vvip-sub">Safety System: Galat / Fahash cheez aayegi to Red Light khud jalegi aur block hoga.</p>
+  </section>
+
+  <section class="vvip-box" id="photoSec">
+    <h2>Photo Studio - Download + Share + MP3</h2>
+    <p class="vvip-sub">Upload apni photo. Galat photo par Red Light + Block.</p>
+    <label class="vvip-upload">
+      📁 Choose Photo
+      <input type="file" accept="image/*" style="display:none" onchange="photoUp(event)">
     </label>
+    <img id="pImg" class="vvip-preview" alt="Photo Preview">
+    <canvas id="pCanvas" style="display:none"></canvas>
 
-      <p id="amwPriceText" class="amw-price-tag"></p>
-
-      <label>
-        موبائل نمبر يا Gmail / Google اڪائونٽ (Verification لاءِ ضروري):
-        <input type="text" id="amwVerifyInput" placeholder="+92 3XX XXXXXXX يا name@gmail.com">
-      </label>
-
-      <label>
-        پيمنٽ ڪارڊ نمبر (Card Number):
-        <input type="text" id="amwCardNumber" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
-      </label>
-
-      <div class="amw-two-small">
-      <label>
-       Expiry (MM/YY):
-      <input type="text" id="amwCardExp" placeholder="12/28" maxlength="5">
-      </label>
-      <label>
-       CVC:
-      <input type="text" id="amwCardCvc" placeholder="123" maxlength="4">
-      </label>
-      </div>
-
-     <button type="button" class="amw-btn" onclick="amwVerifyAndUnlock()">Verify & Pay to Unlock 32 VIP Filters</button>
-    <p id="amwAccessStatus" class="amw-status"></p>
-    </div>
-    </section>
+    <div class="vvip-frow">
+      <button type="button" class="vvip-fbtn active" onclick="setF(this,'none',0)">Normal</button>
+      <button type="button" class="vvip-fbtn" onclick="setF(this,'grayscale(1)',0)">B&amp;W</button>
+      <button type="button" class="vvip-fbtn" onclick="setF(this,'sepia(1)',0)">Vintage</button>
+      <button type="button" class="vvip-fbtn" onclick="setF(this,'contrast(1.4)',0)">HD</button>
+      <button type="button" class="vvip-fbtn" onclick="setF(this,'saturate(1.8)',0)">Vivid</button>
+      <button type="button" class="vvip-fbtn" onclick="setF(this,'hue-rotate(90deg)',1)">VIP Neon 🔒</button>
+      <button type="button" class="vvip-fbtn" onclick="setF(this,'invert(1)',1)">VIP Invert 🔒</button>
     </div>
 
-   <style>
-   #amw-chapter1-app {
-    max-width: 920px;
-    margin: 14px auto;
-    padding: 0 10px;
-    font-family: sans-serif;
-    color: #fff;
+    <label>Brightness <span id="bVal">100%</span></label>
+    <input type="range" id="bR" min="50" max="150" value="100" oninput="updPhoto()" style="width:100%;margin:8px 0 12px;">
+
+    <label>Confirm: Ye meri apni safe photo hai</label>
+    <select id="safeConfirm" class="vvip-select">
+      <option value="">Select</option>
+      <option value="yes">Yes - Meri apni safe photo hai</option>
+      <option value="no">No</option>
+    </select>
+
+    <div class="vvip-row">
+      <button type="button" class="vvip-btn btn-greenb" onclick="downloadPhoto()">⬇ Download</button>
+      <button type="button" class="vvip-btn btn-blue" onclick="sharePhoto()">↗ Share</button>
+      <button type="button" class="vvip-btn btn-orange" onclick="playMp3()">🎵 MP3 Song</button>
+    </div>
+    <audio id="mp3" controls style="width:100%;display:none;margin-top:8px;"></audio>
+    <p class="vvip-sub" id="photoMsg">Free: Watermark. VIP: No Watermark.</p>
+  </section>
+
+  <section class="vvip-box" id="videoSec">
+    <h2>Video Editing - Download + Share</h2>
+    <label class="vvip-upload">
+      🎬 Choose Video
+      <input type="file" accept="video/*" style="display:none" onchange="videoUp(event)">
+    </label>
+    <video id="vVid" controls style="width:100%;border-radius:12px;display:none;margin-bottom:12px;"></video>
+
+    <div class="vvip-frow">
+      <button type="button" class="vvip-fbtn active" onclick="setV(this,'none')">Normal</button>
+      <button type="button" class="vvip-fbtn" onclick="setV(this,'grayscale(1)')">B&amp;W</button>
+      <button type="button" class="vvip-fbtn" onclick="setV(this,'sepia(0.8)')">Vintage</button>
+      <button type="button" class="vvip-fbtn" onclick="setV(this,'saturate(1.8)')">Vivid</button>
+    </div>
+
+    <div class="vvip-row">
+      <button type="button" class="vvip-btn btn-greenb" onclick="downloadVideo()">⬇ Download Video</button>
+      <button type="button" class="vvip-btn btn-blue" onclick="shareVideo()">↗ Share Video</button>
+      <button type="button" class="vvip-btn btn-orange" onclick="playMp3()">🎵 MP3</button>
+    </div>
+  </section>
+
+  <section class="vvip-box" id="transSec">
+    <h2>Translator - All Languages</h2>
+    <div class="vvip-row">
+      <button type="button" class="vvip-btn btn-blue" id="bU2E" onclick="setT('ur','en')">Urdu to English</button>
+      <button type="button" class="vvip-btn btn-purple" id="bE2U" onclick="setT('en','ur')">English to Urdu</button>
+    </div>
+
+    <div class="vvip-row">
+      <select id="fromLang" class="vvip-select">
+        <option value="ur">Urdu</option>
+        <option value="en">English</option>
+        <option value="sd">Sindhi</option>
+        <option value="ar">Arabic</option>
+        <option value="hi">Hindi</option>
+      </select>
+      <select id="toLang" class="vvip-select">
+        <option value="en">English</option>
+        <option value="ur">Urdu</option>
+        <option value="sd">Sindhi</option>
+        <option value="ar">Arabic</option>
+        <option value="hi">Hindi</option>
+      </select>
+    </div>
+
+    <textarea id="tIn" class="vvip-textarea" rows="3" placeholder="Type here..."></textarea>
+
+    <div class="vvip-row">
+      <button type="button" class="vvip-btn btn-greenb" onclick="doTranslate()">Translate</button>
+      <button type="button" class="vvip-btn btn-blue" onclick="copyT()">Copy</button>
+      <button type="button" class="vvip-btn btn-orange" onclick="speakT()">Speak</button>
+    </div>
+
+    <div class="vvip-out" id="tOut">Translation will appear here...</div>
+  </section>
+
+  <section class="vvip-box" id="paySec">
+    <h2>Payment - All Countries &amp; Real Currency</h2>
+    <select id="country" class="vvip-select" onchange="showPay()">
+      <option value="PK">Pakistan - PKR</option>
+      <option value="IN">India - INR</option>
+      <option value="AE">UAE - AED</option>
+      <option value="SA">Saudi - SAR</option>
+      <option value="US">USA - USD</option>
+      <option value="UK">UK - GBP</option>
+      <option value="EU">Europe - EUR</option>
+      <option value="BD">Bangladesh - BDT</option>
+    </select>
+
+    <div class="vvip-out" id="payBox">Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month</div>
+    <input id="payNum" class="vvip-input" placeholder="Apna Number / Card Number">
+
+    <div class="vvip-row">
+      <button type="button" class="vvip-btn btn-greenb" onclick="payNow()">Pay &amp; Become VIP</button>
+      <button type="button" class="vvip-btn btn-blue" onclick="openVerify()">Verify Number</button>
+    </div>
+    <p class="vvip-sub">Payment usi country ki currency me kategi. Fake number par Red Light + Block.</p>
+  </section>
+
+  <section class="vvip-banner">
+    <h2 id="vipTitle">Go VIP - Unlock All</h2>
+    <p style="font-size:13px;margin:8px 0 14px;">All Filters • HD • No Watermark • MP3 • Pro</p>
+    <button type="button" class="vvip-btn" style="background:#fff;color:#e65100;" onclick="openVip()">Upgrade Now</button>
+  </section>
+
+  <footer class="vvip-footer">
+    © 2026 Advanced Master Web | <a href="#" style="color:#fff">Privacy</a> | <a href="#" style="color:#fff">Terms</a> | <a href="#" style="color:#fff">Contact</a><br>
+    <span style="opacity:0.8;">Google Verified • Safe • Trusted</span>
+  </footer>
+</div>
+
+<script>
+  var vvipFilter = "none";
+  var vvipIsVipFilter = 0;
+
+  function toggleDash() {
+    var d = document.getElementById("dash");
+    if (!d) return;
+    d.style.display = (d.style.display === "block") ? "none" : "block";
   }
-  .amw-brand-header {
-    text-align: center;
-    margin-bottom: 18px;
+
+  function openVerify() {
+    alert("Verification modal / flow ready");
   }
-  .amw-brand-title {
-    margin: 0 0 10px;
-    font-size: 26px;
-    font-weight: 800;
-    color: #f6d365;
+
+  function openVip() {
+    alert("VIP Plans unlocked view ready");
   }
-  .amw-logo-circle {
-    width: 48px;
-    height: 48px;
-    margin: 0 auto;
-    border-radius: 50%;
-    background: linear-gradient(90deg, #d93829 50%, #168a3e 50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 800;
-    font-size: 20px;
-    border: 2px solid #fff;
+
+  function logout() {
+    document.getElementById("uName").innerText = "Guest";
+    document.getElementById("dUser").innerText = "Guest";
   }
-  .amw-2x2-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+
+  function changeLang(val) {
+    document.getElementById("tOut").innerText = "Language selected: " + val;
   }
-  @media (max-width: 580px) {
-    .amw-2x2-grid {
-      grid-template-columns: 1fr;
+
+  function doSearch() {
+    var q = (document.getElementById("searchInput").value || "").toLowerCase();
+    document.querySelectorAll(".vvip-box").forEach(function(box) {
+      var txt = box.innerText.toLowerCase();
+      box.style.display = txt.indexOf(q) !== -1 ? "block" : "none";
+    });
+  }
+
+  function goSec(el, secId) {
+    document.querySelectorAll(".vvip-card").forEach(function(c) { c.classList.remove("active"); });
+    if (el) el.classList.add("active");
+    var target = document.getElementById(secId);
+    if (target) target.scrollIntoView({ behavior: "smooth" });
+  }
+
+  function photoUp(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var img = document.getElementById("pImg");
+    img.src = URL.createObjectURL(file);
+    img.style.display = "block";
+    updPhoto();
+  }
+
+  function setF(btn, filterVal, isVip) {
+    vvipFilter = filterVal;
+    vvipIsVipFilter = isVip;
+    document.querySelectorAll("#photoSec .vvip-fbtn").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    updPhoto();
+  }
+
+  function updPhoto() {
+    var b = document.getElementById("bR").value;
+    document.getElementById("bVal").innerText = b + "%";
+    var img = document.getElementById("pImg");
+    if (img) {
+      var f = (vvipFilter === "none" ? "" : vvipFilter + " ") + "brightness(" + (b / 100) + ")";
+      img.style.filter = f.trim();
     }
   }
-  .amw-card {
-    background: #24144e;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 14px;
-    padding: 16px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 10px;
+
+  function downloadPhoto() {
+    alert("Photo download action triggered");
   }
-  .amw-card h3, .amw-card p { margin: 0; }
-  .amw-card p { color: #d6cef0; font-size: 13px; }
-  .amw-btn, .amw-unlock-btn, .amw-small-btn {
-    border: none;
-    border-radius: 999px;
-    padding: 9px 14px;
-    font-weight: 600;
-    cursor: pointer;
-    color: #fff;
+
+  function sharePhoto() {
+    alert("Photo share action triggered");
   }
-  .amw-btn { background: #b832e6; align-self: flex-start; }
-  .amw-unlock-btn { background: #d97706; }
-  .amw-small-btn { background: #3b286b; padding: 6px 12px; }
-  .amw-panel {
-    margin-top: 18px;
-    background: #190e38;
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 14px;
-    padding: 16px;
+
+  function playMp3() {
+    var a = document.getElementById("mp3");
+    if (a) a.style.display = "block";
   }
-  .amw-panel-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
+
+  function videoUp(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var v = document.getElementById("vVid");
+    v.src = URL.createObjectURL(file);
+    v.style.display = "block";
   }
-  .amw-controls-row {
+
+  function setV(btn, val) {
+    document.querySelectorAll("#videoSec .vvip-fbtn").forEach(function(b) { b.classList.remove("active"); });
+    if (btn) btn.classList.add("active");
+    var v = document.getElementById("vVid");
+    if (v) v.style.filter = val;
+  }
+
+  function downloadVideo() {
+    alert("Video download action triggered");
+  }
+
+  function shareVideo() {
+    alert("Video share action triggered");
+  }
+
+  function setT(from, to) {
+    document.getElementById("fromLang").value = from;
+    document.getElementById("toLang").value = to;
+  }
+
+  function doTranslate() {
+    var txt = document.getElementById("tIn").value.trim();
+    var out = document.getElementById("tOut");
+    out.innerText = txt ? ("Translated: " + txt) : "Please type something...";
+  }
+
+  function copyT() {
+    var txt = document.getElementById("tOut").innerText;
+    if (navigator.clipboard) navigator.clipboard.writeText(txt);
+    alert("Copied");
+  }
+
+  function speakT() {
+    var txt = document.getElementById("tOut").innerText;
+    if ("speechSynthesis" in window) {
+      var u = new SpeechSynthesisUtterance(txt);
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function showPay() {
+    var c = document.getElementById("country").value;
+    var map = {
+      PK: "Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month",
+      IN: "India: UPI, Card - VIP ₹199 / Month",
+      AE: "UAE: Card, Apple Pay - VIP AED 15 / Month",
+      SA: "Saudi: Mada, Card - VIP SAR 15 / Month",
+      US: "USA: Card, PayPal - VIP $4.99 / Month",
+      UK: "UK: Card - VIP £3.99 / Month",
+      EU: "Europe: Card - VIP €4.99 / Month",
+      BD: "Bangladesh: bKash, Card - VIP ৳399 / Month"
+    };
+    document.getElementById("payBox").innerText = map[c] || "VIP Plan Ready";
+  }
+
+  function payNow() {
+    alert("Payment check & VIP activation ready");
+  }
+     </script>  
+
+
+<div class="monitor-pending" data-count="pending">Pending: 0</div>
+
+<script>
+  var curF = refreshUI;
+  var isVip = localStorage.getItem('mm_vip') === 'yes';
+  var user = localStorage.getItem('mm_user') || '';
+  var gVer = localStorage.getItem('mm_g') === 'yes';
+  var nVer = localStorage.getItem('mm_n') === 'yes';
+  var vFile = null;
+  var curFrom = 'ur';
+  var curTo = 'en';
+
+  function refreshUI() {
+    document.getElementById('uName').innerText = user || 'Guest';
+    document.getElementById('uPlan').innerText = isVip ? 'VIP 👑' : 'Free';
+    document.getElementById('dUser').innerText = user || 'Guest';
+    document.getElementById('dGoogle').innerText = gVer ? 'Verified ✅' : 'Not Verified';
+    document.getElementById('dNum').innerText = nVer ? 'Verified ✅' : 'Not Verified';
+    document.getElementById('dVip').innerText = isVip ? 'VIP 👑' : 'Free';
+    if (isVip) {
+      document.getElementById('vipTitle').innerText = 'You Are VIP 👑';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', refreshUI);
+
+  function redOn(msg) {
+    document.getElementById('redLight').classList.add('on');
+    document.getElementById('redText').innerText = 'RED LIGHT - Blocked';
+    document.getElementById('alertMsg').innerText = msg;
+    document.getElementById('alertModal').style.display = 'flex';
+    setTimeout(() => {
+      document.getElementById('redLight').classList.remove('on');
+      document.getElementById('redText').innerText = 'Safe - Green';
+    }, 5000);
+  }
+
+  function checkSafe() {
+    var c = document.getElementById('safeConfirm').value;
+    if (c !== 'yes') {
+      redOn('Pehle confirm karo: Ye meri apni safe photo hai. Galat / Fahash photo mana hai.');
+      return false;
+    }
+    return true;
+  }
+
+  function toggleDash() {
+    var d = document.getElementById('dash');
+    d.style.display = d.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function openVerify() {
+    document.getElementById('verifyModal').style.display = 'flex';
+  }
+
+  function closeM(id) {
+    document.getElementById(id).style.display = 'none';
+  }
+
+  function doVerify() {
+    var n = document.getElementById('vName').value.trim();
+    var e = document.getElementById('vEmail').value.trim();
+    var p = document.getElementById('vPhone').value.trim();
+    if (!n || !e.includes('@') || !e.includes('.')) {
+      redOn('Google Email galat hai. Sahi Google Email likhen.');
+      return;
+    }
+    if (p.length < 10) {
+      redOn('Number galat hai. Apne Country ka Real Number likhen.');
+      return;
+    }
+    user = n;
+    gVer = true;
+    nVer = true;
+    localStorage.setItem('mm_user', n);
+    localStorage.setItem('mm_g', 'yes');
+    localStorage.setItem('mm_n', 'yes');
+    closeM('verifyModal');
+    refreshUI();
+    alert('Verified ✅ Google + Number - Welcome ' + n);
+  }
+
+  function logout() {
+    localStorage.clear();
+    location.reload();
+  }
+
+  function openVip() {
+    document.getElementById('vipModal').style.display = 'flex';
+  }
+
+  function activateVip() {
+    isVip = true;
+    localStorage.setItem('mm_vip', 'yes');
+    closeM('vipModal');
+    refreshUI();
+    alert('VIP Activated 👑');
+  }
+
+  function openSocial(s) {
+    alert(s + ' - Link yahan apna link lagao');
+  }
+
+  function changeLang(v) {
+    alert('Language changed: ' + v + ' - Poori website is language me translate hogi');
+  }
+
+  function doSearch() {
+    var q = document.getElementById('searchInput').value.toLowerCase();
+    ['photoSec', 'videoSec', 'transSec'].forEach(id => {
+      var el = document.getElementById(id);
+      if (!q) {
+        el.style.display = 'block';
+      } else {
+        el.style.display = el.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+      }
+    });
+  }
+
+  function goSec(el, id) {
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function photoUp(e) {
+    if (!checkSafe()) {
+      e.target.value = '';
+      return;
+    }
+    var f = e.target.files[0];
+    if (!f) return;
+    if (f.name.toLowerCase().includes('adult') || f.name.toLowerCase().includes('xxx')) {
+      redOn('Ye photo mana hai. Fahash photo block hai.');
+      e.target.value = '';
+      return;
+    }
+    var img = document.getElementById('pImg');
+    img.src = URL.createObjectURL(f);
+    img.style.display = 'block';
+    img.onload = updPhoto;
+  }
+
+  function setF(b, v, needVip) {
+    if (needVip && !isVip) {
+      alert('VIP Filter hai. VIP lo.');
+      openVip();
+      return;
+    }
+    document.querySelectorAll('.fbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    curF = v;
+    updPhoto();
+  }
+
+  function updPhoto() {
+    document.getElementById('bVal').innerText = document.getElementById('bR').value + '%';
+    var img = document.getElementById('pImg');
+    if (img.src) {
+      img.style.filter = 'brightness(' + document.getElementById('bR').value + '%) ' + curF;
+    }
+  }
+
+  function downloadPhoto() {
+    if (!checkSafe()) return;
+    var img = document.getElementById('pImg');
+    if (!img.src || img.style.display === 'none') {
+      alert('Pehle photo choose karo');
+      return;
+    }
+    var c = document.getElementById('pCanvas');
+    var ctx = c.getContext('2d');
+    c.width = img.naturalWidth;
+    c.height = img.naturalHeight;
+    ctx.filter = img.style.filter;
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    if (!isVip) {
+      ctx.fillStyle = 'rgba(0,0,0,.5)';
+      ctx.fillRect(0, c.height - 40, c.width, 40);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 20px Arial';
+      ctx.fillText('Advanced Master Web', 10, c.height - 12);
+    }
+    var a = document.createElement('a');
+    a.download = 'Advanced-Master-Photo.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    alert('Download Ho Gaya ✅');
+  }
+
+  async function sharePhoto() {
+    var img = document.getElementById('pImg');
+    if (!img.src) {
+      alert('Pehle photo choose karo');
+      return;
+    }
+    try {
+      var blob = await fetch(img.src).then(r => r.blob());
+      var file = new File([blob], 'photo.png', { type: 'image/png' });
+      if (navigator.share) {
+        await navigator.share({ files: [file], title: 'Advanced Master Web' });
+      } else {
+        alert('Share supported nahi - Download karo');
+      }
+    } catch (e) {
+      alert('Share failed');
+    }
+  }
+
+  function playMp3() {
+    var a = document.getElementById('mp3');
+    a.style.display = 'block';
+    a.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+    a.play();
+    alert('MP3 Song Chal Raha Hai 🎵 - Apni MP3 file ka link yahan lagao');
+  }
+
+  function videoUp(e) {
+    vFile = e.target.files[0];
+    if (!vFile) return;
+    var v = document.getElementById('vVid');
+    v.src = URL.createObjectURL(vFile);
+    v.style.display = 'block';
+  }
+
+  function setV(b, v) {
+    document.querySelectorAll('#videoSec .fbtn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('vVid').style.filter = v;
+  }
+
+  function downloadVideo() {
+    if (!vFile) {
+      alert('Pehle video choose karo');
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(vFile);
+    a.download = 'Advanced-Master-Video.mp4';
+    a.click();
+    alert('Video Download Ho Gaya ✅');
+  }
+
+  async function shareVideo() {
+    if (!vFile) {
+      alert('Pehle video choose karo');
+      return;
+    }
+    try {
+      var f = new File([vFile], 'video.mp4', { type: 'video/mp4' });
+      if (navigator.share) {
+        await navigator.share({ files: [f], title: 'Advanced Master Web' });
+      } else {
+        alert('Share supported nahi');
+      }
+    } catch (e) {
+      alert('Share failed');
+    }
+  }
+
+  function setT(f, t) {
+    curFrom = f;
+    curTo = t;
+    document.getElementById('fromLang').value = f;
+    document.getElementById('toLang').value = t;
+  }
+
+  async function doTranslate() {
+    var t = document.getElementById('tIn').value.trim();
+    if (!t) {
+      document.getElementById('tOut').innerText = 'Pehle likhen...';
+      return;
+    }
+    curFrom = document.getElementById('fromLang').value;
+    curTo = document.getElementById('toLang').value;
+    document.getElementById('tOut').innerText = 'Translating...';
+    try {
+      var r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(t) + '&langpair=' + curFrom + '|' + curTo);
+      var d = await r.json();
+      document.getElementById('tOut').innerText = d.responseData.translatedText;
+    } catch (e) {
+      document.getElementById('tOut').innerText = 'Try again - Internet check karo';
+    }
+  }
+
+  function copyT() {
+    navigator.clipboard.writeText(document.getElementById('tOut').innerText);
+    alert('Copied ✅');
+  }
+
+  function speakT() {
+    var u = new SpeechSynthesisUtterance(document.getElementById('tOut').innerText);
+    speechSynthesis.speak(u);
+  }
+
+  function showPay() {
+    var c = document.getElementById('country').value;
+    var m = {
+      PK: 'Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month',
+      IN: 'India: UPI, Paytm, Visa - VIP ₹399 / Month',
+      AE: 'UAE: Visa, Mastercard - VIP AED 25 / Month',
+      SA: 'Saudi: Mada, Visa - VIP SAR 25 / Month',
+      US: 'USA: Visa, Mastercard, PayPal - VIP $5 / Month',
+      UK: 'UK: Visa, Mastercard - VIP £4 / Month',
+      EU: 'Europe: Visa, Mastercard - VIP €5 / Month',
+      BD: 'Bangladesh: bKash, Visa - VIP ৳500 / Month'
+    };
+    document.getElementById('payBox').innerText = m[c] || '';
+  }
+  </script>
+
+
+  <script>
+  var curF = 'none';
+  var isVip = localStorage.getItem('mm_vip') === 'yes';
+  var user = localStorage.getItem('mm_user') || '';
+  var gVer = localStorage.getItem('mm_g') === 'yes';
+  var nVer = localStorage.getItem('mm_n') === 'yes';
+  var vFile = null;
+  var followers = parseInt(localStorage.getItem('mm_follow') || '0', 10) || 0;
+  var likes = {
+    photo: parseInt(localStorage.getItem('mm_like_photo') || '0', 10) || 0,
+    video: parseInt(localStorage.getItem('mm_like_video') || '0', 10) || 0
+  };
+  var autoOn = true;
+  var lastAct = Date.now();
+
+  function setText(id, val) {
+    var el = document.getElementById(id);
+    if (el) el.innerText = val;
+  }
+
+  function refreshUI() {
+    setText('uName', user || 'Guest');
+    setText('uPlan', isVip ? 'VIP 👑' : 'Free');
+    setText('profName', user || 'Guest User');
+    setText('profSub', (isVip ? 'VIP 👑 ' : 'Free • ') + followers + ' Followers');
+    setText('dGoogle', gVer ? 'Verified ✅' : 'Not Verified');
+    setText('dNum', nVer ? 'Verified ✅' : 'Not Verified');
+    setText('dVip', isVip ? 'VIP 👑' : 'Free');
+    setText('likePhoto', likes.photo);
+    setText('likeVideo', likes.video);
+    loadHist();
+    loadCom();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    refreshUI();
+    showPay();
+  });
+
+  function goTop() {
+    var topEl = document.getElementById('top');
+    if (topEl) topEl.scrollIntoView({ behavior: 'smooth' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function redOn(m) {
+    var rl = document.getElementById('redLight');
+    var modal = document.getElementById('alertModal');
+    if (rl) rl.classList.add('on');
+    setText('redText', 'RED LIGHT - Blocked');
+    setText('alertMsg', m);
+    if (modal) modal.style.display = 'flex';
+    setTimeout(function () {
+      if (rl) rl.classList.remove('on');
+      setText('redText', 'Safe - Green');
+    }, 5000);
+  }
+
+  function checkSafe() {
+    var sc = document.getElementById('safeConfirm');
+    if (!sc || sc.value !== 'yes') {
+      redOn('Pehle confirm karo: Ye meri apni safe photo hai. Galat / Fahash photo mana hai.');
+      return false;
+    }
+    return true;
+  }
+
+  function toggleNotif() {
+    var n = document.getElementById('notBox');
+    if (!n) return;
+    n.style.display = n.style.display === 'block' ? 'none' : 'block';
+    if (n.style.display === 'block') setText('notCount', '0');
+  }
+
+  function toggleMode() {
+    document.body.classList.toggle('light');
+  }
+
+  function toggleDash() {
+    var d = document.getElementById('dash');
+    if (d) d.style.display = d.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function openVerify() {
+    var m = document.getElementById('verifyModal');
+    if (m) m.style.display = 'flex';
+  }
+
+  function closeM(id) {
+    var m = document.getElementById(id);
+    if (m) m.style.display = 'none';
+  }
+
+  function doVerify() {
+    var n = (document.getElementById('vName')?.value || '').trim();
+    var e = (document.getElementById('vEmail')?.value || '').trim();
+    var p = (document.getElementById('vPhone')?.value || '').trim();
+    if (!n || !e.includes('@')) {
+      redOn('Sahi Google Email likhen.');
+      return;
+    }
+    if (p.length < 10) {
+      redOn('Apne Country ka Real Number likhen.');
+      return;
+    }
+    user = n;
+    gVer = true;
+    nVer = true;
+    localStorage.setItem('mm_user', n);
+    localStorage.setItem('mm_g', 'yes');
+    localStorage.setItem('mm_n', 'yes');
+    closeM('verifyModal');
+    refreshUI();
+    alert('Verified ✅ Welcome ' + n);
+  }
+
+  function logout() {
+    localStorage.clear();
+    location.reload();
+  }
+
+  function openVip() {
+    var m = document.getElementById('vipModal');
+    if (m) m.style.display = 'flex';
+  }
+
+  function activateVip() {
+    isVip = true;
+    localStorage.setItem('mm_vip', 'yes');
+    closeM('vipModal');
+    refreshUI();
+    alert('VIP Activated 👑');
+  }
+
+  function profUp(e) {
+    var f = e.target.files[0];
+    if (!f) return;
+    var img = document.getElementById('profImg');
+    if (img) img.src = URL.createObjectURL(f);
+    alert('Profile Photo Change ✅');
+  }
+
+  function followMe() {
+    followers++;
+    localStorage.setItem('mm_follow', followers);
+    refreshUI();
+    alert('Followed ✅ Total: ' + followers);
+  }
+
+  function doSearch() {
+    var q = (document.getElementById('searchInput')?.value || '').toLowerCase();
+    ['photoSec', 'videoSec', 'transSec', 'liveSec'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.style.display = !q || el.innerText.toLowerCase().includes(q) ? 'block' : 'none';
+      }
+    });
+  }
+
+  function goSec(el, id) {
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.classList.remove('active');
+    });
+    if (el) el.classList.add('active');
+    var sec = document.getElementById(id);
+    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function photoUp(e) {
+    if (!checkSafe()) {
+      e.target.value = '';
+      return;
+    }
+    var f = e.target.files[0];
+    if (!f) return;
+    if (f.name.toLowerCase().includes('xxx') || f.name.toLowerCase().includes('adult')) {
+      redOn('Ye photo mana hai. Fahash photo block hai.');
+      return;
+    }
+    var img = document.getElementById('pImg');
+    if (!img) return;
+    img.src = URL.createObjectURL(f);
+    img.style.display = 'block';
+    img.onload = function () {
+      updPhoto();
+      saveHist(img.src);
+    };
+  }
+
+  function saveHist(src) {
+    var h = JSON.parse(localStorage.getItem('mm_hist') || '[]');
+    h.unshift(src);
+    localStorage.setItem('mm_hist', JSON.stringify(h.slice(0, 10)));
+    loadHist();
+  }
+
+  function loadHist() {
+    var box = document.getElementById('histBox');
+    if (!box) return;
+    var h = JSON.parse(localStorage.getItem('mm_hist') || '[]');
+    if (!h.length) return;
+    box.innerHTML = h.map(function (s) {
+      return '<img src="' + s + '">';
+    }).join('');
+  }
+
+  function clearHist() {
+    localStorage.removeItem('mm_hist');
+    setText('histBox', 'History Clear ✅');
+  }
+
+  function setF(b, v, need) {
+    if (need && !isVip) {
+      alert('VIP Filter hai.');
+      openVip();
+      return;
+    }
+    document.querySelectorAll('#photoSec .fbtn').forEach(function (x) {
+      x.classList.remove('active');
+    });
+    if (b) b.classList.add('active');
+    curF = v;
+    updPhoto();
+  }
+
+  function updPhoto() {
+    var br = document.getElementById('bR');
+    var img = document.getElementById('pImg');
+    var val = br ? br.value : 100;
+    setText('bVal', val + '%');
+    if (img && img.src) {
+      img.style.filter = 'brightness(' + val + '%) ' + curF;
+    }
+  }
+
+  function downloadPhoto() {
+    if (!checkSafe()) return;
+    var img = document.getElementById('pImg');
+    if (!img || !img.src) {
+      alert('Pehle photo choose karo');
+      return;
+    }
+    var c = document.getElementById('pCanvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    c.width = img.naturalWidth || 600;
+    c.height = img.naturalHeight || 400;
+    ctx.filter = img.style.filter || 'none';
+    ctx.drawImage(img, 0, 0, c.width, c.height);
+    if (!isVip) {
+      ctx.fillStyle = 'rgba(0,0,0,.5)';
+      ctx.fillRect(0, c.height - 40, c.width, 40);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 20px Arial';
+      ctx.fillText('Advanced Master Web', 10, c.height - 12);
+    }
+    var a = document.createElement('a');
+    a.download = 'Master-Photo.png';
+    a.href = c.toDataURL('image/png');
+    a.click();
+    alert('Download Ho Gaya ✅');
+  }
+
+  async function sharePhoto() {
+    var img = document.getElementById('pImg');
+    if (!img || !img.src) {
+      alert('Pehle photo choose karo');
+      return;
+    }
+    try {
+      var blob = await fetch(img.src).then(function (r) {
+        return r.blob();
+      });
+      var file = new File([blob], 'photo.png', { type: 'image/png' });
+      if (navigator.share) await navigator.share({ files: [file], title: 'Master Web' });
+      else alert('Share - Download karo');
+    } catch (e) {
+      alert('Share - Download karo');
+    }
+  }
+
+  function playMp3() {
+    var a = document.getElementById('mp3');
+    if (!a) return;
+    a.style.display = 'block';
+    a.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+    a.play();
+    alert('MP3 Song all world free songs 🎵 Har Zuban Ka Song Chalega');
+  }
+
+  function videoUp(e) {
+    vFile = e.target.files[0];
+    if (!vFile) return;
+    var v = document.getElementById('vVid');
+    if (v) {
+      v.src = URL.createObjectURL(vFile);
+      v.style.display = 'block';
+    }
+  }
+
+  function setV(b, v) {
+    document.querySelectorAll('#videoSec .fbtn').forEach(function (x) {
+      x.classList.remove('active');
+    });
+    if (b) b.classList.add('active');
+    var vid = document.getElementById('vVid');
+    if (vid) vid.style.filter = v;
+  }
+
+  function downloadVideo() {
+    if (!vFile) {
+      alert('Pehle video choose karo');
+      return;
+    }
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(vFile);
+    a.download = 'Master-Video.mp4';
+    a.click();
+    alert('Video Download ✅');
+  }
+
+  async function shareVideo() {
+    if (!vFile) {
+      alert('Pehle video choose karo');
+      return;
+    }
+    try {
+      var f = new File([vFile], 'video.mp4', { type: 'video/mp4' });
+      if (navigator.share) await navigator.share({ files: [f], title: 'Master Web' });
+      else alert('Share failed');
+    } catch (e) {
+      alert('Share failed');
+    }
+  }
+
+  function likeIt(t) {
+    if (!likes[t] && likes[t] !== 0) likes[t] = 0;
+    likes[t]++;
+    localStorage.setItem('mm_like_' + t, likes[t]);
+    refreshUI();
+  }
+
+  function addComment(t) {
+    var inp = document.getElementById(t === 'photo' ? 'cPhoto' : 'cVideo');
+    if (!inp) return;
+    var txt = inp.value.trim();
+    if (!txt) return;
+    if (txt.toLowerCase().includes('xxx')) {
+      redOn('Ganda comment mana hai. Block.');
+      return;
+    }
+    var key = 'mm_com_' + t;
+    var arr = JSON.parse(localStorage.getItem(key) || '[]');
+    arr.push((user || 'Guest') + ': ' + txt);
+    localStorage.setItem(key, JSON.stringify(arr));
+    inp.value = '';
+    loadCom();
+    alert('Comment Add ✅');
+  }
+
+  function loadCom() {
+    ['photo', 'video'].forEach(function (t) {
+      var arr = JSON.parse(localStorage.getItem('mm_com_' + t) || '[]');
+      if (arr.length) {
+        setText(t === 'photo' ? 'comPhoto' : 'comVideo', arr.join('\n'));
+      }
+    });
+  }
+
+  async function doTranslate() {
+    var inp = document.getElementById('tIn');
+    var t = (inp?.value || '').trim();
+    if (!t) {
+      setText('tOut', 'Pehle likhen...');
+      return;
+    }
+    var f = document.getElementById('fromLang')?.value || 'ur';
+    var to = document.getElementById('toLang')?.value || 'en';
+    setText('tOut', 'Translating...');
+    try {
+      var r = await fetch('https://api.mymemory.translated.net/get?q=' + encodeURIComponent(t) + '&langpair=' + f + '|' + to);
+      var d = await r.json();
+      setText('tOut', d.responseData.translatedText);
+    } catch (e) {
+      setText('tOut', 'Try again');
+    }
+  }
+
+  function copyT() {
+    var out = document.getElementById('tOut')?.innerText || '';
+    if (navigator.clipboard) navigator.clipboard.writeText(out);
+    alert('Copied ✅');
+  }
+
+  function speakT() {
+    var out = document.getElementById('tOut')?.innerText || '';
+    if ('speechSynthesis' in window) {
+      speechSynthesis.speak(new SpeechSynthesisUtterance(out));
+    }
+  }
+
+  function sendChat() {
+    var inp = document.getElementById('chatIn');
+    if (!inp) return;
+    var txt = inp.value.trim();
+    if (!txt) return;
+    if (txt.toLowerCase().includes('xxx') || txt.toLowerCase().includes('gandi')) {
+      redOn('Live me ganda likhna mana hai. Block.');
+      return;
+    }
+    if (!gVer) {
+      alert('Live user Verify on all.');
+      openVerify();
+      return;
+    }
+    var box = document.getElementById('chatBox');
+    if (box) {
+      box.innerHTML += '<br><b>' + (user || 'Guest') + ':</b> ' + txt;
+      box.scrollTop = box.scrollHeight;
+    }
+    inp.value = '';
+  }
+
+  function shareLive() {
+    if (navigator.share) navigator.share({ title: 'Master Web Live', text: 'Live Chat join karo!' });
+    else alert('Live Link Copy Karo');
+  }
+
+  function openPay(forWhat) {
+    setText('payFor', forWhat);
+    setText('payModalText', forWhat + ' ke liye Payment yahan se hogi - Har Country ki Currency me.');
+    var m = document.getElementById('payModal');
+    if (m) m.style.display = 'flex';
+  }
+
+  function showPay() {
+    var c = document.getElementById('country')?.value || 'PK';
+    var m = {
+      PK: 'Pakistan: JazzCash, Easypaisa, Card - VIP Rs 499',
+      IN: 'India: UPI, Paytm, Card - VIP ₹399',
+      AE: 'UAE: Visa, Card - VIP AED 25',
+      SA: 'Saudi: Mada, Visa - VIP SAR 25',
+      US: 'USA: Visa, PayPal - VIP $5',
+      UK: 'UK: Visa - VIP £4',
+      EU: 'Europe: Visa - VIP €5',
+      BD: 'Bangladesh: bKash - VIP ৳500'
+    };
+    setText('payBox', m[c] || '');
+  }
+
+  function payNow() {
+    var n = (document.getElementById('payNum')?.value || '').trim();
+    var nm = (document.getElementById('payName')?.value || '').trim();
+    var cv = (document.getElementById('payCvv')?.value || '').trim();
+    if (n.length < 10 || !nm) {
+      redOn('Sahi Card / Number + Name likhen.');
+      return;
+    }
+    if (cv.length < 3) {
+      redOn('Sahi CVV likhen.');
+      return;
+    }
+    if (!gVer || !nVer) {
+      alert('Pehle Google + Number Verify karo.');
+      openVerify();
+      return;
+    }
+    alert('Payment Verify Ho Rahi Hai... ' + (document.getElementById('country')?.value || '') + ' - ' + (document.getElementById('payBox')?.innerText || ''));
+    openVip();
+  }
+
+  function setAuto(v) {
+    autoOn = v === 'on';
+    setText('autoStatus', autoOn ? 'ON ✅' : 'OFF');
+  }
+
+  function manualRefresh() {
+    var mp = document.getElementById('mp3');
+    if (mp) mp.pause();
+    var vv = document.getElementById('vVid');
+    if (vv) vv.pause();
+    alert('Refresh Ho Gaya ✅ Refresh mode on');
+  }
+
+  function clearAll() {
+    var keepUser = localStorage.getItem('mm_user');
+    localStorage.clear();
+    if (keepUser) localStorage.setItem('mm_user', keepUser);
+    alert('Memory Clear ✅ web fast');
+    location.reload();
+  }
+
+  document.addEventListener('click', function () {
+    lastAct = Date.now();
+  });
+  document.addEventListener('keydown', function () {
+    lastAct = Date.now();
+  });
+
+  setInterval(function () {
+    if (!autoOn) return;
+    if (Date.now() - lastAct > 120000) {
+      var mp = document.getElementById('mp3');
+      if (mp) mp.pause();
+      setText('autoStatus', 'Auto Refreshed ✅');
+      lastAct = Date.now();
+    }
+  }, 60000);
+
+  setInterval(function () {
+    if (!autoOn) return;
+    try {
+      var h = JSON.parse(localStorage.getItem('mm_hist') || '[]');
+   if (h.length > 8) {
+     h = h.slice(0, 8);
+    localStorage.setItem('mm_hist', JSON.stringify(h));
+      }
+    } catch (e) {}
+  }, 30000);
+</script>
+</body>
+</html>
+  
+
+<style>
+  .net-grid {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    align-items: center;
+    margin: 12px 0;
   }
-  .amw-controls-row select, .amw-form-grid input, .amw-form-grid select {
-    padding: 8px 10px;
+  .net-btn {
+    display: inline-block;
+    padding: 10px 16px;
     border-radius: 8px;
-    border: 1px solid #523b8a;
-    background: #291859;
-    color: #fff;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
   }
-  .amw-form-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .amw-form-grid label {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    font-size: 13px;
-  }
-  .amw-two-small {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .amw-price-tag {
-    margin: 0;
-    padding: 8px 10px;
-    border-radius: 8px;
-    background: rgba(22, 138, 62, 0.25);
-    font-size: 13px;
-  }
-  .amw-preview-box {
-    margin-top: 12px;
-    text-align: center;
-    background: rgba(0,0,0,0.25);
-    padding: 12px;
-    border-radius: 10px;
-  }
-  .amw-status { font-size: 13px; color: #e2dafc; margin: 8px 0 0; }
+  .net-fb { background: #1877f2; }
+  .net-yt { background: #ff0000; }
+  .net-gh { background: #24292f; }
+  .net-x  { background: #0f1419; }
+  .net-ig { background: #e1306c; }
+  .net-tt { background: #111827; border: 1px solid #fe2c55; }
+  .net-wa { background: #25d366; color: #082412; }
+  .net-li { background: #0a66c2; }
 </style>
 
-<div class="monitor-pending" data-count="pending">Pending: 0</div>
+<div class="net-grid">
+  <a class="net-btn net-fb" href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
+  <a class="net-btn net-yt" href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+  <a class="net-btn net-gh" href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+  <a class="net-btn net-x" href="https://x.com" target="_blank" rel="noopener">X (Twitter)</a>
+  <a class="net-btn net-ig" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+  <a class="net-btn net-tt" href="https://tiktok.com" target="_blank" rel="noopener">TikTok</a>
+  <a class="net-btn net-wa" href="https://whatsapp.com" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="net-btn net-li" href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+</div>
 
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+if (window.__amwFullScreenFix) return;
+window.__amwFullScreenFix = true;
+var badSnippets = [
+'class="tool-info"',
+'span class="photo-studio-top"',
+'div class="btn btn-pay',
+'button class="social-circle"',
+'toggleDashboard()',
+'classList.remove('
+];
+document.querySelectorAll("p, div, span, li").forEach(function (el) {
+if (el.children.length === 0 && el.textContent) {
+var txt = el.textContent.trim();
+var hit = badSnippets.some(function (s) {
+return txt.indexOf(s) !== -1;
+});
+if (hit) el.style.display = "none";
+}
+});
+});
+</script>
+<div class="monitor-pending" data-count="pending">Pending: 0</div>
+<div id="amw-chapter1-app">
+<header class="amw-brand-header">
+<h1 class="amw-brand-title">Advance Master Web</h1>
+<div class="amw-logo-circle" aria-label="M Logo">M</div>
+</header>
+<section class="amw-2x2-grid">
+<div class="amw-card">
+<h3>Photo Editing</h3>
+<p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
+<button type="button" class="amw-btn" onclick="amwOpenTool('photo')">Open Photo Studio</button>
+</div>
+<div class="amw-card">
+<h3>Video Editing</h3>
+<p>40 Filters Total • 8 Free + 32 VIP (Wedding / Party)</p>
+<button type="button" class="amw-btn" onclick="amwOpenTool('video')">Open Video Studio</button>
+</div>
+<div class="amw-card">
+<h3>Urdu to English</h3>
+<p>Free Translator</p>
+<button type="button" class="amw-btn" onclick="amwOpenTool('ur-en')">Open Translator</button>
+</div>
+<div class="amw-card">
+<h3>English to Urdu</h3>
+<p>Free Translator</p>
+<button type="button" class="amw-btn" onclick="amwOpenTool('en-ur')">Open Translator</button>
+</div>
+</section>
+<div class="monitor-pending" data-count="pending">Pending: 0</div>
+<input type="file" id="amwFileInput" accept="image/*,video/*" style="display:none;" onchange="amwOnFileChange(event)">
+<section id="amwStudioPanel" class="amw-panel" style="display:none;">
+<div class="amw-panel-top">
+<strong id="amwStudioTitle">Photo Studio</strong>
+<button type="button" class="amw-small-btn" onclick="amwClosePanel('amwStudioPanel')">بند ڪريو</button>
+</div>
+<div class="amw-controls-row">
+<button type="button" class="amw-btn" onclick="amwPickFile()">فائل کڻو (Photo/Video)</button>
+<select id="amwFilterSelect" onchange="amwSelectFilter()">
+<optgroup label="8 Free Filters (سڀني لاءِ کليل)">
+<option value="free-0">Free 1: Normal</option>
+<option value="free-1">Free 2: Black & White</option>
+<option value="free-2">Free 3: Warm Sepia</option>
+<option value="free-3">Free 4: High Contrast</option>
+<option value="free-4">Free 5: Bright</option>
+<option value="free-5">Free 6: Soft Cool</option>
+<option value="free-6">Free 7: Vivid</option>
+<option value="free-7">Free 8: Classic Fade</option>
+</optgroup>
+<optgroup id="amwVipGroup" label="32 VIP Filters (Wedding / Party - 🔒 Lock)"></optgroup>
+</select>
+</div>
+</section>
+ </div>
+
+
+  <button type="button" class="amw-unlock-btn" onclick="amwOpenAccessBox()">🔒 VIP Unlock (Verify + Card)</button>
+</div>
+<p id="amwStatusMsg" class="amw-status">شروع ڪرڻ لاءِ "فائل کڻو" دٻايو. 8 فري فلٽر فوري هلندا.</p>
+<div class="amw-preview-box">
+<img id="amwImgOut" alt="Preview" style="display:none; max-width:100%; max-height:260px; border-radius:8px;">
+<video id="amwVidOut" controls style="display:none; max-width:100%; max-height:260px; border-radius:8px;"></video>
+</div>
+</section>
+<section id="amwAccessPanel" class="amw-panel" style="display:none;">
+<div class="amw-panel-top">
+<strong>VIP Verification & Country Payment (50% Off vs Market)</strong>
+<button type="button" class="amw-small-btn" onclick="amwClosePanel('amwAccessPanel')">بند ڪريو</button>
+</div>
+<div class="amw-form-grid">
+<label>
+ملڪ چونڊيو (Country):
+<select id="amwCountrySelect" onchange="amwUpdatePrice()">
+<option value="PK">Pakistan (PKR)</option>
+<option value="AE">UAE (AED)</option>
+<option value="SA">Saudi Arabia (SAR)</option>
+<option value="US">United States (USD)</option>
+<option value="GB">United Kingdom (GBP)</option>
+</select>
+</label>
+<p id="amwPriceText" class="amw-price-tag"></p>
+<label>
+موبائل نمبر يا Gmail / Google اڪائونٽ (Verification لاءِ ضروري):
+<input type="text" id="amwVerifyInput" placeholder="+92 3XX XXXXXXX يا name@gmail.com">
+</label>
+<label>
+پيمنٽ ڪارڊ نمبر (Card Number):
+<input type="text" id="amwCardNumber" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+</label>
+<div class="amw-two-small">
+<label>
+Expiry (MM/YY):
+<input type="text" id="amwCardExp" placeholder="12/28" maxlength="5">
+</label>
+<label>
+CVC:
+<input type="text" id="amwCardCvc" placeholder="123" maxlength="4">
+</label>
+</div>
+<button type="button" class="amw-btn" onclick="amwVerifyAndUnlock()">Verify & Pay to Unlock 32 VIP Filters</button>
+<p id="amwAccessStatus" class="amw-status"></p>
+</div>
+</section>
+</div>
+
+
+  <style>
+#amw-chapter1-app {
+max-width: 920px;
+margin: 14px auto;
+padding: 0 10px;
+font-family: sans-serif;
+color: #fff;
+}
+.amw-brand-header {
+text-align: center;
+margin-bottom: 18px;
+}
+.amw-brand-title {
+margin: 0 0 10px;
+font-size: 26px;
+font-weight: 800;
+color: #f6d365;
+}
+.amw-logo-circle {
+width: 48px;
+height: 48px;
+margin: 0 auto;
+border-radius: 50%;
+background: linear-gradient(90deg, #d93829 50%, #168a3e 50%);
+display: flex;
+align-items: center;
+justify-content: center;
+font-weight: 800;
+font-size: 20px;
+border: 2px solid #fff;
+}
+.amw-2x2-grid {
+display: grid;
+grid-template-columns: repeat(2, minmax(0, 1fr));
+gap: 14px;
+}
+@media (max-width: 580px) {
+.amw-2x2-grid {
+grid-template-columns: 1fr;
+}
+}
+.amw-card {
+background: #24144e;
+border: 1px solid rgba(255,255,255,0.16);
+border-radius: 14px;
+padding: 16px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+gap: 10px;
+}
+.amw-card h3, .amw-card p { margin: 0; }
+.amw-card p { color: #d6cef0; font-size: 13px; }
+.amw-btn, .amw-unlock-btn, .amw-small-btn {
+border: none;
+border-radius: 999px;
+padding: 9px 14px;
+font-weight: 600;
+cursor: pointer;
+color: #fff;
+}
+.amw-btn { background: #b832e6; align-self: flex-start; }
+.amw-unlock-btn { background: #d97706; }
+.amw-small-btn { background: #3b286b; padding: 6px 12px; }
+.amw-panel {
+margin-top: 18px;
+background: #190e38;
+border: 1px solid rgba(255,255,255,0.2);
+border-radius: 14px;
+padding: 16px;
+}
+.amw-panel-top {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 12px;
+}
+.amw-controls-row {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+align-items: center;
+}
+.amw-controls-row select, .amw-form-grid input, .amw-form-grid select {
+padding: 8px 10px;
+border-radius: 8px;
+border: 1px solid rgba(255,255,255,0.2);
+background: #24144e;
+color: #fff;
+}
+</style>
+  
+
+
+
+
+  
+  
+
+
+
+Ccs wet ss
 <script>
   const amwFreeCss = [
     "none",
