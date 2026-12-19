@@ -6393,7 +6393,1142 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </script>
 
 
-    
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload & Dashboard</title>
+  <style>
+    :root {
+      --bg: #0c0816;
+      --card: #171226;
+      --item: #231b3a;
+      --text: #f3f0ff;
+      --muted: #b9b0d9;
+      --accent: #7c3aed;
+      --accent-2: #6d28d9;
+      --danger: #b91c1c;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+
+    body.light-theme {
+      --bg: #f4f2fa;
+      --card: #ffffff;
+      --item: #ece9f6;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: rgba(24, 24, 27, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .upload-btn {
+      background: var(--accent-2);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .file-label {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--item);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+
+    .dash-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dash-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dash-panel[hidden] {
+      display: none !important;
+    }
+
+    .dash-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dash-top h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .close-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--item);
+      color: var(--text);
+      outline: none;
+    }
+
+    .dash-item {
+      background: var(--item);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dash-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .dash-item small {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .mini-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 12px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mini-btn.danger {
+      background: var(--danger);
+    }
+
+    select, input[type="checkbox"] {
+      cursor: pointer;
+    }
+
+    select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .toast {
+      min-height: 20px;
+      font-size: 13px;
+      color: #c4b5fd;
+    }
+
+    body.light-theme .toast {
+      color: var(--accent-2);
+    }
+
+    .plan-pill {
+      align-self: flex-start;
+      background: var(--accent-2);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Upload Bar -->
+    <div class="upload-row">
+      <label class="upload-btn" for="fileInput">Upload FREE</label>
+      <input id="fileInput" type="file" hidden />
+      <span id="fileName" class="file-label">No file selected</span>
+    </div>
+
+    <div class="badges">
+      <span class="badge">Trusted</span>
+      <span class="badge">Clean</span>
+      <span class="badge">Professional</span>
+      <span class="badge">Best Experience</span>
+    </div>
+
+    <!-- Dashboard Toggle (شروعات ۾ بند) -->
+    <button id="dashboardToggleBtn" class="dash-btn" type="button" aria-expanded="false" aria-controls="dashboardPanel">
+      Dashboard
+    </button>
+
+    <!-- Collapsible Dashboard Panel -->
+    <section id="dashboardPanel" class="dash-panel" hidden>
+      <div class="dash-top">
+        <h3>Dashboard Settings</h3>
+        <button id="closeDashBtn" class="close-btn" type="button">بند ڪريو</button>
+      </div>
+
+      <input id="dashSearch" class="search-input" type="search" placeholder="Search Filter..." aria-label="Search Filter" />
+
+      <div class="dash-item" data-search="dark mode theme">
+        <div>
+          <strong>Dark Mode</strong>
+          <small>پيج جي رنگت ٻيرائڻ</small>
+        </div>
+        <input id="optDarkMode" type="checkbox" />
+      </div>
+
+      <div class="dash-item" data-search="notifications alerts">
+        <div>
+          <strong>Notifications</strong>
+          <small>اطلاع ۽ پيغام ڏيکارڻ</small>
+        </div>
+        <input id="optNotifications" type="checkbox" />
+      </div>
+
+      <div class="dash-item" data-search="language sd en ur">
+        <div>
+          <strong>Language</strong>
+          <small>ٻولي چونڊيو</small>
+        </div>
+        <select id="optLanguage">
+          <option value="sd">سنڌي</option>
+          <option value="en">English</option>
+          <option value="ur">اردو</option>
+        </select>
+      </div>
+
+      <div class="dash-item" data-search="account plan pro free">
+        <div>
+          <strong>Account</strong>
+          <small id="accountStatus">Plan: Free</small>
+        </div>
+        <button id="btnAccountManage" class="mini-btn" type="button">Switch Plan</button>
+      </div>
+
+      <div class="dash-item" data-search="privacy lock pin">
+        <div>
+          <strong>Privacy Lock</strong>
+          <small>ڊيش بورڊ کولڻ لاءِ PIN (1234)</small>
+        </div>
+        <input id="optPrivacyLock" type="checkbox" />
+      </div>
+
+      <div class="dash-item" data-search="reset default">
+        <div>
+          <strong>Reset Settings</strong>
+          <small>سڀ سيٽنگز شروعاتي حالت تي</small>
+        </div>
+        <button id="btnResetDash" class="mini-btn danger" type="button">Reset</button>
+      </div>
+
+      <div id="dashToast" class="toast" role="status" aria-live="polite"></div>
+    </section>
+
+    <div id="planBadge" class="plan-pill">Plan: Free</div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "amw_dashboard_v2";
+      const PIN_CODE = "1234";
+
+      const defaults = {
+        darkMode: true,
+        notifications: true,
+        language: "sd",
+        privacyLock: false,
+        plan: "Free"
+      };
+
+      const fileInput = document.getElementById("fileInput");
+      const fileName = document.getElementById("fileName");
+      const toggleBtn = document.getElementById("dashboardToggleBtn");
+      const closeBtn = document.getElementById("closeDashBtn");
+      const panel = document.getElementById("dashboardPanel");
+      const searchInput = document.getElementById("dashSearch");
+      const toastEl = document.getElementById("dashToast");
+      const planBadge = document.getElementById("planBadge");
+      const accountStatus = document.getElementById("accountStatus");
+
+      const darkEl = document.getElementById("optDarkMode");
+      const notifEl = document.getElementById("optNotifications");
+      const langEl = document.getElementById("optLanguage");
+      const lockEl = document.getElementById("optPrivacyLock");
+
+      let state = loadState();
+
+      function loadState() {
+        try {
+          return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+        } catch {
+          return { ...defaults };
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      function notify(msg, force = false) {
+        if (!state.notifications && !force) return;
+        toastEl.textContent = msg;
+      }
+
+      function applyState() {
+        document.body.classList.toggle("light-theme", !state.darkMode);
+        document.documentElement.dir = state.language === "en" ? "ltr" : "rtl";
+        document.documentElement.lang = state.language;
+
+        darkEl.checked = state.darkMode;
+        notifEl.checked = state.notifications;
+        langEl.value = state.language;
+        lockEl.checked = state.privacyLock;
+
+        accountStatus.textContent = `Plan: ${state.plan}`;
+        planBadge.textContent = `Plan: ${state.plan}`;
+      }
+
+      function setPanelOpen(open) {
+        panel.hidden = !open;
+        toggleBtn.setAttribute("aria-expanded", String(open));
+      }
+
+      // شروعات ۾ هميشه بند
+      setPanelOpen(false);
+
+      toggleBtn.addEventListener("click", () => {
+        if (panel.hidden) {
+          if (state.privacyLock) {
+            const entered = prompt("Privacy Lock لڳل آهي. کولڻ لاءِ PIN (1234) لکو:");
+            if (entered !== PIN_CODE) {
+              toastEl.textContent = "غلط PIN — ڊيش بورڊ بند رهيو.";
+              return;
+            }
+          }
+          setPanelOpen(true);
+          notify("ڊيش بورڊ کلي ويو.");
+        } else {
+          setPanelOpen(false);
+        }
+      });
+
+      closeBtn.addEventListener("click", () => setPanelOpen(false));
+
+      fileInput.addEventListener("change", () => {
+        const file = fileInput.files && fileInput.files[0];
+        fileName.textContent = file ? file.name : "No file selected";
+        if (file) notify(`فائل چونڊي وئي: ${file.name}`);
+      });
+
+      darkEl.addEventListener("change", (e) => {
+        state.darkMode = e.target.checked;
+        saveState();
+        applyState();
+        notify(state.darkMode ? "Dark Mode فعال." : "Light Mode فعال.");
+      });
+
+      notifEl.addEventListener("change", (e) => {
+        state.notifications = e.target.checked;
+        saveState();
+        toastEl.textContent = state.notifications ? "Notifications آن." : "Notifications بند.";
+      });
+
+      langEl.addEventListener("change", (e) => {
+        state.language = e.target.value;
+        saveState();
+        applyState();
+        notify(`ٻولي تبديل ٿي: ${state.language}`);
+      });
+
+      lockEl.addEventListener("change", (e) => {
+        state.privacyLock = e.target.checked;
+        saveState();
+        notify(state.privacyLock ? "Privacy Lock آن (PIN: 1234)." : "Privacy Lock بند.", true);
+      });
+
+      document.getElementById("btnAccountManage").addEventListener("click", () => {
+        state.plan = state.plan === "Free" ? "Pro" : "Free";
+        saveState();
+        applyState();
+        notify(`پلان تبديل ٿيو: ${state.plan}`);
+      });
+
+      document.getElementById("btnResetDash").addEventListener("click", () => {
+        state = { ...defaults };
+        saveState();
+        applyState();
+        searchInput.value = "";
+        runFilter("");
+        toastEl.textContent = "سڀ سيٽنگز شروعاتي حالت تي اچي ويون.";
+      });
+
+      function runFilter(query) {
+        const q = query.trim().toLowerCase();
+        panel.querySelectorAll(".dash-item").forEach((item) => {
+          const text = `${item.dataset.search || ""} ${item.textContent || ""}`.toLowerCase();
+          item.style.display = !q || text.includes(q) ? "" : "none";
+        });
+      }
+
+      searchInput.addEventListener("input", (e) => runFilter(e.target.value));
+
+      // محفوظ ڊائون لوڊ هينڊلر (پيج تي خام ٽيڪسٽ نه ڇپجندو)
+      window.startLockedDownload = function (imageSrc, nextStepFn) {
+        const isVerified = false;
+        if (!isVerified) {
+          notify("پهرين ويريفڪيشن مڪمل ڪريو.", true);
+          return false;
+        }
+        if (!imageSrc) {
+          notify("فائل موجود ناهي.", true);
+          return false;
+        }
+        const link = document.createElement("a");
+        link.href = imageSrc;
+        link.download = "download";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        if (typeof nextStepFn === "function") setTimeout(nextStepFn, 300);
+        return true;
+      };
+
+      applyState();
+    })();
+  </script>
+</body>
+</html> 
+
+
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMW Studio — Upload & Dashboard</title>
+  <style>
+    :root {
+      --bg: #0c0816;
+      --surface: #151024;
+      --card: #1b1430;
+      --item: #251c40;
+      --text: #f4f1ff;
+      --muted: #b7aed8;
+      --primary: #7c3aed;
+      --primary-2: #6d28d9;
+      --danger: #b91c1c;
+      --ok: #16a34a;
+      --border: rgba(255, 255, 255, 0.14);
+      --radius: 14px;
+    }
+
+    body.light-theme {
+      --bg: #f4f2fa;
+      --surface: #ffffff;
+      --card: #ffffff;
+      --item: #ece8f7;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: rgba(24, 24, 27, 0.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.2px;
+    }
+
+    .plan-pill {
+      background: var(--primary-2);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Main Upload Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upload-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-upload {
+      background: linear-gradient(90deg, var(--primary-2), var(--primary));
+      color: #fff;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .file-meta {
+      color: var(--muted);
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: var(--item);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 160px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--item);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Dashboard Toggle */
+    .dash-toggle {
+      width: 100%;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--primary-2), var(--primary));
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Collapsible Dashboard */
+    .dash-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dash-panel[hidden] {
+      display: none !important;
+    }
+
+    .dash-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dash-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .btn-close {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--item);
+      color: var(--text);
+      outline: none;
+    }
+
+    .dash-item {
+      background: var(--item);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dash-item strong { display: block; font-size: 14px; }
+    .dash-item small { color: var(--muted); font-size: 12px; }
+
+    .mini-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 7px 12px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mini-btn.danger { background: var(--danger); }
+
+    select, input[type="checkbox"] { cursor: pointer; }
+
+    select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+    }
+
+    .toast {
+      min-height: 22px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 6px 0 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. Header -->
+    <header class="topbar">
+      <div class="brand" id="brandTitle">AMW Tools</div>
+      <span class="plan-pill" id="planPill">Plan: Free</span>
+    </header>
+
+    <!-- 2. Main Tool Card -->
+    <main class="card">
+      <div class="upload-row">
+        <label class="btn-upload" for="fileInput" id="uploadLabel">Upload FREE</label>
+        <input id="fileInput" type="file" hidden />
+        <span id="fileMeta" class="file-meta">No file selected</span>
+      </div>
+
+      <div class="badges">
+        <span class="badge">Trusted</span>
+        <span class="badge">Clean</span>
+        <span class="badge">Professional</span>
+        <span class="badge">Best Experience</span>
+      </div>
+
+      <div class="action-row">
+        <button id="btnDownloadAction" class="btn-secondary" type="button">Download / Verify</button>
+      </div>
+    </main>
+
+    <!-- 3. Closed Dashboard Trigger -->
+    <button id="dashToggleBtn" class="dash-toggle" type="button" aria-expanded="false" aria-controls="dashPanel">
+      <span>Dashboard</span>
+      <span id="dashArrow">▼</span>
+    </button>
+
+    <!-- 4. Dashboard Panel (Hidden by Default) -->
+    <section id="dashPanel" class="dash-panel" hidden>
+      <div class="dash-head">
+        <h2>Dashboard Settings</h2>
+        <button id="dashCloseBtn" class="btn-close" type="button">بند ڪريو</button>
+      </div>
+
+      <input id="dashSearch" class="search-input" type="search" placeholder="Search Filter..." aria-label="Search Filter" />
+
+      <div class="dash-item" data-search="dark mode theme">
+        <div>
+          <strong>Dark Mode</strong>
+          <small>پيج جي رنگت ٻيرائڻ</small>
+        </div>
+        <input id="optDark" type="checkbox" />
+      </div>
+
+      <div class="dash-item" data-search="notifications alerts">
+        <div>
+          <strong>Notifications</strong>
+          <small>پيغام ۽ اطلاع ڏيکارڻ</small>
+        </div>
+        <input id="optNotif" type="checkbox" />
+      </div>
+
+      <div class="dash-item" data-search="language sd en ur">
+        <div>
+          <strong>Language</strong>
+          <small>ٻولي چونڊيو</small>
+        </div>
+        <select id="optLang">
+          <option value="sd">سنڌي</option>
+          <option value="en">English</option>
+          <option value="ur">اردو</option>
+        </select>
+      </div>
+
+      <div class="dash-item" data-search="account plan free pro">
+        <div>
+          <strong>Account</strong>
+          <small id="accountInfo">Plan: Free</small>
+        </div>
+        <button id="btnSwitchPlan" class="mini-btn" type="button">Switch Plan</button>
+      </div>
+
+      <div class="dash-item" data-search="privacy lock pin">
+        <div>
+          <strong>Privacy Lock</strong>
+          <small>ڊيش بورڊ کولڻ لاءِ PIN (1234)</small>
+        </div>
+        <input id="optLock" type="checkbox" />
+      </div>
+
+      <div class="dash-item" data-search="reset default">
+        <div>
+          <strong>Reset Settings</strong>
+          <small>سڀ سيٽنگز شروعاتي حالت تي</small>
+        </div>
+        <button id="btnReset" class="mini-btn danger" type="button">Reset</button>
+      </div>
+    </section>
+
+    <!-- 5. Single Clean Status Bar -->
+    <div id="statusToast" class="toast" role="status" aria-live="polite">تيار آهي.</div>
+
+    <!-- 6. Footer -->
+    <footer class="footer">مڪمل ويب ڍانچو — محفوظ ۽ صاف</footer>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "amw_web_system_v1";
+      const PIN = "1234";
+
+      const defaults = {
+        darkMode: true,
+        notifications: true,
+        language: "sd",
+        privacyLock: false,
+        plan: "Free",
+        verified: false
+      };
+
+      const els = {
+        fileInput: document.getElementById("fileInput"),
+        fileMeta: document.getElementById("fileMeta"),
+        btnDownload: document.getElementById("btnDownloadAction"),
+        toggleBtn: document.getElementById("dashToggleBtn"),
+        closeBtn: document.getElementById("dashCloseBtn"),
+        panel: document.getElementById("dashPanel"),
+        arrow: document.getElementById("dashArrow"),
+        search: document.getElementById("dashSearch"),
+        toast: document.getElementById("statusToast"),
+        planPill: document.getElementById("planPill"),
+        accountInfo: document.getElementById("accountInfo"),
+        optDark: document.getElementById("optDark"),
+        optNotif: document.getElementById("optNotif"),
+        optLang: document.getElementById("optLang"),
+        optLock: document.getElementById("optLock"),
+        btnSwitchPlan: document.getElementById("btnSwitchPlan"),
+        btnReset: document.getElementById("btnReset")
+      };
+
+      let state = loadState();
+      let selectedFileUrl = "";
+
+      function loadState() {
+        try {
+          return { ...defaults, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") };
+        } catch {
+          return { ...defaults };
+        }
+      }
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      function notify(msg, force = false) {
+        if (!state.notifications && !force) return;
+        els.toast.textContent = msg;
+      }
+
+      function setPanel(open) {
+        els.panel.hidden = !open;
+        els.toggleBtn.setAttribute("aria-expanded", String(open));
+        els.arrow.textContent = open ? "▲" : "▼";
+      }
+
+      function applyState() {
+        document.body.classList.toggle("light-theme", !state.darkMode);
+        document.documentElement.lang = state.language;
+        document.documentElement.dir = state.language === "en" ? "ltr" : "rtl";
+
+        els.optDark.checked = state.darkMode;
+        els.optNotif.checked = state.notifications;
+        els.optLang.value = state.language;
+        els.optLock.checked = state.privacyLock;
+
+        els.planPill.textContent = `Plan: ${state.plan}`;
+        els.accountInfo.textContent = `Plan: ${state.plan}`;
+      }
+
+      // شروعات ۾ هميشه بند
+      setPanel(false);
+
+      els.toggleBtn.addEventListener("click", () => {
+        if (els.panel.hidden) {
+          if (state.privacyLock) {
+            const pin = prompt("Privacy Lock لڳل آهي. PIN (1234) لکو:");
+            if (pin !== PIN) {
+              els.toast.textContent = "غلط PIN — ڊيش بورڊ بند رهيو.";
+              return;
+            }
+          }
+          setPanel(true);
+          notify("ڊيش بورڊ کلي ويو.");
+        } else {
+          setPanel(false);
+        }
+      });
+
+      els.closeBtn.addEventListener("click", () => setPanel(false));
+
+      els.fileInput.addEventListener("change", () => {
+        const f = els.fileInput.files && els.fileInput.files[0];
+        if (!f) {
+          els.fileMeta.textContent = "No file selected";
+          selectedFileUrl = "";
+          return;
+        }
+        els.fileMeta.textContent = f.name;
+        selectedFileUrl = URL.createObjectURL(f);
+        notify(`فائل تيار: ${f.name}`);
+      });
+
+      // محفوظ ڊائون لوڊ / ويريفڪيشن لاجڪ (پيج تي خام ڪوڊ نه ڇپجندو)
+      window.startLockedDownload = function (imageSrc, nextStepFn) {
+        if (!state.verified && state.plan === "Free") {
+          notify("پهرين ويريفڪيشن مڪمل ڪريو يا Pro پلان چونڊيو.", true);
+          return false;
+        }
+        if (!imageSrc) {
+          notify("مهرباني ڪري پهرين فائيل چونڊيو.", true);
+          return false;
+        }
+        const a = document.createElement("a");
+        a.href = imageSrc;
+        a.download = els.fileMeta.textContent || "download";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        if (typeof nextStepFn === "function") setTimeout(nextStepFn, 300);
+        notify("ڊائون لوڊ شروع ٿي ويو.");
+        return true;
+      };
+
+      els.btnDownload.addEventListener("click", () => {
+        if (!state.verified && state.plan === "Free") {
+          state.verified = confirm("ڇا توهان ويريفڪيشن مڪمل ڪري رهيا آهيو؟");
+          saveState();
+        }
+        window.startLockedDownload(selectedFileUrl);
+      });
+
+      els.optDark.addEventListener("change", (e) => {
+        state.darkMode = e.target.checked;
+        saveState();
+        applyState();
+        notify(state.darkMode ? "Dark Mode آن." : "Light Mode آن.");
+      });
+
+      els.optNotif.addEventListener("change", (e) => {
+        state.notifications = e.target.checked;
+        saveState();
+        els.toast.textContent = state.notifications ? "Notifications آن." : "Notifications بند.";
+      });
+
+      els.optLang.addEventListener("change", (e) => {
+        state.language = e.target.value;
+        saveState();
+        applyState();
+        notify(`ٻولي: ${state.language}`);
+      });
+
+      els.optLock.addEventListener("change", (e) => {
+        state.privacyLock = e.target.checked;
+        saveState();
+        notify(state.privacyLock ? "Privacy Lock آن (1234)." : "Privacy Lock بند.", true);
+      });
+
+      els.btnSwitchPlan.addEventListener("click", () => {
+        state.plan = state.plan === "Free" ? "Pro" : "Free";
+        saveState();
+        applyState();
+        notify(`پلان تبديل: ${state.plan}`);
+      });
+
+      els.btnReset.addEventListener("click", () => {
+        state = { ...defaults };
+        saveState();
+        applyState();
+        els.search.value = "";
+        filterPanel("");
+        els.toast.textContent = "سڀ سيٽنگز ري سيٽ ٿي ويون.";
+      });
+
+      function filterPanel(q) {
+        const query = q.trim().toLowerCase();
+        els.panel.querySelectorAll(".dash-item").forEach((item) => {
+          const hay = `${item.dataset.search || ""} ${item.textContent || ""}`.toLowerCase();
+          item.style.display = !query || hay.includes(query) ? "" : "none";
+        });
+      }
+
+      els.search.addEventListener("input", (e) => filterPanel(e.target.value));
+
+      applyState();
+    })();
+  </script>
+</body>
+</html>
+
+
+<div id="badgeBar" class="badge-bar" role="group" aria-label="Tool modes">
+  <button type="button" class="badge-btn" data-mode="trusted" aria-pressed="false">Trusted</button>
+  <button type="button" class="badge-btn" data-mode="clean" aria-pressed="false">Clean</button>
+  <button type="button" class="badge-btn" data-mode="professional" aria-pressed="false">Professional</button>
+  <button type="button" class="badge-btn" data-mode="best" aria-pressed="false">Best Experience</button>
+</div>
+<div id="badgeStatus" class="badge-status" aria-live="polite"></div>
+
+<style>
+  .badge-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge-btn {
+    border: 1px solid rgba(255,255,255,.18);
+    background: #23183d; color: #f3f0ff;
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .badge-btn[aria-pressed="true"] { background: #7c3aed; border-color: #a78bfa; }
+  .badge-status { margin-top: 8px; font-size: 12px; color: #c4b5fd; min-height: 16px; }
+  .script-blocked { display: none !important; }
+</style>
+
+<script>
+(() => {
+  const KEY = "amw_badge_modes_v1";
+  const bar = document.getElementById("badgeBar");
+  const statusEl = document.getElementById("badgeStatus");
+  const defaults = { trusted: true, clean: true, professional: false, best: false };
+
+  // 1) سنڌي/اردو الفاظ ۽ ويريفڪيشن/سيٽنگ جا خام ٽيڪسٽ بلاڪ ڪرڻ
+  const BLOCK_RE = /[\u0600-\u06FF]|AMW-DOWNLOAD-LOCK|verification|ويريفڪيشن/i;
+  const hideScriptLeaks = (root = document.body) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const hits = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      if (n.parentElement && !n.parentElement.closest("#badgeBar, #badgeStatus") && BLOCK_RE.test(n.nodeValue || "")) {
+        hits.push(n.parentElement);
+      }
+    }
+    hits.forEach(el => el.classList.add("script-blocked"));
+  };
+
+  let state;
+  try { state = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+  catch { state = { ...defaults }; }
+
+  const actions = {
+    trusted: (on) => {
+      window.__AMW_TRUSTED__ = on;
+      return on ? "Trusted checks enabled" : "Trusted checks off";
+    },
+    clean: (on) => {
+      hideScriptLeaks();
+      document.querySelectorAll("pre, code").forEach(el => {
+        if (BLOCK_RE.test(el.textContent || "")) el.classList.add("script-blocked");
+      });
+      return on ? "Clean mode: script leaks blocked" : "Clean mode off";
+    },
+    professional: (on) => {
+      document.body.classList.toggle("pro-ui", on);
+      return on ? "Professional layout active" : "Standard layout";
+    },
+    best: (on) => {
+      document.documentElement.style.scrollBehavior = on ? "smooth" : "auto";
+      return on ? "Best Experience: smooth & fast" : "Default experience";
+    }
+  };
+
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+
+  const render = (lastMsg = "") => {
+    bar.querySelectorAll(".badge-btn").forEach(btn => {
+      const m = btn.dataset.mode;
+      btn.setAttribute("aria-pressed", String(Boolean(state[m])));
+    });
+    statusEl.textContent = lastMsg || Object.keys(state).filter(k => state[k]).join(" • ");
+  };
+
+  bar.addEventListener("click", (e) => {
+    const btn = e.target.closest(".badge-btn");
+    if (!btn) return;
+    const m = btn.dataset.mode;
+    state[m] = !state[m];
+    save();
+    const msg = actions[m](state[m]);
+    render(msg);
+  });
+
+  // شروعاتي هلائي + ڊائنامڪ ٽيڪسٽ بلاڪر
+  Object.keys(actions).forEach(m => actions[m](state[m]));
+  render();
+  new MutationObserver(() => { if (state.clean) hideScriptLeaks(); })
+    .observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+
+
+
+
     
     
     
