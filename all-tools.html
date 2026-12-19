@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIP All Tools</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      text-align: center;
+      padding: 15px;
+      margin: 0;
+    }
+    h2 {
+      margin: 10px 0 20px;
+      font-size: 26px;
+      color: #38bdf8;
+    }
+    .box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 16px auto;
+      max-width: 520px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+    h3 {
+      margin-top: 0;
+      color: #e2e8f0;
+    }
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      background: #0f172a;
+      color: #cbd5e1;
+      border-radius: 10px;
+      border: 1px dashed #475569;
+      margin-bottom: 10px;
+    }
+    img, video {
+      max-width: 100%;
+      max-height: 320px;
+      margin-top: 10px;
+      border-radius: 12px;
+      display: none;
+      margin-left: auto;
+      margin-right: auto;
+      background: #000;
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    button {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:active { transform: scale(0.96); }
+    button.dark { background: #334155; color: #f8fafc; }
+    button.save { background: #22c55e; color: #052e16; }
+    textarea {
+      width: 100%;
+      height: 95px;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #fff;
+      resize: vertical;
+    }
+    #out {
+      font-size: 24px;
+      margin-top: 14px;
+      padding: 12px;
+      min-height: 50px;
+      background: #0f172a;
+      border-radius: 10px;
+      direction: rtl;
+      color: #fde047;
+      border: 1px solid #334155;
+    }
+    .msg {
+      font-size: 13px;
+      color: #94a3b8;
+      margin-top: 8px;
+    }
+    .home-btn {
+      display: inline-block;
+      margin: 20px 0 30px;
+      padding: 12px 22px;
+      background: #f43f5e;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🛠 VIP All Tools</h2>
+
+  <!-- Photo Studio -->
+  <div class="box">
+    <h3>📸 Photo Studio</h3>
+    <input type="file" id="up1" accept="image/*">
+    <img id="pic" alt="Preview">
+    <div class="btns">
+      <button onclick="setImgFilter('none')">Original</button>
+      <button onclick="setImgFilter('grayscale(100%)')">B&amp;W</button>
+      <button onclick="setImgFilter('sepia(100%)')">Sepia</button>
+      <button onclick="setImgFilter('brightness(130%)')">Bright</button>
+      <button onclick="setImgFilter('contrast(150%)')">Contrast</button>
+      <button class="dark" onclick="setImgFilter('blur(3px)')">Blur</button>
+      <button class="save" onclick="downloadPhoto()">⬇ Save Photo</button>
+    </div>
+    <div class="msg" id="picMsg">Pehle photo select karein, phir filter lagayein.</div>
+  </div>
+
+  <!-- Video Studio -->
+  <div class="box">
+    <h3>🎥 Video Studio</h3>
+    <input type="file" id="up2" accept="video/*">
+    <video id="vid" controls playsinline></video>
+    <div class="btns">
+      <button onclick="setVidFilter('none')">Original</button>
+      <button onclick="setVidFilter('grayscale(100%)')">B&amp;W</button>
+      <button onclick="setVidFilter('sepia(100%)')">Sepia</button>
+      <button onclick="setVidFilter('brightness(130%)')">Bright</button>
+      <button onclick="setVidFilter('contrast(150%)')">Contrast</button>
+      <button class="dark" onclick="setVidFilter('blur(2px)')">Blur</button>
+    </div>
+    <div class="msg" id="vidMsg">Pehle video select karein, phir filter lagayein.</div>
+  </div>
+
+  <!-- Translator -->
+  <div class="box">
+    <h3>🌐 Roman Urdu / English to Urdu</h3>
+    <textarea id="inp" placeholder="Yahan likhein... (misal: salam dost kya haal hai)"></textarea>
+    <div class="btns">
+      <button onclick="tr()">Translate</button>
+      <button class="save" onclick="copyOut()">Copy Urdu</button>
+      <button class="dark" onclick="clearTr()">Clear</button>
+    </div>
+    <div id="out">یہاں اردو ترجمہ آئے گا</div>
+  </div>
+
+  <a href="javascript:void(0)" class="home-btn" onclick="goHome()">⬅ واپس ہوم</a>
+
+  <script>
+    // Photo Studio
+    const pic = document.getElementById('pic');
+    const picMsg = document.getElementById('picMsg');
+    let currentImgFilter = 'none';
+
+    document.getElementById('up1').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        pic.src = reader.result;
+        pic.style.display = 'block';
+        pic.style.filter = 'none';
+        currentImgFilter = 'none';
+        picMsg.innerText = 'Photo load ho gayi! Ab filter select karein.';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function setImgFilter(filterVal) {
+      if (!pic.src) {
+        picMsg.innerText = 'Pehle photo upload karein!';
+        return;
+      }
+      currentImgFilter = filterVal;
+      pic.style.filter = filterVal;
+      picMsg.innerText = 'Filter lag gaya!';
+    }
+
+    function downloadPhoto() {
+      if (!pic.src) {
+        picMsg.innerText = 'Pehle photo upload karein!';
+        return;
+      }
+      const canvas = document.createElement('canvas');
+      canvas.width = pic.naturalWidth;
+      canvas.height = pic.naturalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.filter = currentImgFilter;
+      ctx.drawImage(pic, 0, 0);
+      const link = document.createElement('a');
+      link.download = 'vip-edited-photo.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Video Studio
+    const vid = document.getElementById('vid');
+    const vidMsg = document.getElementById('vidMsg');
+    let videoUrl = null;
+
+    document.getElementById('up2').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (videoUrl) URL.revokeObjectURL(videoUrl);
+      videoUrl = URL.createObjectURL(file);
+      vid.src = videoUrl;
+      vid.style.display = 'block';
+      vid.style.filter = 'none';
+      vidMsg.innerText = 'Video load ho gayi! Play karke filter check karein.';
+    });
+
+    function setVidFilter(filterVal) {
+      if (!vid.src) {
+        vidMsg.innerText = 'Pehle video upload karein!';
+        return;
+      }
+      vid.style.filter = filterVal;
+      vidMsg.innerText = 'Video filter lag gaya!';
+    }
+
+    // Translator
+    const dict = {
+      salam: "سلام", assalam: "السلام", alaikum: "علیکم", shukria: "شکریہ",
+      mohabbat: "محبت", dost: "دوست", dil: "دل", zindagi: "زندگی",
+      khushi: "خوشی", pani: "پانی", khaana: "کھانا", khana: "کھانا",
+      ghar: "گھر", bhai: "بھائی", behen: "بہن", maa: "ماں", baap: "باپ",
+      aaj: "آج", kal: "کل", kya: "کیا", kaise: "کیسے", kahan: "کہاں",
+      kyun: "کیوں", acha: "اچھا", bura: "برا", bara: "بڑا", chota: "چھوٹا",
+      pyar: "پیار", naam: "نام", kaam: "کام", paise: "پیسے", waqt: "وقت",
+      duniya: "دنیا", allah: "اللہ", haal: "حال", hai: "ہے", hain: "ہیں",
+      main: "میں", tum: "تم", aap: "آپ", hum: "ہم", sab: "سب", theek: "ٹھیک"
+    };
+
+    function tr() {
+      const raw = document.getElementById('inp').value.trim().toLowerCase();
+      if (!raw) {
+        document.getElementById('out').innerText = "پہلے کچھ لکھیں!";
+        return;
+      }
+      const words = raw.split(/\s+/);
+      const translated = words.map(w => {
+        const clean = w.replace(/[.,!?]/g, "");
+        return dict[clean] || w;
+      }).join(" ");
+      document.getElementById('out').innerText = translated;
+    }
+
+    function copyOut() {
+      const text = document.getElementById('out').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Urdu text copy ho gaya!");
+      });
+    }
+
+    function clearTr() {
+      document.getElementById('inp').value = "";
+      document.getElementById('out').innerText = "یہاں اردو ترجمہ آئے گا";
+    }
+
+    // 404 se bachne ke liye smart back button
+    function goHome() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    }
+  </script>
+</body>
+</html>
