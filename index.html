@@ -7757,6 +7757,324 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </body>
 </html> 
 
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advance Master - Web Studio</title>
+  <style>
+    :root {
+      --bg: #0b0714;
+      --card: #161026;
+      --border: #3a2966;
+      --text: #f5f3ff;
+      --muted: #b8b0d4;
+      --red: #ef4444;
+      --green: #22c55e;
+      --accent: #7c3aed;
+      --accent-hover: #6d28d9;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
+
+    /* Header & 2-Color Brand */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 10px; }
+    .mono-hook {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-text h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.4px; font-weight: 800; }
+    .brand-red { color: var(--red); }
+    .brand-green { color: var(--green); }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Controls */
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
+    input, select, button, textarea {
+      background: #1f1736;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.9rem;
+    }
+    button {
+      cursor: pointer;
+      background: var(--accent);
+      border: none;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    button:hover { background: var(--accent-hover); }
+    button.secondary { background: #2d214f; border: 1px solid var(--border); }
+
+    /* Tool Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card h3 { margin: 0; font-size: 1.05rem; }
+    .card p { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted); }
+    .card.hidden { display: none; }
+
+    /* Workspace Panels */
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .panel.active { display: block; }
+    .panel h2 { margin-top: 0; font-size: 1.15rem; color: #c4b5fd; }
+
+    /* Media Preview */
+    .preview-box {
+      margin-top: 12px;
+      text-align: center;
+      background: #0d0818;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .preview-box img, .preview-box video {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 8px;
+    }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    textarea { width: 100%; min-height: 100px; margin-top: 8px; resize: vertical; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .status { font-size: 0.85rem; color: #34d399; margin-top: 8px; min-height: 18px; }
+  </style>
+</head>
+<body>
+
+  <!-- Header with Hook-Style M Monogram (Red + Green) & 2-Color Title -->
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="mono-hook" aria-label="M Monogram">
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Left hook stroke (Red) -->
+          <path d="M5 29V11C5 7.5 8 6 10.5 8.5L18 19" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Right hook stroke (Green) -->
+          <path d="M18 19L25.5 8.5C28 6 31 7.5 31 11V29" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1><span class="brand-red">Advance</span> <span class="brand-green">Master</span></h1>
+        <span>All-in-One Web Studio</span>
+      </div>
+    </div>
+    <div class="controls">
+      <input id="tool-search" type="search" placeholder="Search tool..." />
+      <button type="button" class="secondary" onclick="openPanel('dashboard')">Dashboard</button>
+    </div>
+  </header>
+
+  <!-- Single Tool Cards (No Duplication) -->
+  <section class="grid" id="tools-grid">
+    <article class="card" data-tool="video">
+      <h3>Video Editing</h3>
+      <p>Filters - Free & VIP Studio</p>
+      <button type="button" onclick="openPanel('video-panel')">Open Video Studio</button>
+    </article>
+
+    <article class="card" data-tool="photo">
+      <h3>Photo Editing</h3>
+      <p>Filters - Free & VIP Studio</p>
+      <button type="button" onclick="openPanel('photo-panel')">Open Photo Studio</button>
+    </article>
+
+    <article class="card" data-tool="en-ur">
+      <h3>English to Urdu</h3>
+      <p>Free Translator</p>
+      <button type="button" onclick="openTranslator('en-ur')">Open Translator</button>
+    </article>
+
+    <article class="card" data-tool="ur-en">
+      <h3>Urdu to English</h3>
+      <p>Free Translator</p>
+      <button type="button" onclick="openTranslator('ur-en')">Open Translator</button>
+    </article>
+  </section>
+
+  <!-- Dashboard Welcome Panel -->
+  <section id="dashboard" class="panel active">
+    <h2>Welcome to Advance Master Studio</h2>
+    <p style="color: var(--muted);">مٿي ڏنل ڪنهن به ٽول (Video, Photo, يا Translator) تي ڪلڪ ڪريو ته ان جو پينل هتي کلي پوي.</p>
+  </section>
+
+  <!-- Video Editing Panel -->
+  <section id="video-panel" class="panel">
+    <h2>Video Editing Studio</h2>
+    <input type="file" accept="video/*" id="video-input" />
+    <div class="filter-btns">
+      <button type="button" class="secondary" onclick="applyVideoFilter('none')">Normal</button>
+      <button type="button" class="secondary" onclick="applyVideoFilter('grayscale(100%)')">B&W</button>
+      <button type="button" class="secondary" onclick="applyVideoFilter('contrast(130%) saturate(130%)')">Vivid</button>
+      <button type="button" class="secondary" onclick="applyVideoFilter('sepia(80%)')">Vintage</button>
+    </div>
+    <div class="preview-box">
+      <video id="video-preview" controls style="display:none;"></video>
+      <p id="video-msg" style="color: var(--muted); margin:0;">وڊيو چونڊيو (Select a video file)</p>
+    </div>
+  </section>
+
+  <!-- Photo Editing Panel -->
+  <section id="photo-panel" class="panel">
+    <h2>Photo Editing Studio</h2>
+    <input type="file" accept="image/*" id="photo-input" />
+    <div class="filter-btns">
+      <button type="button" class="secondary" onclick="applyPhotoFilter('none')">Normal</button>
+      <button type="button" class="secondary" onclick="applyPhotoFilter('grayscale(100%)')">B&W</button>
+      <button type="button" class="secondary" onclick="applyPhotoFilter('brightness(120%) contrast(115%)')">Bright</button>
+      <button type="button" class="secondary" onclick="applyPhotoFilter('sepia(70%)')">Classic</button>
+    </div>
+    <div class="preview-box">
+      <img id="photo-preview" alt="Preview" style="display:none;" />
+      <p id="photo-msg" style="color: var(--muted); margin:0;">تصوير چونڊيو (Select a photo)</p>
+    </div>
+  </section>
+
+  <!-- Translator Panel -->
+  <section id="translator-panel" class="panel">
+    <h2 id="trans-heading">Translator</h2>
+    <select id="lang-mode">
+      <option value="en|ur">English to Urdu</option>
+      <option value="ur|en">Urdu to English</option>
+    </select>
+    <textarea id="source-text" placeholder="Type text here... / هتي لکو..."></textarea>
+    <div class="row">
+      <button type="button" onclick="doTranslate()">Translate</button>
+      <button type="button" class="secondary" onclick="copyTranslation()">Copy Result</button>
+    </div>
+    <div class="preview-box" style="text-align:left;">
+      <p id="output-text" style="margin:0;">Translation will appear here...</p>
+    </div>
+    <div id="trans-status" class="status"></div>
+  </section>
+
+  <script>
+    function openPanel(panelId) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById(panelId);
+      if (target) target.classList.add('active');
+    }
+
+    document.getElementById('tool-search').addEventListener('input', function (e) {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll('#tools-grid .card').forEach(card => {
+        card.classList.toggle('hidden', !card.textContent.toLowerCase().includes(q));
+      });
+    });
+
+    document.getElementById('video-input').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const vid = document.getElementById('video-preview');
+      vid.src = URL.createObjectURL(file);
+      vid.style.display = 'inline-block';
+      document.getElementById('video-msg').style.display = 'none';
+    });
+    function applyVideoFilter(filter) {
+      document.getElementById('video-preview').style.filter = filter;
+    }
+
+    document.getElementById('photo-input').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('photo-preview');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'inline-block';
+      document.getElementById('photo-msg').style.display = 'none';
+    });
+    function applyPhotoFilter(filter) {
+      document.getElementById('photo-preview').style.filter = filter;
+    }
+
+    function openTranslator(mode) {
+      const select = document.getElementById('lang-mode');
+      const heading = document.getElementById('trans-heading');
+      if (mode === 'en-ur') {
+        select.value = 'en|ur';
+        heading.textContent = 'English to Urdu Translator';
+      } else {
+        select.value = 'ur|en';
+        heading.textContent = 'Urdu to English Translator';
+      }
+      openPanel('translator-panel');
+    }
+
+    async function doTranslate() {
+      const text = document.getElementById('source-text').value.trim();
+      const langpair = document.getElementById('lang-mode').value;
+      const output = document.getElementById('output-text');
+      const status = document.getElementById('trans-status');
+
+      if (!text) {
+        status.textContent = 'مهرباني ڪري پهريان ڪجهه لکو (Please enter text).';
+        return;
+      }
+
+      status.textContent = 'Translating...';
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${langpair}`);
+        const data = await res.json();
+        output.textContent = data?.responseData?.translatedText || 'Translation unavailable.';
+        status.textContent = 'Done!';
+      } catch (err) {
+        output.textContent = text;
+        status.textContent = 'Internet connection error. Try again.';
+      }
+    }
+
+    async function copyTranslation() {
+      const text = document.getElementById('output-text').textContent;
+      const status = document.getElementById('trans-status');
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Copied to clipboard!';
+      } catch {
+        status.textContent = 'Copy not supported in this browser.';
+      }
+    }
+  </script>
+</body>
+</html>
+
+
+  
   
   
 
