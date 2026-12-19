@@ -2638,14 +2638,28 @@ function goVip(){
   function showPay() {
     var c = document.getElementById('country').value;
     var m = {
-      PK: 'Pakistan: JazzCash, Easypaisa, Bank Card - VIP Rs 499 / Month',
-      IN: 'India: UPI, Paytm, Visa - VIP ₹399 / Month',
-      AE: 'UAE: Visa, Mastercard - VIP AED 25 / Month',
-      SA: 'Saudi: Mada, Visa - VIP SAR 25 / Month',
-      US: 'USA: Visa, Mastercard, PayPal - VIP $5 / Month',
-      UK: 'UK: Visa, Mastercard - VIP £4 / Month',
-      EU: 'Europe: Visa, Mastercard - VIP €5 / Month',
-      BD: 'Bangladesh: bKash, Visa - VIP ৳500 / Month'
+      const VIP_PRICE = {
+  PK: 'Pakistan: JazzCash, Easypaisa, Card - VIP Rs 299',
+  IN: 'India: UPI, Paytm, Card - VIP ₹199',
+  BD: 'Bangladesh: bKash - VIP ৳299',
+  NP: 'Nepal: eSewa, Khalti - VIP Rs 299',
+  LK: 'Sri Lanka: Card - VIP Rs 899',
+  AE: 'UAE: Visa, Card - VIP AED 12',
+  SA: 'Saudi: Mada, Visa - VIP SAR 12',
+  QA: 'Qatar: Visa, Card - VIP QAR 12',
+  KW: 'Kuwait: KNET, Visa - VIP KWD 1',
+  OM: 'Oman: Visa, Card - VIP OMR 1.5',
+  BH: 'Bahrain: Visa, Card - VIP BHD 1.5',
+  MY: 'Malaysia: FPX, Card - VIP RM 12',
+  ID: 'Indonesia: QRIS, Card - VIP Rp 35000',
+  PH: 'Philippines: GCash, Card - VIP ₱149',
+  TR: 'Turkey: Card - VIP ₺99',
+  US: 'USA: Visa, PayPal - VIP $3',
+  UK: 'UK: Visa - VIP £2.5',
+  CA: 'Canada: Visa - VIP $4',
+  AU: 'Australia: Visa - VIP $4.5',
+  EU: 'Europe: Visa - VIP €3'
+   };
     };
     document.getElementById('payBox').innerText = m[c] || '';
   }
@@ -3755,7 +3769,7 @@ Ccss wet ss
 })();
 </script>
 
-    <div id="planBadge">Plan: Free</div>
+  <div id="planBadge">Plan: Free</div>
 
 <div class="filters">
   <button class="filter-btn" data-filter="normal" data-locked="false">Normal</button>
@@ -3772,6 +3786,7 @@ Ccss wet ss
   <button id="phoneVerifyBtn">نمبر ويريفيڪيشن</button>
   <button id="closeModalBtn">بند ڪريو</button>
 </div>
+    
 
 <script>
   let currentPlan = "free";
@@ -3822,7 +3837,7 @@ Ccss wet ss
   });
 
   document.getElementById("googleVerifyBtn").addEventListener("click", () => {
-    // حقيقي ايپ ۾ هتي Google OAuth / Firebase Auth سڏيو
+    // Google OAuth / Firebase Auth سڏيو
     unlockAllFilters("Google");
   });
 
@@ -3830,14 +3845,20 @@ Ccss wet ss
     const phone = document.getElementById("phoneInput").value.trim();
     if (phone.length < 10) {
       modalText.textContent = "مهرباني ڪري صحيح موبائل نمبر لکو.";
-      return;
+      return; 
     }
-    // حقيقي ايپ ۾ هتي OTP موڪليو ۽ تصديق کان پوءِ unlockAllFilters سڏيو
-    unlockAllFilters("Phone");
+                       
+     verifyPhoneNumber();
+    unlockAllFilters("Phone");.
+                                                                                                                                                                                                                                                                                                                                                                                                                                                      
+ document.getElementById("closeModalBtn").addEventListener("click", () => {
+    modal.style.display = "none";
+});
   });
 
-  document.getElementById("closeModalBtn").addEventListener("click", () => {
+ ment.getElementById("closeModalBtn").addEventListener("click", () => {
     modal.style.display = "none";
+  })
   });
 </script>
 
@@ -4763,23 +4784,19 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
     </div>
 
     <div class="amw-plan-card" data-plan="monthly" data-price="500">
-      <span><strong>Monthly VIP</strong> (30 Days)</span>
-      <strong style="color:#4ade80;">PKR 500</strong>
-    </div>
-
-    <select id="amwPayCountry" aria-label="Region">
-      <option value="PK" selected>South Asia / Local Wallets</option>
-      <option value="GLOBAL">International / Global Cards</option>
-    </select>
-
-    <div class="amw-method-grid">
-      <button type="button" class="amw-method-btn active" data-method="jazzcash">JazzCash</button>
-      <button type="button" class="amw-method-btn" data-method="easypaisa">Easypaisa</button>
-      <button type="button" class="amw-method-btn" data-method="card">Card (Visa/MC)</button>
-      <button type="button" class="amw-method-btn" data-method="global">Global Gateway</button>
-    </div>
-
-    <div id="amwMethodBox" class="amw-method-details"></div>
+  <span><strong>Monthly VIP</strong> (30 Days)</span>
+  <strong style="color:#4ade80;">PKR 500</strong>
+</div>
+<div class="amw-method-grid">
+  <button type="button" class="amw-method-btn active" data-method="jazzcash">JazzCash</button>
+  <button type="button" class="amw-method-btn" data-method="easypaisa">Easypaisa</button>
+  <button type="button" class="amw-method-btn" data-method="bank">Bank Transfer / Raast</button>
+  <button type="button" class="amw-method-btn" data-method="card">Card (Visa / Mastercard)</button>
+  <button type="button" class="amw-method-btn" data-method="cod">Cash on Delivery</button>
+</div>
+    
+    
+    <div id="amwMethodBox"> Class="amw-method-details"></div>
 
     <input id="amwPayContact" type="text" placeholder="Email or Mobile (e.g. name@domain.com)" />
     <input id="amwPayTxn" type="text" placeholder="Transaction / Reference ID (min 6 chars)" />
@@ -5342,6 +5359,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       <div id="filterStatus" class="filter-status">Select a filter to preview.</div>
     </div>
   </main>
+  
 
   <footer>
     Advanced Master Web &bull; Safe &amp; Clean Creative Tools
@@ -6731,6 +6749,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 
     <div id="planBadge" class="plan-pill">Plan: Free</div>
   </div>
+  
 
   <script>
     (function () {
@@ -6905,273 +6924,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
   </script>
 </body>
 </html> 
-
-
-<!DOCTYPE html>
-<html lang="sd" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMW Studio — Upload & Dashboard</title>
-  <style>
-    :root {
-      --bg: #0c0816;
-      --surface: #151024;
-      --card: #1b1430;
-      --item: #251c40;
-      --text: #f4f1ff;
-      --muted: #b7aed8;
-      --primary: #7c3aed;
-      --primary-2: #6d28d9;
-      --danger: #b91c1c;
-      --ok: #16a34a;
-      --border: rgba(255, 255, 255, 0.14);
-      --radius: 14px;
-    }
-
-    body.light-theme {
-      --bg: #f4f2fa;
-      --surface: #ffffff;
-      --card: #ffffff;
-      --item: #ece8f7;
-      --text: #18181b;
-      --muted: #52525b;
-      --border: rgba(24, 24, 27, 0.14);
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
-    }
-
-    .container {
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.2px;
-    }
-
-    .plan-pill {
-      background: var(--primary-2);
-      color: #fff;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* Main Upload Card */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .upload-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-upload {
-      background: linear-gradient(90deg, var(--primary-2), var(--primary));
-      color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .file-meta {
-      color: var(--muted);
-      font-size: 13px;
-      word-break: break-all;
-    }
-
-    .badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .badge {
-      background: var(--item);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .action-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-secondary {
-      flex: 1;
-      min-width: 160px;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--item);
-      color: var(--text);
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Dashboard Toggle */
-    .dash-toggle {
-      width: 100%;
-      padding: 13px 16px;
-      border: 0;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--primary-2), var(--primary));
-      color: #fff;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    /* Collapsible Dashboard */
-    .dash-panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .dash-panel[hidden] {
-      display: none !important;
-    }
-
-    .dash-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .dash-head h2 {
-      margin: 0;
-      font-size: 16px;
-    }
-
-    .btn-close {
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 5px 10px;
-      cursor: pointer;
-      font-size: 12px;
-    }
-
-    .search-input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--item);
-      color: var(--text);
-      outline: none;
-    }
-
-    .dash-item {
-      background: var(--item);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .dash-item strong { display: block; font-size: 14px; }
-    .dash-item small { color: var(--muted); font-size: 12px; }
-
-    .mini-btn {
-      border: 0;
-      border-radius: 8px;
-      padding: 7px 12px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .mini-btn.danger { background: var(--danger); }
-
-    select, input[type="checkbox"] { cursor: pointer; }
-
-    select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 10px;
-    }
-
-    .toast {
-      min-height: 22px;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--text);
-    }
-
-    .footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      padding: 6px 0 14px;
-    }
-  </style>
-</head>
-<body>
-  
+    
   
   <div class="container">
     <!-- 1. Header -->
@@ -7654,6 +7407,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       </div>
     </section>
   </div>
+    
 
   <!-- Verification / VIP Modal -->
   <div id="modalBg" class="modal-bg" hidden>
@@ -7732,6 +7486,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       <button type="button" class="secondary" onclick="openPanel('dashboard')">Dashboard</button>
     </div>
   </header>
+    
 
   <!-- Single Tool Cards (No Duplication) -->
   <section class="grid" id="tools-grid">
@@ -7759,6 +7514,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       <button type="button" onclick="openTranslator('ur-en')">Open Translator</button>
     </article>
   </section>
+    
 
   <!-- Dashboard Welcome Panel -->
   <section id="dashboard" class="panel active">
@@ -7781,6 +7537,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       <p id="video-msg" style="color: var(--muted); margin:0;">وڊيو چونڊيو (Select a video file)</p>
     </div>
   </section>
+    
 
   <!-- Photo Editing Panel -->
   <section id="photo-panel" class="panel">
@@ -7797,6 +7554,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       <p id="photo-msg" style="color: var(--muted); margin:0;">تصوير چونڊيو (Select a photo)</p>
     </div>
   </section>
+    
 
   <!-- Translator Panel -->
   <section id="translator-panel" class="panel">
@@ -7815,6 +7573,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
     </div>
     <div id="trans-status" class="status"></div>
   </section>
+    
 
   <script>
     function openPanel(panelId) {
