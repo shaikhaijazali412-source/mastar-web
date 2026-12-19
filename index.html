@@ -7717,6 +7717,190 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </html>
 
 
+<!-- 1. وڏو Self-Healing ڪوڊ -->
+<script>
+  (function () {
+    const ROUTES = {
+      video: "./video-studio.html",
+      photo: "./photo-studio.html",
+      en2ur: "./translator-en-ur.html",
+      ur2en: "./translator-ur-en.html",
+    };
+
+    window.__AMW_LOGS__ = window.__AMW_LOGS__ || [];
+    window.AMW_ROUTES = ROUTES;
+
+    function amwLogIssue(source, err) {
+      window.__AMW_LOGS__.push({
+        source,
+        msg: err && err.message ? err.message : String(err),
+        at: new Date().toISOString(),
+      });
+    }
+    window.amwLogIssue = amwLogIssue;
+
+    function detectRouteFromText(el) {
+      const text = (el.innerText || el.textContent || "").toLowerCase();
+      if (text.includes("video")) return ROUTES.video;
+      if (text.includes("photo")) return ROUTES.photo;
+      if (text.includes("english to urdu")) return ROUTES.en2ur;
+      if (text.includes("urdu to english")) return ROUTES.ur2en;
+      return null;
+    }
+
+    function openTarget(target) {
+      if (!target) return;
+      try {
+        window.location.assign(target);
+      } catch (e) {
+        amwLogIssue("openTarget", e);
+        window.location.href = target;
+      }
+    }
+
+    function healButtons() {
+      const candidates = document.querySelectorAll(
+        "[data-tool], [data-amw-route], button, a, .tool-card, .card"
+      );
+
+      candidates.forEach((el) => {
+        const key = el.getAttribute("data-tool") || el.getAttribute("data-amw-route");
+        const target = (key && (ROUTES[key] || key)) || detectRouteFromText(el);
+        if (!target) return;
+
+        if (el.tagName === "A") {
+          const href = el.getAttribute("href");
+          if (!href || href === "#" || href.startsWith("javascript:")) {
+            el.setAttribute("href", target);
+          }
+        }
+
+        if (el.dataset.amwHealed !== "1") {
+          el.dataset.amwHealed = "1";
+          el.addEventListener("click", function (ev) {
+            const currentKey = el.getAttribute("data-tool") || el.getAttribute("data-amw-route");
+            const currentTarget =
+              (currentKey && (ROUTES[currentKey] || currentKey)) || detectRouteFromText(el);
+            if (!currentTarget) return;
+
+            if (el.tagName !== "A" || !el.getAttribute("href") || el.getAttribute("href") === "#") {
+              ev.preventDefault();
+              openTarget(currentTarget);
+            }
+          });
+        }
+      });
+    }
+
+    function healMonogram() {
+      const bar = document.getElementById("amw-brand-bar");
+      if (!bar) return;
+      bar.style.setProperty("display", "flex", "important");
+      bar.style.setProperty("visibility", "visible", "important");
+      bar.style.setProperty("opacity", "1", "important");
+      bar.style.setProperty("pointer-events", "auto", "important");
+    }
+
+    window.amwHealButtons = healButtons;
+    window.amwHealMonogram = healMonogram;
+  })();
+</script>
+
+<!-- 2. ننڍو Dedupe ڪوڊ -->
+<script>
+  (function () {
+    function dedupeTools() {
+      const seen = new Set();
+      const cards = document.querySelectorAll("[data-tool], .tool-card, .card");
+
+      cards.forEach((card) => {
+        const raw = (card.getAttribute("data-tool") || card.innerText || "")
+          .toLowerCase()
+          .replace(/\s+/g, " ")
+          .trim();
+
+        let key = null;
+        if (raw.includes("video")) key = "video";
+        else if (raw.includes("photo")) key = "photo";
+        else if (raw.includes("english to urdu")) key = "en2ur";
+        else if (raw.includes("urdu to english")) key = "ur2en";
+
+        if (!key) return;
+        if (seen.has(key)) {
+          card.remove();
+        } else {
+          seen.add(key);
+        }
+      });
+    }
+    window.amwDedupeTools = dedupeTools;
+  })();
+</script>
+
+<!-- 3. مانيٽر سيٽنگ (سڀ کان هيٺان) -->
+<script>
+  (function () {
+    if (window.__AMW_MONITOR_STARTED__) return;
+    window.__AMW_MONITOR_STARTED__ = true;
+
+    function runMonitorCycle() {
+      try {
+        if (typeof window.amwDedupeTools === "function") window.amwDedupeTools();
+      } catch (e) {
+        if (window.amwLogIssue) window.amwLogIssue("dedupe", e);
+      }
+      try {
+        if (typeof window.amwHealButtons === "function") window.amwHealButtons();
+      } catch (e) {
+        if (window.amwLogIssue) window.amwLogIssue("healButtons", e);
+      }
+      try {
+        if (typeof window.amwHealMonogram === "function") window.amwHealMonogram();
+      } catch (e) {
+        if (window.amwLogIssue) window.amwLogIssue("healMonogram", e);
+      }
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runMonitorCycle);
+    } else {
+      runMonitorCycle();
+    }
+
+    setInterval(runMonitorCycle, 2500);
+  })();
+</script>
+
+
+<!-- 11 مانيٽرن جي شروعات ۾ رکڻ لاءِ ننڍو گيٽ -->
+<script>
+  window.__AMW_READY__ = false;
+  window.__AMW_MONITORS__ = window.__AMW_MONITORS__ || [];
+  function amwRegisterMonitor(name, fn) {
+    window.__AMW_MONITORS__.push({ name, fn });
+    try {
+      if (window.__AMW_READY__) fn();
+    } catch (e) {
+      window.__AMW_LOGS__ = window.__AMW_LOGS__ || [];
+      window.__AMW_LOGS__.push({ name, err: String(e) });
+    }
+  }
+  window.addEventListener("DOMContentLoaded", function () {
+    window.__AMW_READY__ = true;
+    for (var i = 0; i < window.__AMW_MONITORS__.length; i++) {
+      try {
+        window.__AMW_MONITORS__[i].fn();
+      } catch (e) {
+        window.__AMW_LOGS__ = window.__AMW_LOGS__ || [];
+        window.__AMW_LOGS__.push({ name: window.__AMW_MONITORS__[i].name, err: String(e) });
+      }
+    }
+  });
+</script>
+
+
+
+
   
   
   
