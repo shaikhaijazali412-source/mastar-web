@@ -7714,70 +7714,10 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 
 
 
-  <script>
-(function(){
-let filterName='normal', bright=100, contrast=100, imgFile=null;
-function previewImg(){return document.querySelector('#preview,#previewImage,#photoPreview,img[src^="blob:"],.preview img,img');}
-function apply(){
-  const img=previewImg(); if(!img) return;
-  let f='';
-  if(filterName==='vivid') f='saturate(1.8) ';
-  if(filterName==='hd') f='saturate(1.3) ';
-  if(filterName==='vintage') f='sepia(0.7) saturate(0.8) ';
-  if(filterName==='bw') f='grayscale(1) ';
-  img.style.filter=f+'brightness('+bright+'%) contrast('+contrast+'%)';
-}
-const fileInput=document.querySelector('input[type="file"]');
-if(fileInput){
-  fileInput.accept='image/*';
-  fileInput.addEventListener('change',e=>{
-    imgFile=e.target.files[0]; if(!imgFile) return;
-    let img=previewImg();
-    if(!img){img=document.createElement('img');img.style.maxWidth='100%';fileInput.parentNode.appendChild(img);}
-    img.src=URL.createObjectURL(imgFile); img.style.display='block'; apply();
-  });
-}
-document.querySelectorAll('button,a,div').forEach(el=>{
-  const t=(el.innerText||'').trim().toLowerCase();
-  if(t==='vivid'||t==='hd'||t==='vintage'||t==='black & white'||t==='normal'){
-    el.style.cursor='pointer';
-    el.onclick=()=>{filterName=t==='black & white'?'bw':t;apply();};
-  }
-  if(t.includes('download') && !t.includes('vip')){
-    el.style.cursor='pointer';
-    el.onclick=downloadPhoto;
-  }
-  if(t==='share'){
-    el.style.cursor='pointer';
-    el.onclick=sharePhoto;
-  }
-});
-const sliders=document.querySelectorAll('input[type="range"]');
-if(sliders[0]) sliders[0].oninput=e=>{bright=e.target.value;apply();};
-if(sliders[1]) sliders[1].oninput=e=>{contrast=e.target.value;apply();};
-function makeCanvas(cb){
-  const img=previewImg();
-  if(!img||!img.src){alert('Pehle photo lagao');return;}
-  const c=document.createElement('canvas');c.width=img.naturalWidth||800;c.height=img.naturalHeight||800;
-  const x=c.getContext('2d');x.filter=img.style.filter||'none';x.drawImage(img,0,0,c.width,c.height);
-  x.filter='none';x.font='bold '+(c.width/25)+'px Arial';x.fillStyle='rgba(255,255,255,0.8)';
-  x.fillText('Photo Studio',20,c.height-20);cb(c);
-}
-function downloadPhoto(){makeCanvas(c=>{const a=document.createElement('a');a.download='photo-studio.png';a.href=c.toDataURL('image/png');a.click();});}
-function sharePhoto(){makeCanvas(c=>{c.toBlob(async b=>{
-  const f=new File([b],'photo-studio.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],title:'Photo Studio'});
-  else downloadPhoto();
-});});}
-const langs={en:'English',ur:'Urdu - Pakistan',hi:'Hindi - India',bn:'Bangla - Bangladesh',ar:'Arabic - Saudi',fa:'Persian - Iran',ps:'Pashto - Afghanistan',tr:'Turkish - Turkey',id:'Indonesian',ms:'Malay - Malaysia',es:'Spanish - Spain',fr:'French - France',de:'German - Germany',it:'Italian - Italy',pt:'Portuguese - Portugal',ru:'Russian - Russia',zh:'Chinese - China',ja:'Japanese - Japan',ko:'Korean - Korea',th:'Thai - Thailand',vi:'Vietnamese - Vietnam',nl:'Dutch - Netherlands',pl:'Polish - Poland',pa:'Punjabi',sd:'Sindhi'};
-const sel=document.createElement('select');
-sel.style.cssText='position:fixed;top:10px;right:10px;z-index:9999;padding:8px;border-radius:8px;';
-Object.entries(langs).forEach(([k,v])=>{const o=document.createElement('option');o.value=k;o.textContent=v;sel.appendChild(o);});
-document.body.appendChild(sel);
-sel.onchange=()=>{document.documentElement.lang=sel.value;alert('Language: '+langs[sel.value]);};
-})();.            
- </script>  
 
+00
+
+  
 
   <style>
   [data-tool], .tool-card, .open-btn, button, a[role="button"] {
@@ -7839,9 +7779,7 @@ sel.onchange=()=>{document.documentElement.lang=sel.value;alert('Language: '+lan
 </script>
 
 
-...आपका पुराना कोड...
-
-<style>
+<style>   
   .card, .card *, button, a {
     -webkit-user-select: none;
     user-select: none;
@@ -7864,7 +7802,7 @@ sel.onchange=()=>{document.documentElement.lang=sel.value;alert('Language: '+lan
   });
 </script>
 </body>
-
+</html> 
 
   
   
