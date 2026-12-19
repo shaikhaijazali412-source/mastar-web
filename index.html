@@ -7899,6 +7899,37 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </script>
 
 
+`all-tools.html`
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Tools</title>
+<style>body{font-family:sans-serif;text-align:center;padding:15px}button{padding:10px 15px;margin:5px;border-radius:8px;border:0;background:#000;color:#fff}.box{border:1px solid #ddd;border-radius:12px;padding:15px;margin:15px 0}img,video{max-width:100%;margin-top:10px;border-radius:10px}textarea{width:100%;height:80px;padding:10px;font-size:16px}#out{font-size:22px;margin-top:10px;direction:rtl}</style>
+</head><body>
+<h2>🛠 All Tools</h2>
+<div class="box"><h3>📸 Photo Studio</h3>
+<input type="file" id="up1" accept="image/*"><br><img id="pic">
+<br><button onclick="f1('grayscale(100%)')">Black & White</button>
+<button onclick="f1('sepia(100%)')">Sepia</button>
+<button onclick="f1('none')">Original</button></div>
+<div class="box"><h3>🎥 Video Studio</h3>
+<input type="file" id="up2" accept="video/*"><br><video id="vid" controls></video>
+<br><button onclick="f2('grayscale(100%)')">Black & White</button>
+<button onclick="f2('sepia(100%)')">Sepia</button>
+<button onclick="f2('none')">Original</button></div>
+<div class="box"><h3>English to Urdu</h3>
+<textarea id="inp" placeholder="Type English here..."></textarea>
+<br><button onclick="tr()">Translate</button><div id="out"></div></div>
+<br><a href="index.html">⬅ واپس ہوم</a>
+<script>
+function f1(x){document.getElementById('pic').style.filter=x}
+document.getElementById('up1').onchange=e=>{let r=new FileReader();r.onload=()=>document.getElementById('pic').src=r.result;r.readAsDataURL(e.target.files[0])}
+function f2(x){document.getElementById('vid').style.filter=x}
+document.getElementById('up2').onchange=e=>{document.getElementById('vid').src=URL.createObjectURL(e.target.files[0])}
+let d={salam:"سلام",shukria:"شکریہ",mohabbat:"محبت",dost:"دوست",dil:"دل",zindagi:"زندگی",khushi:"خوشی",pani:"پانی",khaana:"کھانا",ghar:"گھر",bhai:"بھائی",behen:"بہن",maa:"ماں",baap:"باپ",aaj:"آج",kal:"کل",kya:"کیا",kaise:"کیسے",kahan:"کہاں",kyun:"کیوں",acha:"اچھا",bura:"برا",bara:"بڑا",chota:"چھوٹا",pyar:"پیار",naam:"نام",kaam:"کام",paise:"پیسے",waqt:"وقت",duniya:"دنیا",allah:"اللہ"};
+function tr(){let t=document.getElementById('inp').value.toLowerCase().split(" ");document.getElementById('out').innerText=t.map(w=>d[w]||w).join(" ")}
+</script>
+</body></html>
 
 
   
