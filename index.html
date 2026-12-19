@@ -7526,6 +7526,408 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </script>
 
 
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Studio — Complete Working Fix</title>
+  <style>
+    :root {
+      --bg: #0c0718;
+      --card: #17102c;
+      --item: #241942;
+      --text: #f5f3ff;
+      --muted: #c2b8e6;
+      --accent: #7c3aed;
+      --accent2: #5b21b6;
+      --border: rgba(255, 255, 255, 0.14);
+    }
+    body.light {
+      --bg: #f4f2fa;
+      --card: #ffffff;
+      --item: #ece8f7;
+      --text: #161420;
+      --muted: #524f63;
+      --border: rgba(22, 20, 32, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .app { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .topbar, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .topbar { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+    .btn {
+      border: 0; border-radius: 999px; padding: 9px 14px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+      color: #fff; font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .btn.ghost { background: var(--item); color: var(--text); border: 1px solid var(--border); }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .chip {
+      border: 1px solid var(--border); background: var(--item); color: var(--text);
+      border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+    .canvas-wrap {
+      background: #070410; border: 1px solid var(--border); border-radius: 12px;
+      min-height: 210px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    canvas { max-width: 100%; max-height: 320px; display: block; }
+    .slider-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+    .slider-row input { flex: 1; }
+    .dash-panel[hidden], .modal-bg[hidden], .toast[hidden] { display: none !important; }
+    .dash-item {
+      background: var(--item); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(6, 4, 14, 0.8);
+      display: flex; align-items: center; justify-content: center; padding: 14px; z-index: 9999;
+    }
+    .modal {
+      width: 100%; max-width: 400px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .modal input, .search {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--item); color: var(--text);
+    }
+    .toast {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--accent2); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 13px; z-index: 10000;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="row">
+        <select id="langSelect" class="chip" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="ur">Urdu - Pakistan</option>
+          <option value="ar">Arabic</option>
+        </select>
+        <span id="planTag" class="chip">Plan: Free</span>
+      </div>
+      <button id="vipBtn" class="btn" type="button">VIP Unlock</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <label class="btn" for="photoInput">Choose File</label>
+        <input id="photoInput" type="file" accept="image/*" hidden />
+        <span id="fileStatus" style="font-size:12px;color:var(--muted);">No file chosen</span>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="studioCanvas" width="480" height="240"></canvas>
+      </div>
+
+      <div class="row" id="filterBar">
+        <button class="chip" data-filter="Normal" aria-pressed="true" type="button">Normal</button>
+        <button class="chip" data-filter="Vivid" aria-pressed="false" type="button">Vivid</button>
+        <button class="chip" data-filter="HD" aria-pressed="false" type="button">HD</button>
+        <button class="chip" data-filter="Vintage" aria-pressed="false" type="button">Vintage</button>
+        <button class="chip" data-filter="BW" aria-pressed="false" type="button">Black &amp; White</button>
+        <button class="chip" data-filter="VIP" aria-pressed="false" type="button">VIP Filter</button>
+      </div>
+
+      <div class="slider-row">
+        <span>Brightness</span>
+        <input id="brightnessRange" type="range" min="50" max="150" value="107" />
+        <span id="brightnessVal">107%</span>
+      </div>
+      <div class="slider-row">
+        <span>Contrast</span>
+        <input id="contrastRange" type="range" min="50" max="150" value="100" />
+        <span id="contrastVal">100%</span>
+      </div>
+
+      <div class="row">
+        <button id="shareBtn" class="btn ghost" type="button">Share</button>
+        <button id="downloadBtn" class="btn" type="button">Download</button>
+      </div>
+    </div>
+
+    <div class="row" id="badgeRow">
+      <button class="chip" data-badge="trusted" aria-pressed="true" type="button">Trusted</button>
+      <button class="chip" data-badge="clean" aria-pressed="true" type="button">Clean</button>
+      <button class="chip" data-badge="pro" aria-pressed="false" type="button">Professional</button>
+      <button class="chip" data-badge="best" aria-pressed="false" type="button">Best Experience</button>
+    </div>
+
+    <button id="dashToggle" class="btn" style="border-radius:12px;width:100%;" aria-expanded="false" type="button">
+      Dashboard
+    </button>
+
+    <section id="dashPanel" class="card dash-panel" hidden>
+      <strong>Dashboard Settings</strong>
+      <input id="dashSearch" class="search" type="search" placeholder="Search Filter..." />
+      <div class="dash-item" data-q="dark mode theme">
+        <span>Dark Mode</span>
+        <input id="optDark" type="checkbox" checked />
+      </div>
+      <div class="dash-item" data-q="notifications alerts">
+        <span>Notifications</span>
+        <input id="optNotif" type="checkbox" checked />
+      </div>
+      <div class="dash-item" data-q="account plan vip free">
+        <span id="dashPlanText">Account: Free</span>
+        <button id="switchPlanBtn" class="chip" type="button">Switch Plan</button>
+      </div>
+      <div class="dash-item" data-q="reset">
+        <span>Reset Settings</span>
+        <button id="resetBtn" class="chip" type="button">Reset</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Verification / VIP Modal -->
+  <div id="modalBg" class="modal-bg" hidden>
+    <div class="modal">
+      <strong id="modalTitle">Verification Step 1 of 2</strong>
+      <p id="modalDesc" style="margin:0;font-size:13px;color:var(--muted);">
+        Enter code 2026 to verify and unlock real export.
+      </p>
+      <input id="modalCode" type="text" value="2026" />
+      <div class="row">
+        <button id="modalConfirm" class="btn" type="button">Verify &amp; Continue</button>
+        <button id="modalCancel" class="btn ghost" type="button">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script>
+  (() => {
+    const KEY = "amw_photo_studio_fixed_v1";
+    const defaults = {
+      verified: false, vip: false, dark: true, notif: true,
+      lang: "en", filter: "Normal", brightness: 107, contrast: 100
+    };
+    let state;
+    try { state = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
+    catch { state = { ...defaults }; }
+
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
+    const canvas = document.getElementById("studioCanvas");
+    const ctx = canvas.getContext("2d");
+    const toastEl = document.getElementById("toast");
+    let img = null;
+    let pendingAction = null;
+
+    const showToast = (msg, force = false) => {
+      if (!state.notif && !force) return;
+      toastEl.textContent = msg;
+      toastEl.hidden = false;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { toastEl.hidden = true; }, 2400);
+    };
+
+    const filterCss = () => {
+      const map = {
+        Normal: "",
+        Vivid: "saturate(1.45)",
+        HD: "contrast(1.22)",
+        Vintage: "sepia(0.45)",
+        BW: "grayscale(1)",
+        VIP: "saturate(1.6) contrast(1.15)"
+      };
+      return `${map[state.filter] || ""} brightness(${state.brightness}%) contrast(${state.contrast}%)`.trim();
+    };
+
+    const renderCanvas = () => {
+      ctx.save();
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.filter = filterCss();
+      if (img) {
+        const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
+        const w = img.width * scale;
+        const h = img.height * scale;
+        ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+        if (!state.vip) {
+          ctx.filter = "none";
+          ctx.fillStyle = "rgba(255,255,255,0.55)";
+          ctx.font = "bold 14px sans-serif";
+          ctx.fillText("FREE WATERMARK", 12, canvas.height - 12);
+        }
+      } else {
+        ctx.filter = "none";
+        ctx.fillStyle = "#9f94c7";
+        ctx.font = "15px sans-serif";
+        ctx.fillText("Select an image to edit", 145, 125);
+      }
+      ctx.restore();
+    };
+
+    const syncUI = () => {
+      document.body.classList.toggle("light", !state.dark);
+      document.getElementById("optDark").checked = state.dark;
+      document.getElementById("optNotif").checked = state.notif;
+      document.getElementById("langSelect").value = state.lang;
+      document.getElementById("brightnessRange").value = state.brightness;
+      document.getElementById("contrastRange").value = state.contrast;
+      document.getElementById("brightnessVal").textContent = `${state.brightness}%`;
+      document.getElementById("contrastVal").textContent = `${state.contrast}%`;
+      const planLabel = state.vip ? "Plan: VIP" : "Plan: Free";
+      document.getElementById("planTag").textContent = planLabel;
+      document.getElementById("dashPlanText").textContent = `Account: ${state.vip ? "VIP" : "Free"}`;
+      document.querySelectorAll("#filterBar .chip").forEach(b => {
+        b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter));
+      });
+      renderCanvas();
+    };
+
+    const runDownload = () => {
+      if (!img) return showToast("Choose a photo first", true);
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = "photo-studio-export.png";
+      a.click();
+      showToast("Download started", true);
+    };
+
+    const openVerify = (title, desc, fn) => {
+      pendingAction = fn;
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalDesc").textContent = desc;
+      document.getElementById("modalBg").hidden = false;
+    };
+
+    document.getElementById("modalCancel").onclick = () => {
+      pendingAction = null;
+      document.getElementById("modalBg").hidden = true;
+    };
+
+    document.getElementById("modalConfirm").onclick = () => {
+      const code = document.getElementById("modalCode").value.trim();
+      if (code !== "2026") return showToast("Enter code 2026", true);
+      state.verified = true;
+      save();
+      document.getElementById("modalBg").hidden = true;
+      const fn = pendingAction;
+      pendingAction = null;
+      if (fn) fn();
+    };
+
+    document.getElementById("photoInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      document.getElementById("fileStatus").textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const nextImg = new Image();
+        nextImg.onload = () => { img = nextImg; renderCanvas(); showToast("Photo loaded"); };
+        nextImg.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("filterBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      const f = btn.dataset.filter;
+      if (f === "VIP" && !state.vip && !state.verified) {
+        return openVerify("Verification Step 1 of 2", "Verify code 2026 to unlock VIP Filter.", () => {
+          state.filter = "VIP"; save(); syncUI(); showToast("VIP Filter active", true);
+        });
+      }
+      state.filter = f; save(); syncUI(); showToast(`Filter: ${f}`);
+    });
+
+    document.getElementById("brightnessRange").oninput = (e) => {
+      state.brightness = Number(e.target.value); save(); syncUI();
+    };
+    document.getElementById("contrastRange").oninput = (e) => {
+      state.contrast = Number(e.target.value); save(); syncUI();
+    };
+
+    document.getElementById("downloadBtn").onclick = () => {
+      if (!state.vip && !state.verified) {
+        return openVerify("Verification Step 1 of 2", "Verify code 2026 to start real download.", runDownload);
+      }
+      runDownload();
+    };
+
+    document.getElementById("shareBtn").onclick = async () => {
+      if (navigator.share) {
+        try { await navigator.share({ title: "Photo Studio", url: location.href }); return; } catch {}
+      }
+      navigator.clipboard?.writeText(location.href);
+      showToast("Link copied", true);
+    };
+
+    document.getElementById("vipBtn").onclick = () => {
+      openVerify("VIP Unlock", "Enter code 2026 to activate VIP (removes watermark).", () => {
+        state.vip = true; state.verified = true; save(); syncUI(); showToast("VIP unlocked", true);
+      });
+    };
+
+    document.getElementById("langSelect").onchange = (e) => {
+      state.lang = e.target.value; save(); showToast(`Language: ${state.lang}`, true);
+    };
+
+    // Dashboard starts CLOSED and toggles on click
+    const dashPanel = document.getElementById("dashPanel");
+    const dashToggle = document.getElementById("dashToggle");
+    dashPanel.hidden = true;
+    dashToggle.onclick = () => {
+      const open = dashPanel.hidden;
+      dashPanel.hidden = !open;
+      dashToggle.setAttribute("aria-expanded", String(open));
+    };
+
+    document.getElementById("optDark").onchange = (e) => { state.dark = e.target.checked; save(); syncUI(); };
+    document.getElementById("optNotif").onchange = (e) => { state.notif = e.target.checked; save(); };
+    document.getElementById("switchPlanBtn").onclick = () => { state.vip = !state.vip; save(); syncUI(); };
+    document.getElementById("resetBtn").onclick = () => {
+      state = { ...defaults }; save(); syncUI(); showToast("Settings reset", true);
+    };
+
+    document.getElementById("dashSearch").oninput = (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      document.querySelectorAll("#dashPanel .dash-item").forEach(row => {
+        row.style.display = !q || row.dataset.q.includes(q) ? "" : "none";
+      });
+    };
+
+    document.getElementById("badgeRow").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      const next = btn.getAttribute("aria-pressed") !== "true";
+      btn.setAttribute("aria-pressed", String(next));
+      showToast(`${btn.textContent}: ${next ? "ON" : "OFF"}`);
+    });
+
+    syncUI();
+  })();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
 
 
 
