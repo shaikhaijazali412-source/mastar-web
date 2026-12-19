@@ -7731,54 +7731,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
   }
 </style>
 
-<script>
-(() => {
-  if (window.__AMW_HOME_ROUTER__) return;
-  window.__AMW_HOME_ROUTER__ = true;
-
-  const openSectionFor = (label) => {
-    const t = (label || "").toLowerCase();
-    const targets = [
-      { keys: ["video", "studio"], ids: ["videoStudio", "video-studio", "videoPanel"] },
-      { keys: ["photo", "edit"], ids: ["photoStudio", "photo-studio", "app", "studioCanvas"] },
-      { keys: ["translat"], ids: ["translatorBox", "translator", "openTranslator"] }
-    ];
-
-    for (const grp of targets) {
-      if (grp.keys.some(k => t.includes(k))) {
-        for (const id of grp.ids) {
-          const el = document.getElementById(id);
-          if (el) {
-            el.hidden = false;
-            el.style.display = "";
-            el.scrollIntoView({ behavior: "smooth", block: "start" });
-            return true;
-          }
-        }
-      }
-    }
-    return false;
-  };
-
-  document.addEventListener("click", (e) => {
-    const card = e.target.closest("button, a, [role='button'], .card, .tool-card, [class*='card'], [class*='btn']");
-    if (!card) return;
-
-    const href = card.getAttribute("href");
-    if (href && href !== "#" && !href.startsWith("javascript:")) {
-      return; // ਅਸਲੀ ਲਿੰਕ ਨੂੰ ਖੁੱਲ੍ਹਣ ਦਿਓ
-    }
-
-    const text = (card.textContent || "").trim();
-    const opened = openSectionFor(text);
-    if (!opened && typeof card.onclick === "function") {
-      card.onclick(e);
-    }
-  }, true);
-})();
-</script>
-
-
+  
 <style>   
   .card, .card *, button, a {
     -webkit-user-select: none;
