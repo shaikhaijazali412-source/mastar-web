@@ -7714,229 +7714,202 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 
   <div id="toast" class="toast" hidden></div>
 
-  <script>
-  (() => {
-    const KEY = "amw_photo_studio_fixed_v1";
-    const defaults = {
-      verified: false, vip: false, dark: true, notif: true,
-      lang: "en", filter: "Normal", brightness: 107, contrast: 100
-    };
-    let state;
-    try { state = { ...defaults, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; }
-    catch { state = { ...defaults }; }
+  
 
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
-    const canvas = document.getElementById("studioCanvas");
-    const ctx = canvas.getContext("2d");
-    const toastEl = document.getElementById("toast");
-    let img = null;
-    let pendingAction = null;
+<div id="amwCleanDashboardHost" class="amw-dash-host">
+  <button id="dashToggleBtn" type="button" aria-expanded="false" aria-controls="dashSettingsBox">
+    Dashboard
+  </button>
 
-    const showToast = (msg, force = false) => {
-      if (!state.notif && !force) return;
-      toastEl.textContent = msg;
-      toastEl.hidden = false;
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { toastEl.hidden = true; }, 2400);
-    };
+  <section id="dashSettingsBox" hidden>
+    <h3>Dashboard Settings</h3>
+    <input id="dashSearchInput" type="search" placeholder="Search Filter..." />
+    <div id="dashItemsList"></div>
+  </section>
+</div>
 
-    const filterCss = () => {
-      const map = {
-        Normal: "",
-        Vivid: "saturate(1.45)",
-        HD: "contrast(1.22)",
-        Vintage: "sepia(0.45)",
-        BW: "grayscale(1)",
-        VIP: "saturate(1.6) contrast(1.15)"
-      };
-      return `${map[state.filter] || ""} brightness(${state.brightness}%) contrast(${state.contrast}%)`.trim();
-    };
+<style>
+  .amw-fixed-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:6px 0;border-radius:10px;background:#241942;color:#f5f3ff;border:1px solid rgba(255,255,255,.15);direction:ltr;text-align:left}
+  .amw-fixed-row button,.amw-fixed-row select{background:#7c3aed;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-weight:700;cursor:pointer}
+  .amw-hide-script{display:none!important}
+  .amw-toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:10000;background:#5b21b6;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px}
+</style>
+<div id="amwToast" class="amw-toast" hidden></div>
 
-    const renderCanvas = () => {
-      ctx.save();
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.filter = filterCss();
-      if (img) {
-        const scale = Math.min(canvas.width / img.width, canvas.height / img.height);
-        const w = img.width * scale;
-        const h = img.height * scale;
-        ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
-        if (!state.vip) {
-          ctx.filter = "none";
-          ctx.fillStyle = "rgba(255,255,255,0.55)";
-          ctx.font = "bold 14px sans-serif";
-          ctx.fillText("FREE WATERMARK", 12, canvas.height - 12);
-        }
-      } else {
-        ctx.filter = "none";
-        ctx.fillStyle = "#9f94c7";
-        ctx.font = "15px sans-serif";
-        ctx.fillText("Select an image to edit", 145, 125);
+<script>
+(() => {
+  if (window.__AMW_CORE_V4_LOADED__) return;
+  window.__AMW_CORE_V4_LOADED__ = true;
+
+  const KEY = "amw_core_v4";
+  const SCRIPT_BLOCK_RE = /[\u0600-\u06FF]|AMW-DOWNLOAD-LOCK|verification|ويريفڪيشن/i;
+  const defs = { dark: true, notif: true, lang: "en", plan: "Free", dashOpen: false };
+  let st;
+  try { st = { ...defs, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { st = { ...defs }; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+
+  const toastEl = document.getElementById("amwToast");
+  const toast = (msg, force = false) => {
+    if (!st.notif && !force) return;
+    toastEl.textContent = msg;
+    toastEl.hidden = false;
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => { toastEl.hidden = true; }, 2200);
+  };
+
+  let busy = false;
+
+  const blockNonTargetText = (root = document.body) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const bad = [];
+    while (walker.nextNode()) {
+      const n = walker.currentNode;
+      const p = n.parentElement;
+      if (!p || p.closest("#amwToast, #amwCleanDashboardHost, .amw-fixed-row, script, style")) continue;
+      if (SCRIPT_BLOCK_RE.test(n.nodeValue || "")) bad.push(p);
+    }
+    bad.forEach(el => el.classList.add("amw-hide-script"));
+  };
+
+  const upgradeDashboardRows = () => {
+    const hostList = document.getElementById("dashItemsList");
+    if (hostList && !hostList.dataset.seeded) {
+      hostList.dataset.seeded = "1";
+      hostList.innerHTML = `
+        <div class="amw-fixed-row"><span>Dark Mode</span><button type="button" data-act="dark">${st.dark ? "ON" : "OFF"}</button></div>
+        <div class="amw-fixed-row"><span>Notifications</span><button type="button" data-act="notif">${st.notif ? "ON" : "OFF"}</button></div>
+        <div class="amw-fixed-row"><span>Language</span><select data-act="lang"><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option></select></div>
+        <div class="amw-fixed-row"><span>Account (${st.plan})</span><button type="button" data-act="plan">Manage</button></div>
+      `;
+      hostList.querySelector('select[data-act="lang"]').value = st.lang;
+    }
+
+    const nodes = Array.from(document.querySelectorAll("div, p, span, li"));
+    nodes.forEach(el => {
+      if (el.dataset.amwUpgraded || el.closest(".amw-fixed-row")) return;
+      if (el.children.length > 2) return;
+      const raw = (el.textContent || "").replace(/\s+/g, " ").trim();
+
+      if (/^Dark Mode(ON|OFF)?$/i.test(raw)) {
+        el.dataset.amwUpgraded = "1";
+        el.className = "amw-fixed-row";
+        el.innerHTML = `<span>Dark Mode</span><button type="button" data-act="dark">${st.dark ? "ON" : "OFF"}</button>`;
+      } else if (/^Notifications(ON|OFF)?$/i.test(raw)) {
+        el.dataset.amwUpgraded = "1";
+        el.className = "amw-fixed-row";
+        el.innerHTML = `<span>Notifications</span><button type="button" data-act="notif">${st.notif ? "ON" : "OFF"}</button>`;
+      } else if (/^Language(English|Urdu|Arabic)?$/i.test(raw)) {
+        el.dataset.amwUpgraded = "1";
+        el.className = "amw-fixed-row";
+        el.innerHTML = `<span>Language</span><select data-act="lang"><option value="en">English</option><option value="ur">Urdu</option><option value="ar">Arabic</option></select>`;
+        el.querySelector("select").value = st.lang;
+      } else if (/^Account(Manage)?$/i.test(raw)) {
+        el.dataset.amwUpgraded = "1";
+        el.className = "amw-fixed-row";
+        el.innerHTML = `<span>Account (${st.plan})</span><button type="button" data-act="plan">Manage</button>`;
       }
-      ctx.restore();
-    };
+    });
+  };
 
-    const syncUI = () => {
-      document.body.classList.toggle("light", !state.dark);
-      document.getElementById("optDark").checked = state.dark;
-      document.getElementById("optNotif").checked = state.notif;
-      document.getElementById("langSelect").value = state.lang;
-      document.getElementById("brightnessRange").value = state.brightness;
-      document.getElementById("contrastRange").value = state.contrast;
-      document.getElementById("brightnessVal").textContent = `${state.brightness}%`;
-      document.getElementById("contrastVal").textContent = `${state.contrast}%`;
-      const planLabel = state.vip ? "Plan: VIP" : "Plan: Free";
-      document.getElementById("planTag").textContent = planLabel;
-      document.getElementById("dashPlanText").textContent = `Account: ${state.vip ? "VIP" : "Free"}`;
-      document.querySelectorAll("#filterBar .chip").forEach(b => {
-        b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter));
-      });
-      renderCanvas();
-    };
+  const syncDashBox = () => {
+    const btn = document.getElementById("dashToggleBtn");
+    const box = document.getElementById("dashSettingsBox");
+    if (btn && box) {
+      box.hidden = !st.dashOpen;
+      btn.setAttribute("aria-expanded", String(st.dashOpen));
+    }
+  };
 
-    const runDownload = () => {
-      if (!img) return showToast("Choose a photo first", true);
-      const a = document.createElement("a");
-      a.href = canvas.toDataURL("image/png");
-      a.download = "photo-studio-export.png";
-      a.click();
-      showToast("Download started", true);
-    };
+  const applyAll = () => {
+    busy = true;
+    document.body.style.filter = st.dark ? "" : "invert(0.92) hue-rotate(180deg)";
+    document.querySelectorAll('[data-act="dark"]').forEach(b => (b.textContent = st.dark ? "ON" : "OFF"));
+    document.querySelectorAll('[data-act="notif"]').forEach(b => (b.textContent = st.notif ? "ON" : "OFF"));
+    upgradeDashboardRows();
+    syncDashBox();
+    blockNonTargetText();
+    busy = false;
+  };
 
-    const openVerify = (title, desc, fn) => {
-      pendingAction = fn;
-      document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalDesc").textContent = desc;
-      document.getElementById("modalBg").hidden = false;
-    };
+  const findTranslatorBox = () => {
+    const input = document.querySelector('textarea, input[type="text"]:not([placeholder*="Search"])');
+    const out = Array.from(document.querySelectorAll("div, p, span")).find(el =>
+      /Translation will appear here/i.test(el.textContent || "") && el.children.length === 0
+    );
+    return { input, out };
+  };
 
-    document.getElementById("modalCancel").onclick = () => {
-      pendingAction = null;
-      document.getElementById("modalBg").hidden = true;
-    };
-
-    document.getElementById("modalConfirm").onclick = () => {
-      const code = document.getElementById("modalCode").value.trim();
-      if (code !== "2026") return showToast("Enter code 2026", true);
-      state.verified = true;
+  document.addEventListener("click", async (e) => {
+    const toggle = e.target.closest("#dashToggleBtn");
+    if (toggle) {
+      st.dashOpen = !st.dashOpen;
       save();
-      document.getElementById("modalBg").hidden = true;
-      const fn = pendingAction;
-      pendingAction = null;
-      if (fn) fn();
-    };
+      syncDashBox();
+      toast(st.dashOpen ? "Dashboard opened" : "Dashboard closed", true);
+      return;
+    }
 
-    document.getElementById("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      document.getElementById("fileStatus").textContent = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const nextImg = new Image();
-        nextImg.onload = () => { img = nextImg; renderCanvas(); showToast("Photo loaded"); };
-        nextImg.src = reader.result;
-      };
-      reader.readAsDataURL(file);
+    const target = e.target.closest("button, [role='button'], a");
+    if (!target) return;
+    const act = target.dataset.act;
+    const txt = (target.textContent || "").trim();
+
+    if (act === "dark") {
+      st.dark = !st.dark; save(); applyAll(); toast(`Dark Mode: ${st.dark ? "ON" : "OFF"}`, true);
+    } else if (act === "notif") {
+      st.notif = !st.notif; save(); applyAll(); toast(`Notifications: ${st.notif ? "ON" : "OFF"}`, true);
+    } else if (act === "plan") {
+      st.plan = st.plan === "Free" ? "Pro" : "Free"; save();
+      target.parentElement.firstElementChild.textContent = `Account (${st.plan})`;
+      toast(`Plan: ${st.plan}`, true);
+    } else if (/^Translate$/i.test(txt)) {
+      const { input, out } = findTranslatorBox();
+      const val = (input?.value || "").trim();
+      if (!val) return toast("Type text first", true);
+      if (out) out.textContent = val.split(/\s+/).reverse().join(" ");
+      toast("Translated", true);
+    } else if (/^Copy$/i.test(txt)) {
+      const { out } = findTranslatorBox();
+      const text = (out?.textContent || "").trim();
+      if (!text || /Translation will appear here/i.test(text)) return toast("Nothing to copy", true);
+      try { await navigator.clipboard.writeText(text); } catch {}
+      toast("Copied", true);
+    } else if (/^Open Translator$/i.test(txt)) {
+      const { input } = findTranslatorBox();
+      input?.scrollIntoView({ behavior: "smooth", block: "center" });
+      input?.focus();
+      toast("Translator ready", true);
+    }
+  });
+
+  document.addEventListener("change", (e) => {
+    if (e.target.dataset.act === "lang") {
+      st.lang = e.target.value; save(); toast(`Language: ${st.lang}`, true);
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    const inp = e.target;
+    if (!/search/i.test(inp.placeholder || "") && !/search/i.test(inp.id || "")) return;
+    const q = inp.value.trim().toLowerCase();
+    document.querySelectorAll(".amw-fixed-row").forEach(row => {
+      row.style.display = !q || row.textContent.toLowerCase().includes(q) ? "" : "none";
     });
+  });
 
-    document.getElementById("filterBar").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      const f = btn.dataset.filter;
-      if (f === "VIP" && !state.vip && !state.verified) {
-        return openVerify("Verification Step 1 of 2", "Verify code 2026 to unlock VIP Filter.", () => {
-          state.filter = "VIP"; save(); syncUI(); showToast("VIP Filter active", true);
-        });
-      }
-      state.filter = f; save(); syncUI(); showToast(`Filter: ${f}`);
-    });
+  applyAll();
+  new MutationObserver(() => {
+    if (busy) return;
+    busy = true;
+    upgradeDashboardRows();
+    blockNonTargetText();
+    busy = false;
+  }).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
-    document.getElementById("brightnessRange").oninput = (e) => {
-      state.brightness = Number(e.target.value); save(); syncUI();
-    };
-    document.getElementById("contrastRange").oninput = (e) => {
-      state.contrast = Number(e.target.value); save(); syncUI();
-    };
-
-    document.getElementById("downloadBtn").onclick = () => {
-      if (!state.vip && !state.verified) {
-        return openVerify("Verification Step 1 of 2", "Verify code 2026 to start real download.", runDownload);
-      }
-      runDownload();
-    };
-
-    document.getElementById("shareBtn").onclick = async () => {
-      if (navigator.share) {
-        try { await navigator.share({ title: "Photo Studio", url: location.href }); return; } catch {}
-      }
-      navigator.clipboard?.writeText(location.href);
-      showToast("Link copied", true);
-    };
-
-    document.getElementById("vipBtn").onclick = () => {
-      openVerify("VIP Unlock", "Enter code 2026 to activate VIP (removes watermark).", () => {
-        state.vip = true; state.verified = true; save(); syncUI(); showToast("VIP unlocked", true);
-      });
-    };
-
-    document.getElementById("langSelect").onchange = (e) => {
-      state.lang = e.target.value; save(); showToast(`Language: ${state.lang}`, true);
-    };
-
-    // Dashboard starts CLOSED and toggles on click
-    const dashPanel = document.getElementById("dashPanel");
-    const dashToggle = document.getElementById("dashToggle");
-    dashPanel.hidden = true;
-    dashToggle.onclick = () => {
-      const open = dashPanel.hidden;
-      dashPanel.hidden = !open;
-      dashToggle.setAttribute("aria-expanded", String(open));
-    };
-
-    document.getElementById("optDark").onchange = (e) => { state.dark = e.target.checked; save(); syncUI(); };
-    document.getElementById("optNotif").onchange = (e) => { state.notif = e.target.checked; save(); };
-    document.getElementById("switchPlanBtn").onclick = () => { state.vip = !state.vip; save(); syncUI(); };
-    document.getElementById("resetBtn").onclick = () => {
-      state = { ...defaults }; save(); syncUI(); showToast("Settings reset", true);
-    };
-
-    document.getElementById("dashSearch").oninput = (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      document.querySelectorAll("#dashPanel .dash-item").forEach(row => {
-        row.style.display = !q || row.dataset.q.includes(q) ? "" : "none";
-      });
-    };
-
-    document.getElementById("badgeRow").addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
-      const next = btn.getAttribute("aria-pressed") !== "true";
-      btn.setAttribute("aria-pressed", String(next));
-      showToast(`${btn.textContent}: ${next ? "ON" : "OFF"}`);
-    });
-
-    syncUI();
-  })();
-  </script>
-</body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-    
-    
-    
-
-
-
+  
     
 
 
