@@ -3277,13 +3277,31 @@ Ccss wet ss
     "contrast(135%) brightness(105%)"
   ];
 
-  // 50% رعايتي ريٽ (ٻين ويبن جي ڀيٽ ۾ اڌ قيمت)
+  // Auto رعايتي ريٽ (ٻين ويبن جي ڀيٽ ۾ اڌ قيمت)
+  
   const amwCountryRates = {
-    PK: { label: "PKR", market: 1000, ourPrice: 500 },
-    AE: { label: "AED", market: 40, ourPrice: 20 },
-    SA: { label: "SAR", market: 40, ourPrice: 20 },
-    US: { label: "USD", market: 10, ourPrice: 5 },
-    GB: { label: "GBP", market: 8, ourPrice: 4 }
+  const VIP_PRICE = {
+  PK: 'Pakistan: JazzCash, Easypaisa, Card - VIP Rs 199',
+  IN: 'India: UPI, Paytm, Card - VIP ₹149',
+  BD: 'Bangladesh: bKash - VIP ৳199',
+  NP: 'Nepal: eSewa, Khalti - VIP Rs 199',
+  LK: 'Sri Lanka: Card - VIP Rs 599',
+  AE: 'UAE: Visa, Card - VIP AED 8',
+  SA: 'Saudi: Mada, Visa - VIP SAR 8',
+  QA: 'Qatar: Visa, Card - VIP QAR 8',
+  KW: 'Kuwait: KNET, Visa - VIP KWD 0.5',
+  OM: 'Oman: Visa, Card - VIP OMR 1',
+  BH: 'Bahrain: Visa, Card - VIP BHD 1',
+  MY: 'Malaysia: FPX, Card - VIP RM 8',
+  ID: 'Indonesia: QRIS, Card - VIP Rp 25000',
+  PH: 'Philippines: GCash, Card - VIP ₱99',
+  TR: 'Turkey: Card - VIP ₺69',
+  US: 'USA: Visa, PayPal - VIP $2',
+  UK: 'UK: Visa - VIP £1.5',
+  CA: 'Canada: Visa - VIP $2.5',
+  AU: 'Australia: Visa - VIP $3',
+  EU: 'Europe: Visa - VIP €2'
+  };
   };
 
   let amwUnlocked = false;
@@ -4496,7 +4514,7 @@ Ccss wet ss
   (function () {
     // Scrub leaked admin/debug text nodes from visible DOM without exposing admin email
     const blockedPhrases = [
-      "admin is secret",
+      "admin is full secret",
       "admin name / email",
       "pending: 0",
       "function toggledashboard()"
@@ -4532,12 +4550,12 @@ Ccss wet ss
     function localAiReply(msg) {
       const m = msg.toLowerCase();
       if (m.includes("vip") || m.includes("unlock")) {
-        return "VIP فلٽر کولڻ لاءِ ويريفيڪيشن مڪمل ڪريو؛ تفصيل ٽيم ڏانهن موڪليو ويو آهي.";
+        return "VIP .";
       }
       if (m.includes("language") || m.includes("sindhi") || m.includes("urdu")) {
-        return "Dashboard Settings مان ٻولي ۽ RTL/LTR فوري تبديل ٿي سگهي ٿي.";
+        return "Dashboard Settings  RTL/LTR .";
       }
-      return "توهان جو پيغام وصول ٿيو؛ AI جواب تيار ڪيو ويو آهي ۽ رپورٽ ٽيم/ايڊمن قطار ۾ موڪلي وئي آهي.";
+      return "doment to all recovery  AI and tem  .";
     }
 
     async function routeToAdminBackend(payload) {
@@ -5969,7 +5987,7 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
       </div>
       <div id="amw-song-box"></div>
       <audio id="amw-player" controls style="width:100%;margin-top:8px;"></audio>
-    `;
+    }
 
     if (anchor) anchor.insertAdjacentElement("afterend", box);
     else document.body.appendChild(box);
@@ -7692,128 +7710,6 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </body>
 </html> 
 
-
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Advance Master - Web Studio</title>
-  <style>
-    :root {
-      --bg: #0b0714;
-      --card: #161026;
-      --border: #3a2966;
-      --text: #f5f3ff;
-      --muted: #b8b0d4;
-      --red: #ef4444;
-      --green: #22c55e;
-      --accent: #7c3aed;
-      --accent-hover: #6d28d9;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 14px; }
-
-    /* Header & 2-Color Brand */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin-bottom: 16px;
-    }
-    .brand-box { display: flex; align-items: center; gap: 10px; }
-    .mono-hook {
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .brand-text h1 { margin: 0; font-size: 1.15rem; letter-spacing: 0.4px; font-weight: 800; }
-    .brand-red { color: var(--red); }
-    .brand-green { color: var(--green); }
-    .brand-text span { font-size: 0.78rem; color: var(--muted); }
-
-    /* Controls */
-    .controls { display: flex; flex-wrap: wrap; gap: 8px; }
-    input, select, button, textarea {
-      background: #1f1736;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-      font-size: 0.9rem;
-    }
-    button {
-      cursor: pointer;
-      background: var(--accent);
-      border: none;
-      font-weight: 600;
-      transition: 0.2s;
-    }
-    button:hover { background: var(--accent-hover); }
-    button.secondary { background: #2d214f; border: 1px solid var(--border); }
-
-    /* Tool Cards Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .card h3 { margin: 0; font-size: 1.05rem; }
-    .card p { margin: 0 0 8px 0; font-size: 0.85rem; color: var(--muted); }
-    .card.hidden { display: none; }
-
-    /* Workspace Panels */
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-    .panel.active { display: block; }
-    .panel h2 { margin-top: 0; font-size: 1.15rem; color: #c4b5fd; }
-
-    /* Media Preview */
-    .preview-box {
-      margin-top: 12px;
-      text-align: center;
-      background: #0d0818;
-      border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 14px;
-    }
-    .preview-box img, .preview-box video {
-      max-width: 100%;
-      max-height: 280px;
-      border-radius: 8px;
-    }
-    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-    textarea { width: 100%; min-height: 100px; margin-top: 8px; resize: vertical; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .status { font-size: 0.85rem; color: #34d399; margin-top: 8px; min-height: 18px; }
-  </style>
-</head>
-<body>
 
   <!-- Header with Hook-Style M Monogram (Red + Green) & 2-Color Title -->
   <header class="topbar">
