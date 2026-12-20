@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English to Urdu Translator</title>
+<style>
+body{font-family:Arial;background:#f5f5f5;padding:20px;text-align:center}
+.box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:12px;box-shadow:0 2px 10px #ccc}
+textarea{width:100%;height:120px;padding:10px;font-size:18px;border-radius:8px;border:1px solid #ccc}
+button{background:#0d6efd;color:white;border:none;padding:12px 25px;font-size:18px;border-radius:8px;margin-top:10px;cursor:pointer}
+#out{margin-top:15px;font-size:24px;direction:rtl;text-align:right;background:#f0f8ff;padding:15px;border-radius:8px;min-height:60px}
+a{color:#0d6efd}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>English to Urdu Translator</h2>
+<p><a href="index.html">← Back to Home</a></p>
+<textarea id="inp" placeholder="Type in Roman Urdu / English... e.g. mera naam ali hai"></textarea><br>
+<button onclick="translateText()">Translate</button>
+<div id="out"></div>
+</div>
+<script>
+const map={
+"mera":"میرا","naam":"نام","hai":"ہے","kya":"کیا","haal":"حال","kaise":"کیسے","ho":"ہو","tum":"تم","aap":"آپ","main":"میں","hun":"ہوں","aur":"اور","yeh":"یہ","woh":"وہ","kis":"کس","liye":"لیے","mohabbat":"محبت","dost":"دوست","zindagi":"زندگی","dil":"دل","khush":"خوش","shukriya":"شکریہ","allah":"اللہ","pakistan":"پاکستان","karachi":"کراچی","ghar":"گھر","paani":"پانی","khana":"کھانا","acha":"اچھا","bura":"برا","aaj":"آج","kal":"کل","kab":"کب","kahan":"کہاں","kyun":"کیوں","sab":"سب","koi":"کوئی","nahi":"نہیں","haan":"ہاں","theek":"ٹھیک","bhai":"بھائی","behen":"بہن","ami":"امی","abu":"ابو","beta":"بیٹا","beti":"بیٹی"
+};
+function translateText(){
+let t=document.getElementById("inp").value.toLowerCase();
+let words=t.split(/\s+/);
+let out=words.map(w=>{
+let clean=w.replace(/[^a-z]/g,"");
+return map[clean]||w;
+}).join(" ");
+document.getElementById("out").innerText=out;
+}
+</script>
+</body>
+</html>
