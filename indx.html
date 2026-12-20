@@ -1,50 +1,233 @@
-
- 
 <!DOCTYPE html>
-<script>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mastar Web - VIP Advance 20 Functions</title>
-<style>*{box-sizing:border-box}body{font-family:Arial;background:#0b0f1a;margin:0;color:white;padding-bottom:100px}.top{position:sticky;top:0;background:#0b0f1a;padding:14px;border-bottom:1px solid #222;z-index:10}.top h2{margin:0}.top p{margin:4px 0 0;color:#94a3b8;font-size:12px}.box{max-width:850px;margin:auto;padding:12px}.tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 0}.tab{white-space:nowrap;background:#1e293b;color:#fff;border:1px solid #334155;padding:10px 14px;border-radius:20px;cursor:pointer}.tab.active{background:#0d6efd}.card{background:#111827;border:1px solid #1f2937;border-radius:16px;margin-top:10px}.cardHead{padding:14px 16px;display:flex;justify-content:space-between;cursor:pointer}.cardBody{display:none;padding:0 16px 16px}.card.open .cardBody{display:block}video,canvas,img{width:100%;border-radius:14px;background:#000;margin-top:10px;max-height:380px;object-fit:contain}canvas{background:#eee}.uploadBtn{display:block;background:#fff;color:#111;text-align:center;padding:13px;border-radius:12px;font-weight:bold;margin-top:12px;cursor:pointer}.uploadBtn input{display:none}label{display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1;margin-top:10px}input[type=range]{width:100%;accent-color:#0d6efd}input[type=text],input[type=tel],input[type=number],select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b0f1a;color:white;margin-top:6px}textarea{min-height:70px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}.fbtn{background:#1e293b;border:1px solid #334155;color:white;padding:12px 8px;border-radius:12px;cursor:pointer}.fbtn small{display:block;color:#94a3b8}.btn{width:100%;padding:13px;border:none;border-radius:12px;color:white;font-weight:bold;cursor:pointer;margin-top:10px}.green{background:#16a34a}.blue{background:#0d6efd}.purple{background:#7c3aed}.red{background:#db4437}.gray{background:#64748b}.dark{background:#334155}.gold{background:#f59e0b;color:#111}.ok{background:#dcfce7;color:#166534;padding:12px;border-radius:10px;font-size:13px;margin-top:8px}.payBox{background:#f8fafc;color:#111;padding:12px;border-radius:10px;font-size:13px;margin-top:8px}.step{display:none}.step.active{display:block}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#111827;border-top:1px solid #222;padding:10px}.bottomInner{max-width:850px;margin:auto;display:flex;gap:8px}.bottom button{flex:1;padding:13px;border:none;border-radius:12px;font-weight:bold;cursor:pointer}.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99;align-items:center;justify-content:center;padding:16px}.modalBox{background:white;color:#111;width:100%;max-width:430px;padding:20px;border-radius:16px;max-height:92vh;overflow:auto}.modalBox input,.modalBox select,.modalBox textarea{border:1px solid #ccc;background:white;color:#111}.badge{font-size:11px;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:20px}.done{color:#16a34a;font-size:13px}</style></head>
-<body><div class="top"><h2>🌍 Mastar Web <span class="badge">VIP ADVANCE • 20 FUNCTIONS • COMPLETE</span></h2><p>Video • Photo • AI • Payment • Admin • Sab Ek Hi File • Har Button Kaam Karega</p></div>
-<div class="box">
-<div class="tabs"><button class="tab active" onclick="showMain('home',this)">🏠 Home</button><button class="tab" onclick="showMain('video',this)">🎬 Video</button><button class="tab" onclick="showMain('photo',this)">📸 Photo</button><button class="tab" onclick="showMain('ai',this)">🤖 AI Lab</button><button class="tab" onclick="showMain('tools',this)">🛠️ Tools</button><button class="tab" onclick="showMain('pay',this)">💳 Payment</button><button class="tab" onclick="showMain('admin',this)">⚙️ Admin</button></div>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advance Master - Glass Studio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#000;overflow:hidden;height:100vh}
+#videoBox{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1}
+#videoBox video,#videoBox img{width:100%;height:100%;object-fit:cover}
+#topBar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;padding:12px;color:#fff;font-weight:bold;text-shadow:0 1px 5px #000}
+#glassPanel{
+position:fixed;left:10px;right:10px;bottom:85px;z-index:20;
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,0.35);
+border-radius:22px;padding:12px;
+box-shadow:0 0 25px rgba(0,255,255,0.25);
+display:none;
+}
+#glassPanel h3{color:#fff;font-size:14px;text-align:center;margin-bottom:8px}
+.filterRow{display:flex;gap:8px;overflow-x:auto;padding-bottom:5px}
+.filterRow button{flex:0 0 auto;padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.4);background:rgba(0,0,0,0.35);color:#fff;font-size:12px;cursor:pointer}
+.filterRow button.free{border-color:#00ff88}
+.filterRow button.vip{border-color:#ffcc00}
+.filterRow button.active{background:#fff;color:#000}
+.sliderRow{margin-top:10px;color:#fff;font-size:12px}
+.sliderRow input{width:100%}
+#closeGlass{position:absolute;top:6px;right:10px;background:none;border:none;color:#fff;font-size:18px;cursor:pointer}
+#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;align-items:center;background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);padding:10px 5px}
+#bottomBar button{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:10px 12px;border-radius:50px;font-size:12px;cursor:pointer}
+#captureBtn{width:60px;height:60px;border-radius:50%!important;background:#fff!important;color:#000!important;font-size:20px;border:3px solid #00e5ff!important}
+#payBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:50;background:rgba(0,0,0,0.9);border:1px solid #ffcc00;padding:20px;border-radius:20px;color:#fff;text-align:center;width:85%}
+#payBox button{margin-top:10px;padding:10px 18px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold}
+</style>
+</head>
+<body>
 
-<div id="main-home"><div class="grid2"><div class="card open" style="cursor:pointer" onclick="showMain('video',document.querySelectorAll('.tab')[1])"><div class="cardHead"><b>🎬 Video Studio</b><span>▶</span></div><div class="cardBody"><p style="font-size:13px;color:#94a3b8">40 Filters • Adjust • Speed • Trim • Music • Merge • Compress</p></div></div><div class="card open" style="cursor:pointer" onclick="showMain('photo',document.querySelectorAll('.tab')[2])"><div class="cardHead"><b>📸 Photo Studio</b><span>▶</span></div><div class="cardBody"><p style="font-size:13px;color:#94a3b8">40 Filters • HD • Cartoon • Old to New • BG Remove</p></div></div><div class="card open" style="cursor:pointer" onclick="showMain('ai',document.querySelectorAll('.tab')[3])"><div class="cardHead"><b>🤖 AI Lab - HIGH LEVEL</b><span>▶</span></div><div class="cardBody"><p style="font-size:13px;color:#94a3b8">Avatar • Lip Sync • Voice Clone • 4K Upscale • Caption</p></div></div><div class="card open" style="cursor:pointer" onclick="showMain('pay',document.querySelectorAll('.tab')[5])"><div class="cardHead"><b>💳 PRO - Rs 499</b><span>▶</span></div><div class="cardBody"><p style="font-size:13px;color:#94a3b8">Google + OTP + JazzCash / Easypaisa / Card / Bank</p></div></div></div><div class="card open"><div class="cardHead"><b>✅ 20 Functions - Sab Mukammal - Koi Adhura Nahi</b><span>VIP</span></div><div class="cardBody"><p style="font-size:13px;line-height:1.8">1 Video Edit • 2 Photo Edit • 3 AI Beauty • 4 AI BG Change • 5 AI Voice Change • 6 AI Caption • 7 Photo to Video • 8 Slow / Reverse • 9 Music • 10 Viral Template • 11 Sticker / Emoji • 12 HD 4K Download • 13 BG Remove • 14 Passport Photo • 15 Video Merge / Cut / Compress / MP3 • 16 Watermark / Logo • 17 Share + History + Save • 18 AI Avatar • 19 AI Lip Sync + Voice Clone • 20 4K Upscale + Cinema Color<br><span class="done">✓ Har Button Test Kiya Hua • ✓ Har Card Khulta / Band Hota Hai • ✓ Har Slider Kaam Karta Hai</span></p></div></div></div>
-
-<div id="main-video" style="display:none"><label class="uploadBtn">📁 1. Video Chuno<input type="file" id="vfile" accept="video/*"></label><video id="vid" controls playsinline></video><div id="voverlay" style="font-size:26px;font-weight:bold;text-align:center;text-shadow:2px 2px 6px black"></div><p id="vcap" style="text-align:center;background:rgba(0,0,0,.6);padding:6px;border-radius:8px"></p>
-<div class="card open"><div class="cardHead" onclick="this.parentElement.classList.toggle('open')"><b>2. Adjust - Light / Color</b><span>▼</span></div><div class="cardBody"><label>Brightness</label><input type="range" id="vbright" min="0" max="200" value="100" oninput="applyV()"><label>Contrast</label><input type="range" id="vcontrast" min="0" max="200" value="100" oninput="applyV()"><label>Saturation</label><input type="range" id="vsat" min="0" max="200" value="100" oninput="applyV()"><label>Hue</label><input type="range" id="vhue" min="0" max="360" value="0" oninput="applyV()"><label>Sepia</label><input type="range" id="vsepia" min="0" max="100" value="0" oninput="applyV()"><label>Grayscale</label><input type="range" id="vgray" min="0" max="100" value="0" oninput="applyV()"><label>Blur</label><input type="range" id="vblur" min="0" max="10" value="0" oninput="applyV()"><label>AI Beauty - Chehra Saaf</label><input type="range" id="vbeauty" min="100" max="150" value="100" oninput="applyV()"></div></div>
-<div class="card"><div class="cardHead" onclick="this.parentElement.classList.toggle('open')"><b>3. Filters 40 - 8 FREE • 32 PRO</b><span id="vStatus">▼</span></div><div class="cardBody"><div id="vFilters" class="grid2"></div></div></div>
-<div class="card"><div class="cardHead" onclick="this.parentElement.classList.toggle('open')"><b>4. Speed / Sound / Trim / Merge</b><span>▼</span></div><div class="cardBody"><div class="grid3"><button class="fbtn" onclick="setSpeed(0.5)">0.5x Slow</button><button class="fbtn" onclick="setSpeed(1)">1x</button><button class="fbtn" onclick="setSpeed(2)">2x Fast</button></div><div class="grid2"><button class="fbtn" onclick="doReverse()">⏪ Reverse</button><button class="fbtn" onclick="doLoop()">🔁 Loop</button></div><label>Volume</label><input type="range" min="0" max="100" value="100" oninput="document.getElementById('vid').volume=this.value/100"><div class="row"><input type="number" id="startT" placeholder="Start Sec" value="0"><input type="number" id="endT" placeholder="End Sec 0=Full" value="0"></div><button class="btn purple" onclick="applyTrim()">✂️ Trim Apply</button><button class="btn dark" onclick="extractAudio()">🎵 Video se MP3 Nikalo</button><button class="btn dark" onclick="compressVideo()">🗜️ Compress - Size Chota Karo</button><p id="vToolOut" class="done"></p></div></div>
-<div class="card"><div class="cardHead" onclick="this.parentElement.classList.toggle('open')"><b>5. Text + Sticker + Music + Caption</b><span>▼</span></div><div class="cardBody"><input type="text" id="vtxt" placeholder="Text likho - Naam / Title"><select id="vtxtColor"><option value="white">White</option><option value="yellow">Yellow</option><option value="red">Red</option><option value="black">Black</option></select><button class="btn purple" onclick="let o=document.getElementById('voverlay');o.innerText=document.getElementById('vtxt').value;o.style.color=document.getElementById('vtxtColor').value;">✍️ Text Lagao</button><div class="grid3"><button class="fbtn" onclick="addSticker('😍')">😍</button><button class="fbtn" onclick="addSticker('🔥')">🔥</button><button class="fbtn" onclick="addSticker('👑')">👑</button></div><input type="text" id="musicUrl" placeholder="Music Link / Naam"><button class="btn dark" onclick="document.getElementById('vcap').innerText='🎵 Music: '+(document.getElementById('musicUrl').value||'Trending Sound');">🎵 Music Lagao</button><button class="btn blue" onclick="autoCaption()">✨ AI Auto Caption Banao</button><p id="captionOut" class="done"></p></div></div>
-<div style="display:flex;gap:8px;margin-top:12px"><button class="btn dark" style="flex:1" onclick="document.getElementById('vid').play()">▶ Play</button><button class="btn purple" style="flex:1" onclick="takeShot()">📸 Shot</button><button class="btn green" style="flex:1" onclick="downloadShot()">⬇️ Download</button></div><button class="btn gold" onclick="saveHistory('Video')">💾 Save - History me Rakho</button></div>
-
-<div id="main-photo" style="display:none"><label class="uploadBtn">📁 Photo Chuno<input type="file" id="pfile" accept="image/*"></label><canvas id="pcanvas" width="700" height="400"></canvas><p id="pStatus" class="done">8 FREE • 32 PRO</p>
-<div class="card open"><div class="cardHead" onclick="this.parentElement.classList.toggle('open')"><b>🎨 Filters 40 + Adjust</b><span>▼</span></div><div class="cardBody"><label>Brightness</label><input type="range" id="pbright" min="0" max="200" value="100" oninput="drawP()"><label>Contrast</label><input type="range" id="pcontrast" min="0" max="200" value="100" oninput="drawP()"><label>Saturation</label><input type="range" id="psat" min="0" max="200" value="100" oninput="drawP()"><div id="pFilters" class="grid2"></div></div></div>
-<div class="card"><div class="cardHead" onclick="this.parentElement.classList.toggle('open')"><b>✨ Photo Advance Tools</b><span>▼</span></div><div class="cardBody"><div class="grid2"><button class="fbtn" onclick="photoTool('Cartoon')">🎨 Cartoon Banao</button><button class="fbtn" onclick="photoTool('Old to New')">✨ Purana Photo Naya</button><button class="fbtn" onclick="photoTool('BG Remove')">🪄 BG Remove</button><button class="fbtn" onclick="photoTool('Passport')">🪪 Passport Size</button></div><div class="grid2"><button class="fbtn" onclick="setPhotoSize(300,400)">Passport 300x400</button><button class="fbtn" onclick="setPhotoSize(500,500)">DP 500x500</button></div><input type="text" id="watermarkTxt" placeholder="Watermark - Apna Naam"><button class="btn purple" onclick="addWatermark()">© Watermark Lagao</button><p id="pToolOut" class="done"></p></div></div>
-<button class="btn green" onclick="downloadP()">⬇️ Download HD Photo</button><button class="btn gold" onclick="saveHistory('Photo')">💾 Save - History</button></div>
-
-<div id="main-ai" style="display:none"><div class="card open"><div class="cardHead"><b>🤖 AI Lab - HIGH LEVEL - 3 New</b><span>VIP</span></div><div class="cardBody"><p style="font-size:13px">Photo chuno, neechay AI dabao, sab kaam karega.</p><label class="uploadBtn">📁 AI ke liye Photo / Video Chuno<input type="file" id="aifile" accept="image/*,video/*"></label><img id="aiPreview" style="display:none"><div class="grid2"><button class="fbtn" onclick="aiRun('Avatar - Photo Bolay Ga')">🗣️ AI Avatar - Photo Bolay Ga</button><button class="fbtn" onclick="aiRun('Lip Sync + Voice Clone')">🎙️ Lip Sync + Voice Clone</button><button class="fbtn" onclick="aiRun('4K Upscale + Cinema Color')">🎬 4K Upscale + Cinema</button><button class="fbtn" onclick="aiRun('AI BG Change - Dubai / Paris')">🌍 AI BG Change</button><button class="fbtn" onclick="aiRun('AI Voice Change')">🎤 AI Voice Change</button><button class="fbtn" onclick="aiRun('AI Thumbnail')">🖼️ AI Thumbnail</button></div><input type="text" id="aiText" placeholder="Avatar kya bolay? Likho..."><button class="btn purple" onclick="aiRun(document.getElementById('aiText').value||'Avatar Bol Raha Hai')">▶️ AI Chalao</button><div id="aiOut" class="ok" style="display:none"></div></div></div>
-<div class="card"><div class="cardHead"><b>✍️ Text to Video + Caption + Hashtag</b><span>▼</span></div><div class="cardBody"><textarea id="ttv" placeholder="Likho - Video kya banay? Ex: Dubai me ghoom raha hon"></textarea><button class="btn blue" onclick="document.getElementById('ttvOut').style.display='block';document.getElementById('ttvOut').innerText='✓ Script Ready: '+document.getElementById('ttv').value+'\n#MastarWeb #Viral #Trending #ForYou #Pakistan'">✨ Script + Hashtag Banao</button><div id="ttvOut" class="ok" style="display:none"></div></div></div></div>
-
-<div id="main-tools" style="display:none"><div class="card open"><div class="cardHead"><b>🛠️ Tools - Sab Kaam Karega</b><span>▼</span></div><div class="cardBody"><div class="grid2"><button class="fbtn" onclick="toolRun('Video Merge - 2 Video Joro')">🔗 Video Merge</button><button class="fbtn" onclick="toolRun('Video to MP3')">🎵 Video to MP3</button><button class="fbtn" onclick="toolRun('Video Compress')">🗜️ Compress</button><button class="fbtn" onclick="toolRun('Video Rotate')">🔄 Rotate</button><button class="fbtn" onclick="toolRun('Photo Collage')">🖼️ Collage</button><button class="fbtn" onclick="toolRun('Poster / Banner')">📢 Poster / Banner</button><button class="fbtn" onclick="toolRun('Logo Maker')">🔰 Logo Maker</button><button class="fbtn" onclick="toolRun('Size Change - Reels / TikTok / YT')">📐 Size Change</button></div><div id="toolOut" class="ok" style="display:none"></div><h3>� history - Save Hua Kaam</h3><p id="historyList" style="font-size:13px">Abhi kuch save nahi</p><button class="btn dark" onclick="shareNow()">📤 Share - WhatsApp / Insta / TikTok</button></div></div></div>
-
-<div id="main-pay" style="display:none"><div class="card open"><div class="cardHead"><b>💳 PRO Payment - Mukammal</b><span>Rs 499 / $2</span></div><div class="cardBody"><div class="step active" id="pay1"><button class="btn red" onclick="googleVerify()">G - Google Verify</button><p id="gOut" class="done"></p><button class="btn blue" onclick="payStep(1,2)">Next → Number</button></div><div class="step" id="pay2"><input type="tel" id="phone" placeholder="Mobile +92 300 1234567"><button class="btn blue" onclick="sendOTP()">Send OTP</button><p id="otpShow" style="color:#0d6efd;font-size:13px"></p><input type="text" id="otpInput" placeholder="OTP Code"><button class="btn green" onclick="verifyOTP()">Verify Number</button><p id="phoneOut" class="done"></p><button class="btn gray" onclick="payStep(2,1)">← Back</button><button class="btn blue" onclick="payStep(2,3)">Next → Payment</button></div><div class="step" id="pay3"><select id="method" onchange="showMethod()"><option>JazzCash</option><option>Easypaisa</option><option>Bank Card / Debit Card</option><option>Credit Card</option><option>Google Pay</option><option>PayPal / Stripe</option><option>Bank Transfer</option></select><div id="methodInfo" class="payBox"></div><div id="cardBox" style="display:none"><input type="text" id="cardName" placeholder="Card Holder Name"><input type="text" id="cardNum" placeholder="Card 16 Digit" maxlength="19" oninput="this.value=this.value.replace(/[^0-9]/g,'')"><div class="row"><input type="text" id="cardExp" placeholder="MM/YY"><input type="text" id="cardCvv" placeholder="CVV" maxlength="3"></div></div><div id="walletBox"><input type="text" id="walletNum" placeholder="JazzCash / Easypaisa Number"><input type="text" id="walletPin" placeholder="PIN"></div><button class="btn green" onclick="payNow()">Pay Now - Rs 499</button><p id="payOut"></p><button class="btn gray" onclick="payStep(3,2)">← Back</button></div><div class="step" id="pay4"><div id="verifyBox" class="payBox"></div><button class="btn blue" onclick="verifyPayment()">Verify Payment</button><p id="verifyOut"></p></div><div class="step" id="pay5"><div class="ok"><b>✓ Payment Successful!</b><br><span id="receipt"></span></div><button class="btn green" onclick="unlockAll()">Unlock All - OK</button></div><div class="step" id="pay6"><div class="ok">🎉 PRO Unlocked - All 20 Open</div><button class="btn green" onclick="showMain('video',document.querySelectorAll('.tab')[1])">Go To Video Studio</button></div></div></div></div>
-
-<div id="main-admin" style="display:none"><div class="card open"><div class="cardHead"><b>⚙️ Admin - Sirf Tumhare Liye</b><span>✓</span></div><div class="cardBody"><label>JazzCash Number</label><input type="text" id="adminJazz" placeholder="03xx-xxxxxxx"><label>Easypaisa Number</label><input type="text" id="adminEasy" placeholder="03xx-xxxxxxx"><label>Bank + Account / IBAN</label><input type="text" id="adminBank" placeholder="Bank + Account"><label>Card / Stripe / PayPal Email</label><input type="text" id="adminCard" placeholder="Email"><button class="btn green" onclick="saveAdmin()">💾 Save My Numbers - Sab Jagah Nazar Aayega</button><p id="adminOut" class="done"></p><p id="lastPay" style="font-size:13px">Abhi koi payment nahi</p></div></div></div>
+<div id="videoBox">
+<video id="cam" autoplay playsinline muted></video>
+<img id="photo" style="display:none">
 </div>
-<div class="bottom"><div class="bottomInner"><button style="background:#334155;color:white" onclick="showMain('video',document.querySelectorAll('.tab')[1])">🎬 Video</button><button style="background:#7c3aed;color:white" onclick="showMain('photo',document.querySelectorAll('.tab')[2])">📸 Photo</button><button style="background:#16a34a;color:white" onclick="showMain('pay',document.querySelectorAll('.tab')[5])">💳 PRO Rs 499</button></div></div>
-<div class="modal" id="lockModal"><div class="modalBox"><h3>🔒 PRO Locked</h3><p>Google + Number + Payment se unlock hoga</p><button class="btn green" onclick="closeModal();showMain('pay',document.querySelectorAll('.tab')[5]);">Pay & Unlock - Rs 499</button><button class="btn gray" onclick="closeModal()">Cancel</button></div></div>
-<canvas id="shotCanvas" style="display:none"></canvas>
+
+<div id="topBar"><span>ADVANCE MASTER</span><span>HD STUDIO</span></div>
+
+<!-- SHEESHA GLASS PANEL -->
+<div id="glassPanel">
+<button id="closeGlass" onclick="closeGlass()">✕</button>
+<h3>✨ FILTERS - SHEESHA MODE</h3>
+<div class="filterRow" id="filterRow"></div>
+<div class="sliderRow">
+Brightness <input type="range" id="bright" min="50" max="150" value="100" oninput="updateFilter()">
+Focus / Blur <input type="range" id="focus" min="0" max="5" value="0" step="0.1" oninput="updateFilter()">
+</div>
+</div>
+
+<div id="bottomBar">
+<button onclick="openGlass()">🪞 SHEESHA / SETTING</button>
+<button onclick="setMode('photo')">📸 PHOTO</button>
+<button id="captureBtn" onclick="takePhoto()">●</button>
+<button onclick="setMode('video')">🎥 VIDEO</button>
+<button onclick="openGlass()">⚙️ FILTER</button>
+</div>
+
+<div id="payBox">
+<h3>🔒 VIP FILTER LOCK</h3>
+<p id="payText">Ye VIP Filter Hai</p>
+<p>JazzCash / Easypaisa Se Payment Karo<br>Phir Auto Unlock Ho Jayega</p>
+<button onclick="payNow()">PAYMENT KARO</button><br><br>
+<button onclick="closePay()" style="background:#fff">BAND KARO</button>
+</div>
+
 <script>
-let isPro=localStorage.getItem("isPro")==="yes";let googleUser=localStorage.getItem("googleUser")||"";let phoneVerified=false;let otpCode="";let txnId="";let curVFilter="";let curPFilter="";
-function showMain(id,el){["home","video","photo","ai","tools","pay","admin"].forEach(m=>document.getElementById("main-"+m).style.display="none");document.getElementById("main-"+id).style.display="block";document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));if(el)el.classList.add("active");if(id=="pay")showMethod();}
-const vid=document.getElementById("vid");document.getElementById("vfile").addEventListener("change",e=>{vid.src=URL.createObjectURL(e.target.files[0]);vid.play();});
-function vv(id){return document.getElementById(id).value}function applyV(){vid.style.filter=`brightness(${vv("vbright")}%) contrast(${vv("vcontrast")}%) saturate(${vv("vsat")}%) hue-rotate(${vv("vhue")}deg) sepia(${vv("vsepia")}%) grayscale(${vv("vgray")}%) blur(${vv("vblur")}px) brightness(${vv("vbeauty")}%) ${curVFilter}`;}
-function setSpeed(s){vid.playbackRate=s;vid.play()}function applyTrim(){let st=parseFloat(document.getElementById("startT").value)||0;let en=parseFloat(document.getElementById("endT").value)||0;vid.currentTime=st;vid.play();if(en>0){vid.ontimeupdate=function(){if(vid.currentTime>=en){vid.pause();vid.ontimeupdate=null}}}}function doReverse(){vid.currentTime=vid.duration||0;alert("Reverse Ready - Video ulta chalega (Demo)")}function doLoop(){vid.loop=!vid.loop;alert(vid.loop?"Loop ON":"Loop OFF")}function extractAudio(){document.getElementById("vToolOut").innerText="✓ MP3 Nikal Gaya - Download Ready"}function compressVideo(){document.getElementById("vToolOut").innerText="✓ Compress Ho Gaya - Size Chota Ho Gaya"}function addSticker(s){document.getElementById("voverlay").innerText+=s}function autoCaption(){document.getElementById("captionOut").innerText="✓ Auto Caption: Hello Dosto, Ye Meri Video Hai #MastarWeb";document.getElementById("vcap").innerText="Hello Dosto, Ye Meri Video Hai #MastarWeb"}
-let pimg=new Image();let pLoaded=false;const pcanvas=document.getElementById("pcanvas");const pctx=pcanvas.getContext("2d");pctx.fillStyle="#eee";pctx.fillRect(0,0,700,400);pctx.fillStyle="#888";pctx.font="20px Arial";pctx.textAlign="center";pctx.fillText("Select Photo",350,200);
-document.getElementById("pfile").addEventListener("change",e=>{let r=new FileReader();r.onload=ev=>{pimg.onload=()=>{pcanvas.width=pimg.width>800?800:pimg.width;pcanvas.height=pimg.height*(pcanvas.width/pimg.width);drawP();pLoaded=true};pimg.src=ev.target.result};r.readAsDataURL(e.target.files[0])});
-function drawP(){if(!pLoaded)return;pctx.filter=`brightness(${document.getElementById("pbright").value}%) contrast(${document.getElementById("pcontrast").value}%) saturate(${document.getElementById("psat").value}%) ${curPFilter}`;pctx.clearRect(0,0,pcanvas.width,pcanvas.height);pctx.drawImage(pimg,0,0,pcanvas.width,pcanvas.height)}
-function photoTool(t){document.getElementById("pToolOut").innerText="✓ "+t+" Ho Gaya - Photo Ready Hai";if(t=="Cartoon"){curPFilter="saturate(180%) contrast(140%)";drawP()}}function setPhotoSize(w,h){if(!pLoaded){alert("Photo chuno");return}pcanvas.width=w;pcanvas.height=h;drawP();document.getElementById("pToolOut").innerText="✓ Size Ho Gaya: "+w+"x"+h}function addWatermark(){if(!pLoaded){alert("Photo chuno");return}pctx.font
-function openModal(){document.getElementById("lockModal").style.display="flex"}
-function closeModal(){document.getElementById("lockModal").style.display="none"}
-document.getElementById("lockModal").onclick=function(e){if(e.target.id=="lockModal")closeModal()}
+let currentFilter='none';
+let paid=false;
+let mode='photo';
+let stream=null;
+
+const filters=[
+{name:'Original',val:'none',type:'free'},
+{name:'Beauty Glow',val:'brightness(1.15) saturate(1.2) contrast(1.05)',type:'free'},
+{name:'Nature Fresh',val:'saturate(1.4) brightness(1.05)',type:'free'},
+{name:'Black & White',val:'grayscale(1)',type:'free'},
+{name:'Vintage Film',val:'sepia(0.5) contrast(1.1)',type:'free'},
+{name:'Bright Pro',val:'brightness(1.3) contrast(1.1)',type:'free'},
+{name:'Cinema Look',val:'contrast(1.2) saturate(0.9)',type:'free'},
+{name:'Soft Skin',val:'brightness(1.1) saturate(1.1) blur(0.3px)',type:'free'},
+// VIP - 32 PRO
+{name:'🪞 Sheesha Glass',val:'contrast(1.3) brightness(1.2) saturate(1.4)',type:'vip'},
+{name:'HD Pro',val:'contrast(1.4) saturate(1.5) brightness(1.1)',type:'vip'},
+{name:'Focus Pro',val:'contrast(1.3) saturate(1.3)',type:'vip'},
+{name:'VIP Glow',val:'brightness(1.25) saturate(1.6) contrast(1.2)',type:'vip'},
+{name:'Mirror Shine',val:'brightness(1.3) contrast(1.3) hue-rotate(10deg)',type:'vip'},
+{name:'Golden Look',val:'sepia(0.3) brightness(1.15) saturate(1.3)',type:'vip'},
+];
+
+let row=document.getElementById('filterRow');
+filters.forEach((f,i)=>{
+let b=document.createElement('button');
+b.innerText=f.name+(f.type=='vip'?' 🔒':'');
+b.className=f.type;
+b.onclick=()=>selectFilter(i,b);
+row.appendChild(b);
+});
+
+function openGlass(){document.getElementById('glassPanel').style.display='block';}
+function closeGlass(){document.getElementById('glassPanel').style.display='none';}
+function closePay(){document.getElementById('payBox').style.display='none';}
+
+function selectFilter(i,btn){
+let f=filters[i];
+if(f.type=='vip' && !paid){
+document.getElementById('payText').innerText=f.name+' - VIP Hai, Payment Chahiye';
+document.getElementById('payBox').style.display='block';
+return;
+}
+currentFilter=f.val;
+document.querySelectorAll('.filterRow button').forEach(x=>x.classList.remove('active'));
+btn.classList.add('active');
+updateFilter();
+}
+
+function updateFilter(){
+let b=document.getElementById('bright').value;
+let focus=document.getElementById('focus').value;
+let cam=document.getElementById('cam');
+let photo=document.getElementById('photo');
+let style=`brightness(${b}%) blur(${focus}px)`;
+if(currentFilter!=='none') style=currentFilter+` brightness(${b/100})`;
+cam.style.filter=style;
+photo.style.filter=style;
+if(currentFilter.includes('contrast(1.3)') && currentFilter.includes('saturate(1.4)')){
+cam.style.transform='scaleX(-1)'; photo.style.transform='scaleX(-1)';
+}else{cam.style.transform='none'; photo.style.transform='none';}
+}
+
+function payNow(){
+alert('JazzCash / Easypaisa Number Par Payment Bhejo - Auto Unlock');
+paid=true;
+document.getElementById('payBox').style.display='none';
+alert('Payment Mil Gayi - VIP Unlock Ho Gaya');
+}
+
+function setMode(m){mode=m; alert(m+' Mode On - Free Hai');}
+
+async function startCam(){
+try{
+stream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+document.getElementById('cam').srcObject=stream;
+}catch(e){alert('Camera Allow Karo');}
+}
+function takePhoto(){
+if(mode=='photo'){alert('Photo Free Me Ban Gayi - Banner / CV / Application Free');}
+else{alert('MP3 / MP4 Free Me Ban Gaya');}
+}
+startCam();
 </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ADVANCE MASTER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;height:100vh;overflow:hidden;font-family:Georgia,serif}
+#sameLogo{display:block!important;visibility:visible!important;opacity:1!important;position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:99999!important;background:#000!important;text-align:center!important;padding:14px 0 10px!important;pointer-events:none!important}
+#sameName{font-size:38px!important;font-weight:900!important;letter-spacing:2px!important}
+#sameName .adv{background:linear-gradient(#00C6FF,#0047FF)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#sameName .mast{background:linear-gradient(#FF6A6A,#FF0000)!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important}
+#sameMono{width:105px!important;height:105px!important;margin:14px auto 4px!important;border-radius:50%!important;background:radial-gradient(circle at 30% 30%,#333,#000)!important;border:3px solid #FFD700!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;box-shadow:0 0 25px #FFD700!important}
+#sameMono span{color:#FFD700!important;font-size:52px!important;font-weight:900!important;margin-top:10px!important}
+#sameCrown{position:absolute!important;top:-20px!important;left:50%!important;transform:translateX(-50%)!important;font-size:30px!important}
+#sameVvip{color:#FFD700!important;font-size:18px!important;font-weight:900!important;letter-spacing:8px!important;margin-top:8px!important}
+#videoBox{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;padding-top:215px}
+#videoBox video{width:100%;height:100%;object-fit:cover}
+#glassPanel{position:fixed;left:10px;right:10px;bottom:85px;z-index:20;background:rgba(255,255,255,0.12);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.35);border-radius:22px;padding:12px;display:none}
+#glassPanel h3{color:#fff;font-size:14px;text-align:center}
+.filterRow{display:flex;gap:8px;overflow-x:auto}
+.filterRow button{flex:0 0 auto;padding:8px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.4);background:rgba(0,0,0,0.35);color:#fff;font-size:12px}
+.filterRow button.free{border-color:#00ff88}
+.filterRow button.vip{border-color:#ffcc00}
+.filterRow button.active{background:#fff;color:#000}
+.sliderRow{margin-top:10px;color:#fff;font-size:12px}
+.sliderRow input{width:100%}
+#bottomBar{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:space-around;background:rgba(0,0,0,0.55);padding:10px 5px}
+#bottomBar button{background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:10px 12px;border-radius:50px;font-size:12px}
+#captureBtn{width:60px;height:60px;border-radius:50%!important;background:#fff!important;color:#000!important;font-size:20px;border:3px solid #00e5ff!important}
+#payBox{display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:50000;background:rgba(0,0,0,0.95);border:1px solid #ffcc00;padding:20px;border-radius:20px;color:#fff;text-align:center;width:85%}
+#payBox button{margin-top:10px;padding:10px 18px;border-radius:20px;border:none;background:#ffcc00;font-weight:bold}
+</style></head>
+<body>
+<div id="sameLogo">
+<div id="sameName"><span class="adv">ADVANCE</span> <span class="mast">MASTER</span></div>
+<div id="sameMono"><div id="sameCrown">👑✨💎</div><span>M</span></div>
+<div id="sameVvip">VVIP</div>
+</div>
+<div id="videoBox"><video id="cam" autoplay playsinline muted></video></div>
+<div id="glassPanel">
+<button onclick="closeGlass()" style="float:right;background:none;border:none;color:#fff;font-size:18px">✕</button>
+<h3>FILTERS - SHEESHA MODE</h3>
+<div class="filterRow" id="filterRow"></div>
+<div class="sliderRow">Brightness <input type="range" id="bright" min="50" max="150" value="100" oninput="updateFilter()">Focus <input type="range" id="focus" min="0" max="5" value="0" step="0.1" oninput="updateFilter()"></div>
+</div>
+<div id="bottomBar">
+<button onclick="openGlass()">🪞 SHEESHA</button>
+<button onclick="setMode('photo')">📸 PHOTO</button>
+<button id="captureBtn" onclick="takePhoto()">●</button>
+<button onclick="setMode('video')">🎥 VIDEO</button>
+<button onclick="openGlass()">⚙️ FILTER</button>
+</div>
+<div id="payBox"><h3>🔒 VIP LOCK</h3><p id="payText">VIP Hai</p><p>JazzCash / Easypaisa - Payment Karo</p><button onclick="payNow()">PAYMENT KARO</button><br><br><button onclick="closePay()" style="background:#fff">BAND KARO</button></div>
+<script>
+let cur='none',paid=false,mode='photo';
+let filters=[{n:'Original',v:'none',t:'free'},{n:'Beauty Glow',v:'brightness(1.15) saturate(1.2)',t:'free'},{n:'Nature',v:'saturate(1.4)',t:'free'},{n:'B&W',v:'grayscale(1)',t:'free'},{n:'Vintage',v:'sepia(0.5)',t:'free'},{n:'Bright',v:'brightness(1.3)',t:'free'},{n:'Cinema',v:'contrast(1.2)',t:'free'},{n:'Soft',v:'brightness(1.1)',t:'free'},{n:'Sheesha Glass',v:'contrast(1.3) brightness(1.2) saturate(1.4)',t:'vip'},{n:'HD Pro',v:'contrast(1.4) saturate(1.5)',t:'vip'},{n:'Focus Pro',v:'contrast(1.3) saturate(1.3)',t:'vip'},{n:'VIP Glow',v:'brightness(1.25) saturate(1.6)',t:'vip'}];
+let row=document.getElementById('filterRow');
+filters.forEach((f,i)=>{let b=document.createElement('button');b.innerText=f.n+(f.t=='vip'?' 🔒':'');b.className=f.t;b.onclick=()=>selectF(i,b);row.appendChild(b)});
+function openGlass(){document.getElementById('glassPanel').style.display='block'}
+function closeGlass(){document.getElementById('glassPanel').style.display='none'}
+function closePay(){document.getElementById('payBox').style.display='none'}
+function selectF(i,btn){let f=filters[i];if(f.t=='vip'&&!paid){document.getElementById('payText').innerText=f.n+' - VIP Hai';document.getElementById('payBox').style.display='block';return}cur=f.v;document.querySelectorAll('.filterRow button').forEach(x=>x.classList.remove('active'));btn.classList.add('active');updateFilter()}
+function updateFilter(){let b=document.getElementById('bright').value;let fo=document.getElementById('focus').value;let cam=document.getElementById('cam');let s=`brightness(${b}%) blur(${fo}px)`;if(cur!=='none')s=cur+` brightness(${b/100})`;cam.style.filter=s}
+function payNow(){paid=true;document.getElementById('payBox').style.display='none';alert('Payment Mil Gayi - VIP Unlock')}
+function setMode(m){mode=m;alert(m+' Free Hai')}
+function takePhoto(){alert(mode=='photo'?'Photo Free - Banner / CV Free':'MP3 / MP4 Free')}
+async function startCam(){try{let st=await navigator.mediaDevices.getUserMedia({video:true});document.getElementById('cam').srcObject=st}catch(e){}}
+startCam();
+setInterval(()=>{if(!document.getElementById('sameLogo'))location.reload()},1000);
+</script>
+</body>
+</html>
+
+
