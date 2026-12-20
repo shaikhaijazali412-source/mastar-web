@@ -1,261 +1,102 @@
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Urdu Translator - Mazboot - Free Google AI</title>
+<title>Translator - All World Languages - VIP</title>
 <style>
 *{box-sizing:border-box}
-body{
-font-family:Arial,sans-serif;
-text-align:center;
-padding:12px;
-padding-top:60px;
-background:#0f172a;
-color:white
-}
-.box{
-background:white;
-color:#111;
-max-width:760px;
-margin:auto;
-padding:18px;
-border-radius:16px
-}
-textarea{
-width:100%;
-height:120px;
-padding:12px;
-font-size:18px;
-border-radius:10px;
-border:1px solid #ccc;
-}
-select{
-width:100%;
-padding:11px;
-border-radius:9px;
-border:1px solid #ccc;
-margin-top:8px;
-font-size:15px;
-font-weight:bold;
-}
-button{
-padding:12px 14px;
-font-size:15px;
-border:none;
-border-radius:10px;
-margin:4px;
-cursor:pointer;
-background:#0d6efd;
-color:white
-}
-button.green{background:#16a34a;width:100%;padding:14px;font-size:17px;font-weight:bold}
-button.gold{background:#f59e0b;color:#111;width:100%;padding:14px;font-size:16px;font-weight:bold}
+body{font-family:Arial;text-align:center;padding:10px;min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e3a8a,#7c3aed,#06b6d4);background-size:300% 300%;animation:bg 10s ease infinite;color:white;margin:0}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.box{background:rgba(255,255,255,0.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.35);box-shadow:0 8px 32px rgba(0,0,0,0.35);color:#fff;max-width:900px;margin:12px auto;padding:16px;border-radius:20px}
+textarea{width:100%;height:90px;padding:12px;font-size:18px;border-radius:14px;border:1px solid #ccc;background:rgba(255,255,255,0.95);color:#111;outline:none}
+button{padding:11px 10px;font-size:14px;border:none;border-radius:12px;margin:3px;cursor:pointer;background:#0d6efd;color:white}
+button.green{background:#16a34a;width:100%;padding:13px;font-size:16px;font-weight:bold}
+button.gold{background:#f59e0b;color:#111}
 button.dark{background:#334155}
 button.purple{background:#7c3aed}
-#out{
-background:#f8fafc;
-padding:15px;
-margin-top:12px;
-min-height:70px;
-border-radius:10px;
-font-size:19px;
-text-align:left;
-border:1px solid #ddd;
-white-space:pre-wrap
-}
-#translit{
-background:#fff7ed;
-padding:12px;
-margin-top:10px;
-border-radius:10px;
-font-size:16px;
-text-align:left;
-border:1px solid #fed7aa;
-display:none
-}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.small{font-size:12px;color:#666}
-#google_translate_element{
-position:fixed;
-top:10px;
-right:10px;
-z-index:99999;
-background:white;
-padding:6px 10px;
-border-radius:20px;
-box-shadow:0 4px 15px rgba(0,0,0,.3);
-}
-.goog-te-gadget-simple{border:none !important}
-.goog-te-banner-frame{display:none !important}
-body{top:0 !important}
+button.pink{background:#ec4899}
+button.teal{background:#0d9488}
+.out{background:rgba(255,255,255,0.95);color:#111;padding:12px;margin-top:8px;min-height:55px;border-radius:12px;font-size:20px;text-align:left;white-space:pre-wrap}
+select{padding:10px;border-radius:10px;width:100%;font-size:15px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
+.row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin-top:6px}
+.small{font-size:12px;color:#e2e8f0}
+h3{margin:8px 0}
+.hist{background:rgba(0,0,0,0.25);padding:8px;border-radius:12px;text-align:left;font-size:13px;margin-top:8px;max-height:120px;overflow:auto}
 </style>
 </head>
 <body>
-
-<div id="google_translate_element"></div>
-
 <div class="box">
-<h2 style="margin:0">🌍 Urdu Translator - Mazboot</h2>
-<p class="small">Free Google AI • Urdu • Roman Urdu • English • Har Zuban</p>
-
-<label style="display:block;text-align:left;font-weight:bold;font-size:13px">Kis Zuban Se:</label>
-<select id="fromLang">
-<option value="ur">🇵🇰 Urdu - اردو</option>
-<option value="auto">🌍 Auto Detect</option>
-<option value="en">🇺🇸 English</option>
-<option value="hi">🇮🇳 Hindi - हिन्दी</option>
-<option value="ar">🇸🇦 Arabic - العربية</option>
-<option value="bn">🇧🇩 Bengali</option>
-<option value="th">🇹🇭 Thai</option>
-<option value="si">🇱🇰 Sinhala</option>
-<option value="fa">🇮🇷 Persian</option>
-<option value="ps">🇦🇫 Pashto</option>
-<option value="tr">🇹🇷 Turkish</option>
-<option value="es">🇪🇸 Spanish</option>
-<option value="fr">🇫🇷 French</option>
-<option value="de">🇩🇪 German</option>
-<option value="zh-CN">🇨🇳 Chinese</option>
-<option value="ja">🇯🇵 Japanese</option>
-<option value="ko">🇰🇷 Korean</option>
-</select>
-
-<label style="display:block;text-align:left;font-weight:bold;font-size:13px;margin-top:8px">Kis Zuban Me:</label>
-<select id="toLang">
-<option value="en">🇺🇸 English</option>
-<option value="ur">🇵🇰 Urdu - اردو</option>
-<option value="hi">🇮🇳 Hindi - हिन्दी</option>
-<option value="ar">🇸🇦 Arabic - العربية</option>
-<option value="bn">🇧🇩 Bengali</option>
-<option value="th">🇹🇭 Thai</option>
-<option value="si">🇱🇰 Sinhala</option>
-<option value="fa">🇮🇷 Persian</option>
-<option value="ps">🇦🇫 Pashto</option>
-<option value="tr">🇹🇷 Turkish</option>
-<option value="es">🇪🇸 Spanish</option>
-<option value="fr">🇫🇷 French</option>
-<option value="de">🇩🇪 German</option>
-<option value="zh-CN">🇨🇳 Chinese</option>
-<option value="ja">🇯🇵 Japanese</option>
-<option value="ko">🇰🇷 Korean</option>
-</select>
-
-<textarea id="input" placeholder="Urdu likho... مثال: میرا نام علی ہے / Mera naam Ali hai"></textarea>
-
+<h2 style="margin:0">🌍 Translator - All World Languages - VIP</h2>
+<p class="small">Free Google AI • Full English System • For All World • Popular Features</p>
 <div class="row">
-<button onclick="setText('میرا نام علی ہے، میں پاکستان سے ہوں')">🇵🇰 Urdu Example</button>
-<button onclick="setText('Mera naam Ali hai, main Pakistan se hoon')">🔤 Roman Example</button>
-<button onclick="setText('My name is Ali, I am from Pakistan')">🇺🇸 English Example</button>
-<button onclick="swapLang()">⇋ Ulta Karo</button>
+<select id="wFrom"><option value="auto">From: Auto Detect</option><option value="en" selected>From: English</option><option value="ar">From: Arabic</option><option value="hi">From: Hindi</option><option value="fr">From: French</option><option value="de">From: German</option><option value="es">From: Spanish</option><option value="it">From: Italian</option><option value="tr">From: Turkish</option><option value="zh-CN">From: Chinese</option><option value="ja">From: Japanese</option><option value="ko">From: Korean</option><option value="ru">From: Russian</option><option value="fa">From: Persian</option><option value="bn">From: Bengali</option><option value="pa">From: Punjabi</option><option value="ps">From: Pashto</option></select>
+<select id="wTo"><option value="en" selected>To: English</option><option value="ar">To: Arabic</option><option value="hi">To: Hindi</option><option value="fr">To: French</option><option value="de">To: German</option><option value="es">To: Spanish</option><option value="it">To: Italian</option><option value="tr">To: Turkish</option><option value="zh-CN">To: Chinese</option><option value="ja">To: Japanese</option><option value="ko">To: Korean</option><option value="ru">To: Russian</option><option value="fa">To: Persian</option><option value="bn">To: Bengali</option><option value="pa">To: Punjabi</option><option value="ps">To: Pashto</option></select>
 </div>
-
-<button class="green" onclick="translateText()">🔄 Translate Karo - Free Google AI</button>
-
-<div id="out">Yahan Translation ayega...</div>
-
-<div id="translit">
-<b>🔤 Transliteration / Roman:</b>
-<div id="translitText"></div>
+<div class="row"><button class="pink" onclick="swapLang()">⇄ Swap Language</button><button class="teal" onclick="voiceInput('wIn')">🎤 Voice Typing</button></div>
+<textarea id="wIn" placeholder="Type here... Example: How are you?"></textarea>
+<button class="green" onclick="doTranslate('wIn','wOut','wFrom','wTo')">Translate - All World</button>
+<div id="wOut" class="out">Your translation will appear here...</div>
+<div class="row4"><button class="dark" onclick="copyText('wOut')">Copy</button><button class="purple" onclick="speakText('wOut','wTo')">Listen</button><button class="gold" onclick="clearBox('wIn','wOut')">Clear</button><button class="pink" onclick="saveFav('wOut')">Favourite ⭐</button></div>
+<div class="row4"><button onclick="shareText('wOut')">Share</button><button onclick="downloadText('wOut')">Download</button><button onclick="document.getElementById('camInput').click()">📷 Camera</button><button onclick="clearHistory()">Clear History</button></div>
+<input type="file" id="camInput" accept="image/*" capture="environment" hidden onchange="cameraOCR(this,'wIn')">
+<div class="hist" id="wHist">History: Empty</div>
+<div class="hist" id="wFav">Favourites: Empty</div>
 </div>
-
+<div class="box">
+<h3>⬇️ Urdu to English Translation Only - Only One Urdu Option</h3>
+<textarea id="uIn" placeholder="Type Urdu here..."></textarea>
+<button class="green" onclick="doTranslate('uIn','uOut',null,null,'ur','en')">Translate - Urdu to English</button>
+<div id="uOut" class="out">English translation will appear here...</div>
+<div class="row3"><button class="dark" onclick="copyText('uOut')">Copy</button><button class="purple" onclick="speakText('uOut','en')">Listen</button><button class="gold" onclick="clearBox('uIn','uOut')">Clear</button></div>
+<div class="row3"><button onclick="voiceInput('uIn')">🎤 Voice</button><button onclick="shareText('uOut')">Share</button><button onclick="saveFav('uOut')">Favourite ⭐</button></div>
+</div>
+<div class="box">
+<h3>Other Tools - Full English</h3>
 <div class="row">
-<button class="dark" onclick="copyOut()">📋 Copy Karo</button>
-<button class="purple" onclick="speakOut()">🔊 Bolo - Suno</button>
-<button class="dark" onclick="clearAll()">🗑️ Saaf Karo</button>
-<button class="purple" onclick="saveHist()">💾 Save Karo</button>
+<button onclick="location.href='photo.html'">Generate Photo</button>
+<button onclick="location.href='video.html'">Generate Video</button>
+<button onclick="location.href='search.html'">Search</button>
+<button onclick="location.href='verification.html'">Verification</button>
 </div>
-
-<p id="hist" style="font-size:13px;text-align:left;color:#333">History: Abhi kuch nahi</p>
-<p style="text-align:left"><a href="index.html">← Back to Home</a></p>
+<div class="row">
+<button onclick="location.href='index.html'">Back to Home</button>
+<button onclick="location.href='translator.html'">Translator Home</button>
 </div>
-
+<p class="small">All Buttons Are In English For World Users - No Urdu / No Sindhi In Menu</p>
+</div>
 <script>
-function googleTranslateElementInit(){
-new google.translate.TranslateElement(
-{
-pageLanguage:'en',
-includedLanguages:'en,ur,hi,ar,bn,th,si,ta,tr,fa,ps,ne,es,fr,de,it,pt,ru,zh-CN,ja,ko,id,ms,vi,fil',
-layout:google.translate.TranslateElement.InlineLayout.SIMPLE,
-autoDisplay:false
-},
-'google_translate_element'
-);
-}
-</script>
-<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
-
-<script>
-function setText(t){
-document.getElementById("input").value=t;
-translateText();
-}
-function swapLang(){
-let f=document.getElementById("fromLang");
-let t=document.getElementById("toLang");
-let tmp=f.value;
-if(tmp=="auto") tmp="en";
-f.value=t.value;
-t.value=tmp;
-translateText();
-}
-function clearAll(){
-document.getElementById("input").value="";
-document.getElementById("out").innerText="Yahan Translation ayega...";
-document.getElementById("translit").style.display="none";
-}
-function copyOut(){
-let t=document.getElementById("out").innerText;
-navigator.clipboard.writeText(t);
-alert("✓ Copy Ho Gaya");
-}
-function speakOut(){
-let t=document.getElementById("out").innerText;
-let u=new SpeechSynthesisUtterance(t);
-u.lang=document.getElementById("toLang").value;
-speechSynthesis.speak(u);
-}
-function saveHist(){
-let h=JSON.parse(localStorage.getItem("transHist")||"[]");
-h.push(document.getElementById("input").value+" => "+document.getElementById("out").innerText);
-localStorage.setItem("transHist",JSON.stringify(h));
-showHist();
-}
-function showHist(){
-let h=JSON.parse(localStorage.getItem("transHist")||"[]");
-document.getElementById("hist").innerText=h.length?"History:\n"+h.slice(-5).join("\n"):"History: Abhi kuch nahi";
-}
-
-async function translateText(){
-let text=document.getElementById("input").value.trim();
-if(!text){alert("Pehle kuch likho");return;}
-let sl=document.getElementById("fromLang").value;
-let tl=document.getElementById("toLang").value;
-document.getElementById("out").innerText="⏳ Translating... Free Google AI...";
+let historyArr=JSON.parse(localStorage.getItem('trans_hist')||'[]');
+let favArr=JSON.parse(localStorage.getItem('trans_fav')||'[]');
+function renderLists(){ document.getElementById('wHist').innerHTML="<b>History:</b><br>"+(historyArr.length?historyArr.slice(-5).reverse().join("<br>"):"Empty"); document.getElementById('wFav').innerHTML="<b>Favourites:</b><br>"+(favArr.length?favArr.join("<br>"):"Empty"); }
+renderLists();
+async function doTranslate(inId,outId,fromId,toId,fixFrom,fixTo){
+let text=document.getElementById(inId).value.trim();
+if(!text){alert("Please type something");return;}
+let sl=fixFrom||document.getElementById(fromId).value;
+let tl=fixTo||document.getElementById(toId).value;
+if(sl=="auto"){ sl="en"; }
+document.getElementById(outId).innerText="Translating...";
 try{
-let res=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sl+"&tl="+tl+"&dt=t&dt=rm&q="+encodeURIComponent(text));
-let data=await res.json();
-let translated="";
-data[0].forEach(x=>{translated+=x[0];});
-document.getElementById("out").innerText=translated;
-// Transliteration - Roman
-let roman="";
-if(data[0] && data[0][0] && data[0][0][3]){
-roman=data[0][0][3];
+let url="https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sl+"&tl="+tl+"&dt=t&q="+encodeURIComponent(text);
+let res=await fetch(url); let data=await res.json();
+let main=""; data[0].forEach(x=>{main+=x[0];});
+document.getElementById(outId).innerText=main;
+historyArr.push(text+" => "+main); localStorage.setItem('trans_hist',JSON.stringify(historyArr)); renderLists();
+}catch(e){ document.getElementById(outId).innerText="Check internet, try again"; }
 }
-if(!roman && data[1] && data[1][0] && data[1][0][1]){
-roman=data[1][0][1];
-}
-if(roman && roman!=translated){
-document.getElementById("translit").style.display="block";
-document.getElementById("translitText").innerText=roman;
-}else{
-document.getElementById("translit").style.display="none";
-}
-}catch(e){
-document.getElementById("out").innerText="❌ Internet check karo, dobara try karo";
-}
-}
-showHist();
+function swapLang(){ let a=document.getElementById('wFrom'); let b=document.getElementById('wTo'); let t=a.value; a.value=b.value; b.value=t; let ti=document.getElementById('wIn').value; document.getElementById('wIn').value=document.getElementById('wOut').innerText; document.getElementById('wOut').innerText=ti; }
+function copyText(id){ navigator.clipboard.writeText(document.getElementById(id).innerText); alert("Copied"); }
+function speakText(id,lang){ let l=lang; if(lang && lang.length>2) l=document.getElementById(lang)?document.getElementById(lang).value:lang; let u=new SpeechSynthesisUtterance(document.getElementById(id).innerText); u.lang=l; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+function clearBox(inId,outId){ document.getElementById(inId).value=""; document.getElementById(outId).innerText="Your translation will appear here..."; }
+function saveFav(id){ let t=document.getElementById(id).innerText; if(!t||t.includes("will appear")) return; favArr.push(t); localStorage.setItem('trans_fav',JSON.stringify(favArr)); renderLists(); alert("Saved in Favourite"); }
+function shareText(id){ let t=document.getElementById(id).innerText; if(navigator.share){ navigator.share({text:t}); } else { navigator.clipboard.writeText(t); alert("Copied for Share"); } }
+function downloadText(id){ let t=document.getElementById(id).innerText; let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([t],{type:'text/plain'})); a.download='translation.txt'; a.click(); }
+function clearHistory(){ historyArr=[]; favArr=[]; localStorage.removeItem('trans_hist'); localStorage.removeItem('trans_fav'); renderLists(); }
+function voiceInput(inId){ let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){ alert("Voice not supported in this browser"); return; } let r=new SR(); r.lang='en-US'; r.onresult=e=>{ document.getElementById(inId).value+=e.results[0][0].transcript; }; r.start(); }
+function cameraOCR(input,targetId){ alert("Please upload photo, then type text from photo. Camera OCR will work with Google Lens in next update."); }
 </script>
 </body>
 </html>
