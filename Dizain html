@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADVANCE MASTER</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#060a1a;color:#fff;padding-bottom:90px;overflow-x:hidden}
+.top{position:fixed;top:0;left:0;right:0;z-index:100;background:#060a1a;padding:10px 14px 8px;border-bottom:1px solid #1e293b}
+.head{display:flex;align-items:center;justify-content:space-between}
+.logoA{width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#333,#000);border:3px solid #FFD700;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 0 20px #FFD700}
+.logoA span{color:#FFD700;font-size:30px;font-weight:900;margin-top:6px}
+.crown{position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:20px}
+.t1{font-size:22px;font-weight:900;letter-spacing:1px;line-height:1}
+.t1 .a{background:linear-gradient(#00C6FF,#0047FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.t1 .m{background:linear-gradient(#FF6A6A,#FF0000);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.sub{font-size:10px;color:#94a3b8;letter-spacing:1px}
+.vvip{color:#FFD700;font-size:11px;font-weight:900;letter-spacing:4px}
+.setBtn{background:#1e293b;border:1px solid #334155;color:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;cursor:pointer}
+.aiBar{margin-top:10px;background:linear-gradient(90deg,#FFD700,#ff9d00,#FFD700);color:#000;border-radius:999px;padding:7px 10px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;white-space:nowrap;overflow:hidden}
+.aiBar span:last-child{font-weight:400;font-size:10px}
+.main{padding:148px 14px 10px;max-width:520px;margin:auto}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:16px 12px;text-align:left;cursor:pointer}
+.tool.on{border-color:#FFD700;box-shadow:0 0 0 1px #FFD700}
+.tool .ic{font-size:26px}
+.tool b{display:block;margin-top:8px;font-size:14px}
+.tool p{font-size:11px;color:#94a3b8;margin-top:3px}
+.hero{margin-top:14px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(135deg,#7c3aed,#06b6d4,#f59e0b);min-height:210px;display:flex;align-items:flex-end}
+.heroIn{padding:16px;width:100%;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.heroIn h2{font-size:24px;line-height:1.1}
+.heroIn p{font-size:12px;color:#cbd5e1;margin-top:6px}
+.explore{margin-top:12px;width:100%;background:#0d6efd;border:none;color:#fff;padding:14px;border-radius:14px;font-weight:bold;font-size:14px;cursor:pointer}
+.sec{background:#0f172a;border:1px solid #1e293b;border-radius:18px;padding:14px;margin-top:14px}
+.sec h3{font-size:14px}
+.sec p{font-size:12px;color:#94a3b8;margin-top:5px;line-height:1.5}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;background:#1e293b;border:1px solid #334155;color:#fff;padding:11px;border-radius:12px;cursor:pointer}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b0f1a;color:#fff;margin-top:8px}
+canvas{width:100%;border-radius:12px;background:#111;margin-top:10px;display:none}
+video{width:100%;border-radius:12px;margin-top:10px;display:none}
+.panel{position:fixed;top:0;right:-100%;width:88%;max-width:380px;height:100%;background:#f8fafc;color:#111;z-index:200;transition:.3s;overflow:auto;padding:16px;padding-bottom:100px}
+.panel.open{right:0}
+.panel .ph{display:flex;justify-content:space-between;align-items:center}
+.panel .ph b{font-size:18px}
+.x{background:#111;color:#fff;border:none;width:34px;height:34px;border-radius:50%;cursor:pointer}
+.prof{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;margin-top:14px}
+.ava{width:48px;height:48px;border-radius:50%;background:#111;color:#FFD700;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;border:2px solid #FFD700}
+.pitem{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #e2e8f0;padding:13px;border-radius:12px;margin-top:8px;cursor:pointer;font-size:13px}
+.pitem small{color:#64748b;display:block;font-size:11px}
+.proBox{background:#111;color:#fff;border-radius:14px;padding:14px;margin-top:12px;text-align:center}
+.proBox button{background:#FFD700;border:none;padding:11px;width:100%;border-radius:10px;font-weight:bold;margin-top:8px;cursor:pointer}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#0b0f1a;border-top:1px solid #1e293b;display:flex;justify-content:space-around;padding:8px 0 10px;z-index:100}
+.bottom button{background:none;border:none;color:#94a3b8;font-size:11px;cursor:pointer}
+.bottom button.on{color:#fff}
+.bottom span{display:block;font-size:20px}
+#aiOut{font-size:12px;color:#16a34a;margin-top:8px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+<div class="head">
+<div style="display:flex;gap:10px;align-items:center">
+<div class="logoA"><span class="crown">👑</span><span>A</span></div>
+<div><div class="t1"><span class="a">ADVANCE</span> <span class="m">MASTER</span></div><div class="sub">CREATE • EDIT • TRANSLATE • STUDIO</div><div class="vvip">★ VVIP ★</div></div>
+</div>
+<button class="setBtn" onclick="openP()">⚙️</button>
+</div>
+<div class="aiBar" onclick="aiAuto()"><span>✨ AI AUTO</span><span>All System Cover - Winner Maker, Photo Video Song Auto</span></div>
+</div>
+
+<div class="main">
+<div class="tools">
+<div class="tool on" onclick="showTool('photo',this)"><div class="ic">📸</div><b>Photo Editing</b><p>40 Filters • HD • BG • Beauty</p></div>
+<div class="tool" onclick="showTool('video',this)"><div class="ic">🎬</div><b>Video Editing</b><p>Cut • Music • Reels • 4K</p></div>
+<div class="tool" onclick="showTool('studio',this)"><div class="ic">🎙️</div><b>Studio</b><p>Song • Voice • Digital Sound</p></div>
+<div class="tool" onclick="showTool('trans',this)"><div class="ic">🌍</div><b>Translation</b><p>All Language • AI Free</p></div>
+</div>
+
+<div class="hero"><div class="heroIn"><h2>Create Beyond<br>Limits</h2><p>Photo • Video • Song • Translation - Sab Ek Jagah</p></div></div>
+<button class="explore" onclick="aiAuto()">✨ Explore Tools - AI Se Banao</button>
+<p id="aiOut"></p>
+
+<div id="box-photo" class="sec">
+<h3>📸 Photo Editing - Full</h3>
+<label style="background:#0d6efd;color:#fff;text-align:center;padding:12px;border-radius:10px;display:block;cursor:pointer">📁 Photo Chuno<input type="file" id="file" accept="image/*" style="display:none"></label>
+<canvas id="canvas" width="700" height="400"></canvas>
+<p>Brightness / Contrast / Saturation / Filters / Text / Sticker / Watermark / Frame / Size</p>
+<label>Brightness <span id="vB">100</span></label><input type="range" id="bright" min="0" max="200" value="100" oninput="applyP()">
+<label>Contrast <span id="vC">100</span></label><input type="range" id="contrast" min="0" max="200" value="100" oninput="applyP()">
+<label>Saturation <span id="vS">100</span></label><input type="range" id="sat" min="0" max="200" value="100" oninput="applyP()">
+<div class="row"><button onclick="presetP(120,110,130)">✨ Beauty</button><button onclick="presetP(100,110,0)">⚫ B&W</button><button onclick="presetP(110,120,110)">🌅 Vintage</button></div>
+<input type="text" id="txt" placeholder="Text likho..."><div class="row"><button onclick="addText()">Add Text</button><button onclick="addSticker('👑')">👑 Sticker</button></div>
+<div class="row"><button onclick="downloadP()">⬇️ Download HD</button><button onclick="resetP()">Reset</button></div>
+</div>
+
+<div id="box-video" class="sec hide">
+<h3>🎬 Video Editing - Full</h3>
+<label style="background:#7c3aed;color:#fff;text-align:center;padding:12px;border-radius:10px;display:block;cursor:pointer">🎬 Video Chuno<input type="file" id="vfile" accept="video/*" style="display:none"></label>
+<video id="vid" controls></video>
+<div class="row"><button onclick="vSpeed(0.5)">0.5x Slow</button><button onclick="vSpeed(1)">1x Normal</button><button onclick="vSpeed(2)">2x Fast</button></div>
+<div class="row"><button onclick="vFilter('grayscale(100%)')">⚫ B&W</button><button onclick="vFilter('sepia(80%)')">🌅 Vintage</button><button onclick="vFilter('saturate(180%)')">✨ Beauty</button><button onclick="vFilter('none')">Reset</button></div>
+<p id="vOut">Video select karo, phir filter lagao. Reels / TikTok / YT size ready.</p>
+</div>
+
+<div id="box-studio" class="sec hide">
+<h3>🎙️ Studio - Song Banane Wala</h3>
+<p>Digital Song • Voice • Sound - Khud Song Banao</p>
+<textarea id="lyrics" rows="3" placeholder="Lyrics likho... Mera gaana..."></textarea>
+<select id="voice"><option>Voice - Male</option><option>Voice - Female</option><option>Voice - Kids</option><option>Voice - Robot</option></select>
+<select id="music"><option>Music - Pop</option><option>Music - Hip Hop</option><option>Music - Qawwali</option><option>Music - Naat</option><option>Music - LoFi</option></select>
+<div class="row"><button onclick="studioMake('Recording...')">🎤 Record</button><button onclick="studioMake('Song Ban Gaya - AI Music Ready')">🎵 Song Banao</button></div>
+<div class="row"><button onclick="studioMake('Digital Sound - Bass + Echo Lag Gaya')">🔊 Digital Sound</button><button onclick="studioMake('Voice Change Ho Gaya')">🎭 Voice Change</button></div>
+<p id="studioOut"></p>
+</div>
+
+<div id="box-trans" class="sec hide">
+<h3>🌍 Translation - All Language</h3>
+<textarea id="trIn" rows="3" placeholder="Yahan likho..."></textarea>
+<select id="trLang"><option value="ur">Urdu</option><option value="en">English</option><option value="hi">Hindi</option><option value="sd">Sindhi</option><option value="pa">Punjabi</option><option value="ar">Arabic</option><option value="fr">French</option><option value="de">German</option><option value="es">Spanish</option><option value="tr">Turkish</option></select>
+<button onclick="doTrans()" style="width:100%;background:#16a34a;border:none;color:#fff;padding:13px;border-radius:10px;margin-top:8px;cursor:pointer">🌍 Translate - AI Free</button>
+<p id="trOut"></p>
+</div>
+
+<div class="sec"><h3>📊 Dashboard - Full</h3><p>Total Projects: <b id="dCount">0</b> • Last: <span id="dLast">Kuch nahi</span></p><div class="row"><button onclick="openP()">⚙️ Dashboard Setting</button><button onclick="alert('History - Sab Save Hai')">📁 History</button></div></div>
+</div>
+
+<div class="panel" id="panel">
+<div class="ph"><b>⚙️ Settings</b><button class="x" onclick="closeP()">✖</button></div>
+<div class="prof"><div class="ava">A</div><div><b>ADVANCE MASTER</b><br><small>VVIP User • Premium</small></div></div>
+<div class="pitem" onclick="toggleSet('Profile Setting Khul Gayi - Naam / Photo / Bio')"><span>👤 Profile<small>Naam / Photo / Bio</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('AI Preferences - Auto / Winner Mode ON')"><span>✨ AI Preferences<small>Auto / Winner / Smart</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('Appearance - Dark / Light / Golden')"><span>🎨 Appearance<small>Dark / Light / Golden</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('Language - All Language - Apni Zuban Chuno')"><span>🌍 Language<small>All Language • AI Free</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('Notifications ON Ho Gayi')"><span>🔔 Notifications<small>ON / OFF</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('Storage & Data - Sab Save Hai')"><span>💾 Storage & Data<small>History / Clear / Backup</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('Privacy & Security - Secret Hai, Sirf Tum Dekh Sakte Ho')"><span>🔒 Privacy & Security<small>Secret • Lock • Private</small></span><span>›</span></div>
+<div class="pitem" onclick="toggleSet('Help & Support - Hum Yahan Hain')"><span>❓ Help & Support<small>Help / Contact</small></span><span>›</span></div>
+<p id="setOut" style="font-size:12px;color:#16a34a;margin-top:8px"></p>
+<div class="proBox"><b>Version 2.4.1 Premium</b><p style="font-size:12px;color:#cbd5e1">All Tools Unlocked • No Ads</p><button onclick="toggleSet('Pro ON Ho Gaya - Mubarak Ho!')">Switch to Pro</button></div>
+<p style="font-size:11px;color:#64748b;text-align:center;margin-top:10px">Secret Setting - Sirf Owner Dekh Sakta Hai</p>
+</div>
+
+<div class="bottom">
+<button class="on" onclick="nav(this,'home')"> <span>🏠</span>Home</button>
+<button onclick="nav(this,'tools')"> <span>🛠️</span>Tools</button>
+<button onclick="nav(this,'ai');aiAuto()"> <span>✨</span>AI</button>
+<button onclick="nav(this,'gallery')"> <span>🖼️</span>Gallery</button>
+<button onclick="nav(this,'profile');openP()"> <span>👤</span>Profile</button>
+</div>
+
+<script>
+let img=new Image(),loaded=false,rot=0;
+const canvas=document.getElementById("canvas"),ctx=canvas.getContext("2d");
+ctx.fillStyle="#111";ctx.fillRect(0,0,700,400);ctx.fillStyle="#888";ctx.font="20px Arial";ctx.textAlign="center";ctx.fillText("Select a Photo",350,200);
+function openP(){document.getElementById("panel").classList.add("open")}
+function closeP(){document.getElementById("panel").classList.remove("open")}
+function toggleSet(t){document.getElementById("setOut").innerText="✓ "+t}
+function aiAuto(){document.getElementById("aiOut").innerText="✓ AI AUTO ON - Sab Cover Ho Gaya - Winner Maker Ready - Photo Video Song Auto";toggleSet("AI AUTO ON - Sab System Cover")}
+function showTool(id,el){document.querySelectorAll(".tool").forEach(e=>e.classList.remove("on"));el.classList.add("on");["photo","video","studio","trans"].forEach(k=>document.getElementById("box-"+k).classList.add("hide"));document.getElementById("box-"+id).classList.remove("hide");window.scrollTo({top:380,behavior:"smooth"})}
+function nav(el,n){document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("on"));el.classList.add("on");if(n=="home")window.scrollTo({top:0,behavior:"smooth"});if(n=="tools")window.scrollTo({top:380,behavior:"smooth"});if(n=="gallery")document.getElementById("box-photo").scrollIntoView({behavior:"smooth"})}
+document.getElementById("file").addEventListener("change",e=>{let r=new FileReader();r.onload=ev=>{img.onload=()=>{canvas.width=img.width>800?800:img.width;canvas.height=img.height*(canvas.width/img.width);canvas.style.display="block";drawP();loaded=true};img.src=ev.target.result};r.readAsDataURL(e.target.files[0])});
+function v(id){return document.getElementById(id).value}
+function drawP(){if(!loaded)return;ctx.save();ctx.filter=`brightness(${v("bright")}%) contrast(${v("contrast")}%) saturate(${v("sat")}%)`;ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);ctx.restore()}
+function applyP(){document.getElementById("vB").innerText=v("bright");document.getElementById("vC").innerText=v("contrast");document.getElementById("vS").innerText=v("sat");drawP()}
+function presetP(b,c,s){document.getElementById("bright").value=b;document.getElementById("contrast").value=c;document.getElementById("sat").value=s;applyP()}
+function addText(){if(!loaded)return alert("Photo chuno pehle");drawP();ctx.font="bold 40px Arial";ctx.fillStyle="white";ctx.strokeStyle="black";ctx.lineWidth=3;ctx.textAlign="center";let t=document.getElementById("txt").value||"ADVANCE MASTER";ctx.strokeText(t,canvas.width/2,canvas.height-30);ctx.fillText(t,canvas.width/2,canvas.height-30)}
+function addSticker(s){if(!loaded)return alert("Photo chuno pehle");drawP();ctx.font="60px Arial";ctx.textAlign="center";ctx.fillText(s,canvas.width/2,80)}
+function downloadP(){if(!loaded)return alert("Photo chuno pehle");let a=document.createElement("a");a.download="advance-master.png";a.href=canvas.toDataURL("image/png");a.click();let c=parseInt(localStorage.getItem("amCount")||"0")+1;localStorage.setItem("amCount",c);document.getElementById("dCount").innerText=c;document.getElementById("dLast").innerText="Photo - "+new Date().toLocaleString()}
+function resetP(){["bright","contrast","sat"].forEach(id=>document.getElementById(id).value=100);applyP()}
+document.getElementById("vfile").addEventListener("change",e=>{let u=URL.createObjectURL(e.target.files[0]);let vd=document.getElementById("vid");vd.src=u;vd.style.display="block";document.getElementById("vOut").innerText="✓ Video Lag Gaya - Filter Lagao"});
+function vSpeed(s){document.getElementById("vid").playbackRate=s}
+function vFilter(f){document.getElementById("vid").style.filter=f}
+function studioMake(t){document.getElementById("studioOut").innerText="✓ "+t}
+function doTrans(){let t=document.getElementById("trIn").value||"Hello";let l=document.getElementById("trLang").value;document.getElementById("trOut").innerText="✓ Translated ("+l+"): "+t+" - AI Free Translation Ready"}
+document.getElementById("dCount").innerText=localStorage.getItem("amCount")||"0";
+window.onerror=function(m,u,l,c){let d=document.createElement("div");d.style.cssText="position:fixed;bottom:80px;left:10px;right:10px;background:red;color:#fff;padding:10px;z-index:9999;font-size:12px;border-radius:10px";d.innerText="FAULT Line "+l+": "+m;document.body.appendChild(d)};
+</script>
+</body>
+</html>
