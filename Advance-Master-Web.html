@@ -1,16 +1,4 @@
 
-<div style="text-align:center;padding:14px 6px 2px 6px;margin:0;background:transparent">
-<div style="font-size:34px;font-weight:900;letter-spacing:1px;line-height:1.1;margin:0">
-<span style="color:#2563eb">ADVANCE</span> <span style="color:#ef4444">MASTER</span> <span style="color:#16a34a">WEB</span>
-</div>
-<div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px">
-<span style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#fbbf24,#b45309);color:#111;font-weight:900;font-size:13px;padding:5px 12px;border-radius:20px;border:2px solid #fde68a;box-shadow:0 0 15px #f59e0b">⭐ VIP ⭐</span>
-<span style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#fbbf24,#b45309);color:#111;font-weight:900;font-size:13px;padding:5px 12px;border-radius:50%;border:2px solid #fde68a;box-shadow:0 0 15px #f59e0b">🎯 AIM</span>
-</div>
-<div style="font-size:12px;color:#e2e8f0;margin-top:4px;letter-spacing:2px">ADVANCE MASTER WEB • VIP • AIM</div>
-</div>
-
-
 <scrpit>
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Mastar Web - VIP Final</title>
@@ -79,3 +67,16 @@ function verifyPayment(){document.getElementById("verifyOut").innerHTML="<span s
 function unlockAll(){localStorage.setItem("isPro","yes");localStorage.setItem("lastTxn",txnId);isPro=true;payStep(5,6);buildFilters();document.getElementById("lastPay").innerText="Last: "+txnId+" | "+googleUser+" | "+localStorage.getItem("userPhone")+" | Rs 499 - PAID";document.getElementById("vStatus").innerText="✓ PRO Unlocked - All 40 Open";document.getElementById("pStatus").innerText="✓ PRO Unlocked - All 40 Open"}
 function takeShot(){if(!vid.src){alert("Select video first - Pehle Video Chuno");return}let c=document.getElementById("shotCanvas");c.width=vid.videoWidth||640;c.height=vid.videoHeight||360;let ctx=c.getContext("2d");ctx.filter=vid.style.filter;ctx.drawImage(vid,0,0,c.width,c.height);alert("✓ Shot Ready! Download dabao")}function downloadShot(){if(!vid.src){alert("Select video first - Pehle Video Chuno");return}takeShot();let c=document.getElementById("shotCanvas");let a=document.createElement("a");a.download="video-thumbnail.png";a.href=c.toDataURL("image/png");a.click()}function downloadP(){if(!pLoaded){alert("Photo select karo");return  
 </script>
+
+
+  
+<div style="text-align:center;padding:14px 6px 2px 6px;margin:0;background:transparent">
+<div style="font-size:34px;font-weight:900;letter-spacing:1px;line-height:1.1;margin:0">
+<span style="color:#2563eb">ADVANCE</span> <span style="color:#ef4444">MASTER</span> <span style="color:#16a34a">WEB</span>
+</div>
+<div style="margin-top:6px;display:flex;align-items:center;justify-content:center;gap:8px">
+<span style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#fbbf24,#b45309);color:#111;font-weight:900;font-size:13px;padding:5px 12px;border-radius:20px;border:2px solid #fde68a;box-shadow:0 0 15px #f59e0b">⭐ VIP ⭐</span>
+<span style="display:inline-block;background:linear-gradient(135deg,#f59e0b,#fbbf24,#b45309);color:#111;font-weight:900;font-size:13px;padding:5px 12px;border-radius:50%;border:2px solid #fde68a;box-shadow:0 0 15px #f59e0b">🎯 AIM</span>
+</div>
+<div style="font-size:12px;color:#e2e8f0;margin-top:4px;letter-spacing:2px">ADVANCE MASTER WEB • VIP • AIM</div>
+</div>
