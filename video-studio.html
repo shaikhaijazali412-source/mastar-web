@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Studio - All World Pro</title>
+<style>
+body{font-family:Arial;background:#0f172a;padding:15px;text-align:center;color:white}
+.box{background:white;color:#111;max-width:750px;margin:auto;padding:20px;border-radius:16px}
+video{width:100%;border-radius:10px;background:#000;margin-top:12px;max-height:380px}
+input[type=range]{width:100%}
+button{background:#0d6efd;color:white;border:none;padding:10px 14px;font-size:14px;border-radius:8px;margin:4px;cursor:pointer}
+button.green{background:#16a34a;padding:13px 25px;font-size:16px;width:100%}
+button.orange{background:#ea580c}
+button.purple{background:#7c3aed}
+button.gray{background:#64748b}
+a{color:#0d6efd;text-decoration:none}
+label{display:block;text-align:left;margin-top:10px;font-weight:bold;font-size:13px}
+input[type=text],select{width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;box-sizing:border-box;margin-top:5px}
+.sec{background:#f8fafc;padding:12px;border-radius:10px;margin-top:12px;text-align:left}
+.sec h3{margin:0 0 8px 0;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2 style="margin:0">🎬 Video Studio - Pro</h2>
+<p style="text-align:left"><a href="index.html">← Back to Home</a></p>
+<input type="file" id="file" accept="video/*">
+<video id="vid" controls playsinline></video>
+
+<div class="sec"><h3>1. Light & Color - Live</h3>
+<label>Brightness <span id="vB">100</span></label><input type="range" id="bright" min="0" max="200" value="100" oninput="apply()">
+<label>Contrast <span id="vC">100</span></label><input type="range" id="contrast" min="0" max="200" value="100" oninput="apply()">
+<label>Saturation <span id="vS">100</span></label><input type="range" id="sat" min="0" max="200" value="100" oninput="apply()">
+<label>Hue <span id="vH">0</span></label><input type="range" id="hue" min="0" max="360" value="0" oninput="apply()">
+<label>Blur <span id="vBl">0</span></label><input type="range" id="blur" min="0" max="10" value="0" oninput="apply()">
+<label>Sepia <span id="vSe">0</span></label><input type="range" id="sepia" min="0" max="100" value="0" oninput="apply()">
+<label>Grayscale <span id="vG">0</span></label><input type="range" id="gray" min="0" max="100" value="0" oninput="apply()">
+</div>
+
+<div class="sec"><h3>2. One-Click World Filters</h3>
+<div class="grid">
+<button onclick="preset(120,110,130,0,0,20,0)">✨ Beauty Glow</button>
+<button onclick="preset(110,120,110,0,0,40,0)">🌅 Vintage Film</button>
+<button onclick="preset(100,110,0,0,0,0,100)">⚫ Black & White</button>
+<button onclick="preset(105,115,120,0,0,0,0)">🌿 Nature Fresh</button>
+<button onclick="preset(130,110,140,0,0,0,0)">💡 Bright Pro</button>
+<button onclick="preset(90,130,90,0,0,30,0)">🎞️ Cinema Look</button>
+</div>
+</div>
+
+<div class="sec"><h3>3. Speed & Control - TikTok / YouTube / Reels Style</h3>
+<button onclick="setSpeed(0.5)">0.5x Slow</button>
+<button onclick="setSpeed(1)">1x Normal</button>
+<button onclick="setSpeed(1.5)">1.5x Fast</button>
+<button onclick="setSpeed(2)">2x Very Fast</button>
+<button onclick="toggleMute()">🔊 Mute / Unmute</button>
+<button onclick="toggleLoop()">🔁 Loop On/Off</button><br>
+<label>Volume</label><input type="range" id="vol" min="0" max="100" value="100" oninput="document.getElementById('vid').volume=this.value/100">
+</div>
+
+<div class="sec"><h3>4. Trim - Start / End</h3>
+<label>Start Time (seconds)</label><input type="number" id="startT" value="0" min="0">
+<label>End Time (seconds) - 0 = Full Video</label><input type="number" id="endT" value="0" min="0">
+<button class="purple" onclick="applyTrim()">Apply Trim & Play</button>
+<button class="gray" onclick="takeShot()">📸 Take Screenshot Photo</button>
+</div>
+
+<div class="sec"><h3>5. Text on Video</h3>
+<input type="text" id="txt" placeholder="Write text... e.g. Subscribe / I Love Pakistan">
+<select id="txtColor"><option value="white">White</option><option value="yellow">Yellow</option><option value="red">Red</option><option value="black">Black</option></select>
+<button class="purple" onclick="alert('Text will show on Screenshot & Recording. For live preview, text appears as overlay below video.');showOverlay()">Show Text Overlay</button>
+<div id="overlay" style="font-size:28px;font-weight:bold;margin-top:10px;text-align:center"></div>
+</div>
+
+<div class="sec"><h3>6. Rotate / Flip</h3>
+<button onclick="rotateVid()">↻ Rotate Video</button>
+<button onclick="flipVid()">⇋ Flip Video</button>
+<button onclick="resetAll()">Reset All</button>
+</div>
+
+<br><button class="green" onclick="downloadShot()">⬇️ Download Screenshot / Thumbnail</button>
+<p style="font-size:12px;color:#888">Works in USA, UK, Thailand, Sri Lanka, Pakistan & All World • No Login • Free • For Full Video Export use Screenshot + Screen Record</p>
+<canvas id="shotCanvas" style="display:none"></canvas>
+</div>
+<script>
+const vid=document.getElementById("vid");
+let rot=0; let flip=1;
+document.getElementById("file").addEventListener("change",function(e){
+let url=URL.createObjectURL(e.target.files[0]); vid.src=url; vid.play();
+});
+function v(id){return document.getElementById(id).value;}
+function apply(){
+document.getElementById("vB").innerText=v("bright"); document.getElementById("vC").innerText=v("contrast"); document.getElementById("vS").innerText=v("sat"); document.getElementById("vH").innerText=v("hue"); document.getElementById("vBl").innerText=v("blur"); document.getElementById("vSe").innerText=v("sepia"); document.getElementById("vG").innerText=v("gray");
+vid.style.filter=`brightness(${v("bright")}%) contrast(${v("contrast")}%) saturate(${v("sat")}%) hue-rotate(${v("hue")}deg) blur(${v("blur")}px) sepia(${v("sepia")}%) grayscale(${v("gray")}%)`;
+vid.style.transform=`rotate(${rot}deg) scaleX(${flip})`;
+}
+function preset(b,c,s,h,bl,se,g){document.getElementById("bright").value=b; document.getElementById("contrast").value=c; document.getElementById("sat").value=s; document.getElementById("hue").value=h; document.getElementById("blur").value=bl; document.getElementById("sepia").value=se; document.getElementById("gray").value=g; apply();}
+function setSpeed(s){vid.playbackRate=s; vid.play();}
+function toggleMute(){vid.muted=!vid.muted; alert(vid.muted?"Muted":"Sound On");}
+function toggleLoop(){vid.loop=!vid.loop; alert(vid.loop?"Loop ON":"Loop OFF");}
+function applyTrim(){
+let st=parseFloat(document.getElementById("startT").value)||0;
+let en=parseFloat(document.getElementById("endT").value)||0;
+vid.currentTime=st; vid.play();
+if(en>0){vid.ontimeupdate=function(){if(vid.currentTime>=en){vid.pause(); vid.ontimeupdate=null;}};}
+}
+function showOverlay(){let t=document.getElementById("txt").value; let o=document.getElementById("overlay"); o.innerText=t; o.style.color=document.getElementById("txtColor").value; o.style.textShadow="2px 2px 4px black";}
+function rotateVid(){rot+=90; if(rot>=360) rot=0; apply();}
+function flipVid(){flip*=-1; apply();}
+function resetAll(){["bright","contrast","sat"].forEach(id=>document.getElementById(id).value=100); ["hue","blur","sepia","gray"].forEach(id=>document.getElementById(id).value=0); rot=0; flip=1; apply();}
+function takeShot(){
+if(!vid.src){alert("Select video first");return;}
+let c=document.getElementById("shotCanvas"); c.width=vid.videoWidth; c.height=vid.videoHeight; let ctx=c.getContext("2d"); ctx.filter=vid.style.filter; ctx.drawImage(vid,0,0,c.width,c.height);
+let t=document.getElementById("txt").value; if(t){ctx.font="bold 60px Arial"; ctx.fillStyle=document.getElementById("txtColor").value; ctx.textAlign="center"; ctx.fillText(t,c.width/2,c.height-40);}
+alert("Screenshot Ready! Now click Download Screenshot button");
+}
+function downloadShot(){
+takeShot(); let c=document.getElementById("shotCanvas"); let a=document.createElement("a"); a.download="video-thumbnail.png"; a.href=c.toDataURL("image/png"); a.click();
+}
+</script>
+</body>
+</html>
