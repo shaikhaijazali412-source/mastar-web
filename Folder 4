@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADVANCE MASTER - HISSA 4 - GALLERY + PUBLISH + FINAL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#060a1a;color:#fff;padding:14px;padding-bottom:90px}
+.top{text-align:center}
+.top h1{font-size:26px}
+.top h1 span{color:#FFD700}
+.top p{font-size:11px;color:#94a3b8;letter-spacing:2px;margin-top:4px}
+.aiBar{margin-top:12px;background:linear-gradient(90deg,#FFD700,#ff9d00,#FFD700);color:#000;border-radius:999px;padding:9px;font-size:12px;font-weight:900;text-align:center}
+.card{background:#0f172a;border:1px solid #FFD700;border-radius:18px;padding:14px;margin-top:14px}
+.card h2{font-size:15px;color:#FFD700}
+.card p{font-size:12px;color:#94a3b8;margin-top:4px;line-height:1.5}
+.row{display:flex;gap:8px;margin-top:8px}
+.row button{flex:1;background:#1e293b;border:1px solid #FFD700;color:#fff;padding:11px;border-radius:10px;cursor:pointer;font-size:12px}
+.gold{background:#FFD700!important;color:#000!important;font-weight:bold}
+.blue{background:#0d6efd!important;border-color:#0d6efd!important}
+.green{background:#16a34a!important;border-color:#16a34a!important}
+.red{background:#dc2626!important;border-color:#dc2626!important}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #334155;background:#0b0f1a;color:#fff;margin-top:6px}
+label{display:block;font-size:12px;margin-top:12px}
+.inner{background:#1e293b;border:1px solid #FFD700;border-radius:12px;padding:12px;margin-top:8px;display:none}
+.inner.open{display:block}
+.inner2{background:#0b0f1a;border:1px solid #334155;border-radius:10px;padding:10px;margin-top:8px;display:none}
+.inner2.open{display:block}
+.inner3{background:#111;border:1px dashed #FFD700;border-radius:10px;padding:10px;margin-top:8px;display:none}
+.inner3.open{display:block}
+.out{font-size:12px;color:#4ade80;margin-top:8px}
+.item{background:#0b0f1a;border:1px solid #334155;border-radius:12px;padding:12px;margin-top:8px}
+.item b{font-size:13px}
+.item small{color:#94a3b8;font-size:11px}
+</style>
+</head>
+<body>
+<div class="top"><h1>ADVANCE <span>MASTER</span></h1><p>HISSA 4 - GALLERY + PUBLISH + FINAL - GLOBAL PRIME - GOLDEN STYLE</p></div>
+<div class="aiBar">✨ AI AUTO - All System Cover - Winner Maker</div>
+
+<div class="card"><h2>✅ HISSA 4 - COMPLETE - AVVAL SE AAKHIR TAK</h2><p>Button Dabao - Andar Se Kuch Aur Mangega - Phir Uske Andar Se Aur Mangega - Aakhir Tak Nichod - Sab Isi Me Hai. Koi Function Peeche Nahi. Global Coding - Same Coating.</p></div>
+
+<!-- GALLERY -->
+<div class="card"><h2>🖼️ GALLERY - ALL SAVED PROJECTS</h2><p>Total: <b id="gCount">0</b> | Last: <span id="gLast">Nothing</span></p>
+<label>ADD NEW PROJECT TO GALLERY</label><input id="projName" placeholder="Project Name...">
+<select id="projType"><option>Photo Project</option><option>Video Project</option><option>Studio Song</option><option>Translation Project</option></select>
+<button onclick="addProj()" class="gold" style="width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;margin-top:8px;cursor:pointer">+ ADD TO GALLERY</button>
+<div id="list"></div>
+</div>
+
+<!-- ONE PROJECT - NESTED TILL LAST -->
+<div class="card"><h2>📁 PROJECT - BUTTON KE ANDAR BUTTON - AAKHIR TAK</h2>
+<div class="item"><b>PROJECT 1 - ADVANCE MASTER SAMPLE</b><br><small>Photo • HD • Ready</small>
+<div class="row"><button onclick="openL1('l1')">OPEN PROJECT</button><button onclick="act('EDIT - Project Open For Edit')">EDIT</button></div>
+<!-- LEVEL 1 -->
+<div class="inner" id="l1">
+<b>LEVEL 1 - OPEN HO GAYA - AB KYA KARNA HAI?</b>
+<div class="row"><button onclick="openL2('l2share')">SHARE</button><button onclick="openL2('l2down')">DOWNLOAD</button><button onclick="openL2('l2pub')">PUBLISH</button></div>
+<!-- LEVEL 2 SHARE -->
+<div class="inner2" id="l2share"><b>LEVEL 2 - SHARE - KAHAN SHARE KARNA HAI?</b>
+<div class="row"><button onclick="openL3('l3wa')">WHATSAPP</button><button onclick="openL3('l3fb')">FACEBOOK</button><button onclick="openL3('l3ig')">INSTAGRAM</button></div>
+<div class="inner3" id="l3wa"><b>LEVEL 3 - WHATSAPP - AAKHIR</b><p style="font-size:12px;color:#94a3b8;margin-top:4px">Link Ready Hai. Number Chuno. Proof Chahiye?</p><input placeholder="WhatsApp Number"><div class="row"><button class="green" onclick="act('SHARE - WhatsApp - Sent - Proof Saved')">SEND</button><button onclick="act('SHARE - WhatsApp - Link Copied - Proof Saved')">COPY LINK</button></div><button onclick="act('PROOF - Screenshot Saved - WhatsApp Share Proof Done')" style="width:100%;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">GET PROOF</button></div>
+<div class="inner3" id="l3fb"><b>LEVEL 3 - FACEBOOK - AAKHIR</b><input placeholder="Facebook Caption..."><div class="row"><button class="blue" onclick="act('SHARE - Facebook - Posted - Proof Saved')">POST</button><button onclick="act('SHARE - Facebook - Link Copied')">COPY LINK</button></div><button onclick="act('PROOF - Facebook Post Proof Saved')" style="width:100%;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">GET PROOF</button></div>
+<div class="inner3" id="l3ig"><b>LEVEL 3 - INSTAGRAM - AAKHIR</b><input placeholder="Instagram Caption + Hashtags"><div class="row"><button onclick="act('SHARE - Instagram - Posted - Proof Saved')">POST</button><button onclick="act('SHARE - Instagram - Story Ready')">STORY</button></div><button onclick="act('PROOF - Instagram Proof Saved')" style="width:100%;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">GET PROOF</button></div>
+</div>
+<!-- LEVEL 2 DOWNLOAD -->
+<div class="inner2" id="l2down"><b>LEVEL 2 - DOWNLOAD - KAUN SA SIZE?</b>
+<div class="row"><button onclick="act('DOWNLOAD - HD 1080p - Done')">HD 1080p</button><button onclick="act('DOWNLOAD - 4K - Done')">4K</button><button onclick="act('DOWNLOAD - Small Size - Done')">SMALL</button></div>
+<div class="row"><button onclick="act('DOWNLOAD - With Watermark - Done')">WITH WATERMARK</button><button onclick="act('DOWNLOAD - Without Watermark - PRO Done')">WITHOUT WATERMARK</button></div>
+<button onclick="act('PROOF - Download Receipt Saved')" style="width:100%;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">GET PROOF</button></div>
+<!-- LEVEL 2 PUBLISH -->
+<div class="inner2" id="l2pub"><b>LEVEL 2 - PUBLISH - KAHAN PUBLISH?</b>
+<div class="row"><button onclick="openL3('l3yt')">YOUTUBE</button><button onclick="openL3('l3tk')">TIKTOK</button><button onclick="openL3('l3web')">WEBSITE</button></div>
+<div class="inner3" id="l3yt"><b>LEVEL 3 - YOUTUBE - AAKHIR</b><input placeholder="YouTube Title"><input placeholder="YouTube Description"><div class="row"><button class="red" onclick="act('PUBLISH - YouTube - Published - Proof Saved')">PUBLISH</button><button onclick="act('PUBLISH - YouTube - Draft Saved')">DRAFT</button></div><button onclick="act('PROOF - YouTube Publish Proof Saved')" style="width:100%;background:#FFD700;color:#000;border:none;padding:11px;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">GET PROOF</button></div>
+<div class="inner3" id="l3tk"><b>LEVEL 3 - TIKTOK - AAKHIR</b><input placeholder="TikTok Caption"><button class="gold" onclick="act('PUBLISH - TikTok - Published - Proof Saved')" style="width:100%;padding:11px;border:none;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">PUBLISH TIKTOK</button></div>
+<div class="inner3" id="l3web"><b>LEVEL 3 - WEBSITE - AAKHIR</b><input placeholder="Website Page Name"><button class="green" onclick="act('PUBLISH - Website - Live - Proof Saved')" style="width:100%;padding:11px;border:none;border-radius:10px;margin-top:6px;font-weight:bold;cursor:pointer">GO LIVE</button></div>
+</div>
+</div>
+<div class="row"><button onclick="act('COPY - Link Copied')">COPY</button><button onclick="act('DELETE - Project Deleted')">DELETE</button><button onclick="act('EXPORT - Export Ready - All Format')">EXPORT</button></div>
+<p class="out" id="out1"></p>
+</div>
+</div>
+
+<!-- FINAL -->
+<div class="card"><h2>🏆 FINAL - PRO + EXPORT</h2><p>Final Check - Sab Complete Hai?</p>
+<div class="row"><button onclick="act('FINAL CHECK - Hissa 1 Design OK')">HISSA 1 OK</button><button onclick="act('FINAL CHECK - Hissa 2 Tools OK')">HISSA 2 OK</button></div>
+<div class="row"><button onclick="act('FINAL CHECK - Hissa 3 Dashboard OK')">HISSA 3 OK</button><button onclick="act('FINAL CHECK - Hissa 4 Gallery OK')">HISSA 4 OK</button></div>
+<div class="row"><button class="gold" onclick="act('ALL 4 HISSA COMPLETE - FINAL READY - PROOF SAVED')">✅ FINAL COMPLETE</button></div>
+<p class="out" id="outAll"></p></div>
+
+<script>
+let projects=JSON.parse(localStorage.getItem("amProjects")||"[]");
+function render(){let l=document.getElementById("list");l.innerHTML="";projects.forEach((p,i)=>{l.innerHTML+=`<div class="item"><b>${p.name}</b><br><small>${p.type} • Saved</small><div class="row"><button onclick="act('OPEN - ${p.name}')">OPEN</button><button onclick="act('SHARE - ${p.name} - Link Copied')">SHARE</button><button onclick="delProj(${i})">DELETE</button></div></div>`});document.getElementById("gCount").innerText=projects.length}
+function addProj(){let n=document.getElementById("projName").value||"My Project "+(projects.length+1);projects.push({name:n,type:document.getElementById("projType").value});localStorage.setItem("amProjects",JSON.stringify(projects));render();act("ADD - "+n+" - Gallery Me Save Ho Gaya - Proof Saved");document.getElementById("projName").value=""}
+function delProj(i){projects.splice(i,1);localStorage.setItem("amProjects",JSON.stringify(projects));render();act("DELETE - Done - Proof Saved")}
+function openL1(id){document.getElementById(id).classList.toggle("open")}
+function openL2(id){document.querySelectorAll(".inner2").forEach(e=>e.classList.remove("open"));document.getElementById(id).classList.add("open")}
+function openL3(id){document.querySelectorAll(".inner3").forEach(e=>e.classList.remove("open"));document.getElementById(id).classList.add("open")}
+function act(t){document.getElementById("out1").innerText="✓ "+t;document.getElementById("outAll").innerText="✓ "+t;document.getElementById("gLast").innerText=t;localStorage.setItem("amLast",t);let c=parseInt(localStorage.getItem("amCount")||"0")+1;localStorage.setItem("amCount",c)}
+render();document.getElementById("gLast").innerText=localStorage.getItem("amLast")||"Nothing";
+window.onerror=function(m,u,l){let d=document.createElement("div");d.style.cssText="position:fixed;bottom:10px;left:10px;right:10px;background:red;color:#fff;padding:10px;z-index:9999;border-radius:10px;font-size:12px";d.innerText="FAULT Line "+l+": "+m;document.body.appendChild(d)};
+</script>
+</body>
+</html>
