@@ -32,6 +32,7 @@ input[type=text],select{width:100%;padding:11px;border-radius:9px;border:1px sol
 </style>
 </head>
 <body>
+  
 <div class="box">
 <h2 style="margin:0">📸 Photo Studio - Full VIP Glass</h2>
 <p style="text-align:left"><a href="index.html">← Back to Home</a></p>
@@ -160,6 +161,7 @@ input[type=text],select{width:100%;padding:11px;border-radius:9px;border:1px sol
 <button class="gray" style="width:100%" onclick="closeGlass()">✖ Band Karo</button>
 </div>
 </div>
+  
 
 <script>
 let img = new Image();
@@ -407,6 +409,410 @@ filters.forEach(f=>{
   fb.appendChild(b);
 });
 showHist();
+</script>
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photo Studio - Full VIP Glass</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial;background:#0f172a;padding:12px;text-align:center;color:white;padding-bottom:100px}
+.box{background:white;color:#111;max-width:760px;margin:auto;padding:16px;border-radius:16px}
+canvas{max-width:100%;border-radius:12px;background:#eee;margin-top:12px;border:1px solid #ddd}
+input[type=range]{width:100%;accent-color:#0d6efd}
+button{background:#0d6efd;color:white;border:none;padding:11px 10px;font-size:13px;border-radius:10px;margin:4px;cursor:pointer}
+button.green{background:#16a34a;padding:13px 25px;font-size:16px;width:100%}
+button.orange{background:#ea580c}
+button.purple{background:#7c3aed}
+button.gray{background:#64748b}
+button.gold{background:#f59e0b;color:#111;width:100%;padding:14px;font-size:16px;font-weight:bold}
+button.dark{background:#334155}
+a{color:#0d6efd;text-decoration:none}
+label{display:block;text-align:left;margin-top:10px;font-weight:bold;font-size:13px}
+input[type=text],select{width:100%;padding:11px;border-radius:9px;border:1px solid #ccc;box-sizing:border-box;margin-top:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.sec{background:#f8fafc;padding:12px;border-radius:12px;margin-top:12px;text-align:left}
+.sec h3{margin:0 0 8px 0;font-size:16px}
+.done{color:#16a34a;font-size:13px}
+.glassBg{position:fixed;inset:0;background:rgba(0,0,0,.25);backdrop-filter:blur(2px);z-index:98;display:none;align-items:flex-end;justify-content:center}
+.glassBox{background:rgba(255,255,255,.94);backdrop-filter:blur(18px);color:#111;width:100%;max-width:520px;padding:18px;border-radius:22px 22px 0 0;max-height:85vh;overflow:auto;box-shadow:0 -10px 40px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.7)}
+.glassTop{display:flex;justify-content:space-between;align-items:center}
+.closeX{background:#111;color:white;width:32px;height:32px;border-radius:50%;padding:0}
+</style>
+</head>
+<body>
+<div class="box">
+<h2 style="margin:0">📸 Photo Studio - Full VIP Glass</h2>
+<p style="text-align:left"><a href="index.html">← Back to Home</a></p>
+<label style="background:#0d6efd;color:white;text-align:center;padding:13px;border-radius:12px;cursor:pointer;display:block">📁 Photo Chuno
+<input type="file" id="file" accept="image/*" style="display:none">
+</label>
+<canvas id="canvas" width="700" height="400"></canvas>
+<p id="status" class="done">40 Filters • Glass Setting • AI • BG • Watermark • Sab Hai</p>
+<button class="gold" onclick="openGlass()">⚙️ Setting - Sheeshy Wali - Yahan Dabao</button>
+<div class="sec">
+<h3>🎨 Filters 40 - One Click</h3>
+<div class="grid" id="filterBox"></div>
+</div>
+<div class="sec">
+<h3>✨ AI + Advance</h3>
+<div class="grid">
+<button class="purple" onclick="aiTool('Cartoon Bana Diya')">🎨 Cartoon Banao</button>
+<button class="purple" onclick="aiTool('Purana Photo Naya Ho Gaya')">✨ Purana Photo Naya</button>
+<button class="purple" onclick="aiTool('BG Remove Ho Gaya - Clean Cutout')">🪄 BG Remove</button>
+<button class="purple" onclick="aiTool('AI Beauty - Chehra Saaf Ho Gaya')">💆 AI Beauty</button>
+<button class="purple" onclick="aiTool('BG Change - Dubai Lag Gaya')">🌍 BG Dubai / Paris</button>
+<button class="purple" onclick="aiTool('4K HD - Photo Saaf Ho Gaya')">📸 4K HD Upscale</button>
+</div>
+<p id="aiOut" class="done"></p>
+</div>
+<div class="sec">
+<h3>📐 Size - Passport / DP / Reels / TikTok</h3>
+<div class="grid3">
+<button onclick="setSize(300,400)">🪪 Passport 300x400</button>
+<button onclick="setSize(500,500)">DP 500x500</button>
+<button onclick="setSize(1080,1080)">Insta 1080x1080</button>
+<button onclick="setSize(1080,1920)">Reels 1080x1920</button>
+<button onclick="setSize(1080,1350)">Post 1080x1350</button>
+<button onclick="setSize(1280,720)">YT 1280x720</button>
+</div>
+<button class="dark" style="width:100%" onclick="compressPhoto()">🗜️ Compress - Size Chota, Quality Wohi</button>
+<p id="sizeOut" class="done"></p>
+</div>
+<div class="sec">
+<h3>🔄 Rotate / Flip / Crop</h3>
+<button onclick="rotate(90)">↻ Rotate 90°</button>
+<button onclick="rotate(-90)">↺ Rotate -90°</button>
+<button onclick="flipH()">⇋ Flip H</button>
+<button onclick="flipV()">⇅ Flip V</button>
+<button onclick="cropCenter()">✂️ Crop Square 1:1</button>
+<button onclick="resetAll()">Reset All</button>
+</div>
+<div class="sec">
+<h3>😍 Sticker / Emoji + Text</h3>
+<div class="grid3">
+<button onclick="addSticker('😍')">😍</button>
+<button onclick="addSticker('🔥')">🔥</button>
+<button onclick="addSticker('👑')">👑</button>
+<button onclick="addSticker('❤️')">❤️</button>
+<button onclick="addSticker('✨')">✨</button>
+<button onclick="addSticker('🇵🇰')">🇵🇰</button>
+</div>
+<input type="text" id="txt" placeholder="Text likho...">
+<select id="txtColor">
+<option value="white">White</option>
+<option value="black">Black</option>
+<option value="yellow">Yellow</option>
+<option value="red">Red</option>
+<option value="#0d6efd">Blue</option>
+</select>
+<select id="txtSize">
+<option value="40">Medium</option>
+<option value="60">Large</option>
+<option value="28">Small</option>
+<option value="80">Very Large</option>
+</select>
+<button class="purple" style="width:100%" onclick="addText()">Add Text on Photo</button>
+</div>
+<div class="sec">
+<h3>© Watermark + Frame</h3>
+<input type="text" id="wm" placeholder="Watermark - Apna Naam / Mastar Web">
+<button class="purple" style="width:100%" onclick="addWatermark()">© Watermark Lagao</button>
+<div class="grid">
+<button onclick="addFrame('white')">🤍 White Frame</button>
+<button onclick="addFrame('black')">🖤 Black Frame</button>
+<button onclick="addFrame('#0d6efd')">💙 Blue Frame</button>
+<button onclick="addFrame('#f59e0b')">🧡 Golden Frame</button>
+</div>
+</div>
+<div class="sec">
+<h3>💾 Save + History</h3>
+<button class="gold" onclick="savePhoto()">💾 Save - History me Rakho</button>
+<p id="hist" style="font-size:13px">Abhi kuch save nahi</p>
+</div>
+<br>
+<button class="green" onclick="download()">⬇️ Download HD Photo</button>
+<p style="font-size:12px;color:#888">Glass Setting • All World • HD Download</p>
+</div>
+<div class="glassBg" id="glassBg" onclick="if(event.target.id=='glassBg')closeGlass()">
+<div class="glassBox">
+<div class="glassTop"><b>⚙️ Setting - Sheesha</b><button class="closeX" onclick="closeGlass()">✖</button></div>
+<p style="font-size:12px;color:#666;margin:4px 0 0">Photo neeche se nazar aa raha hai, setting upar se karo</p>
+<label>Brightness <span id="vB">100</span></label>
+<input type="range" id="bright" min="0" max="200" value="100" oninput="apply()">
+<label>Contrast <span id="vC">100</span></label>
+<input type="range" id="contrast" min="0" max="200" value="100" oninput="apply()">
+<label>Saturation <span id="vS">100</span></label>
+<input type="range" id="sat" min="0" max="200" value="100" oninput="apply()">
+<label>Hue Rotate <span id="vH">0</span></label>
+<input type="range" id="hue" min="0" max="360" value="0" oninput="apply()">
+<label>Blur <span id="vBl">0</span></label>
+<input type="range" id="blur" min="0" max="10" value="0" oninput="apply()">
+<label>Sepia <span id="vSe">0</span></label>
+<input type="range" id="sepia" min="0" max="100" value="0" oninput="apply()">
+<label>Grayscale <span id="vG">0</span></label>
+<input type="range" id="gray" min="0" max="100" value="0" oninput="apply()">
+<label>AI Beauty - Chehra Saaf</label>
+<input type="range" id="beauty" min="100" max="150" value="100" oninput="apply()">
+<label>Sharp - Saaf Karo</label>
+<input type="range" id="sharp" min="100" max="170" value="100" oninput="apply()">
+<button class="green" onclick="closeGlass()">✅ Done - Setting Ho Gayi</button>
+<button class="gray" style="width:100%" onclick="closeGlass()">✖ Band Karo</button>
+</div>
+</div>
+<div id="faultBox" style="display:none;position:fixed;bottom:0;left:0;right:0;z-index:999999;background:red;color:#fff;padding:12px;font-size:13px;font-family:Arial;text-align:left"></div>
+<script>
+let img = new Image();
+let loaded = false;
+let rot = 0;
+let fH = 1;
+let fV = 1;
+let frameColor = "";
+let extraFilter = "";
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+ctx.fillStyle = "#eee";
+ctx.fillRect(0,0,700,400);
+ctx.fillStyle = "#888";
+ctx.font = "20px Arial";
+ctx.textAlign = "center";
+ctx.fillText("Select a Photo",350,200);
+document.getElementById("file").addEventListener("change",function(e){
+  let r = new FileReader();
+  r.onload = function(ev){
+    img.onload = function(){
+      canvas.width = img.width > 800 ? 800 : img.width;
+      canvas.height = img.height * (canvas.width / img.width);
+      draw();
+      loaded = true;
+    };
+    img.src = ev.target.result;
+  };
+  r.readAsDataURL(e.target.files[0]);
+});
+function v(id){ return document.getElementById(id).value; }
+function getFilter(){
+  return `brightness(${v("bright")}%) contrast(${v("contrast")}%) saturate(${v("sat")}%) hue-rotate(${v("hue")}deg) blur(${v("blur")}px) sepia(${v("sepia")}%) grayscale(${v("gray")}%) brightness(${v("beauty")}%) contrast(${v("sharp")}%) ${extraFilter}`;
+}
+function draw(){
+  if(!loaded) return;
+  ctx.save();
+  ctx.filter = getFilter();
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.translate(canvas.width/2,canvas.height/2);
+  ctx.rotate(rot*Math.PI/180);
+  ctx.scale(fH,fV);
+  ctx.drawImage(img,-canvas.width/2,-canvas.height/2,canvas.width,canvas.height);
+  ctx.restore();
+  if(frameColor){
+    ctx.strokeStyle = frameColor;
+    ctx.lineWidth = 18;
+    ctx.strokeRect(0,0,canvas.width,canvas.height);
+  }
+}
+function apply(){
+  document.getElementById("vB").innerText = v("bright");
+  document.getElementById("vC").innerText = v("contrast");
+  document.getElementById("vS").innerText = v("sat");
+  document.getElementById("vH").innerText = v("hue");
+  document.getElementById("vBl").innerText = v("blur");
+  document.getElementById("vSe").innerText = v("sepia");
+  document.getElementById("vG").innerText = v("gray");
+  draw();
+}
+function preset(b,c,s,h,bl,se,g,ex){
+  document.getElementById("bright").value = b;
+  document.getElementById("contrast").value = c;
+  document.getElementById("sat").value = s;
+  document.getElementById("hue").value = h;
+  document.getElementById("blur").value = bl;
+  document.getElementById("sepia").value = se;
+  document.getElementById("gray").value = g;
+  extraFilter = ex || "";
+  apply();
+}
+function rotate(d){ rot += d; draw(); }
+function flipH(){ fH *= -1; draw(); }
+function flipV(){ fV *= -1; draw(); }
+function cropCenter(){
+  if(!loaded){ alert("Select photo first"); return; }
+  let s = Math.min(canvas.width,canvas.height);
+  let tmp = document.createElement("canvas");
+  tmp.width = s; tmp.height = s;
+  let tctx = tmp.getContext("2d");
+  tctx.drawImage(canvas,(canvas.width-s)/2,(canvas.height-s)/2,s,s,0,0,s,s);
+  canvas.width = s; canvas.height = s;
+  ctx.drawImage(tmp,0,0);
+  img.src = canvas.toDataURL();
+  setTimeout(()=>{ loaded = true; },100);
+}
+function addText(){
+  if(!loaded){ alert("Select photo first"); return; }
+  let t = document.getElementById("txt").value;
+  if(!t){ alert("Write text first"); return; }
+  draw();
+  ctx.font = `bold ${document.getElementById("txtSize").value}px Arial`;
+  ctx.fillStyle = document.getElementById("txtColor").value;
+  ctx.strokeStyle = "black";
+  ctx.lineWidth = 3;
+  ctx.textAlign = "center";
+  ctx.strokeText(t,canvas.width/2,canvas.height-30);
+  ctx.fillText(t,canvas.width/2,canvas.height-30);
+}
+function addSticker(s){
+  if(!loaded){ alert("Select photo first"); return; }
+  draw();
+  ctx.font = "60px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(s,canvas.width/2,80);
+}
+function addFrame(c){ frameColor = c; draw(); }
+function addWatermark(){
+  if(!loaded){ alert("Select photo first"); return; }
+  draw();
+  ctx.font = "bold 22px Arial";
+  ctx.fillStyle = "rgba(255,255,255,.9)";
+  ctx.strokeStyle = "black";
+  ctx.lineWidth = 2;
+  let t = document.getElementById("wm").value || "Mastar Web";
+  ctx.textAlign = "left";
+  ctx.strokeText("© "+t,15,30);
+  ctx.fillText("© "+t,15,30);
+}
+function aiTool(t){
+  document.getElementById("aiOut").innerText = "✓ " + t;
+  if(t.includes("Cartoon")){ extraFilter = "saturate(180%) contrast(140%)"; draw(); }
+  if(t.includes("Purana")){ preset(130,130,120,0,0,10,0); }
+  if(t.includes("Beauty")){ document.getElementById("beauty").value = 130; apply(); }
+  if(t.includes("BG Remove")){ preset(150,130,100,0,0,0,0); }
+  if(t.includes("4K")){ preset(110,150,120,0,0,0,0); }
+}
+function setSize(w,h){
+  if(!loaded){ alert("Select photo first"); return; }
+  let tmp = document.createElement("canvas");
+  tmp.width = w; tmp.height = h;
+  let tctx = tmp.getContext("2d");
+  tctx.drawImage(canvas,0,0,w,h);
+  canvas.width = w; canvas.height = h;
+  ctx.drawImage(tmp,0,0);
+  img.src = canvas.toDataURL();
+  document.getElementById("sizeOut").innerText = "✓ Size Ho Gaya: " + w + "x" + h;
+  setTimeout(()=>{ loaded = true; },100);
+}
+function compressPhoto(){
+  if(!loaded){ alert("Select photo first"); return; }
+  let a = document.createElement("a");
+  a.download = "photo-compress.jpg";
+  a.href = canvas.toDataURL("image/jpeg",0.7);
+  a.click();
+  document.getElementById("sizeOut").innerText = "✓ Compress Ho Gaya - Download Ho Gaya";
+}
+function savePhoto(){
+  let h = JSON.parse(localStorage.getItem("photoHist") || "[]");
+  h.push("Photo - " + new Date().toLocaleString());
+  localStorage.setItem("photoHist",JSON.stringify(h));
+  showHist();
+  alert("✓ Save Ho Gaya");
+}
+function showHist(){
+  let h = JSON.parse(localStorage.getItem("photoHist") || "[]");
+  document.getElementById("hist").innerText = h.length ? h.join("\n") : "Abhi kuch save nahi";
+}
+function download(){
+  if(!loaded){ alert("Please select a photo first"); return; }
+  let a = document.createElement("a");
+  a.download = "photo-vip-glass.png";
+  a.href = canvas.toDataURL("image/png");
+  a.click();
+}
+function openGlass(){ document.getElementById("glassBg").style.display = "flex"; }
+function closeGlass(){ document.getElementById("glassBg").style.display = "none"; }
+function resetAll(){
+  ["bright","contrast","sat"].forEach(id=>document.getElementById(id).value=100);
+  ["hue","blur","sepia","gray"].forEach(id=>document.getElementById(id).value=0);
+  document.getElementById("beauty").value = 100;
+  document.getElementById("sharp").value = 100;
+  rot = 0; fH = 1; fV = 1; frameColor = ""; extraFilter = "";
+  apply();
+}
+let filters = [
+["✨ Beauty Glow",120,110,130,0,0,20,0,""],
+["🌅 Vintage",110,120,110,0,0,40,0,""],
+["⚫ B & W",100,110,0,0,0,0,100,""],
+["🌿 Nature",105,115,120,0,0,0,0,""],
+["💡 Bright Pro",130,110,140,0,0,0,0,""],
+["🎞️ Film",90,130,90,0,0,30,0,""],
+["🎬 Cinematic",90,140,110,0,0,10,0,""],
+["🌙 Moody",80,140,100,0,0,0,0,""],
+["💜 Neon",110,120,200,0,0,0,0,""],
+["🌸 Soft Pink",110,110,120,320,0,0,0,""],
+["💙 Cool Blue",100,110,110,190,0,0,0,""],
+["🌇 Sunset",110,110,120,0,0,50,0,""],
+["📷 Retro",100,110,110,0,0,20,0,""],
+["💎 HDR",100,160,120,0,0,0,0,""],
+["🤍 Silver",120,110,0,0,0,0,100,""],
+["☕ Coffee",100,110,100,0,0,60,0,""],
+["🌊 Ocean",100,110,120,180,0,0,0,""],
+["🌲 Forest",100,110,120,90,0,0,0,""],
+["👑 Royal",100,110,120,260,0,0,0,""],
+["💭 Dreamy",125,110,110,0,0,0,0,""],
+["🔪 Sharp",100,150,110,0,0,0,0,""],
+["🧸 Matte",100,90,100,0,0,10,0,""],
+["🌅 Pink Sunset",110,110,120,300,0,0,0,""],
+["🧊 Ice",110,110,120,180,0,0,0,""],
+["🔥 Fire",110,110,120,0,0,80,0,""],
+["💚 Emerald",100,110,120,120,0,0,0,""],
+["🏆 Luxury Gold",110,110,120,0,0,70,0,""],
+["🌃 Night",70,120,100,0,0,0,0,""],
+["🍬 Pastel",130,100,110,0,0,0,0,""],
+["👗 Fashion",100,170,120,0,0,0,0,""],
+["💍 Wedding",125,105,110,0,0,10,0,""],
+["✈️ Travel",100,120,120,0,0,0,0,""],
+["🍔 Food",110,110,180,0,0,0,0,""],
+["😊 Portrait",118,110,110,0,0,0,0,""],
+["🏙️ Street",100,140,110,0,0,0,0,""],
+["🎬 Bollywood",110,120,180,0,0,0,0,""],
+["🇰🇷 K-Drama",110,110,120,340,0,0,0,""],
+["📸 Ultra HD",100,150,130,0,0,0,0,""],
+["🎨 Cartoon Pro",110,140,180,0,0,0,0,""],
+["✨ Old to New",130,130,120,0,0,0,0,""]
+];
+let fb = document.getElementById("filterBox");
+filters.forEach(f=>{
+  let b = document.createElement("button");
+  b.innerText = f[0];
+  b.onclick = ()=> preset(f[1],f[2],f[3],f[4],f[5],f[6],f[7],f[8]);
+  fb.appendChild(b);
+});
+showHist();
+window.onerror = function(msg, url, line, col){
+  var b = document.getElementById("faultBox");
+  b.style.display = "block";
+  b.innerHTML = "❌ FAULT MIL GAYA!<br>Error: " + msg + "<br>Line No: " + line + "<br>Column: " + col;
+  return false;
+};
+window.addEventListener("load", function(){
+  var b = document.getElementById("faultBox");
+  var checks = [];
+  if(document.querySelectorAll("body").length > 1) checks.push("Fault: body 2 baar hai");
+  if(document.querySelectorAll("html").length > 1) checks.push("Fault: html 2 baar hai");
+  if(!document.getElementById("canvas")) checks.push("Fault: canvas nahi mila");
+  if(!document.getElementById("file")) checks.push("Fault: file input nahi mila");
+  if(checks.length > 0){
+    b.style.display = "block";
+    b.style.background = "orange";
+    b.style.color = "#000";
+    b.innerHTML = "⚠️ FAULT CHECK:<br>" + checks.join("<br>");
+  }
+});
 </script>
 </body>
 </html>
