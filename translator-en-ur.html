@@ -1,163 +1,39 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Urdu English Translator - VIP - All Features</title>
+<div class="box" id="settingBox" style="display:none">
+<h2 style="margin:0">System Setting - English Only - No Jerk</h2>
+<p class="small">Old Tools Off • New Tools On • No Urdu • No Sindhi • No Flicker</p>
+</div>
 <style>
-*{box-sizing:border-box}
-body{font-family:Arial;text-align:center;padding:10px;min-height:100vh;background:linear-gradient(135deg,#0f172a,#1e3a8a,#7c3aed,#06b6d4);background-size:300% 300%;animation:bg 10s ease infinite;color:white;margin:0}
-@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.box{background:rgba(255,255,255,0.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,0.35);box-shadow:0 8px 32px rgba(0,0,0,0.35);color:#fff;max-width:800px;margin:auto;padding:16px;border-radius:20px}
-textarea{width:100%;height:110px;padding:12px;font-size:19px;border-radius:14px;border:1px solid rgba(255,255,255,0.5);background:rgba(255,255,255,0.9);color:#111;outline:none}
-button{padding:11px 10px;font-size:14px;border:none;border-radius:12px;margin:3px;cursor:pointer;background:rgba(13,110,253,0.9);color:white}
-button.active{background:#16a34a;font-weight:bold;box-shadow:0 0 0 2px #fff,0 0 20px #16a34a}
-button.green{background:#16a34a;width:100%;padding:14px;font-size:17px;font-weight:bold}
-button.gold{background:#f59e0b;color:#111}
-button.dark{background:rgba(51,65,85,0.9)}
-button.purple{background:#7c3aed}
-button.red{background:#ef4444}
-.outbox{background:rgba(255,255,255,0.95);color:#111;padding:14px;margin-top:10px;min-height:70px;border-radius:14px;font-size:21px;text-align:left;white-space:pre-wrap}
-.meaning{background:rgba(255,247,237,0.98);color:#111;padding:12px;margin-top:10px;border-radius:14px;font-size:15px;text-align:left;display:none}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
-.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px}
-.small{font-size:12px;color:#e2e8f0}
-.topbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.topbtns button{padding:14px;font-size:16px;font-weight:bold;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.4);backdrop-filter:blur(10px)}
-.chip{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);padding:8px;border-radius:20px;font-size:13px;cursor:pointer;margin:3px;display:inline-block}
-select{padding:10px;border-radius:10px;width:100%;font-size:15px}
-.fav{background:rgba(255,255,255,0.12);padding:8px;border-radius:10px;margin-top:6px;text-align:left;font-size:14px}
+.old-tool, .old-tools, #oldTools, .purana, .old-system, .google-translate, #google_translate_element { display:none !important; visibility:hidden !important; height:0 !important; overflow:hidden !important; }
+body { visibility:visible !important; opacity:1 !important; }
+.box { animation:none !important; }
 </style>
-</head>
-<body>
-<div class="box">
-<h2 style="margin:0">🌍 Urdu ↔ English - VIP All Features</h2>
-<p class="small">Google Free AI • لفظ + جملہ + بولنا + لکھنا + محفوظ + شیئر • سب کچھ</p>
-
-<div class="topbtns">
-<button id="btnEnUr" class="active" onclick="setMode('en','ur')">⬆️ English → Urdu<br><span style="font-size:11px">اوپر - انگلش سے اردو</span></button>
-<button id="btnUrEn" onclick="setMode('ur','en')">⬇️ Urdu → English<br><span style="font-size:11px">نیچے - اردو سے انگلش</span></button>
-</div>
-
-<div class="row">
-<select id="fromLang" onchange="manualLang()"><option value="en">From: English</option><option value="ur">From: Urdu</option><option value="auto">From: Auto Detect</option></select>
-<select id="toLang" onchange="manualLang()"><option value="ur">To: Urdu</option><option value="en">To: English</option></select>
-</div>
-<p id="modeText" style="font-weight:bold;color:#a7f3d0">Mode: English likho → Urdu me ayega</p>
-
-<textarea id="input" oninput="autoTranslate();countChars()" placeholder="Yahan likho... How are you? / آپ کیسے ہیں؟"></textarea>
-<p style="text-align:left;font-size:12px;margin:2px"><span id="charCount">0 Words | 0 Characters</span> • <span id="detectText">Auto Detect: -</span></p>
-
-<div class="row3">
-<button class="purple" onclick="startVoice()">🎤 بول کر لکھو</button>
-<button class="dark" onclick="pasteText()">📋 Paste</button>
-<button class="red" onclick="clearAll()">🗑️ Saaf</button>
-</div>
-
-<div style="text-align:left;margin-top:8px">
-<b>⚡ جلدی جملے - Tap کرو:</b><br>
-<span class="chip" onclick="setText('How are you?')">How are you?</span>
-<span class="chip" onclick="setText('What is your name?')">What is your name?</span>
-<span class="chip" onclick="setText('Where are you from?')">Where are you from?</span>
-<span class="chip" onclick="setText('I love you')">I love you</span>
-<span class="chip" onclick="setText('آپ کیسے ہیں؟')">آپ کیسے ہیں؟</span>
-<span class="chip" onclick="setText('آپ کا نام کیا ہے؟')">آپ کا نام کیا ہے؟</span>
-<span class="chip" onclick="setText('مجھے آپ سے محبت ہے')">مجھے آپ سے محبت ہے</span>
-<span class="chip" onclick="setText('شکریہ')">شکریہ</span>
-</div>
-
-<button class="green" onclick="translateVIP()">🔄 Translate Karo - VIP Google AI</button>
-
-<b style="display:block;text-align:left;margin-top:10px">✅ صحیح ترجمہ:</b>
-<div id="out" class="outbox">Yahan sahi translation ayega...</div>
-
-<div id="meaningBox" class="meaning">
-<b>📖 دوسرے صحیح معانی - Confirm:</b><div id="meaningList"></div>
-<b style="display:block;margin-top:8px">🔤 Roman:</b><div id="romanText"></div>
-<b style="display:block;margin-top:8px">💡 مثال / Example:</b><div id="exampleText">-</div>
-</div>
-
-<div class="row3">
-<button class="dark" onclick="copyOut()">📋 Copy</button>
-<button class="purple" onclick="speakOut()">🔊 سنو</button>
-<button class="gold" onclick="speakSlow()">🐢 آہستہ سنو</button>
-</div>
-<div class="row3">
-<button class="gold" onclick="addFav()">⭐ Favourite</button>
-<button class="dark" onclick="shareOut()">📤 Share / WhatsApp</button>
-<button class="dark" onclick="downloadOut()">⬇️ Download</button>
-</div>
-<div class="row">
-<button class="gold" onclick="swapMode()">⇋ الٹا کرو</button>
-<button class="dark" onclick="clearHistory()">History صاف کرو</button>
-</div>
-
-<div style="text-align:left;margin-top:10px">
-<b>⭐ Favourites:</b><div id="favBox">ابھی کوئی نہیں</div>
-<b>🕒 History:</b><div id="histBox">ابھی کچھ نہیں</div>
-</div>
-<p style="text-align:left"><a href="index.html" style="color:#fff">← Back to Home</a></p>
-</div>
-
 <script>
-let SL="en", TL="ur", timer;
-function setMode(sl,tl){
-SL=sl; TL=tl;
-document.getElementById("btnEnUr").classList.toggle("active",sl=="en");
-document.getElementById("btnUrEn").classList.toggle("active",sl=="ur");
-document.getElementById("fromLang").value=sl;
-document.getElementById("toLang").value=tl;
-document.getElementById("modeText").innerText=sl=="en"?"Mode: English likho → Urdu me ayega":"Mode: Urdu likho → English me ayega";
-document.getElementById("input").placeholder=sl=="en"?"English likho...":"Urdu likho...";
-}
-function manualLang(){
-let f=document.getElementById("fromLang").value;
-let t=document.getElementById("toLang").value;
-if(f!="auto"){ SL=f; TL=t; setMode(f,t); } else { SL="auto"; TL=t; document.getElementById("modeText").innerText="Mode: Auto Detect → "+(t=="ur"?"Urdu":"English"); }
-}
-function swapMode(){ if(SL=="en") setMode("ur","en"); else setMode("en","ur"); let t=document.getElementById("out").innerText; if(t && !t.includes("Yahan")) document.getElementById("input").value=t; autoTranslate(); }
-function setText(t){document.getElementById("input").value=t; countChars(); translateVIP();}
-function countChars(){let v=document.getElementById("input").value; let w=v.trim()?v.trim().split(/\s+/).length:0; document.getElementById("charCount").innerText=w+" Words | "+v.length+" Characters"; let isUrdu=/[\u0600-\u06FF]/.test(v); document.getElementById("detectText").innerText="Auto Detect: "+(v?" "+(isUrdu?"Urdu لگ رہا ہے":"English لگ رہا ہے"):"-"); if(isUrdu && SL=="en" && v.length>2){ /* auto hint only */ } }
-function autoTranslate(){ clearTimeout(timer); timer=setTimeout(()=>{ if(document.getElementById("input").value.trim().length>1) translateVIP(); },900); }
-async function pasteText(){ try{ let t=await navigator.clipboard.readText(); document.getElementById("input").value=t; translateVIP(); }catch(e){ alert("Paste کرنے کے لیے خود دباؤ"); } }
-function clearAll(){ document.getElementById("input").value=""; document.getElementById("out").innerText="Yahan sahi translation ayega..."; document.getElementById("meaningBox").style.display="none"; countChars(); }
-function copyOut(){ navigator.clipboard.writeText(document.getElementById("out").innerText); alert("✓ Copy Ho Gaya"); }
-function speakOut(){ let u=new SpeechSynthesisUtterance(document.getElementById("out").innerText); u.lang=TL=="ur"?"ur-PK":"en-US"; u.rate=1; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-function speakSlow(){ let u=new SpeechSynthesisUtterance(document.getElementById("out").innerText); u.lang=TL=="ur"?"ur-PK":"en-US"; u.rate=0.6; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-function startVoice(){ try{ let SR=window.SpeechRecognition||window.webkitSpeechRecognition; if(!SR){alert("Is mobile me voice support nahi, likh lo");return;} let r=new SR(); r.lang=SL=="ur"||SL=="auto"?"ur-PK":"en-US"; r.onresult=e=>{ document.getElementById("input").value+=e.results[0][0].transcript; translateVIP(); }; r.start(); }catch(e){ alert("Voice me masla hai"); } }
-function addFav(){ let t=document.getElementById("input").value+" => "+document.getElementById("out").innerText; let f=JSON.parse(localStorage.getItem("vipFav")||"[]"); f.unshift(t); localStorage.setItem("vipFav",JSON.stringify(f.slice(0,10))); showFavHist(); alert("⭐ Favourite me save ho gaya"); }
-function shareOut(){ let txt=document.getElementById("out").innerText; if(navigator.share){ navigator.share({text:txt}); } else { window.open("https://wa.me/?text="+encodeURIComponent(txt)); } }
-function downloadOut(){ let blob=new Blob([document.getElementById("input").value+"\n=>\n"+document.getElementById("out").innerText],{type:"text/plain"}); let a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="translation.txt"; a.click(); }
-function clearHistory(){ localStorage.removeItem("vipHist"); localStorage.removeItem("vipFav"); showFavHist(); }
-function showFavHist(){
-let h=JSON.parse(localStorage.getItem("vipHist")||"[]");
-let f=JSON.parse(localStorage.getItem("vipFav")||"[]");
-document.getElementById("histBox").innerHTML=h.length?h.slice(-5).map(x=>"<div class='fav' onclick=\"document.getElementById('input').value='"+x.split(' => ')[0].replace(/'/g,'')+"';translateVIP()\">"+x+"</div>").join(""):"ابھی کچھ نہیں";
-document.getElementById("favBox").innerHTML=f.length?f.map(x=>"<div class='fav'>⭐ "+x+"</div>").join(""):"ابھی کوئی نہیں";
-}
-async function translateVIP(){
-let text=document.getElementById("input").value.trim();
-if(!text) return;
-countChars();
-let useSL=SL=="auto"?(/[\u0600-\u06FF]/.test(text)?"ur":"en"):SL;
-let useTL=SL=="auto"?(useSL=="ur"?"en":"ur"):TL;
-document.getElementById("out").innerText="⏳ VIP Google AI se sahi maani nikal raha hai...";
-try{
-let url="https://translate.googleapis.com/translate_a/single?client=gtx&sl="+useSL+"&tl="+useTL+"&dt=t&dt=bd&dt=rm&dt=at&dt=ex&q="+encodeURIComponent(text);
-let res=await fetch(url); let data=await res.json();
-let main=""; data[0].forEach(x=>{main+=x[0];});
-document.getElementById("out").innerText=main;
-let meanings=[]; if(data[1]){ data[1].forEach(p=>{ if(p[0]) meanings.push(p[0]+": "+p[2].slice(0,4).join(", ")); }); }
-let roman=data[0][0][3]||""; let ex=data[13]&&data[13][0]?data[13][0][0]:"-";
-document.getElementById("meaningBox").style.display="block";
-document.getElementById("meaningList").innerText=meanings.length?meanings.join("\n"):"Is ka ek hi sahi maani hai: "+main;
-document.getElementById("romanText").innerText=roman||main;
-document.getElementById("exampleText").innerText=ex;
-let h=JSON.parse(localStorage.getItem("vipHist")||"[]"); h.push(text+" => "+main); localStorage.setItem("vipHist",JSON.stringify(h.slice(-20))); showFavHist();
-}catch(e){ document.getElementById("out").innerText="❌ Internet check karo, dobara try karo"; }
-}
-showFavHist(); countChars();
-</script>
-</body>
-</html>
+(function(){
+  document.querySelectorAll('.old-tool, .old-tools, #oldTools, .purana, .old-system, #google_translate_element').forEach(e=>{ e.style.display='none'; e.remove(); });
+  function fixEnglish(){
+    document.querySelectorAll('button, a, h1, h2, h3, p, span, label, div').forEach(el=>{
+      if(el.children.length>0) return;
+      let t = el.innerText || "";
+      if(!t) return;
+      if(t.includes('اردو') || t.includes('سندھی') || t.includes('ترجمہ') || t.includes('تصدیق') || t.includes('تلاش')){ el.style.display='none'; }
+      if(t.trim()==='ترجمہ') el.innerText='Translate';
+      if(t.trim()==='تصدیق') el.innerText='Verification';
+      if(t.trim()==='تلاش') el.innerText='Search';
+      if(t.trim()==='تصویر') el.innerText='Photo';
+      if(t.trim()==='ویڈیو') el.innerText='Video';
+    });
+    document.querySelectorAll('option').forEach(o=>{
+      let v=(o.value||"").toLowerCase();
+      let tx=(o.text||"").toLowerCase();
+      if(v==='ur' || v==='sd' || tx.includes('urdu') || tx.includes('sindhi') || tx.includes('اردو') || tx.includes('سندھی')){ o.remove(); }
+    });
+  }
+  fixEnglish();
+  setInterval(fixEnglish, 500);
+  let sb=document.getElementById('settingBox');
+  if(sb) sb.style.display='block';
+  document.body.style.visibility='visible';
+  document.body.style.opacity='1';
+})();
+  </script>
