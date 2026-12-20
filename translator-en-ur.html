@@ -3,53 +3,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Urdu to English Translator - World Class</title>
+<title>Translation - All Language - Free Google AI</title>
 <style>
-body{font-family:Arial;background:#0f172a;padding:20px;text-align:center;color:white}
-.box{background:white;color:#111;max-width:700px;margin:auto;padding:25px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
-textarea{width:100%;height:130px;padding:12px;font-size:18px;border-radius:10px;border:1px solid #ccc;box-sizing:border-box}
-button{background:#16a34a;color:white;border:none;padding:14px 30px;font-size:18px;border-radius:10px;margin-top:12px;cursor:pointer;width:100%}
-button:disabled{background:#999}
-#out{margin-top:15px;font-size:22px;text-align:left;background:#f0fdf4;padding:18px;border-radius:10px;min-height:70px;border:1px solid #ddd}
-#status{font-size:14px;color:#666;margin-top:8px}
-a{color:#0d6efd;text-decoration:none}
-.top{display:flex;justify-content:space-between;align-items:center}
-.badge{background:#e7f3ff;color:#0d6efd;padding:5px 12px;border-radius:20px;font-size:13px}
+*{box-sizing:border-box}
+body{
+font-family:Arial;
+background:#0f172a;
+padding:12px;
+padding-top:60px;
+text-align:center;
+color:white
+}
+.box{
+background:white;
+color:#111;
+max-width:760px;
+margin:auto;
+padding:18px;
+border-radius:16px
+}
+button{
+background:#0d6efd;
+color:white;
+border:none;
+padding:11px 10px;
+font-size:13px;
+border-radius:10px;
+margin:4px;
+cursor:pointer
+}
+button.gold{
+background:#f59e0b;
+color:#111;
+width:100%;
+padding:14px;
+font-size:16px;
+font-weight:bold
+}
+#google_translate_element{
+position:fixed;
+top:10px;
+right:10px;
+z-index:99999;
+background:white;
+padding:6px 10px;
+border-radius:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.3);
+}
+.goog-te-gadget-simple{
+border:none !important;
+font-size:13px !important;
+}
+.goog-te-banner-frame{
+display:none !important;
+}
+body{
+top:0 !important;
+}
 </style>
 </head>
 <body>
-<div class="box">
-<div class="top"><h2 style="margin:0">Urdu to English</h2><span class="badge">World Translator</span></div>
-<p style="text-align:left"><a href="index.html">← Back to Home</a></p>
-<textarea id="inp" dir="rtl" placeholder="اردو میں لکھیں... مثال: میرا نام علی ہے اور میں کراچی میں رہتا ہوں"></textarea><br>
-<button id="btn" onclick="translateText()">Translate to English</button>
-<div id="status"></div>
-<div id="out">English translation will appear here...</div>
-<p style="font-size:13px;color:#888">Powered by Live Translation API • Works for USA, UK, Thailand, Sri Lanka & All World</p>
+
+<!-- LANGUAGE TOP BAR -->
+<div style="position:fixed;top:0;left:0;right:0;z-index:9999;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);padding:8px;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap">
+<span style="color:white;font-size:13px;font-weight:bold">🌍 Language / زبان:</span>
+<select
+id="langSelect"
+onchange="changeLang(this.value)"
+style="padding:8px 12px;border-radius:20px;border:none;font-size:13px;font-weight:bold;cursor:pointer;max-width:200px">
+<option value="en">🇺🇸 English</option>
+<option value="ur">🇵🇰 Urdu - اردو</option>
+<option value="hi">🇮🇳 Hindi - हिन्दी</option>
+<option value="ar">🇸🇦 Arabic - العربية</option>
+<option value="bn">🇧🇩 Bengali - বাংলা</option>
+<option value="th">🇹🇭 Thai - ไทย</option>
+<option value="si">🇱🇰 Sinhala - සිංහල</option>
+<option value="ta">🇱🇰 Tamil - தமிழ்</option>
+<option value="tr">🇹🇷 Turkish - Türkçe</option>
+<option value="fa">🇮🇷 Persian - فارسی</option>
+<option value="ps">🇦🇫 Pashto - پښتو</option>
+<option value="ne">🇳🇵 Nepali - नेपाली</option>
+<option value="es">🇪🇸 Spanish - Español</option>
+<option value="fr">🇫🇷 French - Français</option>
+<option value="de">🇩🇪 German - Deutsch</option>
+<option value="it">🇮🇹 Italian - Italiano</option>
+<option value="pt">🇵🇹 Portuguese - Português</option>
+<option value="ru">🇷🇺 Russian - Русский</option>
+<option value="zh-CN">🇨🇳 Chinese - 中文</option>
+<option value="ja">🇯🇵 Japanese - 日本語</option>
+<option value="ko">🇰🇷 Korean - 한국어</option>
+<option value="id">🇮🇩 Indonesian - Bahasa</option>
+<option value="ms">🇲🇾 Malay - Melayu</option>
+<option value="vi">🇻🇳 Vietnamese - Tiếng Việt</option>
+<option value="fil">🇵🇭 Filipino - Filipino</option>
+</select>
+<button
+onclick="openLangGlass()"
+style="background:#f59e0b;color:#111;border:none;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer">
+⚙️ Setting
+</button>
 </div>
+
+<div id="google_translate_element"></div>
+
+<div class="box">
+<h2 style="margin:0">🌍 Translation - All Language</h2>
+<p style="font-size:14px;color:#555">
+Apni zuban chuno, poori web usi zuban me ho jayegi.
+<br>
+Free Google AI Translation - Har Country Ke Liye
+</p>
+<button class="gold" onclick="openLangGlass()">
+🌍 Language Change Karo - Sheesha Setting
+</button>
+<p style="font-size:13px;color:#16a34a">
+✓ Free Hai ✓ 25+ Language ✓ Auto Save Hoga
+</p>
+<p style="font-size:13px;text-align:left;color:#333">
+Hello - This is your website.
+<br>
+Photo Studio, Video Studio, AI Lab - Sab kuch apki zuban me.
+</p>
+<p style="text-align:left">
+<a href="index.html">← Back to Home</a>
+</p>
+</div>
+
+<!-- SHEESHA LANGUAGE SETTING -->
+<div
+id="langGlass"
+style="position:fixed;inset:0;background:rgba(0,0,0,.3);backdrop-filter:blur(2px);z-index:10000;display:none;align-items:flex-end;justify-content:center"
+onclick="if(event.target.id=='langGlass')closeLangGlass()">
+<div
+style="background:rgba(255,255,255,.95);backdrop-filter:blur(18px);width:100%;max-width:520px;padding:18px;border-radius:22px 22px 0 0;max-height:85vh;overflow:auto">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<b style="color:#111">🌍 Language Setting - Sheesha</b>
+<button
+onclick="closeLangGlass()"
+style="background:#111;color:white;width:32px;height:32px;border-radius:50%;border:none">
+✖
+</button>
+</div>
+<p style="font-size:12px;color:#666">
+Apni zuban chuno, poori web usi zuban me ho jayegi
+</p>
+<div
+id="langButtons"
+style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+</div>
+<button
+onclick="closeLangGlass()"
+style="background:#16a34a;color:white;border:none;padding:13px;width:100%;border-radius:10px;margin-top:12px;font-size:16px">
+✅ Done
+</button>
+</div>
+</div>
+
 <script>
-async function translateText(){
-let text=document.getElementById("inp").value.trim();
-if(!text){alert("Please type Urdu text first");return;}
-let btn=document.getElementById("btn");
-let out=document.getElementById("out");
-let status=document.getElementById("status");
-btn.disabled=true; btn.innerText="Translating...";
-status.innerText="Connecting to world server...";
-out.innerText="...";
-try{
-let url="https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair=ur|en";
-let res=await fetch(url);
-let data=await res.json();
-let translated=data.responseData.translatedText;
-out.innerText=translated;
-status.innerText="Done • Translated Successfully";
-}catch(e){
-status.innerText="Internet issue, please try again";
-out.innerText="Error - Please check internet and try again";
+function googleTranslateElementInit(){
+new google.translate.TranslateElement(
+{
+pageLanguage:'en',
+includedLanguages:'en,ur,hi,ar,bn,th,si,ta,tr,fa,ps,ne,es,fr,de,it,pt,ru,zh-CN,ja,ko,id,ms,vi,fil,pa,gu,mr,te,kn,ml,or,as',
+layout:google.translate.TranslateElement.InlineLayout.SIMPLE,
+autoDisplay:false
+},
+'google_translate_element'
+);
 }
-btn.disabled=false; btn.innerText="Translate to English";
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+let langs=[
+["en","🇺🇸 English"],
+["ur","🇵🇰 Urdu - اردو"],
+["hi","🇮🇳 Hindi - हिन्दी"],
+["ar","🇸🇦 Arabic - العربية"],
+["bn","🇧🇩 Bengali - বাংলা"],
+["th","🇹🇭 Thai - ไทย"],
+["si","🇱🇰 Sinhala - සිංහල"],
+["ta","🇱🇰 Tamil - தமிழ்"],
+["tr","🇹🇷 Turkish"],
+["fa","🇮🇷 Persian"],
+["ps","🇦🇫 Pashto"],
+["ne","🇳🇵 Nepali"],
+["es","🇪🇸 Spanish"],
+["fr","🇫🇷 French"],
+["de","🇩🇪 German"],
+["it","🇮🇹 Italian"],
+["pt","🇵🇹 Portuguese"],
+["ru","🇷🇺 Russian"],
+["zh-CN","🇨🇳 Chinese"],
+["ja","🇯🇵 Japanese"],
+["ko","🇰🇷 Korean"],
+["id","🇮🇩 Indonesian"],
+["ms","🇲🇾 Malay"],
+["vi","🇻🇳 Vietnamese"],
+["fil","🇵🇭 Filipino"]
+];
+
+let lb=document.getElementById("langButtons");
+langs.forEach(l=>{
+let b=document.createElement("button");
+b.innerText=l[1];
+b.style.cssText="background:#0d6efd;color:white;border:none;padding:11px;border-radius:10px;cursor:pointer";
+b.onclick=()=>{
+changeLang(l[0]);
+closeLangGlass();
+};
+lb.appendChild(b);
+});
+
+function changeLang(code){
+let sel=document.querySelector(".goog-te-combo");
+if(sel){
+sel.value=code;
+sel.dispatchEvent(new Event("change"));
 }
+else{
+document.cookie="googtrans=/en/"+code+";path=/";
+location.reload();
+}
+localStorage.setItem("myLang",code);
+document.getElementById("langSelect").value=code;
+}
+
+function openLangGlass(){
+document.getElementById("langGlass").style.display="flex";
+}
+function closeLangGlass(){
+document.getElementById("langGlass").style.display="none";
+}
+
+window.addEventListener("load",()=>{
+let saved=localStorage.getItem("myLang");
+if(saved){
+document.getElementById("langSelect").value=saved;
+setTimeout(()=>changeLang(saved),1500);
+}
+});
 </script>
 </body>
 </html>
