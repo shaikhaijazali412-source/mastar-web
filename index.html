@@ -8188,7 +8188,39 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </script>
 
 
-
+<!-- DOCTOR - AUTO FIND BLOCKING CODING - PASTE AT VERY END BEFORE </body> -->
+<div id="doctorBox" style="position:fixed;bottom:10px;left:10px;right:10px;background:#000;border:2px solid red;border-radius:12px;padding:12px;z-index:99999;font-family:Arial;color:#fff;font-size:12px"></div>
+<script>
+let doctor = document.getElementById("doctorBox");
+let problems = [];
+let allId = document.querySelectorAll("[id]");
+let seen = {};
+allId.forEach(e=>{
+  if(seen[e.id]) problems.push("BLOCK ID: id='"+e.id+"' - 2 Jagah Hai");
+  seen[e.id]=1;
+});
+let html = document.documentElement.innerHTML;
+let funcs = html.match(/function\s+([a-zA-Z0-9_]+)/g) || [];
+let fSeen = {};
+funcs.forEach(f=>{
+  let n = f.replace("function ","");
+  if(fSeen[n]) problems.push("BLOCK FUNCTION: function "+n+"() - 2 Bar Hai");
+  fSeen[n]=1;
+});
+window.onerror = function(m,u,l){
+  problems.push("BLOCK ERROR - Line "+l+" : "+m);
+  showDoctor();
+};
+function showDoctor(){
+  if(problems.length==0){
+    doctor.innerHTML = "OK - KOI BLOCK NAHI - New System Chalega";
+    doctor.style.borderColor = "green";
+  } else {
+    doctor.innerHTML = "<b style='color:red'>BLOCK KARNE WALI CODING MIL GAYI:</b><br><br>" + problems.join("<br><br>");
+  }
+}
+showDoctor();
+</script>
 
   
   
