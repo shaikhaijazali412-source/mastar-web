@@ -8194,4 +8194,34 @@ AM7DOCTOR_SHOW();
 })();
 </script>
 
+<style>
+.AM6_SAFE_NOCOPY{ -webkit-user-select:none !important; user-select:none !important; -webkit-touch-callout:none !important; }
+</style>
+<script>
+(function(){
+  let AM6_SAFE_DONE = {};
+  function AM6_SAFE_HEAL(){
+    document.body.classList.add("AM6_SAFE_NOCOPY");
+    document.querySelectorAll("button").forEach(function(AM6_SAFE_B, AM6_SAFE_I){
+      if(AM6_SAFE_DONE[AM6_SAFE_I]) return;
+      AM6_SAFE_B.style.touchAction = "manipulation";
+      AM6_SAFE_B.style.cursor = "pointer";
+      AM6_SAFE_B.addEventListener("click", function(AM6_SAFE_E){
+        AM6_SAFE_E.stopPropagation();
+        let AM6_SAFE_T = (AM6_SAFE_B.innerText||"").toLowerCase();
+        if(AM6_SAFE_T.includes("video")) alert("VIDEO STUDIO - Open");
+        else if(AM6_SAFE_T.includes("photo")) alert("PHOTO STUDIO - Open");
+        else if(AM6_SAFE_T.includes("translator")) alert("TRANSLATOR - Open");
+      });
+      AM6_SAFE_DONE[AM6_SAFE_I]=1;
+    });
+  }
+  document.addEventListener("contextmenu", function(e){ if(e.target.closest("button")) e.preventDefault(); }, true);
+  document.addEventListener("selectstart", function(e){ if(e.target.closest("button")) e.preventDefault(); }, true);
+  setInterval(AM6_SAFE_HEAL, 1000);
+  AM6_SAFE_HEAL();
+})();
+</script>
+
+
  
