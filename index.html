@@ -8127,43 +8127,6 @@ function startLockedDownloadOrNext(imageSrc, fileName, nextStepFn, options = {})
 </script>
 
 
-<div id="AM7DOCTOR_BOX_X9Z" style="position:fixed;bottom:10px;left:10px;right:10px;background:#000;border:2px solid red;border-radius:12px;padding:12px;z-index:99999;font-family:Arial;color:#fff;font-size:12px"></div>
-<script>
-(function(){
-let AM7DOCTOR_BOX = document.getElementById("AM7DOCTOR_BOX_X9Z");
-let AM7DOCTOR_PROBLEMS = [];
-let AM7DOCTOR_ALLID = document.querySelectorAll("[id]");
-let AM7DOCTOR_SEEN = {};
-AM7DOCTOR_ALLID.forEach(function(e){
-  if(e.id==="AM7DOCTOR_BOX_X9Z") return;
-  if(AM7DOCTOR_SEEN[e.id]) AM7DOCTOR_PROBLEMS.push("BLOCK ID: id='"+e.id+"' - 2 Jagah Hai");
-  AM7DOCTOR_SEEN[e.id]=1;
-});
-let AM7DOCTOR_HTML = document.documentElement.innerHTML;
-let AM7DOCTOR_FUNCS = AM7DOCTOR_HTML.match(/function\s+([a-zA-Z0-9_]+)/g) || [];
-let AM7DOCTOR_FSEEN = {};
-AM7DOCTOR_FUNCS.forEach(function(f){
-  let AM7DOCTOR_N = f.replace("function ","");
-  if(AM7DOCTOR_FSEEN[AM7DOCTOR_N]) AM7DOCTOR_PROBLEMS.push("BLOCK FUNCTION: function "+AM7DOCTOR_N+"() - 2 Bar Hai");
-  AM7DOCTOR_FSEEN[AM7DOCTOR_N]=1;
-});
-window.addEventListener("error", function(e){
-  AM7DOCTOR_PROBLEMS.push("BLOCK ERROR - Line "+e.lineno+" : "+e.message);
-  AM7DOCTOR_SHOW();
-});
-function AM7DOCTOR_SHOW(){
-  if(AM7DOCTOR_PROBLEMS.length==0){
-    AM7DOCTOR_BOX.innerHTML = "OK - KOI BLOCK NAHI - New System Chalega";
-    AM7DOCTOR_BOX.style.borderColor = "green";
-  } else {
-    AM7DOCTOR_BOX.innerHTML = "<b style='color:red'>BLOCK KARNE WALI CODING MIL GAYI:</b><br><br>" + AM7DOCTOR_PROBLEMS.join("<br><br>");
-  }
-}
-AM7DOCTOR_SHOW();
-})();
-  </script>
-
-
 <script>
 (function(){
   let AM6_FIX_OLD = window.amwDedupeTools;
