@@ -155,6 +155,8 @@ function mw_alert(m){let t=document.getElementById('mw_toast');if(!t){t=document
 window.alert=function(m){mw_alert(m);};
 mw_build();mw_renderAll();
 </script>
+
+
 <script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ur,en,hi,pa,sd,ps,ar,fa,tr,zh-CN,bn,ta,te,mr,gu,ne,si,th,vi,id,ru,ko,ja',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
