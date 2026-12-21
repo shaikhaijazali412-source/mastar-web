@@ -166,3 +166,9 @@ mw_build();mw_renderAll();
 <script> src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
+
+
+<div style="display:flex;gap:10px;margin-top:10px">
+<button onclick="location.href='card.html'" style="background:#111;color:#fff;padding:10px;border-radius:8px;border:none;font-weight:bold;width:100%">CARD</button>
+<button onclick="location.href='index.html'" style="background:#FFD700;color:#111;padding:10px;border-radius:8px;border:none;font-weight:bold;width:100%">MASTER WEB</button>
+</div>
