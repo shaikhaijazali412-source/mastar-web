@@ -70,8 +70,11 @@
 <div id="pricehist" class="card hidden"><h3>Price History - PART 7 FINAL</h3><button onclick="mw_alert('Price History - Old Rate Same As New Rate')">Show Price History</button></div>
 <div id="helpvideo" class="card hidden"><h3>Help Video - PART 7 FINAL</h3><video controls><source src=""></video><p>Watch Video - How To Use Web</p></div>
 <div id="finalcheck" class="card hidden"><h3>Final Check - PART 7 FINAL</h3><p>All 7 Parts Complete - No Double - Global Coding - English Only - Security High Alert - For Humanity Service</p><button class="vip" onclick="mw_alert('Final Check Done - Web 100 Percent Complete')">Final Check Done</button></div>
+</div>        
+<div class="monogram"><span class="a">A</span><span class="m">M</span><span class="w">W</span>
 </div>
-<div class="monogram"><span class="a">A</span><span class="m">M</span><span class="w">W</span></div>
+
+
 <script>
 let mw_bookings=JSON.parse(localStorage.getItem('mw_bookings')||'[]');let mw_drivers=JSON.parse(localStorage.getItem('mw_drivers')||'[]');let mw_projects=JSON.parse(localStorage.getItem('mw_projects')||'[]');let mw_saved=JSON.parse(localStorage.getItem('mw_saved')||'[]');let mw_notis=JSON.parse(localStorage.getItem('mw_notis')||'["Welcome - Premium Access Active"]');let mw_reviews=JSON.parse(localStorage.getItem('mw_reviews')||'[]');let mw_feedback=JSON.parse(localStorage.getItem('mw_feedback')||'[]');let mw_favs=JSON.parse(localStorage.getItem('mw_favs')||'[]');let mw_rems=JSON.parse(localStorage.getItem('mw_rems')||'[]');let mw_blogs=JSON.parse(localStorage.getItem('mw_blogs')||'[]');let mw_todos=JSON.parse(localStorage.getItem('mw_todos')||'[]');let mw_team=JSON.parse(localStorage.getItem('mw_team')||'[]');let mw_biz=JSON.parse(localStorage.getItem('mw_biz')||'[]');let mw_mkt=JSON.parse(localStorage.getItem('mw_mkt')||'[]');let mw_jobs=JSON.parse(localStorage.getItem('mw_jobs')||'[]');let mw_alerts=JSON.parse(localStorage.getItem('mw_alerts')||'[]');let mw_histData=JSON.parse(localStorage.getItem('mw_histData')||'[]');let mw_walletBal=parseInt(localStorage.getItem('mw_walletBal')||'0');let mw_blockedUntil=parseInt(localStorage.getItem('mw_blockedUntil')||'0');let mw_settings=JSON.parse(localStorage.getItem('mw_settings')||'{"wa":"923001234567","mini":120,"big":180,"trailer":250,"pass":"1234"}');let mw_counter=parseInt(localStorage.getItem('mw_counter')||'1000');let mw_country='Pakistan';let mw_currency='PKR';let mw_pages=['booking','rate','driver','track','verify','ai','photo','video','sound','dashboard','profile','projects','saved','premium','notifications','help','login','signup','otp','chat','reviews','wallet','invoice','qr','map','faq','about','contact','feedback','history','favorites','calendar','terms','cardverify','admin','analytics','subscribe','blog','converter','todo','sos','team','business','market','jobs','offers','live','paygate','gps','alert','security','offline','install','backup','refer','drate','complaint','pricehist','helpvideo','finalcheck'];let mw_countries=[['Pakistan','PKR'],['India','INR'],['UAE','AED'],['Saudi Arabia','SAR'],['USA','USD'],['UK','GBP'],['Canada','CAD'],['Australia','AUD'],['China','CNY'],['Turkey','TRY'],['Iran','IRR'],['Afghanistan','AFN'],['Bangladesh','BDT'],['Nepal','NPR'],['Sri Lanka','LKR'],['Germany','EUR'],['France','EUR'],['Italy','EUR'],['Spain','EUR'],['Netherlands','EUR'],['Malaysia','MYR'],['Indonesia','IDR'],['Japan','JPY'],['Korea','KRW'],['Russia','RUB']];
 function mw_show(id){mw_pages.forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');mw_renderAll();}
@@ -156,8 +159,10 @@ window.alert=function(m){mw_alert(m);};
 mw_build();mw_renderAll();
 </script>
 
+       
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ur,en,hi,pa,sd,ps,ar,fa,tr,zh-CN,bn,ta,te,mr,gu,ne,si,th,vi,id,ru,ko,ja',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+</script>
 
-<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ur,en,hi,pa,sd,ps,ar,fa,tr,zh-CN,bn,ta,te,mr,gu,ne,si,th,vi,id,ru,ko,ja',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script> src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
