@@ -52,6 +52,7 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 .mw_sos{background:#FF0000;color:#fff;font-weight:900}
 </style>
 </head>
+
 <body>
 <div class="mw_topbar">
 <button class="small" onclick="mw_goBack()">Back</button>
@@ -64,6 +65,8 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 <button class="small vip" onclick="mw_show('admin')">Admin</button>
 <button class="small mw_sos" onclick="mw_show('sos')">SOS</button>
 </div>
+
+
 <div class="mw_brand"><div class="l1">ADVANCE</div><div class="l2">MASTER</div><div class="l3">WEB</div></div>
 <p class="sub">All In One - VIP - One Code - Full Control <span class="mw_vipBadge">VIP</span></p>
 <div class="card"><b>Google Translation - All World Free</b><div id="google_translate_element"></div></div>
@@ -82,7 +85,10 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 <a href="https://twitter.com/masterweb" target="_blank">Twitter</a>
 <a href="https://facebook.com/masterweb" target="_blank">Facebook</a>
 <a href="https://instagram.com/masterweb" target="_blank">Instagram</a>
-</div></div>
+</div>
+</div>
+
+
 <div class="card"><b>Country Card - 25 Countries - Card System - Payment Per Country</b><div class="country" id="mw_countryList"></div>
 <p>Selected: <b id="mw_selCountry">Pakistan</b> | <b id="mw_selCurr">PKR</b> | Rate: <b id="mw_selRate">Normal Rate</b></p>
 <p>Payment Will Cut Per Selected Country Only - Not Per Other Country</p></div>
@@ -419,7 +425,10 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 <label>Language</label><select id="mw_langSel" onchange="mw_setLang(this.value)"><option>English</option><option>Urdu</option><option>Hindi</option><option>Arabic</option></select>
 <button class="vip" onclick="mw_saveSettings()">Save Settings</button><p id="mw_setMsg"></p>
 <button onclick="mw_closeGlass()">Close Setting - Show Screen</button>
-</div></div>
+</div>
+</div>
+
+
 <div id="mw_light"></div>
 <div class="monogram"><span class="crown">👑</span><span class="a">A</span><span class="m">M</span><span class="w">W</span></div>
 <script>
@@ -529,8 +538,11 @@ function mw_alert(m){let t=document.getElementById('mw_toast');if(!t){t=document
 window.alert=function(m){mw_alert(m);};
 mw_build();mw_renderAll();
 </script>
-<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ur,en,hi,pa,sd,ps,ar,fa,tr,zh-CN,bn,ta,te,mr,gu,ne,si,th,vi,id,ru,ko,ja',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
-<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ur,en,hi,pa,sd,ps,ar,fa,tr,zh-CN,bn,ta,te,mr,gu,ne,si,th,vi,id,ru,ko,ja',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+</script>
+
+<script> src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
 </body>
 </html>
-```
