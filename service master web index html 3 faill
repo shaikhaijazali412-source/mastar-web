@@ -3,6 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOME - ADVANCE MASTER WEB</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;padding:10px;background:#fff;color:#111;padding-bottom:100px;overflow-x:hidden}
+.mw_brand{text-align:center;line-height:1.05;margin:6px 0 4px}
+.mw_brand .l1{font-size:32px;font-weight:900;letter-spacing:3px;background:linear-gradient(180deg,#FFD700,#B8860B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mw_brand .l2{font-size:32px;font-weight:900;letter-spacing:3px;color:#FF0000}
+.mw_brand .l3{font-size:32px;font-weight:900;letter-spacing:6px;color:#1A5CFF}
+p.sub{text-align:center;margin:0 0 10px;color:#555;font-size:14px}
+</style>
+</head>
+<body>
+<div style="text-align:center;font-weight:900;font-size:22px;letter-spacing:5px;color:#1A5CFF;margin-top:6px;">HOME</div>
+<div class="mw_brand">
+<div class="l1">ADVANCE</div>
+<div class="l2">MASTER</div>
+<div class="l3">WEB</div>
+</div>
+<p class="sub">VIP • HOME PAGE</p>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ADVANCE MASTER WEB - VIP</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
