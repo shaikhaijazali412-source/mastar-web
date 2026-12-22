@@ -1,43 +1,109 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ur">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MASTER WEB - VIP</title>
+<title>MASTER WEB - Soft Glass</title>
 <style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;padding:10px;background:#fff;color:#111;padding-bottom:90px;overflow-x:hidden}
-h1{text-align:center;margin:5px 0 0;font-size:30px;letter-spacing:2px}
-p.sub{text-align:center;margin:0 0 10px;color:#555}
-.card{border:1px solid #ddd;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
-input,select,textarea,button{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
-button{background:linear-gradient(135deg,#111,#444);color:#fff;font-weight:bold;cursor:pointer;border:none;box-shadow:0 3px 10px rgba(0,0,0,.2)}
-button.small{width:auto;padding:7px 12px;font-size:13px}
-button.vip{background:linear-gradient(135deg,#FFD700,#FF8C00);color:#111}
-.hidden{display:none}
-.flex{display:flex;gap:8px}.flex>*{flex:1}
-.item{border-bottom:1px solid #eee;padding:8px 0}
-.badge{background:#111;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px}
-.verified{color:green;font-weight:bold}
-.social{display:flex;gap:6px;flex-wrap:wrap}.social a{flex:1;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-size:13px}
-.langBar{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.langBar button{white-space:nowrap;width:auto}
-.country{display:flex;gap:8px;overflow-x:auto}.country div{min-width:110px;border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;cursor:pointer}
-.monogram{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:52px;height:52px;border:2px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;background:#fff;z-index:999}
-.nav{position:sticky;top:0;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:8px 0;z-index:99}.nav button{white-space:nowrap}
-canvas,video{width:100%;border-radius:10px;margin:6px 0}
-#mw_glass{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:rgba(255,255,255,.85);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-bottom:2px solid #FFD700;transition:height .5s ease;z-index:1000;box-shadow:0 10px 30px rgba(0,0,0,.2)}
-#mw_glass.open{height:92vh}
-#mw_glassInner{padding:15px;overflow-y:auto;height:100%}
-#mw_light{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,215,0,.35),transparent 60%);pointer-events:none;z-index:998;display:none}
-#mw_light.on{display:block}
-.mw_page{transition:transform .6s ease;transform-origin:left center}
-.mw_page.flip{transform:rotateY(180deg);opacity:.2}
-.mw_topbar{display:flex;gap:8px;align-items:center}
-.mw_topbar button{width:auto}
+  *{box-sizing:border-box;font-family:sans-serif}
+  body{
+    margin:0;padding:12px;padding-bottom:84px;overflow-x:hidden;
+    background:linear-gradient(160deg,#eceee9,#d4d7cf);color:#1f2624;
+  }
+  .glass{
+    background:rgba(244,245,241,.68);backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.78);
+    border-radius:16px;box-shadow:0 10px 28px rgba(31,38,36,.08);
+  }
+  .topbar,.nav,.social,.grid{display:flex;gap:8px;overflow-x:auto}
+  .topbar button,.nav button{white-space:nowrap;width:auto}
+  .card{padding:12px;margin:10px 0}
+  input,select,textarea,button{
+    width:100%;padding:10px;margin:6px 0;border-radius:10px;font-size:15px;
+    border:1px solid rgba(31,38,36,.18);background:rgba(255,255,255,.72);color:#1f2624;
+  }
+  button{background:linear-gradient(135deg,#3b4441,#232927);color:#f3f5f2;font-weight:700;border:none;cursor:pointer}
+  button.vip{background:linear-gradient(135deg,#999282,#746e61);color:#fff}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:rgba(35,41,39,.1)}
+  .hidden{display:none}
+  #mw_glass{
+    position:fixed;top:12px;left:12px;right:12px;max-height:0;overflow:hidden;
+    opacity:0;z-index:1000;transition:max-height .4s ease,opacity .3s ease;
+    background:rgba(216,214,205,.86);backdrop-filter:blur(18px);
+  }
+  #mw_glass.open{max-height:84vh;opacity:1;padding:16px;overflow-y:auto}
+  #mw_light{
+    position:fixed;inset:0;pointer-events:none;display:none;z-index:990;
+    background:radial-gradient(circle at 50% 6%,rgba(195,189,174,.34),transparent 60%);
+  }
+  #mw_light.on{display:block}
 </style>
 </head>
 <body>
-       
+<div id="mw_light"></div>
+
+<div class="topbar">
+  <button onclick="mw_toggleGlass()">⚙️ Flash Setting</button>
+  <button class="vip" onclick="mw_lightToggle()">💡 Soft Light</button>
+  <span class="pill" id="mw_status">Ready</span>
+</div>
+
+<div class="card glass">
+  <h2 style="margin:0">MASTER WEB</h2>
+  <input id="mw_q" placeholder="Quick search..." oninput="mw_filterNav(this.value)">
+</div>
+
+<div class="nav" id="mw_nav">
+  <button onclick="mw_show('booking')">Booking</button>
+  <button onclick="mw_show('rate')">Rate</button>
+  <button onclick="mw_show('driver')">Driver</button>
+  <button onclick="mw_show('track')">Tracking</button>
+  <button onclick="mw_show('verify')">Verify</button>
+  <button onclick="mw_show('ai')">AI</button>
+  <button onclick="mw_show('media')">Photo/Video/Sound</button>
+  <button onclick="mw_show('dashboard')">Dashboard</button>
+</div>
+
+<div id="booking" class="card glass"><h3>Booking</h3><input placeholder="Customer"><button class="vip">Save</button></div>
+<div id="rate" class="card glass hidden"><h3>Rate</h3><input type="number" placeholder="KM"><button>Calculate</button></div>
+<div id="driver" class="card glass hidden"><h3>Driver</h3><input placeholder="Name / Lori"><button>Add</button></div>
+<div id="track" class="card glass hidden"><h3>Tracking</h3><input placeholder="BK-1001"><button>Track</button></div>
+<div id="verify" class="card glass hidden"><h3>Verification</h3><input placeholder="ID"><button>Verify</button></div>
+<div id="ai" class="card glass hidden"><h3>AI Tool</h3><textarea placeholder="Ask..."></textarea><button class="vip">Send</button></div>
+<div id="media" class="card glass hidden"><h3>Photo / Video / Sound</h3><input type="file"><button>Preview</button></div>
+<div id="dashboard" class="card glass hidden"><h3>Dashboard</h3><p>Bookings: 0 | Drivers: 0</p></div>
+
+<div id="mw_glass" class="glass">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3 style="margin:0">Soft Glass Settings</h3>
+    <button style="width:auto" onclick="mw_toggleGlass()">✕</button>
+  </div>
+  <label>WhatsApp</label><input placeholder="923001234567">
+  <label>Language</label><select><option>Urdu</option><option>Sindhi</option><option>English</option></select>
+  <button class="vip" onclick="mw_toggleGlass()">Save & Close</button>
+</div>
+
+<script>
+  const g = document.getElementById("mw_glass");
+  const l = document.getElementById("mw_light");
+  const mw_toggleGlass = () => g.classList.toggle("open");
+  const mw_lightToggle = () => l.classList.toggle("on");
+  function mw_show(id){
+    document.querySelectorAll("[id].card").forEach(el => el.classList.add("hidden"));
+    document.getElementById(id)?.classList.remove("hidden");
+  }
+  function mw_filterNav(q){
+    const s = q.trim().toLowerCase();
+    document.querySelectorAll("#mw_nav button").forEach(b => {
+      b.style.display = !s || b.textContent.toLowerCase().includes(s) ? "" : "none";
+    });
+  }
+</script>
+</body>
+</html>
+
+
+ <div>  
 <div class="mw_topbar">
 <button class="small" onclick="mw_goBack()">← Back</button>
 <button class="small vip" onclick="mw_flipPage()">📄 Panna Paltao / Folder Change →</button>
@@ -281,6 +347,480 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 </div>
 </div>
 
+
+     <!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASTER WEB - VIP Soft Glass (Complete)</title>
+<style>
+  *{box-sizing:border-box;font-family:sans-serif}
+  body{
+    margin:0;padding:12px;padding-bottom:92px;overflow-x:hidden;
+    background:linear-gradient(160deg,#eceee9,#d4d7cf);color:#1f2624;
+  }
+  body.night{background:linear-gradient(160deg,#1c2120,#2a312f);color:#eceee9}
+  body.night .glass{background:rgba(42,49,47,.76);border-color:rgba(255,255,255,.15);color:#eceee9}
+  body.night input,body.night select,body.night textarea{background:rgba(25,30,29,.8);color:#fff;border-color:rgba(255,255,255,.2)}
+  .glass{
+    background:rgba(244,245,241,.7);backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);
+    border-radius:16px;box-shadow:0 10px 28px rgba(31,38,36,.08);
+  }
+  h1{text-align:center;margin:6px 0 0;font-size:26px;letter-spacing:2px}
+  p.sub{text-align:center;margin:0 0 10px;opacity:.75;font-size:13px}
+  .topbar,.nav,.social,.langBar,.country{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+  .topbar button,.nav button,.langBar button{white-space:nowrap;width:auto}
+  .card{padding:12px;margin:10px 0}
+  .flex{display:flex;gap:8px}.flex>*{flex:1}
+  input,select,textarea,button{
+    width:100%;padding:10px;margin:5px 0;border-radius:10px;font-size:15px;
+    border:1px solid rgba(31,38,36,.2);background:rgba(255,255,255,.78);color:#1f2624;
+  }
+  button{background:linear-gradient(135deg,#3b4441,#232927);color:#f3f5f2;font-weight:700;border:none;cursor:pointer}
+  button.vip{background:linear-gradient(135deg,#999282,#746e61);color:#fff}
+  button.small{width:auto;padding:7px 12px;font-size:13px}
+  .social a{
+    flex:1;min-width:90px;text-align:center;background:rgba(35,41,39,.9);
+    color:#fff;padding:9px;border-radius:10px;text-decoration:none;font-size:13px;
+  }
+  .country div{
+    min-width:108px;border:1px solid rgba(255,255,255,.75);border-radius:10px;
+    padding:8px;text-align:center;cursor:pointer;background:rgba(255,255,255,.55);font-size:13px;
+  }
+  .country div.active{outline:2px solid #746e61;font-weight:bold}
+  .nav{position:sticky;top:6px;z-index:90;padding:8px;border-radius:12px}
+  .item{border-bottom:1px solid rgba(0,0,0,.1);padding:8px 0;font-size:14px}
+  .verified{color:#15803d;font-weight:bold}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;background:rgba(35,41,39,.12)}
+  .hidden{display:none}
+  canvas,video{width:100%;border-radius:10px;margin:6px 0;background:#111}
+  .monogram{
+    position:fixed;bottom:12px;left:50%;transform:translateX(-50%);
+    width:52px;height:52px;border:2px solid #3b4441;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;
+    background:rgba(244,245,241,.88);backdrop-filter:blur(10px);z-index:950;
+  }
+  /* فلیش ہولوگرام سیٹنگ پینل */
+  #mw_glass{
+    position:fixed;top:10px;left:10px;right:10px;max-height:0;overflow:hidden;
+    opacity:0;z-index:1000;transition:max-height .4s ease,opacity .3s ease;
+    background:rgba(216,214,205,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.85);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.22);
+  }
+  #mw_glass.open{max-height:88vh;opacity:1;padding:16px;overflow-y:auto}
+  #mw_light{
+    position:fixed;inset:0;pointer-events:none;display:none;z-index:990;
+    background:radial-gradient(circle at 50% 6%,rgba(195,189,174,.38),transparent 62%);
+  }
+  #mw_light.on{display:block}
+</style>
+</head>
+<body>
+<div id="mw_light"></div>
+
+<div class="topbar">
+  <button class="small" onclick="mw_goBack()">← Back</button>
+  <button class="small vip" onclick="mw_toggleGlass()">⚙️ Flash Setting</button>
+  <button class="small" onclick="mw_lightToggle()">💡 Soft Flash</button>
+  <span class="pill" id="mw_status">Ready</span>
+</div>
+
+<h1>MASTER WEB</h1>
+<p class="sub">All In One - VIP Soft Glass</p>
+
+<div class="card glass">
+  <div class="flex">
+    <input id="mw_search" placeholder="Search booking / tool..." oninput="mw_doSearch()">
+    <button class="small" onclick="mw_doShare()">Share</button>
+    <button class="small" onclick="mw_doDownload()">Backup</button>
+  </div>
+  <div id="mw_searchOut" class="item hidden"></div>
+</div>
+
+<div class="langBar" id="mw_langBar"></div>
+
+<div class="card glass">
+  <b>Social Links</b>
+  <div class="social" id="mw_socialLinks">
+    <a id="mw_waLink" href="https://wa.me/923001234567" target="_blank">WhatsApp</a>
+    <a href="https://youtube.com/@masterweb" target="_blank">YouTube</a>
+    <a href="https://tiktok.com/@masterweb" target="_blank">TikTok</a>
+    <a href="https://twitter.com/masterweb" target="_blank">Twitter</a>
+    <a href="https://facebook.com/masterweb" target="_blank">Facebook</a>
+    <a href="https://instagram.com/masterweb" target="_blank">Instagram</a>
+  </div>
+</div>
+
+<div class="card glass">
+  <b>Country & Currency</b>
+  <div class="country" id="mw_countryList"></div>
+  <p style="margin:6px 0 0">Selected: <b id="mw_selCountry">Pakistan</b> | <b id="mw_selCurr">PKR</b></p>
+</div>
+
+<div class="nav glass" id="mw_nav">
+  <button onclick="mw_show('booking')">Booking</button>
+  <button onclick="mw_show('rate')">Rate</button>
+  <button onclick="mw_show('driver')">Driver</button>
+  <button onclick="mw_show('track')">Tracking</button>
+  <button onclick="mw_show('verify')">Verify</button>
+  <button onclick="mw_show('ai')">AI Tool</button>
+  <button onclick="mw_show('photo')">Photo Edit</button>
+  <button onclick="mw_show('video')">Video Edit</button>
+  <button onclick="mw_show('sound')">Sound Studio</button>
+  <button onclick="mw_show('dashboard')">Dashboard</button>
+</div>
+
+<div id="mw_main">
+  <!-- 1. Booking -->
+  <div id="booking" class="card glass">
+    <h3>Lori Booking</h3>
+    <input id="mw_cName" placeholder="Customer Name">
+    <input id="mw_cPhone" placeholder="Phone">
+    <input id="mw_from" placeholder="Kahan Se">
+    <input id="mw_to" placeholder="Kahan Tak">
+    <select id="mw_loriType"><option>Mini Lori</option><option>Shahzor</option><option>6 Wheeler</option><option>10 Wheeler</option><option>Trailer</option></select>
+    <input id="mw_bDate" type="date">
+    <input id="mw_bWeight" type="number" placeholder="Weight (Ton)">
+    <textarea id="mw_bNote" placeholder="Saman Detail"></textarea>
+    <button class="vip" onclick="mw_saveBooking()">Booking Confirm Karo</button>
+    <p id="mw_bookMsg"></p>
+  </div>
+
+  <!-- 2. Rate -->
+  <div id="rate" class="card glass hidden">
+    <h3>Rate Calculator</h3>
+    <input id="mw_rKm" type="number" placeholder="KM">
+    <input id="mw_rTon" type="number" placeholder="Ton">
+    <select id="mw_rType"><option value="mini">Mini</option><option value="big">Big</option><option value="trailer">Trailer</option></select>
+    <button class="vip" onclick="mw_calcRate()">Kiraya Nikalo</button>
+    <h2 id="mw_rateOut">PKR 0</h2>
+  </div>
+
+  <!-- 3. Driver -->
+  <div id="driver" class="card glass hidden">
+    <h3>Driver Add</h3>
+    <input id="mw_dName" placeholder="Driver Name">
+    <input id="mw_dPhone" placeholder="Phone">
+    <input id="mw_dLori" placeholder="Lori Number">
+    <input id="mw_dCity" placeholder="City">
+    <button class="vip" onclick="mw_saveDriver()">Driver Save Karo</button>
+    <div id="mw_driverList"></div>
+  </div>
+
+  <!-- 4. Tracking -->
+  <div id="track" class="card glass hidden">
+    <h3>Tracking</h3>
+    <input id="mw_tId" placeholder="Booking ID (e.g. BK-1001)">
+    <button class="vip" onclick="mw_trackNow()">Track Karo</button>
+    <div id="mw_trackOut" class="item"></div>
+    <div class="flex">
+      <button onclick="mw_updateStatus('Nikal Gayi')">Nikal Gayi</button>
+      <button onclick="mw_updateStatus('Raste Me')">Raste Me</button>
+      <button onclick="mw_updateStatus('Pohanch Gayi')">Pohanch Gayi</button>
+    </div>
+  </div>
+
+  <!-- 5. Verification -->
+  <div id="verify" class="card glass hidden">
+    <h3>Verification</h3>
+    <input id="mw_vName" placeholder="Name / Lori No">
+    <input id="mw_vCnic" placeholder="CNIC / ID">
+    <select id="mw_vType"><option>Driver</option><option>Customer</option><option>Lori</option></select>
+    <button class="vip" onclick="mw_verifyNow()">Verify Karo</button>
+    <div id="mw_verifyOut" class="item"></div>
+  </div>
+
+  <!-- 6. AI Tool -->
+  <div id="ai" class="card glass hidden">
+    <h3>AI Tool (Local Smart Helper)</h3>
+    <textarea id="mw_aiQ" placeholder="Sawal likhein..."></textarea>
+    <button class="vip" onclick="mw_aiAsk()">AI Se Pocho</button>
+    <div id="mw_aiOut" class="item"></div>
+  </div>
+
+  <!-- 7. Photo Edit -->
+  <div id="photo" class="card glass hidden">
+    <h3>Photo Editing</h3>
+    <input type="file" id="mw_photoIn" accept="image/*" onchange="mw_photoLoad(event)">
+    <canvas id="mw_canvas" width="320" height="220"></canvas>
+    <div class="flex">
+      <button onclick="mw_photoFilter('gray')">Black White</button>
+      <button onclick="mw_photoFilter('color')">Original</button>
+      <button onclick="mw_photoFilter('bright')">Bright</button>
+    </div>
+    <button class="vip" onclick="mw_photoDownload()">Photo Download Karo</button>
+  </div>
+
+  <!-- 8. Video Edit -->
+  <div id="video" class="card glass hidden">
+    <h3>Video Editing (Preview)</h3>
+    <input type="file" id="mw_videoIn" accept="video/*" onchange="mw_videoLoad(event)">
+    <video id="mw_videoOut" controls></video>
+    <div class="flex">
+      <button onclick="mw_videoSpeed(0.5)">Slow</button>
+      <button onclick="mw_videoSpeed(1)">Normal</button>
+      <button onclick="mw_videoSpeed(2)">Fast</button>
+    </div>
+    <div class="flex">
+      <input id="mw_vStart" type="number" value="0" placeholder="Start Sec">
+      <input id="mw_vEnd" type="number" value="30" placeholder="End Sec">
+    </div>
+    <button class="vip" onclick="mw_videoTrim()">Trim Preview Lagao</button>
+  </div>
+
+  <!-- 9. Sound Studio -->
+  <div id="sound" class="card glass hidden">
+    <h3>Sound Studio</h3>
+    <input id="mw_songTitle" placeholder="New Song Ka Naam">
+    <textarea id="mw_songBol" placeholder="Song Ke Bol"></textarea>
+    <button class="vip" onclick="mw_makeSong()">Song Ke Bol Banao</button>
+    <div class="flex">
+      <button onclick="mw_soundPlay('party')">Party Beat</button>
+      <button onclick="mw_soundPlay('reel')">Reel Beat</button>
+      <button onclick="mw_soundStop()">Stop</button>
+    </div>
+    <label>Volume</label>
+    <input id="mw_vol" type="range" min="0" max="100" value="70">
+    <div id="mw_songOut" class="item"></div>
+  </div>
+
+  <!-- 10. Dashboard -->
+  <div id="dashboard" class="card glass hidden">
+    <h3>Dashboard</h3>
+    <p>Total Bookings: <b id="mw_totalB">0</b> | Drivers: <b id="mw_totalD">0</b> | Country: <b id="mw_dashCountry">Pakistan</b></p>
+    <input id="mw_searchB" placeholder="Dashboard Search..." oninput="mw_renderAll()">
+    <div id="mw_bookingList"></div>
+    <div class="flex">
+      <button onclick="mw_doDownload()">Data Download</button>
+      <button onclick="mw_clearAll()">Data Clear</button>
+    </div>
+  </div>
+</div>
+
+<!-- Flash Hologram Settings -->
+<div id="mw_glass">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3 style="margin:0">MASTER SETTING - Soft Glass</h3>
+    <button class="small" onclick="mw_closeGlass()">✕ Band</button>
+  </div>
+  <label>WhatsApp Number</label><input id="mw_sWa" placeholder="923001234567">
+  <label>Rate Mini (per KM)</label><input id="mw_sMini" type="number" value="120">
+  <label>Rate Big (per KM)</label><input id="mw_sBig" type="number" value="180">
+  <label>Rate Trailer (per KM)</label><input id="mw_sTrailer" type="number" value="250">
+  <label>Admin Password</label><input id="mw_sPass" value="1234">
+  <label>Display Mode</label>
+  <select id="mw_lightMode" onchange="mw_applyMode()">
+    <option value="soft">Soft Glass</option>
+    <option value="flash">Soft Flash ON</option>
+    <option value="night">Night Mode</option>
+  </select>
+  <button class="vip" onclick="mw_saveSettings()">Settings Save Karo</button>
+  <p id="mw_setMsg"></p>
+</div>
+
+<div class="monogram">MW</div>
+
+<script>
+const DB_KEY = "master_web_vip_v2";
+const defaultState = {
+  bookings: [], drivers: [], history: ["booking"],
+  country: "Pakistan", curr: "PKR", lang: "Urdu",
+  settings: { wa: "923001234567", mini: 120, big: 180, trailer: 250, pass: "1234", mode: "soft" }
+};
+let state = JSON.parse(localStorage.getItem(DB_KEY) || "null") || defaultState;
+const saveDB = () => localStorage.setItem(DB_KEY, JSON.stringify(state));
+
+const countries = [
+  {n:"Pakistan",c:"PKR"},{n:"UAE",c:"AED"},{n:"Saudi",c:"SAR"},{n:"USA",c:"USD"},{n:"UK",c:"GBP"}
+];
+const langs = ["Urdu","Sindhi","English","Arabic","Hindi"];
+
+function mw_init(){
+  const lb = document.getElementById("mw_langBar");
+  lb.innerHTML = langs.map(l => `<button class="small" onclick="mw_setLang('${l}')">${l}</button>`).join("");
+  mw_renderCountries();
+  mw_loadSettingsUI();
+  mw_applyMode();
+  mw_renderAll();
+}
+function mw_setLang(l){
+  state.lang = l; saveDB();
+  document.getElementById("mw_status").textContent = "Lang: " + l;
+}
+function mw_renderCountries(){
+  const cl = document.getElementById("mw_countryList");
+  cl.innerHTML = countries.map(x =>
+    `<div class="${state.country===x.n?'active':''}" onclick="mw_selCountry('${x.n}','${x.c}')">${x.n}<br><small>${x.c}</small></div>`
+  ).join("");
+  document.getElementById("mw_selCountry").textContent = state.country;
+  document.getElementById("mw_selCurr").textContent = state.curr;
+  document.getElementById("mw_dashCountry").textContent = state.country;
+}
+function mw_selCountry(n,c){
+  state.country = n; state.curr = c; saveDB(); mw_renderCountries();
+}
+function mw_show(id, push=true){
+  document.querySelectorAll("#mw_main > .card").forEach(el => el.classList.add("hidden"));
+  document.getElementById(id)?.classList.remove("hidden");
+  if(push && state.history[state.history.length-1] !== id){ state.history.push(id); }
+}
+function mw_goBack(){
+  if(state.history.length > 1){ state.history.pop(); mw_show(state.history[state.history.length-1], false); }
+}
+function mw_toggleGlass(){ document.getElementById("mw_glass").classList.toggle("open"); }
+function mw_closeGlass(){ document.getElementById("mw_glass").classList.remove("open"); }
+function mw_lightToggle(){ document.getElementById("mw_light").classList.toggle("on"); }
+function mw_applyMode(){
+  const m = state.settings.mode;
+  document.body.classList.toggle("night", m === "night");
+  document.getElementById("mw_light").classList.toggle("on", m === "flash");
+}
+function mw_loadSettingsUI(){
+  mw_sWa.value = state.settings.wa;
+  mw_sMini.value = state.settings.mini;
+  mw_sBig.value = state.settings.big;
+  mw_sTrailer.value = state.settings.trailer;
+  mw_sPass.value = state.settings.pass;
+  mw_lightMode.value = state.settings.mode;
+  mw_waLink.href = "https://wa.me/" + state.settings.wa;
+}
+function mw_saveSettings(){
+  state.settings = {
+    wa: mw_sWa.value.trim() || "923001234567",
+    mini: Number(mw_sMini.value) || 120,
+    big: Number(mw_sBig.value) || 180,
+    trailer: Number(mw_sTrailer.value) || 250,
+    pass: mw_sPass.value || "1234",
+    mode: mw_lightMode.value
+  };
+  saveDB(); mw_loadSettingsUI(); mw_applyMode();
+  mw_setMsg.textContent = "Settings محفوظ ہو گئیں!";
+}
+function mw_saveBooking(){
+  const id = "BK-" + (1001 + state.bookings.length);
+  const b = {
+    id, name: mw_cName.value.trim() || "Guest", phone: mw_cPhone.value.trim(),
+    from: mw_from.value.trim(), to: mw_to.value.trim(), type: mw_loriType.value,
+    date: mw_bDate.value, weight: mw_bWeight.value, note: mw_bNote.value, status: "Confirmed"
+  };
+  state.bookings.unshift(b); saveDB(); mw_renderAll();
+  mw_bookMsg.textContent = "Booking Confirm! ID: " + id;
+  mw_tId.value = id;
+}
+function mw_calcRate(){
+  const km = Number(mw_rKm.value) || 0, ton = Number(mw_rTon.value) || 1;
+  const r = state.settings[mw_rType.value] || 120;
+  mw_rateOut.textContent = `${state.curr} ${(km * r + ton * 250).toLocaleString()}`;
+}
+function mw_saveDriver(){
+  if(!mw_dName.value.trim()) return;
+  state.drivers.unshift({name:mw_dName.value,phone:mw_dPhone.value,lori:mw_dLori.value,city:mw_dCity.value});
+  saveDB(); mw_renderAll();
+  mw_dName.value = mw_dPhone.value = mw_dLori.value = mw_dCity.value = "";
+}
+function mw_trackNow(){
+  const b = state.bookings.find(x => x.id === mw_tId.value.trim());
+  mw_trackOut.innerHTML = b ? `<b>${b.id}</b> - ${b.name} (${b.from} → ${b.to})<br>Status: <span class="verified">${b.status}</span>` : "Booking ID نہیں ملی۔";
+}
+function mw_updateStatus(s){
+  const b = state.bookings.find(x => x.id === mw_tId.value.trim());
+  if(!b){ mw_trackOut.textContent = "پہلے درست Booking ID لکھیں۔"; return; }
+  b.status = s; saveDB(); mw_trackNow(); mw_renderAll();
+}
+function mw_verifyNow(){
+  const n = mw_vName.value.trim(), c = mw_vCnic.value.trim();
+  mw_verifyOut.innerHTML = (n && c) ? `<span class="verified">✔ Local Verified:</span> ${n} (${mw_vType.value})` : "Name اور ID دونوں لکھیں۔";
+}
+function mw_aiAsk(){
+  const q = mw_aiQ.value.trim().toLowerCase();
+  if(!q){ mw_aiOut.textContent = "کوئی سوال لکھیں۔"; return; }
+  if(q.includes("rate") || q.includes("kiraya")) mw_aiOut.textContent = `موجودہ ریٹ: Mini ${state.settings.mini}, Big ${state.settings.big}, Trailer ${state.settings.trailer} (${state.curr}/KM).`;
+  else if(q.includes("booking")) mw_aiOut.textContent = `کل bookings: ${state.bookings.length}۔ نئی بُکنگ Booking ٹیب سے بنائیں۔`;
+  else mw_aiOut.textContent = "آف لائن AI ہیلپر: لائیو AI جوابات کے لیے سرور/API جوڑنی ہوگی۔";
+}
+function mw_doSearch(){
+  const q = mw_search.value.trim().toLowerCase();
+  if(!q){ mw_searchOut.classList.add("hidden"); return; }
+  const hits = state.bookings.filter(b => (b.id+b.name+b.from+b.to).toLowerCase().includes(q));
+  mw_searchOut.classList.remove("hidden");
+  mw_searchOut.innerHTML = hits.length ? hits.map(b => `${b.id} - ${b.name} (${b.status})`).join("<br>") : "کوئی رزلٹ نہیں ملا۔";
+}
+function mw_doShare(){
+  if(navigator.share) navigator.share({title:"MASTER WEB",text:"Master Web VIP Soft Glass",url:location.href});
+  else navigator.clipboard?.writeText(location.href);
+}
+function mw_doDownload(){
+  const blob = new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "master-web-backup.json"; a.click();
+}
+function mw_clearAll(){
+  if(confirm("سارا ڈیٹا صاف کر دیں؟")){ localStorage.removeItem(DB_KEY); location.reload(); }
+}
+function mw_renderAll(){
+  mw_totalB.textContent = state.bookings.length;
+  mw_totalD.textContent = state.drivers.length;
+  mw_driverList.innerHTML = state.drivers.map(d => `<div class="item"><b>${d.name}</b> | ${d.lori} | ${d.city}</div>`).join("");
+  const q = (mw_searchB?.value || "").toLowerCase();
+  mw_bookingList.innerHTML = state.bookings
+    .filter(b => (b.id+b.name+b.from+b.to).toLowerCase().includes(q))
+    .map(b => `<div class="item"><b>${b.id}</b> - ${b.name} (${b.from}→${b.to}) <span class="pill">${b.status}</span></div>`).join("");
+}
+
+// Photo Editor
+const cvs = document.getElementById("mw_canvas"), ctx = cvs.getContext("2d");
+let origImg = null;
+function mw_photoLoad(e){
+  const f = e.target.files[0]; if(!f) return;
+  const img = new Image();
+  img.onload = () => { origImg = img; cvs.width = img.width; cvs.height = img.height; ctx.filter = "none"; ctx.drawImage(img,0,0); };
+  img.src = URL.createObjectURL(f);
+}
+function mw_photoFilter(t){
+  if(!origImg) return;
+  ctx.filter = t==="gray" ? "grayscale(100%)" : t==="bright" ? "brightness(125%)" : "none";
+  ctx.drawImage(origImg,0,0);
+}
+function mw_photoDownload(){
+  const a = document.createElement("a"); a.href = cvs.toDataURL("image/png"); a.download = "master-web-photo.png"; a.click();
+}
+
+// Video Preview
+function mw_videoLoad(e){
+  const f = e.target.files[0]; if(!f) return;
+  mw_videoOut.src = URL.createObjectURL(f);
+}
+function mw_videoSpeed(s){ mw_videoOut.playbackRate = s; }
+function mw_videoTrim(){ mw_videoOut.currentTime = Number(mw_vStart.value)||0; mw_videoOut.play(); }
+
+// Sound Studio (Web Audio Beat)
+let audioCtx = null, beatTimer = null;
+function mw_makeSong(){
+  const t = mw_songTitle.value.trim() || "VIP Song";
+  mw_songOut.innerHTML = `<b>${t}</b><br>${(mw_songBol.value || "Dil se chalo, kaam sachai se karo.").replace(/\n/g,"<br>")}`;
+}
+function mw_soundPlay(type){
+  mw_soundStop();
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const ms = type === "party" ? 380 : 520;
+  beatTimer = setInterval(() => {
+    const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.frequency.value = type === "party" ? 130 : 190;
+    gain.gain.value = (Number(mw_vol.value)/100) * 0.25;
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+  }, ms);
+}
+function mw_soundStop(){ if(beatTimer) clearInterval(beatTimer); beatTimer = null; }
+
+mw_init();
+</script>
+</body>
+</html> 
+    
+       
+<div>
 <div class="card"><b>Country Card - 25 Countries - Card System - Payment Per Country</b><div class="country" id="mw_countryList"></div>
 <p>Selected: <b id="mw_selCountry">Pakistan</b> | <b id="mw_selCurr">PKR</b> | Rate: <b id="mw_selRate">Normal Rate</b></p>
 <p>Payment Will Cut Per Selected Country Only - Not Per Other Country</p></div>
