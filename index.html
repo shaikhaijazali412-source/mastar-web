@@ -1,3 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASTER WEB - VIP</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;padding:10px;background:#fff;color:#111;padding-bottom:90px;overflow-x:hidden}
+h1{text-align:center;margin:5px 0 0;font-size:30px;letter-spacing:2px}
+p.sub{text-align:center;margin:0 0 10px;color:#555}
+.card{border:1px solid #ddd;border-radius:12px;padding:12px;margin-bottom:12px;background:#fff}
+input,select,textarea,button{width:100%;padding:10px;margin:6px 0;border:1px solid #ccc;border-radius:8px;font-size:15px}
+button{background:linear-gradient(135deg,#111,#444);color:#fff;font-weight:bold;cursor:pointer;border:none;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+button.small{width:auto;padding:7px 12px;font-size:13px}
+button.vip{background:linear-gradient(135deg,#FFD700,#FF8C00);color:#111}
+.hidden{display:none}
+.flex{display:flex;gap:8px}.flex>*{flex:1}
+.item{border-bottom:1px solid #eee;padding:8px 0}
+.badge{background:#111;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px}
+.verified{color:green;font-weight:bold}
+.social{display:flex;gap:6px;flex-wrap:wrap}.social a{flex:1;text-align:center;background:#111;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-size:13px}
+.langBar{display:flex;gap:6px;overflow-x:auto;padding:6px 0}.langBar button{white-space:nowrap;width:auto}
+.country{display:flex;gap:8px;overflow-x:auto}.country div{min-width:110px;border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+.monogram{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:52px;height:52px;border:2px solid #111;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;background:#fff;z-index:999}
+.nav{position:sticky;top:0;background:#fff;display:flex;gap:6px;overflow-x:auto;padding:8px 0;z-index:99}.nav button{white-space:nowrap}
+canvas,video{width:100%;border-radius:10px;margin:6px 0}
+#mw_glass{position:fixed;top:0;left:0;right:0;height:0;overflow:hidden;background:rgba(255,255,255,.85);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);border-bottom:2px solid #FFD700;transition:height .5s ease;z-index:1000;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#mw_glass.open{height:92vh}
+#mw_glassInner{padding:15px;overflow-y:auto;height:100%}
+#mw_light{position:fixed;inset:0;background:radial-gradient(circle at 50% 0%,rgba(255,215,0,.35),transparent 60%);pointer-events:none;z-index:998;display:none}
+#mw_light.on{display:block}
+.mw_page{transition:transform .6s ease;transform-origin:left center}
+.mw_page.flip{transform:rotateY(180deg);opacity:.2}
+.mw_topbar{display:flex;gap:8px;align-items:center}
+.mw_topbar button{width:auto}
+</style>
+</head>
+<body>
+<div class="mw_topbar">
+<button class="small" onclick="mw_goBack()">← Back</button>
+<button class="small vip" onclick="mw_flipPage()">📄 Panna Paltao / Folder Change →</button>
+<button class="small vip" onclick="mw_openGlass()">⚙️ Setting - Glass / Light</button>
+<button class="small" onclick="mw_lightToggle()">💡 Light</button>
+</div>
+<h1>MASTER WEB</h1>
+<p class="sub">All In One - VIP - Ek Hi Coding</p>
+<div class="card"><b>Google Translation - All World Free</b><div id="google_translate_element"></div></div>
+<div class="card flex">
+<input id="mw_search" placeholder="Search..." oninput="mw_doSearch()">
+<button onclick="mw_doShare()">Share</button>
+<button onclick="mw_doDownload()">Download</button>
+</div>
+<div id="mw_searchOut" class="card hidden"></div>
+<div class="langBar" id="mw_langBar"></div>
+<div class="card"><b>Social Links</b><div class="social">
+<a href="https://wa.me/923001234567" target="_blank">WhatsApp</a>
+<a href="https://youtube.com/@masterweb" target="_blank">YouTube</a>
+<a href="https://tiktok.com/@masterweb" target="_blank">TikTok</a>
+<a href="https://twitter.com/masterweb" target="_blank">Twitter</a>
+<a href="https://facebook.com/masterweb" target="_blank">Facebook</a>
+<a href="https://instagram.com/masterweb" target="_blank">Instagram</a>
+</div></div>
+<div class="card"><b>Country Card</b><div class="country" id="mw_countryList"></div>
+<p>Selected: <b id="mw_selCountry">Pakistan</b> | <b id="mw_selCurr">PKR</b></p></div>
+<div class="nav" id="mw_nav">
+<button onclick="mw_show('booking')">Booking</button>
+<button onclick="mw_show('rate')">Rate</button>
+<button onclick="mw_show('driver')">Driver</button>
+<button onclick="mw_show('track')">Tracking</button>
+<button onclick="mw_show('verify')">Verification</button>
+<button onclick="mw_show('ai')">AI Tool</button>
+<button onclick="mw_show('photo')">Photo Edit</button>
+<button onclick="mw_show('video')">Video Edit</button>
+<button onclick="mw_show('sound')">Sound Studio</button>
+<button onclick="mw_show('dashboard')">Dashboard</button>
+</div>
+<div id="mw_main" class="mw_page">
+<div id="booking" class="card"><h3>Lori Booking</h3>
+<input id="mw_cName" placeholder="Customer Name"><input id="mw_cPhone" placeholder="Phone">
+<input id="mw_from" placeholder="Kahan Se"><input id="mw_to" placeholder="Kahan Tak">
+<select id="mw_loriType"><option>Mini Lori</option><option>Shahzor</option><option>6 Wheeler</option><option>10 Wheeler</option><option>Trailer</option></select>
+<input id="mw_bDate" type="date"><input id="mw_bWeight" type="number" placeholder="Weight Ton">
+<textarea id="mw_bNote" placeholder="Saman Detail"></textarea>
+<button class="vip" onclick="mw_saveBooking()">Booking Confirm Karo</button><p id="mw_bookMsg"></p></div>
+<div id="rate" class="card hidden"><h3>Rate Calculator</h3>
+<input id="mw_rKm" type="number" placeholder="KM"><input id="mw_rTon" type="number" placeholder="Ton">
+<select id="mw_rType"><option value="mini">Mini</option><option value="big">Big</option><option value="trailer">Trailer</option></select>
+<button onclick="mw_calcRate()">Kiraya Nikalo</button><h2 id="mw_rateOut">Rs 0</h2></div>
+<div id="driver" class="card hidden"><h3>Driver Add</h3>
+<input id="mw_dName" placeholder="Driver Name"><input id="mw_dPhone" placeholder="Phone">
+<input id="mw_dLori" placeholder="Lori Number"><input id="mw_dCity" placeholder="City">
+<button onclick="mw_saveDriver()">Driver Save Karo</button><div id="mw_driverList"></div></div>
+<div id="track" class="card hidden"><h3>Tracking</h3>
+<input id="mw_tId" placeholder="Booking ID BK-1001"><button onclick="mw_trackNow()">Track Karo</button><div id="mw_trackOut"></div>
+<div class="flex"><button onclick="mw_updateStatus('Nikal Gayi')">Nikal Gayi</button><button onclick="mw_updateStatus('Raste Me')">Raste Me</button><button onclick="mw_updateStatus('Pohanch Gayi')">Pohanch Gayi</button></div></div>
+<div id="verify" class="card hidden"><h3>Verification</h3>
+<input id="mw_vName" placeholder="Name / Lori No"><input id="mw_vCnic" placeholder="CNIC / ID">
+<select id="mw_vType"><option>Driver</option><option>Customer</option><option>Lori</option></select>
+<button onclick="mw_verifyNow()">Verify Karo</button><div id="mw_verifyOut"></div></div>
+<div id="ai" class="card hidden"><h3>AI Tool - Strong Digital AI</h3>
+<textarea id="mw_aiQ" placeholder="AI Se Kuch Bhi Pocho..."></textarea>
+<button class="vip" onclick="mw_aiAsk()">AI Se Pocho</button><div id="mw_aiOut" class="item"></div></div>
+<div id="photo" class="card hidden"><h3>Photo Editing - Old / New All Photo</h3>
+<input type="file" id="mw_photoIn" accept="image/*" onchange="mw_photoLoad(event)">
+<canvas id="mw_canvas"></canvas>
+<div class="flex"><button onclick="mw_photoFilter('gray')">Black White</button><button onclick="mw_photoFilter('color')">Color</button><button onclick="mw_photoFilter('bright')">Bright</button></div>
+<button onclick="mw_photoDownload()">Photo Download Karo</button></div>
+<div id="video" class="card hidden"><h3>Video Editing - 5-7 Min</h3>
+<input type="file" id="mw_videoIn" accept="video/*" onchange="mw_videoLoad(event)">
+<video id="mw_videoOut" controls></video>
+<div class="flex"><button onclick="mw_videoSpeed(0.5)">Slow</button><button onclick="mw_videoSpeed(1)">Normal</button><button onclick="mw_videoSpeed(2)">Fast</button></div>
+<label>Start Sec</label><input id="mw_vStart" type="number" value="0"><label>End Sec</label><input id="mw_vEnd" type="number" value="30">
+<button onclick="mw_videoTrim()">Trim Lagao</button></div>
+<div id="sound" class="card hidden"><h3>Sound Studio - Song / Reel / Party / New Song</h3>
+<input id="mw_songTitle" placeholder="New Song Ka Naam">
+<textarea id="mw_songBol" placeholder="Song Ke Bol"></textarea>
+<button onclick="mw_makeSong()">AI Se Song Ke Bol Banao</button>
+<div class="flex"><button onclick="mw_soundPlay('party')">Party Beat</button><button onclick="mw_soundPlay('reel')">Reel Beat</button><button onclick="mw_soundPlay('slow')">Slow Beat</button></div>
+<label>Volume</label><input id="mw_vol" type="range" min="0" max="100" value="70" oninput="mw_soundVol(this.value)">
+<div id="mw_songOut" class="item"></div></div>
+<div id="dashboard" class="card hidden"><h3>Dashboard - Andar Bahar Sab</h3>
+<p>Total Bookings: <b id="mw_totalB">0</b> | Drivers: <b id="mw_totalD">0</b> | Country: <b id="mw_dashCountry">Pakistan</b></p>
+<input id="mw_searchB" placeholder="Dashboard Search" oninput="mw_renderAll()">
+<div id="mw_bookingList"></div>
+<button onclick="mw_exportData()">Data Download</button>
+<button onclick="mw_clearAll()">Data Clear</button></div>
+</div>
+<div id="mw_glass"><div id="mw_glassInner">
+<div class="flex"><h3>MASTER SETTING - Glass / Light</h3><button class="small" onclick="mw_closeGlass()">✕ Band Karo</button></div>
+<p>Yahan click karo to setting ghoom ho jayegi, neeche wala screen nazar aayega.</p>
+<label>WhatsApp Number</label><input id="mw_sWa" placeholder="923001234567">
+<label>Rate Mini</label><input id="mw_sMini" type="number" value="120">
+<label>Rate Big</label><input id="mw_sBig" type="number" value="180">
+<label>Rate Trailer</label><input id="mw_sTrailer" type="number" value="250">
+<label>Admin Password</label><input id="mw_sPass" value="1234">
+<label>Light Mode</label><select id="mw_lightMode" onchange="mw_lightToggle()"><option>Light ON</option><option>Light OFF</option><option>Night Mode</option></select>
+<label>Language</label><select id="mw_langSel" onchange="mw_setLang(this.value)"><option>Urdu</option><option>English</option><option>Hindi</option><option>Arabic</option></select>
+<button class="vip" onclick="mw_saveSettings()">Settings Save Karo</button><p id="mw_setMsg"></p>
+<button onclick="mw_closeGlass()">Setting Band Karo - Screen Dekho</button>
+</div></div>
+<div id="mw_light"></div>
+<div class="monogram">M</div>
+<script>
+let mw_bookings=JSON.parse(localStorage.getItem('mw_bookings')||'[]');
+let mw_drivers=JSON.parse(localStorage.getItem('mw_drivers')||'[]');
+let mw_settings=JSON.parse(localStorage.getItem('mw_settings')||'{"wa":"923001234567","mini":120,"big":180,"trailer":250,"pass":"1234"}');
+let mw_counter=parseInt(localStorage.getItem('mw_counter')||'1000');
+let mw_country='Pakistan';let mw_currency='PKR';let mw_hist=[];
+let mw_langs=['Urdu','English','Hindi','Punjabi','Sindhi','Pashto','Balochi','Arabic','Persian','Turkish','Chinese','Bengali','Tamil','Telugu','Marathi','Gujarati','Nepali','Sinhala','Thai','Vietnamese','Indonesian','Russian'];
+let mw_countries=[['Pakistan','PKR'],['India','INR'],['UAE','AED'],['Saudi Arabia','SAR'],['USA','USD'],['UK','GBP'],['Canada','CAD'],['Australia','AUD'],['China','CNY'],['Turkey','TRY'],['Iran','IRR'],['Afghanistan','AFN'],['Bangladesh','BDT'],['Nepal','NPR'],['Sri Lanka','LKR']];
+function mw_show(id){mw_hist.push(id);['booking','rate','driver','track','verify','ai','photo','video','sound','dashboard'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');mw_renderAll();}
+function mw_goBack(){if(mw_hist.length>1){mw_hist.pop();let p=mw_hist[mw_hist.length-1];['booking','rate','driver','track','verify','ai','photo','video','sound','dashboard'].forEach(x=>document.getElementById(x).classList.add('hidden'));document.getElementById(p).classList.remove('hidden');}else{mw_show('booking');}}
+function mw_flipPage(){let m=document.getElementById('mw_main');m.classList.add('flip');setTimeout(()=>{m.classList.remove('flip');let order=['booking','rate','driver','track','verify','ai','photo','video','sound','dashboard'];let cur=order.findIndex(x=>!document.getElementById(x).classList.contains('hidden'));let nxt=order[(cur+1)%order.length];mw_show(nxt);},300);}
+function mw_openGlass(){document.getElementById('mw_glass').classList.add('open');document.getElementById('mw_light').classList.add('on');}
+function mw_closeGlass(){document.getElementById('mw_glass').classList.remove('open');document.getElementById('mw_light').classList.remove('on');}
+function mw_lightToggle(){let l=document.getElementById('mw_light');l.classList.toggle('on');if(l.classList.contains('on')){document.body.style.background='#FFF8DC';}else{document.body.style.background='#fff';}}
+function mw_build(){document.getElementById('mw_langBar').innerHTML=mw_langs.map(l=>'<button class="small" onclick="mw_setLang(\''+l+'\')">'+l+'</button>').join('');document.getElementById('mw_countryList').innerHTML=mw_countries.map(c=>'<div onclick="mw_setCountry(\''+c[0]+'\',\''+c[1]+'\')"><b>'+c[0]+'</b><br>'+c[1]+'</div>').join('');}
+function mw_setLang(l){mw_alert('Language: '+l+' - Google Translation Se Badlegi');}
+function mw_setCountry(n,c){mw_country=n;mw_currency=c;document.getElementById('mw_selCountry').innerText=n;document.getElementById('mw_selCurr').innerText=c;document.getElementById('mw_dashCountry').innerText=n;}
+function mw_doSearch(){let q=document.getElementById('mw_search').value.toLowerCase();if(!q){document.getElementById('mw_searchOut').classList.add('hidden');return;}document.getElementById('mw_searchOut').classList.remove('hidden');let r=mw_bookings.filter(b=>JSON.stringify(b).toLowerCase().includes(q));document.getElementById('mw_searchOut').innerHTML=r.length?r.map(b=>'<div class="item"><b>'+b.id+'</b> '+b.name+' '+b.from+' To '+b.to+'</div>').join(''):'Kuch Nahi Mila';}
+function mw_doShare(){let t='MASTER WEB - https://shaikhaijazali412-source.github.io/mastar-web/';if(navigator.share){navigator.share({title:'MASTER WEB',text:t,url:location.href});}else{navigator.clipboard.writeText(t);mw_alert('Link Copy Ho Gaya');}}
+function mw_doDownload(){mw_exportData();}
+function mw_saveSettings(){mw_settings={wa:document.getElementById('mw_sWa').value||mw_settings.wa,mini:+document.getElementById('mw_sMini').value,big:+document.getElementById('mw_sBig').value,trailer:+document.getElementById('mw_sTrailer').value,pass:document.getElementById('mw_sPass').value};localStorage.setItem('mw_settings',JSON.stringify(mw_settings));document.getElementById('mw_setMsg').innerText='Settings Save Ho Gayi';mw_closeGlass();}
+function mw_calcRate(){let km=+document.getElementById('mw_rKm').value||0;let ton=+document.getElementById('mw_rTon').value||1;let t=document.getElementById('mw_rType').value;let per=t==='mini'?mw_settings.mini:t==='big'?mw_settings.big:mw_settings.trailer;document.getElementById('mw_rateOut').innerText=mw_currency+' '+(km*per+(ton*500)).toLocaleString();}
+function mw_saveBooking(){mw_counter++;localStorage.setItem('mw_counter',mw_counter);let b={id:'BK-'+mw_counter,name:document.getElementById('mw_cName').value,phone:document.getElementById('mw_cPhone').value,from:document.getElementById('mw_from').value,to:document.getElementById('mw_to').value,type:document.getElementById('mw_loriType').value,date:document.getElementById('mw_bDate').value,weight:document.getElementById('mw_bWeight').value,note:document.getElementById('mw_bNote').value,status:'Pending',country:mw_country};mw_bookings.push(b);localStorage.setItem('mw_bookings',JSON.stringify(mw_bookings));let msg='MASTER WEB Booking ID:'+b.id+' Name:'+b.name+' From:'+b.from+' To:'+b.to;document.getElementById('mw_bookMsg').innerHTML='Booking Ho Gayi! ID: <b>'+b.id+'</b><br><a href="https://wa.me/'+mw_settings.wa+'?text='+encodeURIComponent(msg)+'" target="_blank">WhatsApp Pe Bhejo</a>';mw_renderAll();}
+function mw_saveDriver(){let d={name:document.getElementById('mw_dName').value,phone:document.getElementById('mw_dPhone').value,lori:document.getElementById('mw_dLori').value,city:document.getElementById('mw_dCity').value};mw_drivers.push(d);localStorage.setItem('mw_drivers',JSON.stringify(mw_drivers));mw_renderAll();}
+function mw_trackNow(){let id=document.getElementById('mw_tId').value.trim();let b=mw_bookings.find(x=>x.id===id);document.getElementById('mw_trackOut').innerHTML=b?'<div class="item"><b>'+b.id+'</b> '+b.from+' To '+b.to+'<br>Status: <span class="badge">'+b.status+'</span></div>':'Booking Nahi Mili';}
+function mw_updateStatus(s){let id=document.getElementById('mw_tId').value.trim();let b=mw_bookings.find(x=>x.id===id);if(b){b.status=s;localStorage.setItem('mw_bookings',JSON.stringify(mw_bookings));mw_trackNow();mw_renderAll();}}
+function mw_verifyNow(){let n=document.getElementById('mw_vName').value;let c=document.getElementById('mw_vCnic').value;let t=document.getElementById('mw_vType').value;document.getElementById('mw_verifyOut').innerHTML=c.length>=10?'<p class="verified">✓ VERIFIED - '+n+' - '+t+' - '+mw_country+'</p>':'<p>✗ NOT VERIFIED</p>';}
+function mw_aiAsk(){let q=document.getElementById('mw_aiQ').value;if(!q)return;document.getElementById('mw_aiOut').innerText='AI Jawab: '+q+' - Best tareeqa MASTER WEB me Booking karo, Rate check karo, WhatsApp pe bhejo. Song chahiye to Sound Studio me bol likho. Caption: MASTER WEB - Sab Kuch Ek Jagah!';}
+function mw_photoLoad(e){let f=e.target.files[0];if(!f)return;let img=new Image();img.onload=function(){let c=document.getElementById('mw_canvas');c.width=img.width>600?600:img.width;c.height=img.height*(c.width/img.width);let ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);};img.src=URL.createObjectURL(f);}
+function mw_photoFilter(t){let c=document.getElementById('mw_canvas');let ctx=c.getContext('2d');let d=ctx.getImageData(0,0,c.width,c.height);for(let i=0;i<d.data.length;i+=4){if(t==='gray'){let g=(d.data[i]+d.data[i+1]+d.data[i+2])/3;d.data[i]=d.data[i+1]=d.data[i+2]=g;}if(t==='bright'){d.data[i]+=30;d.data[i+1]+=30;d.data[i+2]+=30;}if(t==='color'){d.data[i]*=1.2;}}ctx.putImageData(d,0,0);}
+function mw_photoDownload(){let c=document.getElementById('mw_canvas');let a=document.createElement('a');a.download='master-photo.png';a.href=c.toDataURL();a.click();}
+function mw_videoLoad(e){let f=e.target.files[0];if(!f)return;document.getElementById('mw_videoOut').src=URL.createObjectURL(f);}
+function mw_videoSpeed(s){document.getElementById('mw_videoOut').playbackRate=s;}
+function mw_videoTrim(){let v=document.getElementById('mw_videoOut');v.currentTime=+document.getElementById('mw_vStart').value||0;v.play();setTimeout(()=>v.pause(),((+document.getElementById('mw_vEnd').value||30)-(+document.getElementById('mw_vStart').value||0))*1000);}
+let mw_audioCtx=null;let mw_osc=null;
+function mw_soundPlay(type){try{if(!mw_audioCtx)mw_audioCtx=new (window.AudioContext||window.webkitAudioContext)();if(mw_osc)mw_osc.stop();mw_osc=mw_audioCtx.createOscillator();mw_osc.frequency.value=type==='party'?220:type==='reel'?440:330;let g=mw_audioCtx.createGain();g.gain.value=0.2;mw_osc.connect(g);g.connect(mw_audioCtx.destination);mw_osc.start();setTimeout(()=>mw_osc.stop(),3000);document.getElementById('mw_songOut').innerText=type+' Beat Baj Rahi Hai';}catch(e){mw_alert('Sound Allow Karo');}}
+function mw_soundVol(v){document.getElementById('mw_songOut').innerText='Volume: '+v+'%';}
+function mw_makeSong(){let t=document.getElementById('mw_songTitle').value||'Mera Song';let bol='AI Song Bol - '+t+'\nDil se dil tak, MASTER WEB tak, safar chale hum saath...';document.getElementById('mw_songBol').value=bol;document.getElementById('mw_songOut').innerText=bol;}
+function mw_renderAll(){document.getElementById('mw_totalB').innerText=mw_bookings.length;document.getElementById('mw_totalD').innerText=mw_drivers.length;let q=(document.getElementById('mw_searchB')?.value||'').toLowerCase();document.getElementById('mw_bookingList').innerHTML=mw_bookings.filter(b=>JSON.stringify(b).toLowerCase().includes(q)).map(b=>'<div class="item"><b>'+b.id+'</b> '+b.name+' - '+b.from+' To '+b.to+'<br>'+b.type+' | '+b.status+'</div>').join('')||'Koi Booking Nahi';document.getElementById('mw_driverList').innerHTML=mw_drivers.map(d=>'<div class="item">'+d.name+' - '+d.lori+' - '+d.city+'</div>').join('');document.getElementById('mw_sWa').value=mw_settings.wa;document.getElementById('mw_sMini').value=mw_settings.mini;document.getElementById('mw_sBig').value=mw_settings.big;document.getElementById('mw_sTrailer').value=mw_settings.trailer;document.getElementById('mw_sPass').value=mw_settings.pass;}
+function mw_exportData(){let blob=new Blob([JSON.stringify({bookings:mw_bookings,drivers:mw_drivers,settings:mw_settings},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='master-web-data.json';a.click();}
+function mw_clearAll(){if(confirm('Saara Data Clear Karna Hai?')){mw_bookings=[];mw_drivers=[];localStorage.removeItem('mw_bookings');localStorage.removeItem('mw_drivers');mw_renderAll();}}
+function mw_alert(m){let t=document.getElementById('mw_toast');if(!t){t=document.createElement('div');t.id='mw_toast';t.style.cssText='position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:20px;z-index:9999;display:none;';document.body.appendChild(t);}t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2000);}
+window.alert=function(m){mw_alert(m);};
+mw_build();mw_renderAll();
+</script>
+<script>function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'ur,en,hi,pa,sd,ps,ar,fa,tr,zh-CN,bn,ta,te,mr,gu,ne,si,th,vi,id,ru,ko,ja',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+</body>
+</html>
+
 
 <html>
 *{box-sizing:border-box;font-family:sans-serif}
