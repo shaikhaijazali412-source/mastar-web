@@ -266,16 +266,21 @@
   <button class="vip" onclick="mw_saveSettings()">Save Global Settings</button>
   <p id="mw_setMsg"></p>
 </div>
-
-<div class="monogram">MW</div>
+​​<div class="monogram">mw</div>
 
 <script>
 const DB_KEY = "master_web_global_v3";
 const defaultState = {
-  bookings: [], drivers: [], history: ["booking"],
-  country: "Pakistan", curr: "PKR",
+  bookings: [],
+  drivers: [],
+  history: ["booking"],
+  country: "Pakistan",
+  curr: "PKR",
   settings: { wa: "923001234567", mini: 120, big: 180, trailer: 250, pass: "1234", mode: "soft", dir: "ltr" }
-};
+  };
+ </script>
+
+<script>
 let state = JSON.parse(localStorage.getItem(DB_KEY) || "null") || defaultState;
 const saveDB = () => localStorage.setItem(DB_KEY, JSON.stringify(state));
 
