@@ -3960,8 +3960,67 @@ mw_build();mw_renderAll();
 </script>
 </body>
 </html>
+ 
+<script>
+(function () {
+  const LOCK_KEY = '__MASTER_GLOBAL_LOCK__';
+  if (window[LOCK_KEY]) return;
+  window[LOCK_KEY] = { version: '1.0', activeKey: null };
 
-  
+  const MARK_ATTR = 'data-global-lock';
+  const DUP_ATTR = 'data-global-dup';
+
+  function applyGlobalLock() {
+    const seen = new Set();
+    const sections = document.querySelectorAll('.card, .section-box, .module, .panel, section');
+
+    sections.forEach((el, idx) => {
+      const heading = el.querySelector('h1, h2, h3, h4, .title, .card-title');
+      const rawKey = heading ? heading.innerText : (el.id || `sec-${idx}`);
+      const key = rawKey.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!key) return;
+
+      if (seen.has(key)) {
+        el.setAttribute(DUP_ATTR, 'true');
+        el.style.setProperty('display', 'none', 'important');
+      } else {
+        seen.add(key);
+        el.setAttribute(MARK_ATTR, key);
+      }
+    });
+  }
+
+  window.showGlobalProgram = function (sectionKey) {
+    const target = String(sectionKey || '').trim().toLowerCase();
+    const lockedSections = document.querySelectorAll(`[${MARK_ATTR}]`);
+    let matched = false;
+
+    lockedSections.forEach((el) => {
+      const key = el.getAttribute(MARK_ATTR);
+      const isMatch = key.includes(target);
+      el.classList.toggle('active-global', isMatch);
+      if (isMatch) matched = true;
+    });
+
+    if (matched) window[LOCK_KEY].activeKey = target;
+  };
+
+  function boot() {
+    applyGlobalLock();
+    const first = document.querySelector(`[${MARK_ATTR}]`);
+    if (first && !window[LOCK_KEY].activeKey) {
+      first.classList.add('active-global');
+      window[LOCK_KEY].activeKey = first.getAttribute(MARK_ATTR);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
+</script>
 
 
 
