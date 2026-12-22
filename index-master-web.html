@@ -1,12 +1,5 @@
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ADVANCE MASTER WEB - VIP</title>
-<style>
 
+<html>
 *{box-sizing:border-box;font-family:sans-serif}
 body{margin:0;padding:10px;background:#fff;color:#111;padding-bottom:100px;overflow-x:hidden}
 .mw_brand{text-align:center;line-height:1.05;margin:6px 0 4px}
@@ -46,15 +39,12 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 .mw_topbar button{width:auto}
 .mw_premiumCard{background:linear-gradient(135deg,#FFF8DC,#FFE9A8);border:2px solid #FFD700}
 .mw_savedTag{background:#0B3D1E;color:#fff;padding:3px 10px;border-radius:20px;font-size:12px}
-.mw_chatBox{border:1px solid #ddd;border-radius:10px;padding:10px;max-height:220px;overflow-y:auto;background:#F9F9F9}
+.mw_chat{border:1px solid #ddd;border-radius:10px;padding:10px;max-height:220px;overflow-y:auto;background:#F9F9F9}
 .mw_star{font-size:22px;cursor:pointer;color:#FFD700}
 .mw_qr{width:140px;height:140px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;text-align:center;margin:10px auto;border-radius:10px}
 .mw_vipBadge{background:linear-gradient(135deg,#FFD700,#FF8C00);color:#111;padding:4px 12px;border-radius:20px;font-weight:900;font-size:12px}
 .mw_sos{background:#FF0000;color:#fff;font-weight:900}
 .mw_rule{border:2px solid #FF0000;background:#FFF0F0}
-</style>
-</head>
-<body>
 
 <div class="mw_topbar">
 <button class="small" onclick="mw_goBack()">Back</button>
@@ -78,7 +68,7 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 <button onclick="mw_voiceSearch()">Voice Search</button>
 </div>
 <div id="mw_searchOut" class="card hidden"></div>
-<div class="langBar" id="mw_langBar"></div>
+<div class></angBar" id="mw_langBar"></div>
 <div class="card"><b>Social Links</b><div class="social">
 <a href="https://wa.me/923001234567" target="_blank">WhatsApp</a>
 <a href="https://youtube.com/@masterweb" target="_blank">YouTube</a>
@@ -588,5 +578,19 @@ mw_build();mw_renderAll();
 <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
+
+
+
+RewriteEngine On
+
+# Keep existing files/folders working without 404
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Force HTTPS only on income folder
+RewriteCond %{HTTPS} !=on
+RewriteRule ^income(/.*)?$ https://%{HTTP_HOST}/income$1 [L,R=301]
+
 
 
