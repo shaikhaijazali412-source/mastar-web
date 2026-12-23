@@ -1367,19 +1367,29 @@
 
 
 <div id="mwSafeSuite21Actions" class="mw-safe-actions">
-  <button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('reels-social')">Prepare Draft</button>
-  <button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('product-localization')">Prepare Draft</button>
-  <button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('business-brief')">Prepare Draft</button>
+  <button
+    type="button"
+    class="btn btn-primary"
+    onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('reels-social')"
+  >
+    Prepare Draft
+  </button>
+  <button
+    type="button"
+    class="btn btn-primary"
+    onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('product-localization')"
+  >
+    Prepare Draft
+  </button>
+  <button
+    type="button"
+    class="btn btn-primary"
+    onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('business-brief')"
+  >
+    Prepare Draft
+  </button>
 </div>
 
-
-if (out) {
-  out.textContent = `2.1 Draft ready (${payload.tool} • ${payload.region}/${payload.currency}).`;
-}
-```[span_5](start_span)[span_5](end_span)[span_6](start_span)[span_6](end_span)[span_7](start_span)[span_7](end_span)
-
-### 3. Scope & Disclaimer Footer (English)
-```html
 <footer id="scope-disclaimer-21" class="site-footer">
   <p>
     <strong>Scope &amp; Restricted Documents Notice:</strong>
