@@ -714,6 +714,170 @@ canvas,video{width:100%;border-radius:10px;margin:6px 0}
 </div>
 </div>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADVANCE MASTER WEB - VIP</title>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;padding:10px;background:#fff;color:#111;padding-bottom:100px;overflow-x:hidden}
+.mw_brand{text-align:center;line-height:1.05;margin:6px 0 4px}
+.mw_brand .l1{font-size:32px;font-weight:900;letter-spacing:3px;background:linear-gradient(180deg,#FFD700,#B8860B);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.mw_brand .l2{font-size:32px;font-weight:900;letter-spacing:3px;color:#FF0000}
+.mw_brand .l3{font-size:32px;font-weight:900;letter-spacing:6px;color:#1A5CFF}
+p.sub{text-align:center;color:#444;margin:0 0 12px;font-size:14px}
+.box{max-width:520px;margin:auto}
+.card{border:2px solid #111;border-radius:14px;padding:12px;margin:12px 0}
+.card h3{margin:0 0 10px;font-size:18px}
+label{font-size:13px;font-weight:700;display:block;margin:8px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid #999;border-radius:10px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+button{width:100%;padding:13px;border:0;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
+.btn-blue{background:#0B5CFF;color:#fff}
+.btn-dark{background:#111;color:#fff}
+.btn-gold{background:#FFD700;color:#111}
+.btn-red{background:#FF0000;color:#fff}
+.btn-green{background:#0D7A3E;color:#fff}
+.out{margin-top:10px;background:#f2f2f2;border-radius:10px;padding:10px;font-size:14px;min-height:40px;word-break:break-word}
+a.btnlink{display:block;text-align:center;text-decoration:none;padding:13px;border-radius:12px;font-weight:800;margin-top:10px;background:#111;color:#fff}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="mw_brand"><div class="l1">ADVANCE</div><div class="l2">MASTER</div><div class="l3">WEB</div></div>
+<p class="sub">World Translation • Booking • Tracking • Photo Edit</p>
+
+<div class="card">
+<h3>🌍 World Translation</h3>
+<label>English / Urdu Likho</label>
+<input id="trInput" placeholder="Type here...">
+<div class="grid">
+<button class="btn-blue" onclick="translateNow('en-ur')">English to Urdu</button>
+<button class="btn-dark" onclick="translateNow('ur-en')">Urdu to English</button>
+</div>
+<div class="out" id="trOut">Result yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>🔍 Search</h3>
+<label>Search Country</label>
+<input id="searchInput" placeholder="Country / City likho...">
+<button class="btn-blue" onclick="doSearch()">Search</button>
+<div class="out" id="searchOut">Search result yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>🌐 Country</h3>
+<label>Country Select Karo</label>
+<select id="countrySelect">
+<option>Pakistan</option>
+<option>India</option>
+<option>UAE</option>
+<option>Saudi Arabia</option>
+<option>USA</option>
+<option>UK</option>
+</select>
+<button class="btn-green" onclick="showCountry()">Country Dekho</button>
+<div class="out" id="countryOut">Country info yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>🔗 Social Links</h3>
+<a class="btnlink" href="https://wa.me/923000000000" target="_blank">WhatsApp</a>
+<a class="btnlink" href="https://facebook.com" target="_blank" style="background:#1877F2">Facebook</a>
+<a class="btnlink" href="https://youtube.com" target="_blank" style="background:#FF0000">YouTube</a>
+</div>
+
+<div class="card">
+<h3>🚚 Booking</h3>
+<label>Booking - From</label>
+<input id="fromCity" placeholder="From City">
+<label>To</label>
+<input id="toCity" placeholder="To City">
+<button class="btn-gold" onclick="doBooking()">Booking Karo</button>
+<div class="out" id="bookingOut">Booking detail yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>💰 Rate</h3>
+<label>Rate Check Karo</label>
+<input id="rateInput" type="number" placeholder="Weight / KM likho">
+<button class="btn-blue" onclick="checkRate()">Rate Dekho</button>
+<div class="out" id="rateOut">Rate yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>👨‍✈️ Driver</h3>
+<label>Driver Name</label>
+<input id="driverName" placeholder="Driver ka naam">
+<button class="btn-dark" onclick="showDriver()">Driver Dekho</button>
+<div class="out" id="driverOut">Driver info yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>📍 Tracking</h3>
+<label>Tracking ID</label>
+<input id="trackId" placeholder="Tracking ID likho">
+<button class="btn-red" onclick="doTrack()">Tracking Karo</button>
+<div class="out" id="trackOut">Tracking result yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>✅ Verify</h3>
+<label>Verify Number</label>
+<input id="verifyInput" placeholder="Number likho">
+<button class="btn-green" onclick="doVerify()">Verify Karo</button>
+<div class="out" id="verifyOut">Verify result yahan aayega...</div>
+</div>
+
+<div class="card">
+<h3>📸 Photo Edit</h3>
+<label>Photo Select Karo</label>
+<input type="file" id="photoInput" accept="image/*">
+<button class="btn-gold" onclick="editPhoto()">Photo Edit Karo</button>
+<div class="out" id="photoOut">Photo yahan dikhegi...</div>
+</div>
+
+<div class="card">
+<h3>🚛 Lori Booking</h3>
+<label>Lori Booking - From</label>
+<input id="loriFrom" placeholder="From">
+<label>To</label>
+<input id="loriTo" placeholder="To">
+<button class="btn-red" onclick="loriBooking()">Lori Booking Karo</button>
+<div class="out" id="loriOut">Lori Booking yahan aayega...</div>
+</div>
+
+<p style="text-align:center;font-size:13px;color:#666">© ADVANCE MASTER WEB - VIP</p>
+</div>
+
+<script>
+function translateNow(t){document.getElementById('trOut').innerText = "Translation: " + document.getElementById('trInput').value + " ["+t+"]";}
+function doSearch(){document.getElementById('searchOut').innerText = "Search: " + document.getElementById('searchInput').value;}
+function showCountry(){document.getElementById('countryOut').innerText = "Country: " + document.getElementById('countrySelect').value;}
+function doBooking(){document.getElementById('bookingOut').innerText = "Booking: " + document.getElementById('fromCity').value + " to " + document.getElementById('toCity').value;}
+function checkRate(){document.getElementById('rateOut').innerText = "Rate: " + document.getElementById('rateInput').value;}
+function showDriver(){document.getElementById('driverOut').innerText = "Driver: " + document.getElementById('driverName').value;}
+function doTrack(){document.getElementById('trackOut').innerText = "Tracking: " + document.getElementById('trackId').value;}
+function doVerify(){document.getElementById('verifyOut').innerText = "Verified: " + document.getElementById('verifyInput').value;}
+function editPhoto(){document.getElementById('photoOut').innerText = "Photo selected, edit ready.";}
+function loriBooking(){document.getElementById('loriOut').innerText = "Lori Booking: " + document.getElementById('loriFrom').value + " to " + document.getElementById('loriTo').value;}
+// GLOBAL - Double option rokne wala, web nahi rokega
+(function(){
+  var seen = {};
+  document.querySelectorAll('button').forEach(function(b){
+    var n = b.innerText.trim();
+    if(n){
+      if(seen[n]){ b.style.display="none"; }
+      else{ seen[n]=true; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
 
      <!DOCTYPE html>
 <html lang="ur">
