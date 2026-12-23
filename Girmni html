@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Advance Master Web — Part 1</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-strong: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.14);
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --danger: #b91c1c;
+      --ok: #047857;
+    }
+    body[data-theme="dark"] {
+      --bg: #0b1120;
+      --glass: rgba(15, 23, 42, 0.82);
+      --glass-strong: rgba(15, 23, 42, 0.96);
+      --border: rgba(255, 255, 255, 0.16);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top left, rgba(217, 119, 6, 0.16), transparent 45%), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+    .mw-wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.1);
+    }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, #0f172a, #d97706);
+      color: #fff; font-weight: 900; display: grid; place-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 10px; margin: 12px 0; }
+    .nav-tabs button, .btn {
+      border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink);
+      padding: 8px 13px; border-radius: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .nav-tabs button.active, .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel { display: none; padding: 18px; }
+    .panel.active { display: block; }
+    .out { margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(148, 163, 184, 0.12); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 760px; max-height: 86vh; overflow: auto; padding: 18px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink); }
+    .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 9px 6px; z-index: 60; border-radius: 0; }
+    .bottom-bar button { background: transparent; border: none; color: var(--ink); font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body data-theme="glass">
+  <div class="mw-wrap">
+    <header class="glass top-bar">
+      <div class="brand">
+        <div class="monogram">AMW</div>
+        <div>
+          <strong>ADVANCE MASTER WEB</strong>
+          <div style="font-size:12px;color:var(--muted);">Part 1 Shell • Single Lock • English Only</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <input id="mwGlobalSearch" style="min-width:210px;" placeholder="Global search..." oninput="window.__MW_LOCK__.search(this.value)" />
+        <select id="mwRegionSelect" onchange="window.__MW_LOCK__.setRegion(this.value)">
+          <option value="US|USD|1">USA (USD $)</option>
+          <option value="GB|GBP|0.79">UK (GBP £)</option>
+          <option value="EU|EUR|0.92">Europe (EUR €)</option>
+          <option value="AE|AED|3.67">UAE (AED)</option>
+          <option value="NG|NGN|1580">Nigeria (NGN ₦)</option>
+          <option value="ZA|ZAR|18.2">South Africa (ZAR R)</option>
+          <option value="PK|PKR|278">Pakistan (PKR ₨)</option>
+        </select>
+        <button class="btn" onclick="window.__MW_LOCK__.cycleTheme()">Theme</button>
+        <button class="btn" onclick="window.__MW_LOCK__.openModal('mwSettingsModal')">Settings</button>
+      </div>
+    </header>
+
+    <div class="out" id="mwSearchResults" style="display:none;"></div>
+
+    <nav class="glass nav-tabs" id="mwTabs">
+      <button data-part="p2" class="active">AI & Translator</button>
+      <button data-part="p3">Media & Filters</button>
+      <button data-part="p4">Booking & Social</button>
+      <button data-part="p5">About & Rules</button>
+      <button data-part="p1">Account & Gate</button>
+    </nav>
+
+    <!-- Mount slots for Parts 2 to 5 -->
+    <main id="mwPartsHost">
+      <section class="glass panel" data-panel="p2" id="mwSlotP2"><div class="out">Part 2 slot ready (AI Studio & 26-Language Translator).</div></section>
+      <section class="glass panel" data-panel="p3" id="mwSlotP3"><div class="out">Part 3 slot ready (48 Filters, Video Studio, Templates & Compressor).</div></section>
+      <section class="glass panel" data-panel="p4" id="mwSlotP4"><div class="out">Part 4 slot ready (Booking, Lori, Region Currency & Social Links).</div></section>
+      <section class="glass panel" data-panel="p5" id="mwSlotP5"><div class="out">Part 5 slot ready (About, Zero-Adult Policy, Abuse Report & Backup).</div></section>
+      <section class="glass panel active" data-panel="p1" id="mwSlotP1">
+        <h3>Account & Hidden Master Gate</h3>
+        <input id="mwPinInput" type="password" placeholder="Enter Master PIN (default: 2026)" />
+        <div class="top-controls" style="margin-top:8px;">
+          <button class="btn btn-primary" onclick="window.__MW_LOCK__.openDashboard()">Open Hidden Master Dashboard</button>
+        </div>
+        <div class="out" id="mwGateStatus">Master dashboard stays hidden until PIN verification.</div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="mwSettingsModal">
+    <div class="glass modal-card">
+      <h3>Glass Settings</h3>
+      <div class="out">Single Lock: window.__MW_LOCK__ • Language: English • Region Billing: Dynamic</div>
+      <button class="btn" style="margin-top:10px;" onclick="window.__MW_LOCK__.closeModal('mwSettingsModal')">Close</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="mwDashModal">
+    <div class="glass modal-card">
+      <h3>Hidden Master Dashboard</h3>
+      <div class="out" id="mwDashStats">Ready.</div>
+      <button class="btn" style="margin-top:10px;" onclick="window.__MW_LOCK__.closeModal('mwDashModal')">Close</button>
+    </div>
+  </div>
+
+  <nav class="glass bottom-bar">
+    <button onclick="window.__MW_LOCK__.tab('p2')">AI</button>
+    <button onclick="window.__MW_LOCK__.tab('p3')">Filters</button>
+    <button onclick="window.__MW_LOCK__.tab('p4')">Booking</button>
+    <button onclick="window.__MW_LOCK__.tab('p1')">Gate</button>
+  </nav>
+
+  <script>
+    (function () {
+      if (window.__MW_LOCK__) return;
+      const saved = JSON.parse(localStorage.getItem('mw_master_v1') || 'null');
+      const state = Object.assign({
+        theme: 'glass',
+        region: { code: 'US', currency: 'USD', rate: 1 },
+        vipUnlocked: false,
+        bookings: [],
+        reports: []
+      }, saved || {});
+
+      function persist() {
+        localStorage.setItem('mw_master_v1', JSON.stringify(state));
+        const d = document.getElementById('mwDashStats');
+        if (d) d.textContent = `Region: ${state.region.code} (${state.region.currency}) | VIP: ${state.vipUnlocked ? 'ON' : 'OFF'} | Bookings: ${state.bookings.length} | Reports: ${state.reports.length}`;
+      }
+
+      function setTab(part) {
+        document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('active', p.dataset.panel === part));
+        document.querySelectorAll('#mwTabs button').forEach(b => b.classList.toggle('active', b.dataset.part === part));
+      }
+
+      document.getElementById('mwTabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-part]');
+        if (btn) setTab(btn.dataset.part);
+      });
+
+      window.__MW_LOCK__ = {
+        version: '5-part-lock',
+        state,
+        persist,
+        tab: setTab,
+        openModal: id => document.getElementById(id).classList.add('open'),
+        closeModal: id => document.getElementById(id).classList.remove('open'),
+        cycleTheme() {
+          state.theme = state.theme === 'glass' ? 'dark' : 'glass';
+          document.body.setAttribute('data-theme', state.theme);
+          persist();
+        },
+        setRegion(val) {
+          const [code, currency, rate] = val.split('|');
+          state.region = { code, currency, rate: Number(rate) };
+          persist();
+          if (typeof window.__MW_LOCK__.onRegionChange === 'function') window.__MW_LOCK__.onRegionChange();
+        },
+        search(q) {
+          const box = document.getElementById('mwSearchResults');
+          const t = q.trim().toLowerCase();
+          if (!t) { box.style.display = 'none'; return; }
+          const hits = Array.from(document.querySelectorAll('#mwTabs button')).filter(b => b.textContent.toLowerCase().includes(t));
+          box.style.display = 'block';
+          box.innerHTML = hits.length
+            ? hits.map(h => `<button class="btn" onclick="window.__MW_LOCK__.tab('${h.dataset.part}');document.getElementById('mwSearchResults').style.display='none';">${h.textContent}</button>`).join(' ')
+            : 'No match found.';
+        },
+        openDashboard() {
+          const pin = document.getElementById('mwPinInput').value;
+          const st = document.getElementById('mwGateStatus');
+          if (pin !== '2026') { st.textContent = 'Invalid Master PIN.'; return; }
+          persist();
+          this.openModal('mwDashModal');
+        }
+      };
+
+      document.body.setAttribute('data-theme', state.theme);
+      persist();
+    })();
+  </script>
+
+
+<template id="mwPart2Template">
+  <div class="mw-p2-wrap">
+    <h3>AI Studio (Chat, Banners, Visual Briefs)</h3>
+    <div style="display:grid;grid-template-columns:1fr;gap:10px;">
+      <input id="mwP2AiSearch" placeholder="Search AI prompts or history..." oninput="window.__MW_LOCK__.p2FilterHistory(this.value)" />
+      <select id="mwP2AiMode">
+        <option value="chat">Smart Chat & Copy</option>
+        <option value="banner">Banner & Thumbnail Brief</option>
+        <option value="photo">AI Photo Concept</option>
+        <option value="app">App Workflow Blueprint</option>
+      </select>
+      <textarea id="mwP2AiPrompt" rows="3" placeholder="Enter your request (e.g. Global launch banner for AMW)..."></textarea>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p2RunAI()">Generate (Safe Gate)</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p2Share('mwP2AiOut')">Share</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p2Download('amw-ai-output.txt', 'mwP2AiOut')">Download</button>
+    </div>
+    <div class="out" id="mwP2AiOut">AI Studio ready. Explicit or adult requests are automatically blocked.</div>
+    <div class="out" id="mwP2AiHistory" style="font-size:13px;color:var(--muted);">No AI history yet.</div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+    <h3>Universal Translator (26 Languages)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+      <select id="mwP2LangFrom"></select>
+      <select id="mwP2LangTo"></select>
+    </div>
+    <textarea id="mwP2TrInput" rows="3" style="margin-top:10px;" placeholder="Type text to translate in any direction..."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p2Translate()">Translate</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p2Share('mwP2TrOut')">Share</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p2Download('amw-translation.txt', 'mwP2TrOut')">Download</button>
+    </div>
+    <div class="out" id="mwP2TrOut">Ready for 26-language translation.</div>
+  </div>
+</template>
+
+<script>
+(function () {
+  const lock = window.__MW_LOCK__;
+  if (!lock || lock.__p2Mounted) return;
+  lock.__p2Mounted = true;
+
+  const slot = document.getElementById('mwSlotP2');
+  const tpl = document.getElementById('mwPart2Template');
+  if (slot && tpl) {
+    slot.innerHTML = '';
+    slot.appendChild(tpl.content.cloneNode(true));
+  }
+
+  const LANGS = [
+    'English','Urdu','Sindhi','Arabic','Spanish','French','German','Portuguese','Russian','Chinese',
+    'Japanese','Korean','Turkish','Hindi','Bengali','Italian','Dutch','Polish','Swahili','Indonesian',
+    'Malay','Thai','Vietnamese','Persian','Greek','Swedish'
+  ];
+  const BLOCKED = ['nsfw','xxx','porn','nude','explicit','adult','onlyfans'];
+
+  lock.state.aiHistory = Array.isArray(lock.state.aiHistory) ? lock.state.aiHistory : [];
+
+  function flagged(text) {
+    const t = String(text || '').toLowerCase();
+    return BLOCKED.some(w => t.includes(w));
+  }
+
+  function renderHistory(filterText) {
+    const box = document.getElementById('mwP2AiHistory');
+    if (!box) return;
+    const q = (filterText || '').trim().toLowerCase();
+    const list = lock.state.aiHistory.filter(item => !q || item.toLowerCase().includes(q));
+    box.innerHTML = list.length ? list.map(x => `<div>• ${x}</div>`).join('') : 'No matching AI history.';
+  }
+
+  lock.p2FilterHistory = renderHistory;
+
+  lock.p2RunAI = function () {
+    const mode = document.getElementById('mwP2AiMode').value;
+    const prompt = document.getElementById('mwP2AiPrompt').value.trim();
+    const out = document.getElementById('mwP2AiOut');
+    if (!prompt) { out.textContent = 'Please enter a prompt first.'; return; }
+    if (flagged(prompt)) {
+      out.innerHTML = '<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Policy violation detected. Adult/explicit prompts are blocked.';
+      return;
+    }
+    const curr = lock.state.region ? lock.state.region.currency : 'USD';
+    const result = `[${mode.toUpperCase()} | ${curr}] Brief generated for: "${prompt}". Connect your AI image/text API endpoint for live rendering.`;
+    out.textContent = result;
+    lock.state.aiHistory.unshift(result);
+    lock.state.aiHistory = lock.state.aiHistory.slice(0, 20);
+    lock.persist();
+    renderHistory(document.getElementById('mwP2AiSearch').value);
+  };
+
+  lock.p2Translate = function () {
+    const from = document.getElementById('mwP2LangFrom').value;
+    const to = document.getElementById('mwP2LangTo').value;
+    const text = document.getElementById('mwP2TrInput').value.trim();
+    const out = document.getElementById('mwP2TrOut');
+    if (!text) { out.textContent = 'Enter text to translate.'; return; }
+    if (flagged(text)) {
+      out.innerHTML = '<span style="color:var(--danger);font-weight:700;">BLOCKED:</span> Prohibited content.';
+      return;
+    }
+    out.textContent = `[${from} -> ${to}] ${text} (Connect translation API for live output).`;
+  };
+
+  lock.p2Share = function (id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const txt = el.textContent.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+    alert('Copied to clipboard for sharing.');
+  };
+
+  lock.p2Download = function (filename, id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const blob = new Blob([el.textContent], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  };
+
+  const lf = document.getElementById('mwP2LangFrom');
+  const lt = document.getElementById('mwP2LangTo');
+  if (lf && lt) {
+    LANGS.forEach((l, i) => {
+      lf.add(new Option(l, l, i === 0, i === 0));
+      lt.add(new Option(l, l, i === 1, i === 1));
+    });
+  }
+  renderHistory('');
+})();
+</script>
+
+<template id="mwPart3Template">
+  <div class="mw-p3-wrap">
+    <h3>Photo Editor — 48 Filters (10 Free, 38 Locked)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+      <input id="mwP3FilterSearch" placeholder="Search filter #1..48..." oninput="window.__MW_LOCK__.p3RenderFilters()" />
+      <select id="mwP3FilterTier" onchange="window.__MW_LOCK__.p3RenderFilters()">
+        <option value="all">All (1–48)</option>
+        <option value="free">Free (1–10)</option>
+        <option value="vip">VIP Locked (11–48)</option>
+      </select>
+      <input id="mwP3PhotoFile" type="file" accept="image/*" onchange="window.__MW_LOCK__.p3LoadPhoto(this)" />
+    </div>
+
+    <div id="mwP3FilterGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:10px;"></div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p3UnlockVip()">Unlock VIP Filters (Region Billing)</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p3ResetPhoto()">Reset Filter</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p3DownloadPhoto()">Download Rendered PNG</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p3ShareText('mwP3PhotoStatus')">Share Status</button>
+    </div>
+
+    <div class="out" id="mwP3PhotoStatus">Active: None (Free) • Upload a safe image to render on Canvas.</div>
+    <div class="out" id="mwP3PhotoBox" style="text-align:center;">
+      <canvas id="mwP3Canvas" style="max-width:100%;max-height:320px;border-radius:12px;display:none;"></canvas>
+      <div id="mwP3PhotoEmpty">No image loaded yet.</div>
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+    <h3>Mini Video Studio</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+      <input id="mwP3VideoFile" type="file" accept="video/*" onchange="window.__MW_LOCK__.p3LoadVideo(this)" />
+      <input id="mwP3Caption" placeholder="Caption overlay..." />
+      <input id="mwP3Trim" placeholder="Trim range (e.g. 00:00 - 00:20)" />
+      <select id="mwP3Aspect">
+        <option value="16:9">16:9 Landscape</option>
+        <option value="9:16">9:16 TikTok / Reels</option>
+        <option value="1:1">1:1 Square</option>
+      </select>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p3ApplyVideo()">Apply Studio Meta</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p3ExportProject()">Export JSON</button>
+      <input id="mwP3ImportFile" type="file" accept="application/json" style="max-width:220px;" onchange="window.__MW_LOCK__.p3ImportProject(this)" />
+    </div>
+    <div class="out" id="mwP3VideoBox">Upload a safe video clip to preview.</div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+    <h3>Templates, Smart Compressor & Server/API Bridge</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+      <div class="out">
+        <strong>Template Builder</strong>
+        <select id="mwP3TplSelect" style="margin-top:8px;">
+          <option>Global Promo Banner</option>
+          <option>TikTok / Reels Cover</option>
+          <option>Invoice & Receipt Card</option>
+          <option>Event Invitation Card</option>
+        </select>
+        <input id="mwP3TplTitle" placeholder="Headline text..." style="margin-top:8px;" />
+        <button class="btn" style="margin-top:8px;" onclick="window.__MW_LOCK__.p3MakeTemplate()">Prepare & Download</button>
+        <div id="mwP3TplOut" style="margin-top:6px;font-size:13px;">Ready.</div>
+      </div>
+
+      <div class="out">
+        <strong>Smart File Compressor</strong>
+        <input id="mwP3CmpFile" type="file" style="margin-top:8px;" onchange="window.__MW_LOCK__.p3Compress(this)" />
+        <select id="mwP3CmpQuality" style="margin-top:8px;" onchange="window.__MW_LOCK__.p3Compress(document.getElementById('mwP3CmpFile'))">
+          <option value="0.85">High Quality (85%)</option>
+          <option value="0.65">Balanced (65%)</option>
+          <option value="0.45">Small Size (45%)</option>
+        </select>
+        <div id="mwP3CmpOut" style="margin-top:6px;font-size:13px;">No file selected.</div>
+      </div>
+
+      <div class="out">
+        <strong>VIP Server / API Bridge</strong>
+        <input id="mwP3ApiUrl" placeholder="Backend API base URL" style="margin-top:8px;" />
+        <input id="mwP3ModEndpoint" placeholder="Moderation endpoint (/moderate)" style="margin-top:8px;" />
+        <button class="btn" style="margin-top:8px;" onclick="window.__MW_LOCK__.p3SaveBridge()">Save Bridge Config</button>
+        <div id="mwP3ApiOut" style="margin-top:6px;font-size:13px;">Using safe local fallback.</div>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function () {
+  const lock = window.__MW_LOCK__;
+  if (!lock || lock.__p3Mounted) return;
+  lock.__p3Mounted = true;
+
+  const slot = document.getElementById('mwSlotP3');
+  const tpl = document.getElementById('mwPart3Template');
+  if (slot && tpl) {
+    slot.innerHTML = '';
+    slot.appendChild(tpl.content.cloneNode(true));
+  }
+
+  const BLOCKED = ['nsfw','xxx','porn','nude','explicit','adult','onlyfans'];
+  const FILTER_CSS = [
+    'none','grayscale(100%)','sepia(80%)','contrast(135%)','brightness(115%)',
+    'saturate(155%)','hue-rotate(25deg)','invert(15%)','blur(1px)','contrast(118%) saturate(130%)',
+    'hue-rotate(60deg) contrast(120%)','sepia(45%) contrast(125%)','brightness(108%) saturate(140%)',
+    'hue-rotate(-35deg) saturate(130%)','contrast(145%) brightness(95%)','grayscale(55%) contrast(130%)'
+  ];
+
+  lock.state.studio = Object.assign({
+    activeFilterIdx: 0,
+    apiBase: '',
+    modEndpoint: '/moderate',
+    projectMeta: { caption: '', trim: 'Full clip', aspect: '16:9' }
+  }, lock.state.studio || {});
+
+  let loadedImage = null;
+
+  function flagged(name) {
+    const t = String(name || '').toLowerCase();
+    return BLOCKED.some(w => t.includes(w));
+  }
+
+  function currentPrice() {
+    const rate = lock.state.region ? Number(lock.state.region.rate || 1) : 1;
+    const curr = lock.state.region ? lock.state.region.currency : 'USD';
+    return `${curr} ${(9.99 * rate).toFixed(2)}`;
+  }
+
+  function renderCanvas() {
+    const canvas = document.getElementById('mwP3Canvas');
+    const empty = document.getElementById('mwP3PhotoEmpty');
+    if (!canvas || !loadedImage) return;
+    const ctx = canvas.getContext('2d');
+    const maxW = 720;
+    const scale = Math.min(1, maxW / loadedImage.width);
+    canvas.width = Math.max(1, Math.round(loadedImage.width * scale));
+    canvas.height = Math.max(1, Math.round(loadedImage.height * scale));
+    const idx = Number(lock.state.studio.activeFilterIdx || 0);
+    ctx.filter = FILTER_CSS[idx % FILTER_CSS.length] || 'none';
+    ctx.drawImage(loadedImage, 0, 0, canvas.width, canvas.height);
+    canvas.style.display = 'inline-block';
+    if (empty) empty.style.display = 'none';
+    const st = document.getElementById('mwP3PhotoStatus');
+    if (st) st.textContent = `Active: ${idx === 0 ? 'None' : 'Filter ' + idx} (${idx <= 10 ? 'Free' : 'VIP'}) • Ready to download.`;
+  }
+
+  lock.p3RenderFilters = function () {
+    const grid = document.getElementById('mwP3FilterGrid');
+    if (!grid) return;
+    const q = (document.getElementById('mwP3FilterSearch')?.value || '').trim().toLowerCase();
+    const tier = document.getElementById('mwP3FilterTier')?.value || 'all';
+    const price = currentPrice();
+    let html = '';
+    for (let i = 1; i <= 48; i++) {
+      const label = `Filter ${i}`;
+      const isFreeTier = i <= 10;
+      if (q && !label.toLowerCase().includes(q)) continue;
+      if (tier === 'free' && !isFreeTier) continue;
+      if (tier === 'vip' && isFreeTier) continue;
+      const unlocked = isFreeTier || Boolean(lock.state.vipUnlocked);
+      const active = lock.state.studio.activeFilterIdx === i ? 'border-color:var(--accent);' : '';
+      html += `<button class="btn" style="text-align:left;${active}opacity:${unlocked ? '1' : '0.68'};" onclick="window.__MW_LOCK__.p3SelectFilter(${i})">
+        <div>${label}</div>
+        <div style="font-size:11px;color:var(--muted);">${unlocked ? (isFreeTier ? 'Free' : 'VIP Active') : 'Locked • ' + price}</div>
+      </button>`;
+    }
+    grid.innerHTML = html;
+  };
+
+  lock.p3SelectFilter = function (index) {
+    const unlocked = index <= 10 || Boolean(lock.state.vipUnlocked);
+    if (!unlocked) {
+      alert(`Filter ${index} is locked. Unlock VIP Pack (${currentPrice()}) via backend billing or Master Dashboard demo.`);
+      return;
+    }
+    lock.state.studio.activeFilterIdx = index;
+    lock.persist();
+    lock.p3RenderFilters();
+    renderCanvas();
+  };
+
+  lock.p3ResetPhoto = function () {
+    lock.state.studio.activeFilterIdx = 0;
+    lock.persist();
+    lock.p3RenderFilters();
+    renderCanvas();
+  };
+
+  lock.p3LoadPhoto = function (input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    if (flagged(file.name)) {
+      input.value = '';
+      document.getElementById('mwP3PhotoStatus').innerHTML = '<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Media blocked by safety gate.';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      const img = new Image();
+      img.onload = function () {
+        loadedImage = img;
+        renderCanvas();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
+
+  lock.p3DownloadPhoto = function () {
+    const canvas = document.getElementById('mwP3Canvas');
+    if (!canvas || canvas.style.display === 'none') { alert('Upload an image first.'); return; }
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `amw-filter-${lock.state.studio.activeFilterIdx || 0}.png`;
+    a.click();
+  };
+
+  lock.p3UnlockVip = function () {
+    const base = lock.state.studio.apiBase;
+    if (base) {
+      document.getElementById('mwP3PhotoStatus').textContent = `Billing hook ready: ${base}/billing/checkout (${currentPrice()})`;
+    } else {
+      alert(`Connect backend billing endpoint for ${currentPrice()}. Demo toggle is inside Hidden Master Dashboard.`);
+    }
+  };
+
+  lock.p3LoadVideo = function (input) {
+    const file = input.files && input.files[0];
+    const box = document.getElementById('mwP3VideoBox');
+    if (!file || !box) return;
+    if (flagged(file.name)) {
+      input.value = '';
+      box.innerHTML = '<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Video blocked by safety gate.';
+      return;
+    }
+    const url = URL.createObjectURL(file);
+    box.innerHTML = `<video src="${url}" controls style="max-width:100%;max-height:280px;border-radius:12px;"></video>`;
+  };
+
+  lock.p3ApplyVideo = function () {
+    const cap = (document.getElementById('mwP3Caption')?.value || '').trim();
+    const trim = (document.getElementById('mwP3Trim')?.value || 'Full clip').trim();
+    const aspect = document.getElementById('mwP3Aspect')?.value || '16:9';
+    if (flagged(cap)) { alert('Caption blocked by safety policy.'); return; }
+    lock.state.studio.projectMeta = { caption: cap, trim, aspect };
+    lock.persist();
+    document.getElementById('mwP3VideoBox').insertAdjacentHTML('beforeend', `<div style="margin-top:8px;">Applied • ${aspect} • Trim: ${trim} • Caption: ${cap || 'None'}</div>`);
+  };
+
+  lock.p3ExportProject = function () {
+    const blob = new Blob([JSON.stringify(lock.state.studio.projectMeta, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'amw-studio-project.json';
+    a.click();
+  };
+
+  lock.p3ImportProject = function (input) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = function (ev) {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        lock.state.studio.projectMeta = Object.assign(lock.state.studio.projectMeta, parsed || {});
+        lock.persist();
+        alert('Project imported into single lock state.');
+      } catch (e) {
+        alert('Invalid JSON file.');
+      }
+    };
+    r.readAsText(f);
+  };
+
+  lock.p3MakeTemplate = function () {
+    const type = document.getElementById('mwP3TplSelect')?.value || 'Template';
+    const title = (document.getElementById('mwP3TplTitle')?.value || 'Advance Master Web').trim();
+    if (flagged(title)) { alert('Template text blocked by safety policy.'); return; }
+    const content = `AMW Template\nType: ${type}\nHeadline: ${title}\nRegion: ${lock.state.region?.code || 'US'}`;
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'amw-template.txt';
+    a.click();
+    document.getElementById('mwP3TplOut').textContent = `Prepared & downloaded: ${type}`;
+  };
+
+  lock.p3Compress = function (input) {
+    const f = input && input.files && input.files[0];
+    if (!f) return;
+    const q = Number(document.getElementById('mwP3CmpQuality')?.value || 0.7);
+    const origKB = Math.max(1, Math.round(f.size / 1024));
+    const estKB = Math.max(1, Math.round(origKB * q));
+    document.getElementById('mwP3CmpOut').textContent = `${f.name} • Original: ${origKB} KB → Est: ~${estKB} KB`;
+  };
+
+  lock.p3SaveBridge = function () {
+    const base = (document.getElementById('mwP3ApiUrl')?.value || '').trim();
+    const mod = (document.getElementById('mwP3ModEndpoint')?.value || '/moderate').trim();
+    lock.state.studio.apiBase = base;
+    lock.state.studio.modEndpoint = mod;
+    lock.persist();
+    document.getElementById('mwP3ApiOut').textContent = base ? `Saved: ${base}${mod}` : 'Using safe local fallback.';
+  };
+
+  lock.shareText = lock.p3ShareText = function (id) {
+    const txt = document.getElementById(id)?.textContent.trim();
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+    alert('Status copied for sharing.');
+  };
+
+  lock.onRegionChange = function () {
+    lock.p3RenderFilters();
+  };
+
+  if (document.getElementById('mwP3ApiUrl')) document.getElementById('mwP3ApiUrl').value = lock.state.studio.apiBase || '';
+  if (document.getElementById('mwP3ModEndpoint')) document.getElementById('mwP3ModEndpoint').value = lock.state.studio.modEndpoint || '/moderate';
+  lock.p3RenderFilters();
+})();
+</script>
+
+<template id="mwModerationTemplate">
+  <div class="mw-mod-wrap">
+    <h3>Zero-Adult & Safety Shield (Part 3 Add-on)</h3>
+    <div class="out" style="font-size:13px;">
+      <strong>Strict Rule:</strong> Adult, explicit, non-consensual, or illegal photos, videos, captions, and templates are banned and rejected immediately.
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px;">
+      <div class="out">
+        <strong>Text / Caption / Prompt Gate</strong>
+        <input id="mwModText" placeholder="Paste caption, prompt, or link..." style="margin-top:8px;" />
+        <button class="btn btn-primary" style="margin-top:8px;" onclick="window.__MW_LOCK__.modCheckText()">Scan & Reject If Unsafe</button>
+        <div id="mwModTextOut" style="margin-top:6px;font-size:13px;">Ready.</div>
+      </div>
+
+      <div class="out">
+        <strong>Media Pre-Scan (Image / Video)</strong>
+        <input id="mwModFile" type="file" accept="image/*,video/*" style="margin-top:8px;" onchange="window.__MW_LOCK__.modCheckMedia(this)" />
+        <div id="mwModMediaOut" style="margin-top:6px;font-size:13px;">No media scanned.</div>
+      </div>
+
+      <div class="out">
+        <strong>Server AI Moderation Endpoint</strong>
+        <input id="mwModUrl" placeholder="https://your-server.com/api/moderate" style="margin-top:8px;" />
+        <button class="btn" style="margin-top:8px;" onclick="window.__MW_LOCK__.modSaveEndpoint()">Save & Test Hook</button>
+        <div id="mwModUrlOut" style="margin-top:6px;font-size:13px;">Local shield active.</div>
+      </div>
+    </div>
+
+    <div class="out" style="margin-top:10px;">
+      <strong>Blocked Attempts Log</strong>
+      <div id="mwModLog" style="margin-top:6px;font-size:13px;color:var(--muted);">No violations logged yet.</div>
+    </div>
+  </div>
+</template>
+
+<script>
+(function () {
+  const lock = window.__MW_LOCK__;
+  if (!lock || lock.__modShieldMounted) return;
+  lock.__modShieldMounted = true;
+
+  const host = document.getElementById('mwSlotP3') || document.getElementById('mwPartsHost');
+  const tpl = document.getElementById('mwModerationTemplate');
+  if (host && tpl) {
+    const mount = document.createElement('div');
+    mount.id = 'mwModShieldMount';
+    mount.style.marginTop = '18px';
+    mount.appendChild(tpl.content.cloneNode(true));
+    host.appendChild(mount);
+  }
+
+  const BANNED_TERMS = [
+    'nsfw','xxx','porn','porno','nude','nudes','naked','explicit','erotic',
+    'sex-video','adult-only','onlyfans','camgirl','hentai','فحش','عريان'
+  ];
+
+  lock.state.moderation = Object.assign({
+    endpoint: '',
+    blockedLog: []
+  }, lock.state.moderation || {});
+
+  function scanTerms(value) {
+    const lower = String(value || '').toLowerCase();
+    return BANNED_TERMS.filter(term => lower.includes(term));
+  }
+
+  function recordBlock(reason, source) {
+    const entry = `${new Date().toLocaleTimeString()} • [${source}] ${reason}`;
+    lock.state.moderation.blockedLog.unshift(entry);
+    lock.state.moderation.blockedLog = lock.state.moderation.blockedLog.slice(0, 30);
+    lock.state.reports = Array.isArray(lock.state.reports) ? lock.state.reports : [];
+    lock.state.reports.unshift({ reason, source, at: new Date().toISOString() });
+    lock.persist();
+    renderLog();
+  }
+
+  function renderLog() {
+    const el = document.getElementById('mwModLog');
+    if (!el) return;
+    const list = lock.state.moderation.blockedLog;
+    el.innerHTML = list.length ? list.map(x => `<div>• ${x}</div>`).join('') : 'No violations logged yet.';
+  }
+
+  lock.modCheckText = function () {
+    const input = document.getElementById('mwModText');
+    const out = document.getElementById('mwModTextOut');
+    if (!input || !out) return;
+    const text = input.value.trim();
+    if (!text) { out.textContent = 'Enter text to scan.'; return; }
+    const hits = scanTerms(text);
+    if (hits.length) {
+      out.innerHTML = `<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Blocked terms (${hits.join(', ')}).`;
+      recordBlock(`Text blocked: ${hits.join(', ')}`, 'TEXT');
+      return;
+    }
+    out.innerHTML = '<span style="color:var(--ok);font-weight:700;">PASSED:</span> No banned terms found (verify on server before publish).';
+  };
+
+  function quickImageHeuristic(img) {
+    const c = document.createElement('canvas');
+    const w = 64, h = 64;
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    let skinPixels = 0;
+    const total = w * h;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      if (r > 95 && g > 40 && b > 20 && r > g && r > b && Math.abs(r - g) > 15 && (Math.max(r, g, b) - Math.min(r, g, b)) > 15) {
+        skinPixels++;
+      }
+    }
+    return skinPixels / total;
+  }
+
+  lock.modCheckMedia = function (input) {
+    const file = input.files && input.files[0];
+    const out = document.getElementById('mwModMediaOut');
+    if (!file || !out) return;
+
+    const nameHits = scanTerms(file.name);
+    if (nameHits.length) {
+      input.value = '';
+      out.innerHTML = `<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Filename flagged (${nameHits.join(', ')}).`;
+      recordBlock(`File rejected: ${file.name}`, 'MEDIA');
+      return;
+    }
+
+    if (file.type.startsWith('image/')) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        const ratio = quickImageHeuristic(img);
+        URL.revokeObjectURL(url);
+        if (ratio > 0.68) {
+          input.value = '';
+          out.innerHTML = '<span style="color:var(--danger);font-weight:700;">FLAGGED & BLOCKED:</span> High skin-tone ratio detected; send to server AI for final ban.';
+          recordBlock(`Image heuristic block (${Math.round(ratio * 100)}%)`, 'IMAGE');
+        } else {
+          out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name} (final server AI check still required).`;
+        }
+      };
+      img.src = url;
+      return;
+    }
+
+    out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name} (video frames require server AI moderation).`;
+  };
+
+  lock.modSaveEndpoint = function () {
+    const url = (document.getElementById('mwModUrl')?.value || '').trim();
+    lock.state.moderation.endpoint = url;
+    lock.persist();
+    const out = document.getElementById('mwModUrlOut');
+    if (out) out.textContent = url ? `Server hook saved: ${url}` : 'Local shield active (no server endpoint set).';
+  };
+
+  if (document.getElementById('mwModUrl')) {
+    document.getElementById('mwModUrl').value = lock.state.moderation.endpoint || '';
+  }
+  renderLog();
+})();
+</script>
+
+<template id="mwPart4Template">
+  <div class="mw-p4-wrap">
+    <h3>Booking, Lori Booking & Multi-Currency Rate Engine</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
+      <input id="mwP4ClientName" placeholder="Customer / Company Name" />
+      <input id="mwP4Phone" placeholder="Contact Phone / WhatsApp" />
+      <input id="mwP4Origin" placeholder="Pickup City / Country" />
+      <input id="mwP4Destination" placeholder="Drop-off City / Country" />
+      <select id="mwP4ServiceType">
+        <option value="Standard Booking">Standard Booking</option>
+        <option value="Lori Booking">Lori Booking</option>
+        <option value="Container Dispatch">Container Dispatch</option>
+        <option value="Express Freight">Express Freight</option>
+      </select>
+      <input id="mwP4DistanceKm" type="number" min="1" placeholder="Distance (KM)" />
+      <input id="mwP4WeightTon" type="number" min="0" step="0.5" placeholder="Load Weight (Tons)" />
+      <input id="mwP4SearchLog" placeholder="Search saved bookings..." oninput="window.__MW_LOCK__.p4RenderBookings()" />
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p4CreateBooking()">Confirm & Calculate Rate</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p4ShareBookings()">Share Summary</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p4ExportBookings()">Download JSON</button>
+    </div>
+
+    <div class="out" id="mwP4RatePreview">Region billing active. Rates adapt automatically to selected country currency.</div>
+    <div class="out" id="mwP4BookingList">No bookings recorded yet.</div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+    <h3>Global Social & Popular Apps Hub</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
+      <input id="mwP4AppSearch" placeholder="Search social or regional apps..." oninput="window.__MW_LOCK__.p4RenderApps()" />
+      <select id="mwP4AppRegion" onchange="window.__MW_LOCK__.p4RenderApps()">
+        <option value="all">All Regions</option>
+        <option value="global">Global Core</option>
+        <option value="americas">Americas</option>
+        <option value="europe">Europe</option>
+        <option value="mena">Middle East & Africa</option>
+        <option value="asia">Asia Pacific</option>
+      </select>
+    </div>
+    <div id="mwP4AppsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px;"></div>
+  </div>
+</template>
+
+<script>
+(function () {
+  const lock = window.__MW_LOCK__;
+  if (!lock || lock.__p4Mounted) return;
+  lock.__p4Mounted = true;
+
+  const slot = document.getElementById('mwSlotP4');
+  const tpl = document.getElementById('mwPart4Template');
+  if (slot && tpl) {
+    slot.innerHTML = '';
+    slot.appendChild(tpl.content.cloneNode(true));
+  }
+
+  const APPS = [
+    { name: 'YouTube', region: 'global', url: 'https://www.youtube.com' },
+    { name: 'GitHub', region: 'global', url: 'https://github.com' },
+    { name: 'Facebook', region: 'global', url: 'https://www.facebook.com' },
+    { name: 'TikTok', region: 'global', url: 'https://www.tiktok.com' },
+    { name: 'LinkedIn', region: 'americas', url: 'https://www.linkedin.com' },
+    { name: 'X (Twitter)', region: 'americas', url: 'https://x.com' },
+    { name: 'Instagram', region: 'europe', url: 'https://www.instagram.com' },
+    { name: 'Telegram', region: 'europe', url: 'https://t.me' },
+    { name: 'WhatsApp', region: 'mena', url: 'https://www.whatsapp.com' },
+    { name: 'Snapchat', region: 'mena', url: 'https://www.snapchat.com' },
+    { name: 'WeChat', region: 'asia', url: 'https://www.wechat.com' },
+    { name: 'LINE', region: 'asia', url: 'https://line.me' }
+  ];
+
+  lock.state.bookings = Array.isArray(lock.state.bookings) ? lock.state.bookings : [];
+
+  function getRegionMeta() {
+    const reg = lock.state.region || { code: 'US', currency: 'USD', rate: 1 };
+    return {
+      code: reg.code || 'US',
+      currency: reg.currency || 'USD',
+      rate: Number(reg.rate || 1)
+    };
+  }
+
+  lock.p4CreateBooking = function () {
+    const name = (document.getElementById('mwP4ClientName')?.value || '').trim();
+    const phone = (document.getElementById('mwP4Phone')?.value || '').trim();
+    const origin = (document.getElementById('mwP4Origin')?.value || '').trim();
+    const destination = (document.getElementById('mwP4Destination')?.value || '').trim();
+    const service = document.getElementById('mwP4ServiceType')?.value || 'Standard Booking';
+    const km = Math.max(1, Number(document.getElementById('mwP4DistanceKm')?.value || 50));
+    const tons = Math.max(0, Number(document.getElementById('mwP4WeightTon')?.value || 1));
+
+    const preview = document.getElementById('mwP4RatePreview');
+    if (!name || !origin || !destination) {
+      if (preview) preview.textContent = 'Please fill Customer Name, Pickup, and Drop-off.';
+      return;
+    }
+
+    const reg = getRegionMeta();
+    const serviceMultiplier = service === 'Container Dispatch' ? 1.8 : service === 'Lori Booking' ? 1.45 : service === 'Express Freight' ? 1.3 : 1;
+    const baseUsd = (35 + km * 1.35 + tons * 18) * serviceMultiplier;
+    const localAmount = (baseUsd * reg.rate).toFixed(2);
+    const trackingId = `AMW-${Date.now().toString().slice(-6)}`;
+
+    const entry = {
+      id: trackingId,
+      name,
+      phone,
+      origin,
+      destination,
+      service,
+      km,
+      tons,
+      currency: reg.currency,
+      region: reg.code,
+      total: `${reg.currency} ${localAmount}`,
+      createdAt: new Date().toISOString()
+    };
+
+    lock.state.bookings.unshift(entry);
+    lock.state.bookings = lock.state.bookings.slice(0, 100);
+    lock.persist();
+
+    if (preview) {
+      preview.textContent = `Confirmed ${trackingId} • ${service} • ${origin} -> ${destination} • Estimated Total: ${reg.currency} ${localAmount} (${reg.code})`;
+    }
+    lock.p4RenderBookings();
+  };
+
+  lock.p4RenderBookings = function () {
+    const listEl = document.getElementById('mwP4BookingList');
+    if (!listEl) return;
+    const q = (document.getElementById('mwP4SearchLog')?.value || '').trim().toLowerCase();
+    const rows = lock.state.bookings.filter(b =>
+      !q ||
+      String(b.id).toLowerCase().includes(q) ||
+      String(b.name).toLowerCase().includes(q) ||
+      String(b.service).toLowerCase().includes(q) ||
+      String(b.origin).toLowerCase().includes(q) ||
+      String(b.destination).toLowerCase().includes(q)
+    );
+
+    if (!rows.length) {
+      listEl.textContent = 'No matching bookings found.';
+      return;
+    }
+
+    listEl.innerHTML = rows.map(b =>
+      `<div style="padding:6px 0;border-bottom:1px solid var(--border);">
+        <strong>${b.id}</strong> • ${b.service} • ${b.name} (${b.origin} -> ${b.destination}) • <strong>${b.total}</strong>
+      </div>`
+    ).join('');
+  };
+
+  lock.p4ShareBookings = function () {
+    const text = lock.state.bookings.slice(0, 5)
+      .map(b => `${b.id}: ${b.service} (${b.origin} -> ${b.destination}) - ${b.total}`)
+      .join('\n') || 'Advance Master Web Booking Hub';
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text);
+    alert('Booking summary copied for sharing.');
+  };
+
+  lock.p4ExportBookings = function () {
+    const blob = new Blob([JSON.stringify(lock.state.bookings, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'amw-bookings.json';
+    a.click();
+  };
+
+  lock.p4RenderApps = function () {
+    const grid = document.getElementById('mwP4AppsGrid');
+    if (!grid) return;
+    const q = (document.getElementById('mwP4AppSearch')?.value || '').trim().toLowerCase();
+    const region = document.getElementById('mwP4AppRegion')?.value || 'all';
+
+    const items = APPS.filter(app => {
+      const regionMatch = region === 'all' || app.region === region || app.region === 'global';
+      const queryMatch = !q || app.name.toLowerCase().includes(q) || app.region.toLowerCase().includes(q);
+      return regionMatch && queryMatch;
+    });
+
+    grid.innerHTML = items.map(app =>
+      `<a class="btn" href="${app.url}" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none;">
+        <div>${app.name}</div>
+        <div style="font-size:11px;color:var(--muted);">${app.region.toUpperCase()}</div>
+      </a>`
+    ).join('');
+  };
+
+  const prevRegionHook = lock.onRegionChange;
+  lock.onRegionChange = function () {
+    if (typeof prevRegionHook === 'function') prevRegionHook();
+    const reg = getRegionMeta();
+    const preview = document.getElementById('mwP4RatePreview');
+    if (preview) {
+      preview.textContent = `Region updated to ${reg.code} (${reg.currency}). New bookings calculate in ${reg.currency}.`;
+    }
+  };
+
+  lock.p4RenderBookings();
+  lock.p4RenderApps();
+})();
+</script>
+
+<template id="mwPart5Template">
+  <div class="mw-p5-wrap">
+    <h3>About, Legal Policies & Zero-Adult Enforcement</h3>
+    <div class="out" style="font-size:13px;">
+      <strong>Advance Master Web (Single-Lock Architecture):</strong> Global glass workspace designed for English-first navigation, dynamic regional billing, and strict content safety.
+      <div style="margin-top:6px;color:var(--muted);">
+        Policies: Privacy Policy • Terms of Service • Refund & Billing Rules • DMCA & Copyright • Data Export & Account Deletion.
+      </div>
+    </div>
+
+    <div class="out" style="margin-top:10px;font-size:13px;">
+      <strong>Zero-Tolerance Adult Content Policy:</strong> Explicit, adult, non-consensual, or illegal photos, videos, audio, and prompts are strictly banned. Client pre-checks block obvious violations immediately; final publish clearance requires server-side AI moderation.
+    </div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+    <h3>Abuse Report & Moderation Queue</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+      <input id="mwP5ReportTarget" placeholder="Target ID, URL, or tool name..." />
+      <select id="mwP5ReportCategory">
+        <option value="Adult / Explicit Media">Adult / Explicit Media</option>
+        <option value="Spam / Scam">Spam / Scam</option>
+        <option value="Copyright / DMCA">Copyright / DMCA</option>
+        <option value="Harassment">Harassment</option>
+      </select>
+    </div>
+    <textarea id="mwP5ReportNote" rows="2" style="margin-top:10px;" placeholder="Describe the violation..."></textarea>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p5SubmitReport()">Submit Abuse Report</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p5ExportReports()">Export Reports JSON</button>
+    </div>
+    <div class="out" id="mwP5ReportLog">No abuse reports submitted yet.</div>
+
+    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+    <h3>Account Session, Backup & Restore</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+      <input id="mwP5AccountEmail" placeholder="Account email or handle..." />
+      <input id="mwP5RestoreFile" type="file" accept="application/json" onchange="window.__MW_LOCK__.p5RestoreBackup(this)" />
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
+      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p5SaveSession()">Save Account Session</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p5DownloadBackup()">Download Full Backup</button>
+      <button class="btn" onclick="window.__MW_LOCK__.p5ClearLocalData()">Reset Local State</button>
+    </div>
+    <div class="out" id="mwP5AccountStatus">Session: Guest</div>
+  </div>
+</template>
+
+<script>
+(function () {
+  const lock = window.__MW_LOCK__;
+  if (!lock || lock.__p5Mounted) return;
+  lock.__p5Mounted = true;
+
+  const slot = document.getElementById('mwSlotP5');
+  const tpl = document.getElementById('mwPart5Template');
+  if (slot && tpl) {
+    slot.innerHTML = '';
+    slot.appendChild(tpl.content.cloneNode(true));
+  }
+
+  lock.state.reports = Array.isArray(lock.state.reports) ? lock.state.reports : [];
+  lock.state.account = Object.assign({ email: '' }, lock.state.account || {});
+
+  function renderReports() {
+    const box = document.getElementById('mwP5ReportLog');
+    if (!box) return;
+    const items = lock.state.reports;
+    if (!items.length) {
+      box.textContent = 'No abuse reports submitted yet.';
+      return;
+    }
+    box.innerHTML = items.slice(0, 25).map(r => {
+      const target = r.target || r.source || 'ITEM';
+      const note = r.note || r.reason || 'Flagged';
+      const cat = r.category ? ` [${r.category}]` : '';
+      return `<div style="padding:6px 0;border-bottom:1px solid var(--border);">• <strong>${target}</strong>${cat}: ${note}</div>`;
+    }).join('');
+  }
+
+  function renderSession() {
+    const el = document.getElementById('mwP5AccountStatus');
+    const input = document.getElementById('mwP5AccountEmail');
+    if (input && lock.state.account.email) input.value = lock.state.account.email;
+    if (el) {
+      el.textContent = lock.state.account.email
+        ? `Session: Signed in as ${lock.state.account.email}`
+        : 'Session: Guest';
+    }
+  }
+
+  lock.p5SubmitReport = function () {
+    const target = (document.getElementById('mwP5ReportTarget')?.value || '').trim();
+    const category = document.getElementById('mwP5ReportCategory')?.value || 'General';
+    const note = (document.getElementById('mwP5ReportNote')?.value || '').trim();
+    if (!target && !note) {
+      alert('Enter a target or violation note first.');
+      return;
+    }
+    lock.state.reports.unshift({
+      target: target || 'Unspecified',
+      category,
+      note: note || 'Policy check requested',
+      at: new Date().toISOString()
+    });
+    lock.state.reports = lock.state.reports.slice(0, 100);
+    lock.persist();
+    renderReports();
+    if (document.getElementById('mwP5ReportTarget')) document.getElementById('mwP5ReportTarget').value = '';
+    if (document.getElementById('mwP5ReportNote')) document.getElementById('mwP5ReportNote').value = '';
+    alert('Report recorded in single-lock state.');
+  };
+
+  lock.p5ExportReports = function () {
+    const blob = new Blob([JSON.stringify(lock.state.reports, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'amw-abuse-reports.json';
+    a.click();
+  };
+
+  lock.p5SaveSession = function () {
+    const email = (document.getElementById('mwP5AccountEmail')?.value || '').trim();
+    lock.state.account.email = email;
+    lock.persist();
+    renderSession();
+  };
+
+  lock.p5DownloadBackup = function () {
+    const blob = new Blob([JSON.stringify(lock.state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'advance-master-web-full-backup.json';
+    a.click();
+  };
+
+  lock.p5RestoreBackup = function (input) {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (ev) {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid backup');
+        Object.keys(parsed).forEach(k => { lock.state[k] = parsed[k]; });
+        lock.persist();
+        renderReports();
+        renderSession();
+        if (typeof lock.p3RenderFilters === 'function') lock.p3RenderFilters();
+        if (typeof lock.p4RenderBookings === 'function') lock.p4RenderBookings();
+        alert('Backup restored into window.__MW_LOCK__ state.');
+      } catch (err) {
+        alert('Could not restore backup JSON.');
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  lock.p5ClearLocalData = function () {
+    if (!confirm('Reset local browser state for Advance Master Web?')) return;
+    localStorage.removeItem('mw_master_v1');
+    location.reload();
+  };
+
+  renderReports();
+  renderSession();
+})();
+</script>
+</body>
+</html>
+
+<script>
+(function () {
+  const lock = window.__MW_LOCK__;
+  if (!lock || lock.__billingBound) return;
+  lock.__billingBound = true;
+
+  lock.p3CheckVipStatus = async function () {
+    const base = (lock.state && lock.state.studio && lock.state.studio.apiBase || '').replace(/\/+$/, '');
+    const email = (lock.state && lock.state.account && lock.state.account.email || '').trim();
+    if (!base || !email) return;
+    try {
+      const res = await fetch(`${base}/billing/status?email=${encodeURIComponent(email)}`, { credentials: 'include' });
+      if (!res.ok) return;
+      const data = await res.json();
+      lock.state.vipUnlocked = Boolean(data && data.vipUnlocked);
+      if (typeof lock.persist === 'function') lock.persist();
+      if (typeof lock.p3RenderFilters === 'function') lock.p3RenderFilters();
+    } catch (_) {}
+  };
+
+  lock.p3UnlockVip = async function () {
+    const base = (lock.state && lock.state.studio && lock.state.studio.apiBase || '').replace(/\/+$/, '');
+    const email = (lock.state && lock.state.account && lock.state.account.email || '').trim();
+    const reg = lock.state && lock.state.region || { code: 'US', currency: 'USD', rate: 1 };
+    if (!base) {
+      alert('First save Backend API base URL in VIP Server / API Bridge.');
+      return;
+    }
+    try {
+      const res = await fetch(`${base}/billing/checkout`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          pack: 'vip_filters_11_48',
+          email,
+          region: reg.code,
+          currency: reg.currency
+        })
+      });
+      if (!res.ok) {
+        alert('Billing server returned an error.');
+        return;
+      }
+      const data = await res.json();
+      if (data && data.checkoutUrl) {
+        window.location.href = data.checkoutUrl;
+      } else {
+        alert('Checkout URL not returned by server.');
+      }
+    } catch (_) {
+      alert('Unable to connect to billing server.');
+    }
+  };
+})();
+</script>
+
+
+
+
+  
