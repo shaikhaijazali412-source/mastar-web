@@ -853,31 +853,6 @@ a.btnlink{display:block;text-align:center;text-decoration:none;padding:13px;bord
 <p style="text-align:center;font-size:13px;color:#666">© ADVANCE MASTER WEB - VIP</p>
 </div>
 
-<script>
-function translateNow(t){document.getElementById('trOut').innerText = "Translation: " + document.getElementById('trInput').value + " ["+t+"]";}
-function doSearch(){document.getElementById('searchOut').innerText = "Search: " + document.getElementById('searchInput').value;}
-function showCountry(){document.getElementById('countryOut').innerText = "Country: " + document.getElementById('countrySelect').value;}
-function doBooking(){document.getElementById('bookingOut').innerText = "Booking: " + document.getElementById('fromCity').value + " to " + document.getElementById('toCity').value;}
-function checkRate(){document.getElementById('rateOut').innerText = "Rate: " + document.getElementById('rateInput').value;}
-function showDriver(){document.getElementById('driverOut').innerText = "Driver: " + document.getElementById('driverName').value;}
-function doTrack(){document.getElementById('trackOut').innerText = "Tracking: " + document.getElementById('trackId').value;}
-function doVerify(){document.getElementById('verifyOut').innerText = "Verified: " + document.getElementById('verifyInput').value;}
-function editPhoto(){document.getElementById('photoOut').innerText = "Photo selected, edit ready.";}
-function loriBooking(){document.getElementById('loriOut').innerText = "Lori Booking: " + document.getElementById('loriFrom').value + " to " + document.getElementById('loriTo').value;}
-// GLOBAL - Double option rokne wala, web nahi rokega
-(function(){
-  var seen = {};
-  document.querySelectorAll('button').forEach(function(b){
-    var n = b.innerText.trim();
-    if(n){
-      if(seen[n]){ b.style.display="none"; }
-      else{ seen[n]=true; }
-    }
-  });
-})();
-</script>
-</body>
-</html>
 
      <!DOCTYPE html>
 <html lang="ur">
