@@ -1339,7 +1339,7 @@
       const currency = regionMap21[region] || "USD";
 
       const fieldMap = {
-        "reels-social": "mwReelsPrompt21",
+       "reels-social": "mwReelsPrompt21",
         "product-localization": "mwListingPrompt21",
         "business-brief": "mwBriefPrompt21"
       };
@@ -1348,8 +1348,8 @@
       const prompt = inputEl ? inputEl.value.trim() : "";
 
       if (!prompt) {
-        if (out) out.textContent = "Please enter draft details before continuing.";
-        return;
+      if (out) out.textContent = "Please enter draft details before continuing.";
+       return;
       }
 
       const payload = lock.buildSafePayload21(toolId, { region, currency, prompt });
@@ -1365,7 +1365,7 @@
 })(window);
 </script>
       
- <script>
+
 <div id="mwSafeSuite21Actions" class="mw-safe-actions">
   <button
     type="button"
@@ -1387,11 +1387,10 @@
     onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('business-brief')"
   >
     Prepare Draft
-  </button>.       
-  </script>
+  </button>       
 </div>
       
-<footer>
+
 <footer id="scope-disclaimer-21" class="site-footer">
   <p>
     <strong>Scope &amp; Restricted Documents Notice:</strong>
@@ -1401,3 +1400,66 @@
     accepts legal, tax, financial, or compliance liability for user-submitted inputs or external use.
   </p>
 </footer>
+
+<script>
+(function (global) {
+  const lock = global.__MW_LOCK__ || (global.__MW_LOCK__ = { state: {} });
+  if (!lock.state) lock.state = {};
+
+  function quickImageHeuristic(img) {
+    const c = document.createElement('canvas');
+    const w = 64, h = 64;
+    c.width = w;
+    c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    let skinPixels = 0;
+    const total = w * h;
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      if (
+        r > 95 && g > 40 && b > 20 &&
+        r > g && r > b &&
+        Math.abs(r - g) > 15 &&
+        (Math.max(r, g, b) - Math.min(r, g, b)) > 15
+      ) {
+        skinPixels++;
+      }
+    }
+    return total ? skinPixels / total : 0;
+  }
+
+  lock.modCheckMedia = function (input) {
+    const file = input && input.files && input.files[0];
+    const out = document.getElementById('mwModMediaOut');
+    if (!file || !out) return;
+    const nameHits = typeof scanTerms === 'function' ? scanTerms(file.name) : [];
+    if (nameHits.length) {
+      input.value = '';
+      out.innerHTML = 'REJECTED: Filename flagged (' + nameHits.join(', ') + ').';
+      if (typeof recordBlock === 'function') recordBlock('File rejected: ' + file.name, 'MEDIA');
+      return;
+    }
+    if (file.type.startsWith('image/')) {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = function () {
+        const ratio = quickImageHeuristic(img);
+        URL.revokeObjectURL(url);
+        if (ratio > 0.68) {
+          input.value = '';
+          out.innerHTML = 'FLAGGED & BLOCKED: High skin-tone ratio detected; send to server AI for final ban.';
+          if (typeof recordBlock === 'function') recordBlock('Image heuristic block (' + Math.round(ratio * 100) + '%)', 'IMAGE');
+        } else {
+          out.innerHTML = 'PRE-CHECK PASSED: ' + file.name + ' (final server AI check still required).';
+        }
+      };
+      img.src = url;
+      return;
+    }
+    out.innerHTML = 'PRE-CHECK PASSED: ' + file.name + ' (final server AI check still required).';
+  };
+})(window);
+</script>
+      
