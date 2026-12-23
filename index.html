@@ -4254,6 +4254,113 @@ mw_build();mw_renderAll();
 })();
 </script>
  
+<script>
+(function () {
+  var VIP_KEY = '__MW_VIP_GLOBAL_OVERRIDE__';
+  if (window[VIP_KEY] && window[VIP_KEY].ready) return;
+  window[VIP_KEY] = { ready: true, locked: false };
+
+  // 1. Force English & block browser translation overlays
+  document.documentElement.setAttribute('lang', 'en');
+  document.documentElement.classList.add('notranslate');
+
+  // 2. VIP Modern Style (replaces old black/cluttered look without touching source)
+  var styleId = 'mw-vip-style-v1';
+  var existingStyle = document.getElementById(styleId);
+  if (existingStyle) existingStyle.remove();
+
+  var style = document.createElement('style');
+  style.id = styleId;
+  style.textContent = [
+    'html,body{width:100%!important;margin:0!important;padding:0 0 88px 0!important;background:#eef2f7!important;color:#0f172a!important;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif!important;overflow-x:hidden!important;}',
+    '*,*::before,*::after{box-sizing:border-box!important;}',
+    '[data-mw-vip-dup="1"],[data-mw-vip-hide="1"],.skiptranslate,#google_translate_element{display:none!important;}',
+
+    /* VIP Cards & Sections */
+    '.card,.section-box,.module,.panel,section,form{width:calc(100% - 20px)!important;max-width:720px!important;margin:12px auto!important;padding:16px!important;background:rgba(255,255,255,0.94)!important;border:1px solid #dbe3ee!important;border-radius:18px!important;box-shadow:0 10px 28px rgba(15,23,42,0.07)!important;}',
+
+    /* Replace old black inputs with clean VIP light fields */
+    'input,select,textarea{width:100%!important;padding:12px 14px!important;margin:6px 0!important;background:#f8fafc!important;color:#0f172a!important;border:1px solid #cbd5e1!important;border-radius:12px!important;font-size:14px!important;}',
+
+    /* VIP Buttons (override dark/old button clutter) */
+    'button,.btn{border-radius:12px!important;font-weight:700!important;letter-spacing:0.2px!important;border:1px solid rgba(15,23,42,0.08)!important;box-shadow:0 4px 12px rgba(15,23,42,0.08)!important;}',
+
+    /* Single VIP Tab Bar */
+    '.tabs,.nav-tabs,.menu-bar,[class*="tab-bar"]{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;gap:8px!important;padding:10px!important;margin:10px auto!important;width:calc(100% - 20px)!important;max-width:720px!important;background:#ffffff!important;border:1px solid #dbe3ee!important;border-radius:16px!important;box-shadow:0 6px 18px rgba(15,23,42,0.06)!important;-webkit-overflow-scrolling:touch;}',
+    '.tabs button,.nav-tabs button,.menu-bar button,[class*="tab-bar"] button{white-space:nowrap!important;flex:0 0 auto!important;width:auto!important;background:#0f172a!important;color:#ffffff!important;padding:9px 14px!important;border-radius:10px!important;}'
+  ].join('');
+  (document.head || document.documentElement).appendChild(style);
+
+  function sectionKey(el, idx) {
+    var txt = (el.innerText || '').toLowerCase();
+    if (/lori booking|booking confirm|confirm booking/.test(txt)) return 'vip-booking';
+    if (/country card/.test(txt)) return 'vip-country';
+    if (/premium features/.test(txt)) return 'vip-premium';
+    if (/social links/.test(txt)) return 'vip-social';
+    if (/google translation/.test(txt)) return 'vip-translate';
+    if (/rate check|rate dekho/.test(txt)) return 'vip-rate';
+    if (/driver name|driver dekho/.test(txt)) return 'vip-driver';
+    if (/tracking id|tracking karo/.test(txt)) return 'vip-tracking';
+    if (/verify number|verify karo/.test(txt)) return 'vip-verify';
+    if (/photo edit|photo select/.test(txt)) return 'vip-photo';
+    var h = el.querySelector('h1,h2,h3,h4,.title,.card-title');
+    var base = (h ? h.innerText : (el.id || txt.slice(0, 32))) || ('sec-' + idx);
+    return base.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 32) || ('sec-' + idx);
+  }
+
+  function applyVipLock() {
+    // Remove translate scripts if re-injected
+    document.querySelectorAll('script[src*="translate.google"]').forEach(function (s) { s.remove(); });
+
+    // Hide leaked Apache / CSS rule text
+    var walker = document.createTreeWalker(document.body || document.documentElement, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      var val = node.nodeValue || '';
+      if (/RewriteEngine|RewriteCond|RewriteRule|\{HTTP_HOST\}|box-sizing\s*:|mw_brand\{|#mw_glass/i.test(val)) {
+        var host = node.parentElement;
+        if (host && !host.closest('script,style,textarea,pre,code')) {
+          host.setAttribute('data-mw-vip-hide', '1');
+        }
+      }
+    }
+
+    // Keep only first tab bar
+    document.querySelectorAll('.tabs,.nav-tabs,.menu-bar,[class*="tab-bar"]').forEach(function (bar, i) {
+      if (i > 0) bar.setAttribute('data-mw-vip-dup', '1');
+    });
+
+    // Deduplicate all cards/forms/sections globally
+    var seen = new Set();
+    var boxes = Array.from(document.querySelectorAll('.card,.section-box,.module,.panel,section,form'));
+    boxes.forEach(function (el, idx) {
+      if (el.closest('[data-mw-vip-dup="1"],[data-mw-vip-hide="1"]')) return;
+      var key = sectionKey(el, idx);
+      if (seen.has(key)) {
+        el.setAttribute('data-mw-vip-dup', '1');
+      } else {
+        seen.add(key);
+        el.setAttribute('data-mw-vip-lock', key);
+      }
+    });
+
+    window[VIP_KEY].locked = true;
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applyVipLock, { once: true });
+  } else {
+    applyVipLock();
+  }
+
+  var debounceTimer = null;
+  var observer = new MutationObserver(function () {
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(applyVipLock, 90);
+  });
+  observer.observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
 
 
 
