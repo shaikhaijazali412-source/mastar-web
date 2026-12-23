@@ -1462,4 +1462,35 @@
   };
 })(window);
 </script>
-      
+
+
+ <script>
+(function (global) {
+  const lock = global.__MW_LOCK__;
+  if (!lock) return;
+
+  function blockBookingUi() {
+    const nodes = document.querySelectorAll('button, a, [role="tab"], section, div');
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      const txt = (el.textContent || '').trim();
+      if (txt === 'Booking') {
+        el.style.display = 'none';
+        el.setAttribute('aria-hidden', 'true');
+        el.disabled = true;
+        el.onclick = function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+          return false;
+        };
+      }
+    }
+  }
+
+  lock.blockBookingUi = blockBookingUi;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', blockBookingUi);
+  } else {
+    blockBookingUi();
+  }
+})(window);
+ </script>
