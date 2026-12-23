@@ -1218,21 +1218,19 @@
   renderSession();
 })();
 </script>
-</body>
-</html>
 
 <script>
 (function () {
   const lock = window.__MW_LOCK__;
-  if (!lock || lock.__billingBound) return;
-  lock.__billingBound = true;
+  if (!lock || lock._billingBound) return;
+  lock._billingBound = true;
 
   lock.p3CheckVipStatus = async function () {
     const base = (lock.state && lock.state.studio && lock.state.studio.apiBase || '').replace(/\/+$/, '');
     const email = (lock.state && lock.state.account && lock.state.account.email || '').trim();
     if (!base || !email) return;
     try {
-      const res = await fetch(`${base}/billing/status?email=${encodeURIComponent(email)}`, { credentials: 'include' });
+      const res = await fetch(`${base}/billing/status?email=${encodeURIComponent(email)}`, {});
       if (!res.ok) return;
       const data = await res.json();
       lock.state.vipUnlocked = Boolean(data && data.vipUnlocked);
@@ -1253,7 +1251,6 @@
       const res = await fetch(`${base}/billing/checkout`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
         body: JSON.stringify({
           pack: 'vip_filters_11_48',
           email,
@@ -1277,8 +1274,3 @@
   };
 })();
 </script>
-
-
-
-
-  
