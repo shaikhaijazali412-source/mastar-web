@@ -1364,3 +1364,15 @@
   global.__MW_LOCK__ = lock;
 })(window);
 </script>
+
+<button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('reels-social')">
+  Prepare Draft
+</button>
+
+<button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('product-localization')">
+  Prepare Draft
+</button>
+
+<button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('business-brief')">
+  Prepare Draft
+</button>
