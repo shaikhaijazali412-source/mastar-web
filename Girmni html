@@ -712,69 +712,6 @@
   </div>
 </template>
 
-<script>
-(function () {
-  const lock = window.__MW_LOCK__;
-  if (!lock || lock.__modShieldMounted) return;
-  lock.__modShieldMounted = true;
-
-  const host = document.getElementById('mwSlotP3') || document.getElementById('mwPartsHost');
-  const tpl = document.getElementById('mwModerationTemplate');
-  if (host && tpl) {
-    const mount = document.createElement('div');
-    mount.id = 'mwModShieldMount';
-    mount.style.marginTop = '18px';
-    mount.appendChild(tpl.content.cloneNode(true));
-    host.appendChild(mount);
-  }
-
-  const BANNED_TERMS = [
-    'nsfw','xxx','porn','porno','nude','nudes','naked','explicit','erotic',
-    'sex-video','adult-only','onlyfans','camgirl','hentai','فحش','عريان'
-  ];
-
-  lock.state.moderation = Object.assign({
-    endpoint: '',
-    blockedLog: []
-  }, lock.state.moderation || {});
-
-  function scanTerms(value) {
-    const lower = String(value || '').toLowerCase();
-    return BANNED_TERMS.filter(term => lower.includes(term));
-  }
-
-  function recordBlock(reason, source) {
-    const entry = `${new Date().toLocaleTimeString()} • [${source}] ${reason}`;
-    lock.state.moderation.blockedLog.unshift(entry);
-    lock.state.moderation.blockedLog = lock.state.moderation.blockedLog.slice(0, 30);
-    lock.state.reports = Array.isArray(lock.state.reports) ? lock.state.reports : [];
-    lock.state.reports.unshift({ reason, source, at: new Date().toISOString() });
-    lock.persist();
-    renderLog();
-  }
-
-  function renderLog() {
-    const el = document.getElementById('mwModLog');
-    if (!el) return;
-    const list = lock.state.moderation.blockedLog;
-    el.innerHTML = list.length ? list.map(x => `<div>• ${x}</div>`).join('') : 'No violations logged yet.';
-  }
-
-  lock.modCheckText = function () {
-    const input = document.getElementById('mwModText');
-    const out = document.getElementById('mwModTextOut');
-    if (!input || !out) return;
-    const text = input.value.trim();
-    if (!text) { out.textContent = 'Enter text to scan.'; return; }
-    const hits = scanTerms(text);
-    if (hits.length) {
-      out.innerHTML = `<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Blocked terms (${hits.join(', ')}).`;
-      recordBlock(`Text blocked: ${hits.join(', ')}`, 'TEXT');
-      return;
-    }
-    out.innerHTML = '<span style="color:var(--ok);font-weight:700;">PASSED:</span> No banned terms found (verify on server before publish).';
-  };
-
   function quickImageHeuristic(img) {
     const c = document.createElement('canvas');
     const w = 64, h = 64;
@@ -790,11 +727,12 @@
         skinPixels++;
       }
     }
-    return skinPixels / total;
+    return total ? skinPixels / total : 0;
   }
 
-  lock.modCheckMedia = function (input) {
-    const file = input.files && input.files[0];
+    lock.modCheckMedia = function (input) {
+    const file = input && input.files && input.files[0];  
+
     const out = document.getElementById('mwModMediaOut');
     if (!file || !out) return;
 
@@ -841,6 +779,7 @@
   renderLog();
 })();
 </script>
+
 
 <template id="mwPart4Template">
   <div class="mw-p4-wrap">
@@ -902,18 +841,18 @@
   }
 
   const APPS = [
-    { name: 'YouTube', region: 'global', url: 'https://www.youtube.com' },
+    { name: 'YouTube', region: 'global', url: 'https://www.youtube.com'},
     { name: 'GitHub', region: 'global', url: 'https://github.com' },
-    { name: 'Facebook', region: 'global', url: 'https://www.facebook.com' },
+    { name: 'Facebook', region: 'global', url: 'https://www.facebook.com'},
     { name: 'TikTok', region: 'global', url: 'https://www.tiktok.com' },
-    { name: 'LinkedIn', region: 'americas', url: 'https://www.linkedin.com' },
+    { name: 'LinkedIn', region: 'americas', url: 'https://www.linkedin.com'},
     { name: 'X (Twitter)', region: 'americas', url: 'https://x.com' },
-    { name: 'Instagram', region: 'europe', url: 'https://www.instagram.com' },
+    { name: 'Instagram', region: 'europe', url: 'https://www.instagram.com'},
     { name: 'Telegram', region: 'europe', url: 'https://t.me' },
-    { name: 'WhatsApp', region: 'mena', url: 'https://www.whatsapp.com' },
-    { name: 'Snapchat', region: 'mena', url: 'https://www.snapchat.com' },
+    { name: 'WhatsApp', region: 'mena', url: 'https://www.whatsapp.com'},
+    { name: 'Snapchat', region: 'mena', url: 'https://www.snapchat.com'},
     { name: 'WeChat', region: 'asia', url: 'https://www.wechat.com' },
-    { name: 'LINE', region: 'asia', url: 'https://line.me' }
+    { name: 'LINE', region: 'asia', url: 'https://line.me'}
   ];
 
   lock.state.bookings = Array.isArray(lock.state.bookings) ? lock.state.bookings : [];
