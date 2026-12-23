@@ -1213,3 +1213,154 @@
   };
 })();
 </script>
+
+
+<section id="mwSafeSuite21" aria-label="Approved Non-Sensitive Tools 2.1">
+  <div class="tool-card" data-tool="reels-social">
+    <h3>Reels &amp; Social Kits</h3>
+    <select id="mwReelsRegion21" aria-label="Region">
+      <option value="US">US (USD)</option>
+      <option value="UK">UK (GBP)</option>
+      <option value="EU">EU (EUR)</option>
+      <option value="UAE">UAE (AED)</option>
+      <option value="SA">Saudi Arabia (SAR)</option>
+      <option value="OM">Oman (OMR)</option>
+      <option value="MY">Malaysia (MYR)</option>
+    </select>
+    <textarea id="mwReelsPrompt21" rows="2" placeholder="Topic, hook idea, or caption note..."></textarea>
+    <button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('reels-social')">
+      Prepare Draft
+    </button>
+    <small class="tool-note">
+      Captions, hooks, and cover drafts for general marketing; creator assumes final publishing review.
+    </small>
+  </div>
+
+  <div class="tool-card" data-tool="product-localization">
+    <h3>Product Listing &amp; Localization</h3>
+    <textarea id="mwListingPrompt21" rows="2" placeholder="Product title, features, target market..."></textarea>
+    <button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('product-localization')">
+      Prepare Draft
+    </button>
+    <small class="tool-note">
+      Draft copy and regional phrasing assistance; not a certified or sworn legal translation.
+    </small>
+  </div>
+
+  <div class="tool-card" data-tool="business-brief">
+    <h3>1-Page Business Briefs</h3>
+    <textarea id="mwBriefPrompt21" rows="2" placeholder="Concept, target audience, starter notes..."></textarea>
+    <button type="button" class="btn btn-primary" onclick="window.__MW_LOCK__ && window.__MW_LOCK__.safeDraft21 && window.__MW_LOCK__.safeDraft21('business-brief')">
+      Prepare Draft
+    </button>
+    <small class="tool-note">
+      Structured planning outline for general exploration; does not guarantee revenue or market outcomes.
+    </small>
+  </div>
+
+  <div id="mwSafeSuiteOut21" class="out">2.1 ready for draft input.</div>
+</section>
+
+<footer id="scope-disclaimer-21" class="site-footer">
+  <p>
+    <strong>Scope &amp; Restricted Documents Notice:</strong>
+    This platform provides creative, localization, and planning drafts only. Official government records,
+    tax filings, legal documents, identity papers, financial statements, and live dispatch/tracking services
+    are strictly out of scope and are not generated, verified, or stored here. Neither the website nor its
+    team accepts legal, tax, financial, or compliance liability for user-submitted inputs or external use.
+  </p>
+</footer>
+
+<script>
+(function (global) {
+  const lock = global.__MW_LOCK__;
+  if (!lock || typeof lock !== "object") return;
+  if (lock.__safeSuite21Bound) return;
+  lock.__safeSuite21Bound = true;
+
+  const APPROVED_TOOLS_21 = Object.freeze([
+    "reels-social",
+    "product-localization",
+    "business-brief"
+  ]);
+
+  const regionMap21 = {
+    US: "USD",
+    UK: "GBP",
+    EU: "EUR",
+    UAE: "AED",
+    SA: "SAR",
+    OM: "OMR",
+    MY: "MYR"
+  };
+
+  lock.state = lock.state || {};
+  lock.state.safeSuite21 = Object.assign(
+    {
+      version: "2.1",
+      approvedTools: APPROVED_TOOLS_21,
+      scope: "draft-only",
+      authMethod: "google-account-and-country-phone"
+    },
+    lock.state.safeSuite21 || {}
+  );
+
+  if (typeof lock.buildSafePayload21 !== "function") {
+    lock.buildSafePayload21 = function (toolId, inputData) {
+      if (!APPROVED_TOOLS_21.includes(toolId)) {
+        throw new Error("Tool outside approved non-sensitive scope.");
+      }
+
+      const data = inputData || {};
+      if (typeof lock.modCheckMedia === "function" && data.media) {
+        const ok = lock.modCheckMedia(data.media);
+        if (ok === false) {
+          throw new Error("Media check blocked submission.");
+        }
+      }
+
+      return {
+        version: "2.1",
+        tool: toolId,
+        region: data.region || "GLOBAL",
+        currency: data.currency || "USD",
+        prompt: String(data.prompt || "").trim(),
+        scope: "draft-only",
+        authMethod: "google-account-and-country-phone"
+      };
+    };
+  }
+
+  if (typeof lock.safeDraft21 !== "function") {
+    lock.safeDraft21 = function (toolId) {
+      const out = document.getElementById("mwSafeSuiteOut21");
+      const regionEl = document.getElementById("mwReelsRegion21");
+      const region = regionEl ? regionEl.value : "US";
+      const currency = regionMap21[region] || "USD";
+
+      const fieldMap = {
+        "reels-social": "mwReelsPrompt21",
+        "product-localization": "mwListingPrompt21",
+        "business-brief": "mwBriefPrompt21"
+      };
+
+      const inputEl = document.getElementById(fieldMap[toolId]);
+      const prompt = inputEl ? inputEl.value.trim() : "";
+
+      if (!prompt) {
+        if (out) out.textContent = "Please enter draft details before continuing.";
+        return;
+      }
+
+      const payload = lock.buildSafePayload21(toolId, { region, currency, prompt });
+      lock.state.lastSafeDraft21 = payload;
+
+      if (out) {
+        out.textContent = `2.1 Draft ready (${payload.tool} • ${payload.region}/${payload.currency}).`;
+      }
+    };
+  }
+
+  global.__MW_LOCK__ = lock;
+})(window);
+</script>
