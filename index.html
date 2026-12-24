@@ -859,15 +859,12 @@
 
   function getRegionMeta() {
     const reg = lock.state.region || { code: 'US', currency: 'USD', rate: 1 };
-    return {
+    return (
       code: reg.code || 'US',
       currency: reg.currency || 'USD',
       rate: Number(reg.rate || 1)
-    };
-    };
-  }
-
-  lock.p4CreateBooking = function () {
+    };  
+   lock.p4CreateBooking = function () {
     const name = (document.getElementById('mwP4ClientName')?.value || '').trim();
     const phone = (document.getElementById('mwP4Phone')?.value || '').trim();
     const origin = (document.getElementById('mwP4Origin')?.value || '').trim();
