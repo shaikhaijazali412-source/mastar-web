@@ -1433,21 +1433,17 @@
           if (typeof recordBlock === 'function') recordBlock('Image heuristic block (' + Math.round(ratio * 100) + '%)', 'IMAGE');
         } else {
           out.innerHTML = 'PRE-CHECK PASSED: ' + file.name + ' (final server AI check still required).';
-        }
       };
       img.src = url;
       return;
     }
-    out.innerHTML = 'PRE-CHECK PASSED: ' + file.name + ' (final server AI check still required).';
-  };
-})(window);
-</script>
+ })(window);
+ </script>
 
- <script>
+<script>
 (function (global) {
   const lock = global.__MW_LOCK__;
   if (!lock) return;
-
   function blockBookingUi() {
     const nodes = document.querySelectorAll('button, a, [role="tab"], section, div');
     for (let i = 0; i < nodes.length; i++) {
