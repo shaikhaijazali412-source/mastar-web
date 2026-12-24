@@ -2067,7 +2067,116 @@
       }
     })();
   </script>
-</body>
-</html>
+
+<!-- AMW_TOP_LOCK_START -->
+<style id="amw-safe-ui-style">
+  .mw-app-shell,
+  .mw-toolbar,
+  .mw-nav-row,
+  .mw-hub-header {
+    direction: ltr !important;
+    text-align: left !important;
+  }
+
+  .mw-nav-row,
+  .mw-studio-tabs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 8px !important;
+  }
+
+  .mw-brand-title {
+    color: #0f172a !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+
+  .mw-brand-subtitle {
+    color: #334155 !important;
+    opacity: 1 !important;
+    font-weight: 500 !important;
+  }
+
+  .mw-main-shell,
+  main,
+  .hub-container {
+    min-height: auto !important;
+  }
+
+  .amw-hidden-noise {
+    display: none !important;
+  }
+
+  [data-log-viewer],
+  .log-panel,
+  #console-logs {
+    direction: inherit;
+  }
+</style>
+
+<script id="amw-safe-ui-guard">
+(function () {
+  const LOCK_KEY = '__AMW_HOME_UI_LOCK_V1__';
+  const DISMISS_KEY = 'amw_home_banner_dismissed_v1';
+
+  if (window[LOCK_KEY]) return;
+  window[LOCK_KEY] = return;
+  const preservedWindowRef = window;
+  const isLogContainer = (el) =>
+    Boolean(el && el.closest && el.closest('[data-log-viewer], .log-panel, #console-logs, pre, code'));
+
+  function applySafeHomeFixes() {
+    try {
+      const dismissed = preservedWindowRef.localStorage
+        ? preservedWindowRef.localStorage.getItem(DISMISS_KEY) === '1'
+        : false;        
+
+      if (dismissed) {
+        document.querySelectorAll('button, a, div').forEach((el) => {
+          if (isLogContainer(el)) return;
+          if ((el.textContent || '').trim() === 'انسٹال کریو') {
+            const card = el.closest('section, div, article');
+            if (card && card.offsetHeight < 280) {
+              card.classList.add('amw-hidden-noise');
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('body *').forEach((el) => {
+        if (isLogContainer(el) || el.children.length > 0) return;
+        const txt = (el.textContent || '').trim();
+        if (txt.includes('quickImageHeuristic') || txt.includes('modCheckMedia(')) {
+          const box = el.closest('div, section') || el;
+          if (!isLogContainer(box)) box.classList.add('amw-hidden-noise');
+        }
+      });
+    } catch (_) {
+    } finally {
+      window[LOCK_KEY] = 'LOCKED_OK';
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target && e.target.closest ? e.target.closest('button, a') : null;
+    if (!target || isLogContainer(target)) return;
+    if ((target.textContent || '').trim() === 'انسٹال کریو') {
+      try {
+        preservedWindowRef.localStorage.setItem(DISMISS_KEY, '1');
+      } catch (_) {}
+      applySafeHomeFixes();
+    }
+  }, true);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', applySafeHomeFixes, { once: true });
+  } else {
+    applySafeHomeFixes();
+  }
+})();
+</script>
+<!-- AMW_BOTTOM_LOCK_END -->
  
 
