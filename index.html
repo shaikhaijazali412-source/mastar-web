@@ -2112,6 +2112,34 @@
   }
 </style>
 
+<!-- AMW_LTR_TOP_LOCK_START -->
+<style id="amw-ltr-guard-style">
+  html, body,
+  main, section, .card, .panel,
+  input, select, textarea, button {
+    direction: ltr;
+    text-align: left;
+  }
+  [data-log-viewer], .log-panel, #console-logs {
+    direction: inherit;
+  }
+</style>
+<script id="amw-ltr-guard-lock">
+(function () {
+  var L = "__AMW_LTR_UI_LOCK_V1__";
+  if (window[L]) return;
+  window[L] = true;
+  try {
+    if (document.documentElement && !document.documentElement.getAttribute("data-amw-log-owner")) {
+      document.documentElement.setAttribute("dir", "ltr");
+    }
+  } catch (_) {}
+  window[L] = "LOCKED_OK";
+})();
+</script>
+<!-- AMW_LTR_BOTTOM_LOCK_END -->
+  
+ 
 <!-- AMW_BOTTOM_LOCK_START -->
 <script id="amw-safe-ui-guard">
 (function(){
@@ -2122,3 +2150,4 @@
 </script>
 <!-- AMW_BOTTOM_LOCK_END -->
 
+  
