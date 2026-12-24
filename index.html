@@ -1468,3 +1468,39 @@
   }
 })(window);
  </script>
+
+<script>
+(function (global) {
+  const lock = global.__MW_LOCK__ || (global.__MW_LOCK__ = { state: {} });
+  if (lock.__hideRawModCodeInstalled) return;
+  lock.__hideRawModCodeInstalled = true;
+
+  function hideRawCodeLeaks() {
+    const markers = ['quickImageHeuristic', 'modCheckMedia', 'lock.modSaveEndpoint'];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const targets = [];
+    let node;
+
+    while ((node = walker.nextNode())) {
+      const val = node.nodeValue || '';
+      if (markers.some((m) => val.includes(m))) {
+        targets.push(node);
+      }
+    }
+
+    for (const textNode of targets) {
+      const el = textNode.parentElement;
+      if (!el) continue;
+      if (el.closest('script, style, textarea, pre, code')) continue;
+      if (el.closest('[data-mw-keep], #mwP5ReportLog, .mw-safe-actions')) continue;
+      el.style.display = 'none';
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideRawCodeLeaks);
+  } else {
+    hideRawCodeLeaks();
+  }
+})(window);
+</script>
