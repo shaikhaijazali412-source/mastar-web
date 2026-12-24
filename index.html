@@ -2185,8 +2185,7 @@
 })();
 </script>        
 
-
- <script id="amw-2part-match">
+<script id="amw-2part-match">
 (function () {
   var M = "__AMW_2PART_MATCH_V1__";
   if (window[M]) return;
@@ -2210,11 +2209,16 @@
         }
       }
     }
-    moveByText(topBox, ["Reels & Social Kits", "Ask any question", "Account & Hidden Master Gate"]);
-    moveByText(botBox, ["MW Studio Hub", "Photo Filter Settings"]);
+    if (topBox && !window.__AMW_TOP_MATCH_LOCK__) {
+      window.__AMW_TOP_MATCH_LOCK__ = true;
+      moveByText(topBox, ["Reels & Social Kits", "Ask any question", "1-Page Business Briefs"]);
+    }
+    if (botBox && !window.__AMW_BOT_MATCH_LOCK__) {
+      window.__AMW_BOT_MATCH_LOCK__ = true;
+      moveByText(botBox, ["MW Studio Hub", "Photo Filter Settings", "Video & Sound"]);
+    }
   } catch (_) {}
-   window[M] = "MATCHED_OK";
+  window[M] = "MATCHED_OK";
 })();
 </script>
-
   
