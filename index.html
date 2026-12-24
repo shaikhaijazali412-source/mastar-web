@@ -756,8 +756,8 @@
       document.getElementById('mwP3PhotoStatus').textContent = `Billing hook ready: ${base}/billing/checkout (${currentPrice()})`;
     } else {
       alert(`Connect backend billing endpoint for ${currentPrice()}. Demo toggle is inside Hidden Master Dashboard.`);
-    }
-  };
+    };
+   };
 
   lock.p3LoadVideo = function (input) {
     const file = input.files && input.files[0];
@@ -802,8 +802,9 @@
         alert('Project imported into single lock state.');
       } catch (e) {
         alert('Invalid JSON file.');
-      }
-    };
+      }:
+     };
+    
     r.readAsText(f);
   };
 
@@ -854,6 +855,7 @@
   lock.p3RenderFilters();
 })();
 </script>
+  
 
 <template id="mwModerationTemplate">
   <div class="mw-mod-wrap">
@@ -891,6 +893,14 @@
   </div>
 </template>
 
+
+  <script id="amw-media-guard-block">
+(function () {
+  if (window.__AMW_MEDIA_GUARD_LOCK__) return;
+  window.__AMW_MEDIA_GUARD_LOCK__ = true;
+
+  const lock = window.lock || (window.lock = {});
+
   function quickImageHeuristic(img) {
     const c = document.createElement('canvas');
     const w = 64, h = 64;
@@ -909,17 +919,16 @@
     return total ? skinPixels / total : 0;
   }
 
-    lock.modCheckMedia = function (input) {
-    const file = input && input.files && input.files[0];  
-
+  lock.modCheckMedia = function (input) {
+    const file = input && input.files && input.files[0];
     const out = document.getElementById('mwModMediaOut');
     if (!file || !out) return;
 
-    const nameHits = scanTerms(file.name);
+    const nameHits = typeof scanTerms === 'function' ? scanTerms(file.name) : [];
     if (nameHits.length) {
       input.value = '';
-      out.innerHTML = `<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Filename flagged (${nameHits.join(', ')}).`;
-      recordBlock(`File rejected: ${file.name}`, 'MEDIA');
+      out.innerHTML = `<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Filename flagged (${nameHits.join(', ')})`;
+      if (typeof recordBlock === 'function') recordBlock(`File rejected: ${file.name}`, 'MEDIA');
       return;
     }
 
@@ -931,34 +940,21 @@
         URL.revokeObjectURL(url);
         if (ratio > 0.68) {
           input.value = '';
-          out.innerHTML = '<span style="color:var(--danger);font-weight:700;">FLAGGED & BLOCKED:</span> High skin-tone ratio detected; send to server AI for final ban.';
-          recordBlock(`Image heuristic block (${Math.round(ratio * 100)}%)`, 'IMAGE');
+          out.innerHTML = '<span style="color:var(--danger);font-weight:700;">FLAGGED & BLOCKED:</span> High skin-tone ratio detected';
+          if (typeof recordBlock === 'function') recordBlock(`Image heuristic block (${Math.round(ratio * 100)}%)`, 'IMAGE');
         } else {
-          out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name} (final server AI check still required).`;
+          out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name}`;
         }
       };
       img.src = url;
       return;
     }
-
-    out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name} (video frames require server AI moderation).`;
-  };
-
-  lock.modSaveEndpoint = function () {
-    const url = (document.getElementById('mwModUrl')?.value || '').trim();
-    lock.state.moderation.endpoint = url;
-    lock.persist();
-    const out = document.getElementById('mwModUrlOut');
-    if (out) out.textContent = url ? `Server hook saved: ${url}` : 'Local shield active (no server endpoint set).';
-  };
-
-  if (document.getElementById('mwModUrl')) {
-    document.getElementById('mwModUrl').value = lock.state.moderation.endpoint || '';
-  }
-  renderLog();
+     out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name}`;
+      };
+  window.__AMW_MEDIA_GUARD_LOCK__ = 'LOCKED_OK';
 })();
 </script>
-
+    
 
 <template id="mwPart4Template">
   <div class="mw-p4-wrap">
@@ -2116,68 +2112,13 @@
   }
 </style>
 
+<!-- AMW_BOTTOM_LOCK_START -->
 <script id="amw-safe-ui-guard">
-(function () {
-  const LOCK_KEY = '__AMW_HOME_UI_LOCK_V1__';
-  const DISMISS_KEY = 'amw_home_banner_dismissed_v1';
-
-   if (window[LOCK_KEY]) return;
-  window[LOCK_KEY] = true;
- 
-  const preservedWindowRef = window;
-  const isLogContainer = (el) =>
-    Boolean(el && el.closest && el.closest('[data-log-viewer], .log-panel, #console-logs, pre, code'));
-
-  function applySafeHomeFixes() {
-    try {
-      const dismissed = preservedWindowRef.localStorage
-        ? preservedWindowRef.localStorage.getItem(DISMISS_KEY) === '1'
-        : false;        
-
-      if (dismissed) {
-        document.querySelectorAll('button, a, div').forEach((el) => {
-          if (isLogContainer(el)) return;
-          if ((el.textContent || '').trim() === 'انسٹال کریو') {
-            const card = el.closest('section, div, article');
-            if (card && card.offsetHeight < 280) {
-              card.classList.add('amw-hidden-noise');
-            }
-          }
-        });
-      }
-
-      document.querySelectorAll('body *').forEach((el) => {
-        if (isLogContainer(el) || el.children.length > 0) return;
-        const txt = (el.textContent || '').trim();
-        if (txt.includes('quickImageHeuristic') || txt.includes('modCheckMedia(')) {
-          const box = el.closest('div, section') || el;
-          if (!isLogContainer(box)) box.classList.add('amw-hidden-noise');
-        }
-      });
-    } catch (_) {
-    } finally {
-      window[LOCK_KEY] = 'LOCKED_OK';
-    }
-  }
-
-  document.addEventListener('click', (e) => {
-    const target = e.target && e.target.closest ? e.target.closest('button, a') : null;
-    if (!target || isLogContainer(target)) return;
-    if ((target.textContent || '').trim() === 'انسٹال کریو') {
-      try {
-        preservedWindowRef.localStorage.setItem(DISMISS_KEY, '1');
-      } catch (_) {}
-      applySafeHomeFixes();
-    }
-  }, true);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', applySafeHomeFixes, { once: true });
-  } else {
-    applySafeHomeFixes();
-  }
+(function(){
+  const K='__AMW_HOME_UI_LOCK_V1__';
+  if(window[K])return;
+  window[K]='LOCKED_OK';
 })();
 </script>
 <!-- AMW_BOTTOM_LOCK_END -->
- 
 
