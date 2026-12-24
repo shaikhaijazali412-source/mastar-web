@@ -2121,8 +2121,9 @@
   const LOCK_KEY = '__AMW_HOME_UI_LOCK_V1__';
   const DISMISS_KEY = 'amw_home_banner_dismissed_v1';
 
-  if (window[LOCK_KEY]) return;
-  window[LOCK_KEY] = return;
+   if (window[LOCK_KEY]) return;
+  window[LOCK_KEY] = true;
+ 
   const preservedWindowRef = window;
   const isLogContainer = (el) =>
     Boolean(el && el.closest && el.closest('[data-log-viewer], .log-panel, #console-logs, pre, code'));
