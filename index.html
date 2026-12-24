@@ -174,8 +174,9 @@
         const btn = e.target.closest('[data-part]');
         if (btn) setTab(btn.dataset.part);
       });
-
-      window.__MW_LOCK__ = {
+      
+     
+      window.__MW_LOCK__ = window.__MW_LOCK__ || {
         version: '5-part-lock',
         state,
         persist,
@@ -200,23 +201,20 @@
           const hits = Array.from(document.querySelectorAll('#mwTabs button')).filter(b => b.textContent.toLowerCase().includes(t));
           box.style.display = 'block';
           box.innerHTML = hits.length
-            ? hits.map(h => `<button class="btn" onclick="window.__MW_LOCK__.tab('${h.dataset.part}');document.getElementById('mwSearchResults').style.display='none';">${h.textContent}</button>`).join(' ')
-            : 'No match found.';
+          ? hits.map(h => `<button class="btn" onclick="window.__MW_LOCK__.tab('${h.dataset.part}');document.getElementById('mwSearchResults').style.display='none';">${h.textContent}</button>`).join(' ')
+         : 'No match found.';
         },
         openDashboard() {
           const pin = document.getElementById('mwPinInput').value;
           const st = document.getElementById('mwGateStatus');
           if (pin !== '2026') { st.textContent = 'Invalid Master PIN.'; return; }
           persist();
-          this.openModal('mwDashModal');
-        }
-      };
-
+          this.openModal('mwDashModal')
+        };
+        };
       document.body.setAttribute('data-theme', state.theme);
       persist();
-    })();
-  </script>
-
+      </script>
 
 <template id="mwPart2Template">
   <div class="mw-p2-wrap">
