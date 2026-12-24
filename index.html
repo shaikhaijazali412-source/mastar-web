@@ -1381,7 +1381,7 @@
   </p>
 </footer>
 
-<script>
+  <script>
 (function (global) {
   const lock = global.__MW_LOCK__ || (global.__MW_LOCK__ = { state: {} });
   if (!lock.state) lock.state = {};
@@ -1413,7 +1413,7 @@
   lock.modCheckMedia = function (input) {
     const file = input && input.files && input.files[0];
     const out = document.getElementById('mwModMediaOut');
-    if (!file || !out) return;
+        if (!file || !out) return;
     const nameHits = typeof scanTerms === 'function' ? scanTerms(file.name) : [];
     if (nameHits.length) {
       input.value = '';
@@ -1443,7 +1443,6 @@
 })(window);
 </script>
 
-
  <script>
 (function (global) {
   const lock = global.__MW_LOCK__;
@@ -1464,10 +1463,9 @@
         };
       }
     }
-  }
-
-  lock.blockBookingUi = blockBookingUi;
-  if (document.readyState === 'loading') {
+   }            
+   lock.blockBookingUi = blockBookingUi;
+   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', blockBookingUi);
   } else {
     blockBookingUi();
