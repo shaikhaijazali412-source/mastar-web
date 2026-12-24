@@ -1617,32 +1617,202 @@
  })(window);
  </script>
 
-<script>
-(function (global) {
-  const lock = global.__MW_LOCK__;
-  if (!lock) return;
-  function blockBookingUi() {
-    const nodes = document.querySelectorAll('button, a, [role="tab"], section, div');
-    for (let i = 0; i < nodes.length; i++) {
-      const el = nodes[i];
-      const txt = (el.textContent || '').trim();
-      if (txt === 'Booking') {
-        el.style.display = 'none';
-        el.setAttribute('aria-hidden', 'true');
-        el.disabled = true;
-        el.onclick = function (e) {
-          if (e && e.preventDefault) e.preventDefault();
-          return false;
-        };
-      }
+
+  <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MW Global AI</title>
+
+  <script data-mw-css-lock="true">
+    (() => {
+      window.__MW_CSS_LOCK__ = Object.freeze({
+        id: 'mwCoreCssLock',
+        version: '2.1',
+        locked: true
+      });
+    })();
+  </script>
+
+  <style id="mwBrandVipCssLock" data-mw-lock="v2.1">
+    .mw-brand-vip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(56, 232, 255, 0.14), rgba(14, 22, 36, 0.92));
+      border: 1px solid rgba(255, 224, 138, 0.35);
     }
-   }            
-   lock.blockBookingUi = blockBookingUi;
-   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', blockBookingUi);
-  } else {
-    blockBookingUi();
-  }
-})(window);
- </script>
+    .mw-brand-title {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffe08a, #5ce1ff, #ff79d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .mw-brand-sub {
+      font-size: 12px;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mw-vip-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #f5c451, #e09f24);
+      color: #0b1220;
+    }
+    .mw-auth-note {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body data-theme="glass">
+  <div class="brand mw-brand-vip" id="mwGlobalAsk">
+    <span class="mw-brand-title">MW</span>
+    <span class="mw-brand-sub"><span class="mw-vip-pill">FREE</span> 25 Languages</span>
+
+    <button id="mwGoogleSignInBtn" type="button">Continue with Google</button>
+    <span id="mwUserStatus">Guest mode</span>
+
+    <select id="mwLangSelect" aria-label="Select country or language">
+      <option value="en-US">United States (English)</option>
+      <option value="gb-EN">United Kingdom (English)</option>
+      <option value="pk-SD" selected>Pakistan (Sindhi)</option>
+      <option value="pk-UR">Pakistan (Urdu)</option>
+      <option value="in-HI">India (Hindi)</option>
+      <option value="sa-AR">Saudi Arabia (Arabic)</option>
+      <option value="ae-AR">UAE (Arabic)</option>
+      <option value="eg-AR">Egypt (Arabic)</option>
+      <option value="tr-TR">Turkey (Turkish)</option>
+      <option value="ir-FA">Iran (Persian)</option>
+      <option value="cn-ZH">China (Chinese)</option>
+      <option value="jp-JA">Japan (Japanese)</option>
+      <option value="kr-KO">Korea (Korean)</option>
+      <option value="de-DE">Germany (German)</option>
+      <option value="fr-FR">France (French)</option>
+      <option value="es-ES">Spain (Spanish)</option>
+      <option value="it-IT">Italy (Italian)</option>
+      <option value="pt-BR">Brazil (Portuguese)</option>
+      <option value="ru-RU">Russia (Russian)</option>
+      <option value="id-ID">Indonesia (Indonesian)</option>
+      <option value="my-MS">Malaysia (Malay)</option>
+      <option value="th-TH">Thailand (Thai)</option>
+      <option value="vn-VI">Vietnam (Vietnamese)</option>
+      <option value="bd-BN">Bangladesh (Bengali)</option>
+      <option value="ng-EN">Nigeria (English)</option>
+    </select>
+
+    <input id="mwQuestion" type="text" placeholder="Ask any question..." />
+    <button id="mwSendBtn" type="button">Ask</button>
+    <div id="mwAnswer" role="status"></div>
+  </div>
+
+  <p class="mw-auth-note">
+    Google account sign-in only. No CNIC, no documents, no OTP, and no phone number required.
+  </p>
+
+  <script data-mw-global-lock="true">
+    (() => {
+      const RTL_LOCALES = Object.freeze(['pk-SD', 'pk-UR', 'sa-AR', 'ae-AR', 'eg-AR', 'ir-FA']);
+      const SUPPORTED_LOCALES = Object.freeze([
+        'en-US', 'gb-EN', 'pk-SD', 'pk-UR', 'in-HI', 'sa-AR', 'ae-AR', 'eg-AR',
+        'tr-TR', 'ir-FA', 'cn-ZH', 'jp-JA', 'kr-KO', 'de-DE', 'fr-FR', 'es-ES',
+        'it-IT', 'pt-BR', 'ru-RU', 'id-ID', 'my-MS', 'th-TH', 'vn-VI', 'bd-BN', 'ng-EN'
+      ]);
+
+      const state = {
+        authMode: 'guest',
+        userEmail: null,
+        apiEndpoint: '/api/ask'
+      };
+
+      const api = Object.freeze({
+        version: '1.0',
+        supportedLocales: SUPPORTED_LOCALES,
+        getState: () => Object.freeze({ ...state }),
+        setGoogleUser: (email) => {
+          state.authMode = email ? 'google' : 'guest';
+          state.userEmail = email || null;
+          const statusEl = document.getElementById('mwUserStatus');
+          if (statusEl) {
+            statusEl.textContent = email ? `Signed in: ${email}` : 'Guest mode';
+          }
+        },
+        ask: async (question, locale) => {
+          const safeLocale = SUPPORTED_LOCALES.includes(locale) ? locale : 'en-US';
+          const res = await fetch(state.apiEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              question,
+              locale: safeLocale,
+              authMode: state.authMode
+            })
+          });
+          if (!res.ok) {
+            throw new Error(`Request failed (${res.status})`);
+          }
+          return res.json();
+        }
+      });
+
+      window.__MW_GLOBAL_LOCK__ = Object.freeze({
+        id: 'mwGlobalLock',
+        version: '1.0',
+        locked: true,
+        rtlLocales: RTL_LOCALES,
+        api
+      });
+
+      Object.defineProperty(window, '__MW_GLOBAL_LOCK__', {
+        writable: false,
+        configurable: false
+      });
+
+      const langEl = document.getElementById('mwLangSelect');
+      const qEl = document.getElementById('mwQuestion');
+      const btnEl = document.getElementById('mwSendBtn');
+      const outEl = document.getElementById('mwAnswer');
+      const googleBtn = document.getElementById('mwGoogleSignInBtn');
+
+      const applyDirection = () => {
+        const isRtl = RTL_LOCALES.includes(langEl.value);
+        outEl.dir = isRtl ? 'rtl' : 'ltr';
+        qEl.dir = isRtl ? 'rtl' : 'ltr';
+      };
+
+      langEl.addEventListener('change', applyDirection);
+      applyDirection();
+
+      googleBtn.addEventListener('click', () => {
+        // Replace with your real Google Identity Services (GIS) OAuth callback
+        api.setGoogleUser('google-user@example.com');
+      });
+
+      btnEl.addEventListener('click', async () => {
+        const question = qEl.value.trim();
+        if (!question) return;
+        outEl.textContent = 'Thinking...';
+        try {
+          const data = await api.ask(question, langEl.value);
+          outEl.textContent = data.answer || 'No reply received.';
+        } catch {
+          outEl.textContent = 'Free quota is busy or offline. Please try again shortly.';
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+
+
 
