@@ -208,13 +208,12 @@
           const pin = document.getElementById('mwPinInput').value;
           const st = document.getElementById('mwGateStatus');
           if (pin !== '2026') { st.textContent = 'Invalid Master PIN.'; return; }
-          persist();
-          this.openModal('mwDashModal')
-        };
-        };
+                persist();
+      this.openModal('mwDashModal');
+      };
       document.body.setAttribute('data-theme', state.theme);
       persist();
-      </script>
+    </script>
 
 <template id="mwPart2Template">
   <div class="mw-p2-wrap">
