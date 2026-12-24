@@ -1031,7 +1031,6 @@
   ];
 
   lock.state.bookings = Array.isArray(lock.state.bookings) ? lock.state.bookings : [];
-
   function getRegionMeta() {
     const reg = lock.state.region || { code: 'US', currency: 'USD', rate: 1 };
     return (
@@ -1047,7 +1046,6 @@
     const service = document.getElementById('mwP4ServiceType')?.value || 'Standard Booking';
     const km = Math.max(1, Number(document.getElementById('mwP4DistanceKm')?.value || 50));
     const tons = Math.max(0, Number(document.getElementById('mwP4WeightTon')?.value || 1));
-
     const preview = document.getElementById('mwP4RatePreview');
     if (!name || !origin || !destination) {
       if (preview) preview.textContent = 'Please fill Customer Name, Pickup, and Drop-off.';
@@ -1059,7 +1057,6 @@
     const baseUsd = (35 + km * 1.35 + tons * 18) * serviceMultiplier;
     const localAmount = (baseUsd * reg.rate).toFixed(2);
     const trackingId = `AMW-${Date.now().toString().slice(-6)}`;
-
     const entry = {
       id: trackingId,
       name,
@@ -1078,7 +1075,6 @@
     lock.state.bookings.unshift(entry);
     lock.state.bookings = lock.state.bookings.slice(0, 100);
     lock.persist();
-
     if (preview) {
       preview.textContent = `Confirmed ${trackingId} • ${service} • ${origin} -> ${destination} • Estimated Total: ${reg.currency} ${localAmount} (${reg.code})`;
     }
@@ -1131,7 +1127,6 @@
     if (!grid) return;
     const q = (document.getElementById('mwP4AppSearch')?.value || '').trim().toLowerCase();
     const region = document.getElementById('mwP4AppRegion')?.value || 'all';
-
     const items = APPS.filter(app => {
       const regionMatch = region === 'all' || app.region === region || app.region === 'global';
       const queryMatch = !q || app.name.toLowerCase().includes(q) || app.region.toLowerCase().includes(q);
@@ -2149,5 +2144,77 @@
 })();
 </script>
 <!-- AMW_BOTTOM_LOCK_END -->
+  
+<script id="amw-2part-wire">
+(function () {
+  var W = "__AMW_2PART_WIRE_V1__";
+  if (window[W]) return;
+  window[W] = true;
+  try {
+    function safeMove(target, selector) {
+      if (!target) return null;
+      var el = document.querySelector(selector);
+      if (el && !el.closest("[data-log-viewer], .log-panel, #console-logs") && el !== target) {
+        target.appendChild(el);
+        return el;
+      }
+      return null;
+    }
+    var topBox = document.getElementById("amw-top-3-tools");
+    var linkBox = document.getElementById("amw-part-links");
+    var botBox = document.getElementById("amw-bottom-3-tools");
+
+    safeMove(topBox, "#amw-ai-tool, [data-ai-tool]");
+    safeMove(topBox, "#amw-biz-kit, [data-biz-kit]");
+    safeMove(topBox, "#amw-ad-slot, [data-ad-slot]");
+
+    var hubs = Array.prototype.slice.call(document.querySelectorAll(".mw-studio-hub, [data-mw-studio-hub], #mwStudioHub"));
+    if (botBox && hubs.length) {
+      botBox.appendChild(hubs[0]);
+      for (var i = 1; i < hubs.length; i++) {
+        if (!hubs[i].closest("[data-log-viewer], .log-panel, #console-logs")) hubs[i].remove();
+      }
+    }
+
+    var bottomBar = document.querySelector("footer nav, .bottom-nav, [data-bottom-nav]");
+    if (linkBox && bottomBar && !bottomBar.closest("[data-log-viewer], .log-panel, #console-logs")) {
+      linkBox.appendChild(bottomBar.cloneNode(true));
+    }
+  } catch (_) {}
+  window[W] = "WIRED_OK";
+})();
+</script>        
+
+
+ <script id="amw-2part-match">
+(function () {
+  var M = "__AMW_2PART_MATCH_V1__";
+  if (window[M]) return;
+  window[M] = true;
+  try {
+    var topBox = document.getElementById("amw-top-3-tools");
+    var botBox = document.getElementById("amw-bottom-3-tools");
+    function isLog(el) {
+      return !el || !!el.closest("[data-log-viewer], .log-panel, #console-logs");
+    }
+    function moveByText(box, words) {
+      if (!box) return;
+      var nodes = document.querySelectorAll("section, div, article, form");
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (isLog(el) || box.contains(el) || el.contains(box)) continue;
+        var t = (el.innerText || "").slice(0, 120);
+        if (words.some(function (w) { return t.indexOf(w) !== -1; })) {
+          box.appendChild(el);
+          break;
+        }
+      }
+    }
+    moveByText(topBox, ["Reels & Social Kits", "Ask any question", "Account & Hidden Master Gate"]);
+    moveByText(botBox, ["MW Studio Hub", "Photo Filter Settings"]);
+  } catch (_) {}
+   window[M] = "MATCHED_OK";
+})();
+</script>
 
   
