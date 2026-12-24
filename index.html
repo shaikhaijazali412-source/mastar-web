@@ -1,31 +1,93 @@
-<!DOCTYPE html>
-<html lang="en" class="notranslate">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="google" content="notranslate" />
-  <title>Advance Master Web — Part 1</title>
-  <style>
-    :root {
-      --bg: #eef2f7;
-      --glass: rgba(255, 255, 255, 0.80);
-      --glass-strong: rgba(255, 255, 255, 0.95);
-      --border: rgba(15, 23, 42, 0.14);
-      --ink: #0f172a;
-      --muted: #475569;
-      --accent: #d97706;
-      --danger: #b91c1c;
-      --ok: #047857;
-    }
-    body[data-theme="dark"] {
-      --bg: #0b1120;
-      --glass: rgba(15, 23, 42, 0.82);
-      --glass-strong: rgba(15, 23, 42, 0.96);
-      --border: rgba(255, 255, 255, 0.16);
-      --ink: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-    }
+<style>
+  .mw-brand-vip {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: radial-gradient(circle at top left, rgba(56, 232, 255, 0.14), rgba(14, 22, 36, 0.92));
+    border: 1px solid rgba(255, 224, 138, 0.35);
+  }
+  .mw-brand-title {
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    background: linear-gradient(90deg, #ffe08a, #5ce1ff, #ff79d8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .mw-brand-sub {
+    font-size: 12px;
+    color: #dbeafe;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .mw-vip-pill {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #f5c451, #e09f24);
+    color: #0b1220;
+  }
+</style>
+
+<div class="mw-brand-vip" aria-label="Advance Master Web Part 1">
+  <svg class="mw-m-monogram" viewBox="0 0 160 120" width="96" height="72" role="img" aria-label="M Monogram">
+    <defs>
+      <linearGradient id="mwGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffe08a" />
+        <stop offset="50%" stop-color="#d4a038" />
+        <stop offset="100%" stop-color="#7ce8ff" />
+      </linearGradient>
+      <linearGradient id="mwNeonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9b6bff" />
+        <stop offset="55%" stop-color="#38e8ff" />
+        <stop offset="100%" stop-color="#ff6fd8" />
+      </linearGradient>
+    </defs>
+    <path d="M14 78 C24 54, 42 44, 54 48 L44 66 C34 65, 25 72, 14 78 Z" fill="url(#mwNeonGrad)" opacity="0.9" />
+    <path d="M146 78 C136 54, 118 44, 106 48 L116 66 C126 65, 135 72, 146 78 Z" fill="url(#mwNeonGrad)" opacity="0.9" />
+    <polygon points="80,8 89,22 80,34 71,22" fill="url(#mwGoldGrad)" />
+    <path d="M36 96 L48 28 L80 68 L112 28 L124 96 L106 96 L99 58 L80 84 L61 58 L54 96 Z"
+          fill="url(#mwGoldGrad)" stroke="#142033" stroke-width="2.5" stroke-linejoin="round" />
+  </svg>
+  <div class="mw-brand-meta">
+    <div class="mw-brand-title">ADVANCE MASTER WEB</div>
+    <div class="mw-brand-sub">PART 1 <span class="mw-vip-pill">VIP FINSI</span></div>
+  </div>
+</div>
+
+<script>
+ document.body.setAttribute('data-theme', state.theme);
+  persist();
+</script>
+
+<style>
+  :root {
+    --bg: #eef2f7;
+    --glass: rgba(255, 255, 255, 0.80);
+    --glass-strong: rgba(255, 255, 255, 0.95);
+    --border: rgba(15, 23, 42, 0.14);
+    --ink: #0f172a;
+    --muted: #475569;
+    --accent: #d97706;
+    --danger: #b91c1c;
+    --ok: #047857;
+  }
+
+  body[data-theme="dark"] {
+    --bg: #0b1120;
+    --glass: rgba(15, 23, 42, 0.82);
+    --glass-strong: rgba(15, 23, 42, 0.96);
+    --border: rgba(255, 255, 255, 0.16);
+    --ink: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+  }
+</style>99
+
+  <style id="mwCoreCssLock" data-mw-lock="v2.1">
     * { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -70,7 +132,14 @@
     .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 9px 6px; z-index: 60; border-radius: 0; }
     .bottom-bar button { background: transparent; border: none; color: var(--ink); font-weight: 700; cursor: pointer; }
   </style>
+
+  <script data-mw-css-lock="true">
+    (() => {
+      window.__MW_CSS_LOCK__ = Object.freeze({ id: 'mwCoreCssLock', version: '2.1', locked: true });
+    })();
+  </script>
 </head>
+
 <body data-theme="glass">
   <div class="mw-wrap">
     <header class="glass top-bar">
@@ -83,8 +152,7 @@
       </div>
       <div class="top-controls">
         <input id="mwGlobalSearch" style="min-width:210px;" placeholder="Global search..." oninput="window.__MW_LOCK__.search(this.value)" />
-        <select id="mwRegionSelect" onchange="window.__MW_LOCK__.setRegion(this.value)">
-          <option value="US|USD|1">USA (USD $)</option>
+        <select id="mwRegionSelect" onchange="window.__MW_LOCK__.setRegion(this.value)t         <option value="US|USD|1">USA (USD $)</option>
           <option value="GB|GBP|0.79">UK (GBP £)</option>
           <option value="EU|EUR|0.92">Europe (EUR €)</option>
           <option value="AE|AED|3.67">UAE (AED)</option>
