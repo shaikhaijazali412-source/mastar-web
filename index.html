@@ -1778,43 +1778,51 @@
       Object.defineProperty(window, '__MW_GLOBAL_LOCK__', {
         writable: false,
         configurable: false
-      });
+      })  
 
-      const langEl = document.getElementById('mwLangSelect');
+       const langEl = document.getElementById('mwLangSelect');
       const qEl = document.getElementById('mwQuestion');
       const btnEl = document.getElementById('mwSendBtn');
       const outEl = document.getElementById('mwAnswer');
       const googleBtn = document.getElementById('mwGoogleSignInBtn');
 
       const applyDirection = () => {
-        const isRtl = RTL_LOCALES.includes(langEl.value);
-        outEl.dir = isRtl ? 'rtl' : 'ltr';
-        qEl.dir = isRtl ? 'rtl' : 'ltr';
+        const currentLang = langEl ? langEl.value : 'en-US';
+        const isRtl = RTL_LOCALES.includes(currentLang);
+        if (outEl) outEl.dir = isRtl ? 'rtl' : 'ltr';
+        if (qEl) qEl.dir = isRtl ? 'rtl' : 'ltr';
       };
 
-      langEl.addEventListener('change', applyDirection);
+      if (langEl) {
+        langEl.addEventListener('change', applyDirection);
+      }
       applyDirection();
 
-      googleBtn.addEventListener('click', () => {
-        // Replace with your real Google Identity Services (GIS) OAuth callback
-        api.setGoogleUser('google-user@example.com');
-      });
+      if (googleBtn) {
+        googleBtn.addEventListener('click', () => {
+          // Replace with your real Google Identity Services (GIS) OAuth callback
+          api.setGoogleUser('google-user@example.com');
+        });
+      }
 
-      btnEl.addEventListener('click', async () => {
-        const question = qEl.value.trim();
-        if (!question) return;
-        outEl.textContent = 'Thinking...';
-        try {
-          const data = await api.ask(question, langEl.value);
-          outEl.textContent = data.answer || 'No reply received.';
-        } catch {
-          outEl.textContent = 'Free quota is busy or offline. Please try again shortly.';
-        }
-      });
+      if (btnEl) {
+        btnEl.addEventListener('click', async () => {
+          const question = qEl ? qEl.value.trim() : '';
+          if (!question) return;
+          if (outEl) outEl.textContent = 'Thinking...';
+          try {
+            const locale = langEl ? langEl.value : 'en-US';
+            const data = await api.ask(question, locale);
+            if (outEl) outEl.textContent = data.answer || 'No reply received.';
+          } catch {
+            if (outEl) outEl.textContent = 'Free quota is busy or offline. Please try again shortly.';
+          }
+        });
+      }
     })();
   </script>
 </body>
 </html>
-
+    
 
 
