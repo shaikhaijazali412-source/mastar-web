@@ -1827,7 +1827,247 @@
 </body>
 </html>
   
-    
+ <script id="mw-global-safe-guard">
+  (function () {
+    if (window.__MW_GLOBAL_GUARD_READY__) return;
+    window.__MW_GLOBAL_GUARD_READY__ = true;
 
+    const hasExistingLock = Boolean(
+      window.__MW_GLOBAL_LOCK__ ||
+      window.__MW_STUDIO_LOCK__ ||
+      window.__MW_ALL_IN_ONE_LOCK__
+    );
+
+    if (!hasExistingLock) {
+      window.addEventListener(
+        "beforeinstallprompt",
+        function (e) {
+          e.preventDefault();
+          window.__MW_INSTALL_EVENT__ = e;
+        },
+        { once: true }
+      );
+    }
+
+    function hideRawCodeBoxes() {
+      const boxes = document.querySelectorAll("[data-mw-raw-guard], #mwRawGuardBox");
+      boxes.forEach(function (box) {
+        const txt = box.textContent || "";
+        if (/quickImageHeuristic|modCheckMedia|ctx\.getImageData/.test(txt)) {
+          box.style.display = "none";
+        }
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", hideRawCodeBoxes, { once: true });
+    } else {
+      hideRawCodeBoxes();
+    }
+  })();
+</script>
+
+
+<!DOCTYPE html>
+<html lang="sd" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADVANCE MASTER WEB — Studio Hub</title>
+  <meta name="theme-color" content="#141830" />
+  <style id="mw-glass-ui-style">
+    :root {
+      --mw-bg-1: #0b1021;
+      --mw-bg-2: #1c153f;
+      --mw-glass: rgba(255, 255, 255, 0.09);
+      --mw-border: rgba(255, 255, 255, 0.24);
+      --mw-text: #f8faff;
+      --mw-muted: #d4defc;
+      --mw-grad: linear-gradient(90deg, #ffe08a, #5ce1ff, #ff79d8, #9b8cff);
+    }
+
+    * { box-sizing: border-box; }
+
+    body.mw-glass-body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--mw-text);
+      background:
+        radial-gradient(circle at 14% 14%, rgba(92, 225, 255, 0.24), transparent 38%),
+        radial-gradient(circle at 86% 18%, rgba(255, 121, 216, 0.22), transparent 40%),
+        linear-gradient(160deg, var(--mw-bg-1), var(--mw-bg-2));
+      padding: 14px;
+    }
+
+    .mw-container { max-width: 1040px; margin: 0 auto; display: grid; gap: 14px; }
+
+    .mw-glass-card {
+      background: var(--mw-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--mw-border);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+    }
+
+    .mw-top {
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mw-brand { display: flex; align-items: center; gap: 12px; }
+
+    .mw-mono {
+      width: 52px; height: 52px; border-radius: 15px;
+      display: grid; place-items: center; font-weight: 900; font-size: 25px;
+      color: #0b1021; background: var(--mw-grad);
+    }
+
+    .mw-title {
+      margin: 0; font-size: clamp(20px, 3.8vw, 28px); font-weight: 900;
+      background: var(--mw-grad); -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+    }
+
+    .mw-sub { margin: 4px 0 0; font-size: 13px; color: var(--mw-muted); }
+
+    .mw-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    .mw-btn {
+      border: 1px solid var(--mw-border);
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--mw-text);
+      padding: 9px 14px; border-radius: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .mw-btn.install { border: none; color: #0b1021; background: var(--mw-grad); }
+
+    .mw-settings {
+      display: none; padding: 14px 20px;
+      border-top: 1px solid var(--mw-border);
+      background: rgba(180, 175, 165, 0.18);
+      font-size: 14px;
+    }
+    .mw-settings.open { display: block; }
+
+    .mw-frame { width: 100%; height: 540px; border: 0; display: block; }
+    .mw-fallback { display: none; padding: 18px; text-align: center; color: var(--mw-muted); }
+    .mw-duplicate-amw { display: none !important; }
+  </style>        
+</head>
+<div class="mw-glass-body" dir="rtl">
+  <div class="mw-container">
+    <section class="mw-glass-card">
+      <header class="mw-top">
+        <div class="mw-brand">
+          <div class="mw-mono">M</div>
+          <div>
+            <h1 class="mw-title">ADVANCE MASTER WEB</h1>
+            <p class="mw-sub">25 Languages • Google Sign-In Only • Zero Billing • Client-Side</p>
+          </div>
+        </div>
+        <div class="mw-controls">
+          <select id="mwLangPicker" class="mw-btn" aria-label="Language">
+            <option value="sd">سنڌي (SD)</option>
+            <option value="en">English (EN)</option>
+            <option value="ur">اردو (UR)</option>
+            <option value="ar">العربية (AR)</option>
+            <option value="hi">हिन्दी (HI)</option>
+            <option value="fr">Français (FR)</option>
+            <option value="de">Deutsch (DE)</option>
+            <option value="es">Español (ES)</option>
+            <option value="tr">Türkçe (TR)</option>
+            <option value="zh">中文 (ZH)</option>
+          </select>
+          <button id="mwGlassBtn" class="mw-btn" type="button">شيشي سيٽنگ</button>
+          <button id="mwInstallBtn" class="mw-btn install" type="button">انسٽال ڪريو</button>
+        </div>
+      </header>
+      <div id="mwGlassPanel" class="mw-settings" dir="rtl">
+        <strong>گلاس سيٽنگ:</strong> رنگين شيشي وارو موڊ فعال آهي. بغير OTP يا CNIC جي، اسٽوڊيو هب هيٺ کليل آهي.
+      </div>
+    </section>
+
+    <section class="mw-glass-card">
+      <iframe id="mwStudioFrame" class="mw-frame" src="./studio-hub.html" title="MW Studio Hub"></iframe>
+      <div id="mwFrameFallback" class="mw-fallback" dir="rtl">
+      <code>studio-hub.html</code> ).
+      </div>
+    </section>
+  </div>
+</div>
+
+
+  <script>
+    (function () {
+      if (window.__MW_SHELL_BOOTED__) return;
+      window.__MW_SHELL_BOOTED__ = true;
+
+      const btn = document.getElementById("mwGlassBtn");
+      const panel = document.getElementById("mwGlassPanel");
+      if (btn && panel) btn.addEventListener("click", () => panel.classList.toggle("open"));
+
+      const picker = document.getElementById("mwLangPicker");
+      if (picker) {
+        picker.addEventListener("change", () => {
+          const lang = picker.value;
+          document.documentElement.lang = lang;
+          document.documentElement.dir = ["sd", "ur", "ar"].includes(lang) ? "rtl" : "ltr";
+        });
+      }
+
+      const manifestData = {
+        name: "ADVANCE MASTER WEB",
+        short_name: "MasterWeb",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0b1021",
+        theme_color: "#1c153f",
+        icons: []
+      };
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = "data:application/manifest+json," + encodeURIComponent(JSON.stringify(manifestData));
+      document.head.appendChild(link);
+
+      let localPrompt = null;
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        localPrompt = e;
+        window.__MW_INSTALL_EVENT__ = e;
+      }, { once: true });
+
+      const installBtn = document.getElementById("mwInstallBtn");
+      if (installBtn) {
+        installBtn.addEventListener("click", async () => {
+          const evt = localPrompt || window.__MW_INSTALL_EVENT__;
+          if (evt && typeof evt.prompt === "function") {
+            evt.prompt();
+            await evt.userChoice;
+            localPrompt = null;
+          } else {
+            alert("براؤزر مينيو مان 'Install app' يا 'Add to Home screen' چونڊيو.");
+          }
+        });
+      }
+
+      const frame = document.getElementById("mwStudioFrame");
+      const fallback = document.getElementById("mwFrameFallback");
+      if (frame && fallback) {
+        frame.addEventListener("error", () => {
+          frame.style.display = "none";
+          fallback.style.display = "block";
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
  
 
