@@ -1,3 +1,117 @@
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google" content="notranslate" />
+  <title>Advance Master Web — Part 1 VIP FINSI</title>
+  <style id="mwCoreCssLock" data-mw-lock="v2.1">
+    :root {
+      --bg: #eef2f7;
+      --glass: rgba(255, 255, 255, 0.80);
+      --glass-strong: rgba(255, 255, 255, 0.95);
+      --border: rgba(15, 23, 42, 0.14);
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #d97706;
+      --danger: #b91c1c;
+      --ok: #047857;
+    }
+
+    body[data-theme="dark"] {
+      --bg: #0b1120;
+      --glass: rgba(15, 23, 42, 0.82);
+      --glass-strong: rgba(15, 23, 42, 0.96);
+      --border: rgba(255, 255, 255, 0.16);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0 0 84px 0;
+      width: 100%;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top left, rgba(217, 119, 6, 0.16), transparent 45%), var(--bg);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .mw-brand-vip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: radial-gradient(circle at top left, rgba(56, 232, 255, 0.14), rgba(14, 22, 36, 0.92));
+      border: 1px solid rgba(255, 224, 138, 0.35);
+    }
+    .mw-brand-title {
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #ffe08a, #5ce1ff, #ff79d8);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .mw-brand-sub {
+      font-size: 12px;
+      color: #dbeafe;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mw-vip-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #f5c451, #e09f24);
+      color: #0b1220;
+    }
+
+    .mw-wrap { max-width: 980px; margin: 0 auto; padding: 12px; }
+    .glass {
+      background: var(--glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(2, 6, 23, 0.1);
+    }
+    .top-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: radial-gradient(circle at 30% 25%, rgba(92, 225, 255, 0.25), rgba(11, 18, 32, 0.96));
+      color: #ffe08a; font-weight: 900; display: grid; place-items: center;
+      border: 1px solid rgba(255, 224, 138, 0.55);
+      box-shadow: 0 0 18px rgba(92, 225, 255, 0.2);
+    }
+    .top-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .nav-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; padding: 10px; margin: 12px 0; }
+    .nav-tabs button, .btn {
+      border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink);
+      padding: 8px 13px; border-radius: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .nav-tabs button.active, .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .panel { display: none; padding: 18px; }
+    .panel.active { display: block; }
+    .out { margin-top: 10px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(148, 163, 184, 0.12); }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.65); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 90; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { width: 100%; max-width: 760px; max-height: 86vh; overflow: auto; padding: 18px; }
+    input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink); }
+    .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 9px 6px; z-index: 60; border-radius: 0; }
+    .bottom-bar button { background: transparent; border: none; color: var(--ink); font-weight: 700; cursor: pointer; }
+  </style>
+  <script data-mw-css-lock="true">
+    (() => {
+      window.__MW_CSS_LOCK__ = Object.freeze({ id: 'mwCoreCssLock', version: '2.1', locked: true });
+    })();
+  </script>
+</head>
+
 <style>
   .mw-brand-vip {
     display: inline-flex;
@@ -32,29 +146,27 @@
   }
 </style>
 
-<div class="mw-brand-vip" aria-label="Advance Master Web Part 1">
-  <svg class="mw-m-monogram" viewBox="0 0 160 120" width="96" height="72" role="img" aria-label="M Monogram">
-    <defs>
-      <linearGradient id="mwGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#ffe08a" />
-        <stop offset="50%" stop-color="#d4a038" />
-        <stop offset="100%" stop-color="#7ce8ff" />
-      </linearGradient>
-      <linearGradient id="mwNeonGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#9b6bff" />
-        <stop offset="55%" stop-color="#38e8ff" />
-        <stop offset="100%" stop-color="#ff6fd8" />
-      </linearGradient>
-    </defs>
-    <path d="M14 78 C24 54, 42 44, 54 48 L44 66 C34 65, 25 72, 14 78 Z" fill="url(#mwNeonGrad)" opacity="0.9" />
-    <path d="M146 78 C136 54, 118 44, 106 48 L116 66 C126 65, 135 72, 146 78 Z" fill="url(#mwNeonGrad)" opacity="0.9" />
-    <polygon points="80,8 89,22 80,34 71,22" fill="url(#mwGoldGrad)" />
-    <path d="M36 96 L48 28 L80 68 L112 28 L124 96 L106 96 L99 58 L80 84 L61 58 L54 96 Z"
-          fill="url(#mwGoldGrad)" stroke="#142033" stroke-width="2.5" stroke-linejoin="round" />
-  </svg>
-  <div class="mw-brand-meta">
+<div class="brand mw-brand-vip">
+  <div class="monogram" aria-label="Advance Master Web M Monogram">
+    <svg viewBox="0 0 64 64" width="44" height="44" role="img">
+      <defs>
+        <linearGradient id="mwGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ffe08a" />
+          <stop offset="55%" stop-color="#5ce1ff" />
+          <stop offset="100%" stop-color="#ff79d8" />
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="27" fill="none" stroke="url(#mwGoldGrad)" stroke-width="2" opacity="0.85" />
+      <path d="M12 46 L19 18 L32 36 L45 18 L52 46 L45 46 L42 30 L32 44 L22 30 L19 46 Z" fill="url(#mwGoldGrad)" />
+      <path d="M9 28 L17 24 L14 33 Z M55 28 L47 24 L50 33 Z" fill="#ffe08a" />
+    </svg>
+  </div>
+  <div>
     <div class="mw-brand-title">ADVANCE MASTER WEB</div>
-    <div class="mw-brand-sub">PART 1 <span class="mw-vip-pill">VIP FINSI</span></div>
+    <div class="mw-brand-sub">
+      <span>PART 1</span>
+      <span class="mw-vip-pill">VIP FINSI</span>
+    </div>
   </div>
 </div>
 
