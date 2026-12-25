@@ -2221,4 +2221,18 @@
   window[M] = "MATCHED_OK";
 })();
 </script>
-  
+
+
+  <script>
+(function () {
+  if (window.__AMW_DEDUP_LINK_LOCK_V1__) return;
+  Object.defineProperty(window, "__AMW_DEDUP_LINK_LOCK_V1__", {
+    value: "LOCKED_OK",
+    writable: false,
+    configurable: false
+  });
+  var s = document.createElement("script");
+  s.src = "dedup-lock.js";
+  document.body.appendChild(s);
+})();
+  </script>
