@@ -35,7 +35,7 @@ window.__AMW_DEDUP_GLOBAL_V2__ = true;
         if (isSafeArea(el)) return false;
         var txt = el.innerText || "";
         return (
-          txt.indexOf("MW Studio Hub v2.2") !== -1 &&
+          txt.indexOf("MW Studio Hub") !== -1 &&
           txt.indexOf("Photo Filter Settings") !== -1
         );
       });
