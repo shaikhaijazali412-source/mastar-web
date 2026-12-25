@@ -2261,36 +2261,4 @@
    })();
 </script>   
 
-  <script>
-(function () {
-  function amwDiagReport() {
-    const locks = Object.keys(window).filter((k) =>
-      /lock|amw|match|hub|gate|interval|obs/i.test(k)
-    );
-    const hubs = Array.from(document.querySelectorAll('*')).filter((el) =>
-      (el.textContent || '').includes('MW Studio Hub v2.2')
-    );
-    const fixedOrHidden = Array.from(document.querySelectorAll('*')).filter((el) => {
-      const s = getComputedStyle(el);
-      return s.position === 'fixed' || s.position === 'sticky' || (el.getAttribute('style') || '').includes('display');
-    });
 
-    const box = document.createElement('pre');
-    box.id = 'amw-diag-box';
-    box.style.cssText =
-      'position:fixed;bottom:0;left:0;right:0;max-height:42vh;overflow:auto;z-index:999999;' +
-      'background:#111;color:#0f0;font-size:11px;padding:10px;border-top:2px solid #f90;direction:ltr;text-align:left;';
-    box.textContent =
-      'AMW DIAGNOSIS\n' +
-      'Window keys: ' + JSON.stringify(locks) + '\n' +
-      'MW Studio Hub matches: ' + hubs.length + '\n' +
-      'Inline/Fixed nodes: ' + fixedOrHidden.length + '\n' +
-      'Duplicate headers: ' + document.querySelectorAll('header, .amw-top-bar').length;
-
-    document.body.appendChild(box);
-    console.log('AMW_DIAG', { locks, hubsCount: hubs.length, fixedCount: fixedOrHidden.length });
-      }
-
-      window.addEventListener('load', () => setTimeout(amwDiagReport, 800));
-})();
-</script
