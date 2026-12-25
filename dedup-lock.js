@@ -32,7 +32,7 @@ window.__AMW_DEDUP_GLOBAL_V2__ = true;
       );
 
       var matches = all.filter(function (el) {
-        if (isSafeArea(el)) return false;
+        if (window.__mwDedupLockV9) return; window.__mwDedupLockV9 = true;
         var txt = el.innerText || "";
         return (
           txt.indexOf("MW Studio Hub") !== -1 &&
