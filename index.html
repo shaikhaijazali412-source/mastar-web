@@ -2284,3 +2284,25 @@ if(!(e.innerText||'').trim()&&e.offsetHeight>120&&!e.querySelector('input,button
 });
 })();
 </script>
+
+ <script>
+(function(){
+if(document.getElementById('amw-fix4'))return;
+let x=document.createElement('div');x.id='amw-fix4';x.style.display='none';document.body.appendChild(x);
+let s=document.createElement('style');
+s.innerHTML=`
+button{position:static!important;float:none!important}
+body{padding-bottom:70px!important}
+canvas{max-height:260px!important}
+`;
+document.head.appendChild(s);
+function clean(){
+document.querySelectorAll('div,section').forEach(e=>{
+let t=(e.innerText||'').trim();
+if(e.offsetHeight>180&&t.length<5&&!e.querySelector('input,button,select,textarea'))e.style.display='none';
+if(t==='99')e.style.display='none';
+});
+}
+clean();setTimeout(clean,800);setTimeout(clean,2000);
+})();
+ </script>
