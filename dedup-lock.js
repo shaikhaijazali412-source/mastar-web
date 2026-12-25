@@ -1,4 +1,5 @@
-<script id="amw-global-dedup-lock-v2">
+
+window.__AMW_DEDUP_GLOBAL_V2__ = true;
 (function () {
   var K = "__AMW_DEDUP_LOCK_V2__";
   if (window[K]) return;
