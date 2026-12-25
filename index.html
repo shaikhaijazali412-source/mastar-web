@@ -245,7 +245,8 @@
     input, select { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1px solid var(--border); background: var(--glass-strong); color: var(--ink); }
     .bottom-bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-around; padding: 9px 6px; z-index: 60; border-radius: 0; }
     .bottom-bar button { background: transparent; border: none; color: var(--ink); font-weight: 700; cursor: pointer; }
-  </style>
+     </style>
+  
 
   <script data-mw-css-lock="true">
     (() => {
@@ -289,45 +290,55 @@
     </nav>
 
     <!-- Mount slots for Parts 2 to 5 -->
-    <main id="mwPartsHost">
-      <section class="glass panel" data-panel="p2" id="mwSlotP2"><div class="out">Part 2 slot ready (AI Studio & 26-Language Translator).</div></section>
-      <section class="glass panel" data-panel="p3" id="mwSlotP3"><div class="out">Part 3 slot ready (48 Filters, Video Studio, Templates & Compressor).</div></section>
-      <section class="glass panel" data-panel="p4" id="mwSlotP4"><div class="out">Part 4 slot ready (Booking, Lori, Region Currency & Social Links).</div></section>
-      <section class="glass panel" data-panel="p5" id="mwSlotP5"><div class="out">Part 5 slot ready (About, Zero-Adult Policy, Abuse Report & Backup).</div></section>
-      <section class="glass panel active" data-panel="p1" id="mwSlotP1">
-        <h3>Account & Hidden Master Gate</h3>
-        <input id="mwPinInput" type="password" placeholder="Enter Master PIN (default: 2026)" />
-        <div class="top-controls" style="margin-top:8px;">
-          <button class="btn btn-primary" onclick="window.__MW_LOCK__.openDashboard()">Open Hidden Master Dashboard</button>
-        </div>
-        <div class="out" id="mwGateStatus">Master dashboard stays hidden until PIN verification.</div>
-      </section>
-    </main>
-  </div>
+<main id="mwPartsHost">
+  <section class="glass panel" data-panel="p2" id="mwSlotP2"><div class="out">Part 2 slot ready (AI Studio &amp; 26-Language Translator).</div></section>
+  <section class="glass panel" data-panel="p3" id="mwSlotP3"><div class="out">Part 3 slot ready (48 Filters, Video Studio, Templates &amp; Compressor).</div></section>
+  <section class="glass panel" data-panel="p4" id="mwSlotP4"><div class="out">Part 4 slot ready (Booking, Lori, Region Currency &amp; Social Links).</div></section>
+  <section class="glass panel" data-panel="p5" id="mwSlotP5"><div class="out">Part 5 slot ready (About, Zero-Adult Policy, Abuse Report &amp; Backup).</div></section>
+  <section class="glass panel active" data-panel="p1" id="mwSlotP1">
+    <h3>Account &amp; Hidden Master Gate</h3>
+    <input id="mwPinInput" type="password" placeholder="Enter Master PIN (default: 2026)">
+    <div class="top-controls"><button class="btn btn-primary" onclick="window.__MW_LOCK__.openDashboard()">Open Hidden Master Dashboard</button></div>
+    <div class="out" id="mwGateStatus">Master dashboard stays hidden until PIN verification.</div>
+  </section>
+</main>
+</div>
 
-  <div class="modal-backdrop" id="mwSettingsModal">
-    <div class="glass modal-card">
-      <h3>Glass Settings</h3>
-      <div class="out">Single Lock: window.__MW_LOCK__ • Language: English • Region Billing: Dynamic</div>
-      <button class="btn" style="margin-top:10px;" onclick="window.__MW_LOCK__.closeModal('mwSettingsModal')">Close</button>
-    </div>
+<div class="modal-backdrop" id="mwSettingsModal">
+  <div class="glass modal-card">
+    <h3>Glass Settings</h3>
+    <div class="out">Single Lock: window.__MW_LOCK__ • Language: English • Region Billing: Dynamic</div>
+    <button class="btn" onclick="window.__MW_LOCK__.closeModal('mwSettingsModal')">Close</button>
   </div>
+</div>
 
-  <div class="modal-backdrop" id="mwDashModal">
-    <div class="glass modal-card">
-      <h3>Hidden Master Dashboard</h3>
-      <div class="out" id="mwDashStats">Ready.</div>
-      <button class="btn" style="margin-top:10px;" onclick="window.__MW_LOCK__.closeModal('mwDashModal')">Close</button>
-    </div>
+<div class="modal-backdrop" id="mwDashModal">
+  <div class="glass modal-card">
+    <h3>Hidden Master Dashboard</h3>
+    <div class="out" id="mwDashStats">Ready.</div>
+    <button class="btn" onclick="window.__MW_LOCK__.closeModal('mwDashModal')">Close</button>
   </div>
+</div>
 
-  <nav class="glass bottom-bar">
-    <button onclick="window.__MW_LOCK__.tab('p2')">AI</button>
-    <button onclick="window.__MW_LOCK__.tab('p3')">Filters</button>
-    <button onclick="window.__MW_LOCK__.tab('p4')">Booking</button>
-    <button onclick="window.__MW_LOCK__.tab('p1')">Gate</button>
-  </nav>
-  
+<nav class="glass bottom-bar">
+  <button onclick="window.__MW_LOCK__.tab('p2')">AI</button>
+  <button onclick="window.__MW_LOCK__.tab('p3')">Filters</button>
+  <button onclick="window.__MW_LOCK__.tab('p4')">Booking</button>
+  <button onclick="window.__MW_LOCK__.tab('p1')">Gate</button>
+</nav>
+
+<style id="amw-newstyle">
+#mwPartsHost{display:flex;flex-direction:column;gap:8px}
+[data-panel]{display:none!important;margin:0!important;min-height:0!important;border-radius:18px}
+[data-panel].active{display:block!important}
+.modal-backdrop{display:none;position:fixed;inset:0;z-index:9999;align-items:center;justify-content:center;background:rgba(0,0,0,.65)}
+.modal-backdrop.open{display:flex}
+.modal-card{width:92%;max-width:420px;padding:18px;border-radius:18px}
+.bottom-bar{position:fixed;left:8px;right:8px;bottom:8px;z-index:9998;display:flex;gap:6px;padding:8px;border-radius:16px}
+.bottom-bar button{flex:1;margin:0!important;border-radius:12px}
+body{padding-bottom:76px!important}
+</style>
+
 
   <script>
     (function () {
