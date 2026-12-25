@@ -111,6 +111,7 @@
       window.__MW_CSS_LOCK__ = Object.freeze({ id: 'mwCoreCssLock', version: '2.1', locked: true });
     })();
   </script>
+  
   <style id="mwBrandVipCssLock" data-mw-lock="v2.1">
     .mw-brand-vip {
       display: inline-flex;
@@ -145,9 +146,8 @@
     }
   </style>
 </head>
-<body data-theme="glass">
-  
 
+<body data-theme="glass">
 <div class="brand mw-brand-vip">
   <div class="monogram" aria-label="Advance Master Web M Monogram">
     <svg viewBox="0 0 64 64" width="44" height="44" role="img">
@@ -252,7 +252,6 @@
       window.__MW_CSS_LOCK__ = Object.freeze({ id: 'mwCoreCssLock', version: '2.1', locked: true });
     })();
   </script>
-</head>
 
 <body data-theme="glass">
   <div class="mw-wrap">
@@ -278,9 +277,9 @@
         <button class="btn" onclick="window.__MW_LOCK__.openModal('mwSettingsModal')">Settings</button>
       </div>
     </header>
+    
 
     <div class="out" id="mwSearchResults" style="display:none;"></div>
-
     <nav class="glass nav-tabs" id="mwTabs">
       <button data-part="p2" class="active">AI & Translator</button>
       <button data-part="p3">Media & Filters</button>
@@ -328,6 +327,7 @@
     <button onclick="window.__MW_LOCK__.tab('p4')">Booking</button>
     <button onclick="window.__MW_LOCK__.tab('p1')">Gate</button>
   </nav>
+  
 
   <script>
     (function () {
@@ -354,11 +354,13 @@
 
       document.getElementById('mwTabs').addEventListener('click', e => {
         const btn = e.target.closest('[data-part]');
+      }
+        
         if (btn) setTab(btn.dataset.part);
-      });
+      </script>
       
      
-      window.__MW_LOCK__ = window.__MW_LOCK__ || {
+      <window.__MW_LOCK__ = window.__MW_LOCK__ || {>
         version: '5-part-lock',
         state,
         persist,
@@ -454,9 +456,7 @@
     'Malay','Thai','Vietnamese','Persian','Greek','Swedish'
   ];
   const BLOCKED = ['nsfw','xxx','porn','nude','explicit','adult','onlyfans'];
-
   lock.state.aiHistory = Array.isArray(lock.state.aiHistory) ? lock.state.aiHistory : [];
-
   function flagged(text) {
     const t = String(text || '').toLowerCase();
     return BLOCKED.some(w => t.includes(w));
@@ -471,7 +471,6 @@
   }
 
   lock.p2FilterHistory = renderHistory;
-
   lock.p2RunAI = function () {
     const mode = document.getElementById('mwP2AiMode').value;
     const prompt = document.getElementById('mwP2AiPrompt').value.trim();
@@ -533,47 +532,6 @@
 })();
 </script>
 
-<template id="mwPart3Template">
-  <div class="mw-p3-wrap">
-    <h3>Photo Editor — 48 Filters (10 Free, 38 Locked)</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-      <input id="mwP3FilterSearch" placeholder="Search filter #1..48..." oninput="window.__MW_LOCK__.p3RenderFilters()" />
-      <select id="mwP3FilterTier" onchange="window.__MW_LOCK__.p3RenderFilters()">
-        <option value="all">All (1–48)</option>
-        <option value="free">Free (1–10)</option>
-        <option value="vip">VIP Locked (11–48)</option>
-      </select>
-      <input id="mwP3PhotoFile" type="file" accept="image/*" onchange="window.__MW_LOCK__.p3LoadPhoto(this)" />
-    </div>
-
-    <div id="mwP3FilterGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px;margin-top:10px;"></div>
-
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p3UnlockVip()">Unlock VIP Filters (Region Billing)</button>
-      <button class="btn" onclick="window.__MW_LOCK__.p3ResetPhoto()">Reset Filter</button>
-      <button class="btn" onclick="window.__MW_LOCK__.p3DownloadPhoto()">Download Rendered PNG</button>
-      <button class="btn" onclick="window.__MW_LOCK__.p3ShareText('mwP3PhotoStatus')">Share Status</button>
-    </div>
-
-    <div class="out" id="mwP3PhotoStatus">Active: None (Free) • Upload a safe image to render on Canvas.</div>
-    <div class="out" id="mwP3PhotoBox" style="text-align:center;">
-      <canvas id="mwP3Canvas" style="max-width:100%;max-height:320px;border-radius:12px;display:none;"></canvas>
-      <div id="mwP3PhotoEmpty">No image loaded yet.</div>
-    </div>
-
-    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-
-    <h3>Mini Video Studio</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-      <input id="mwP3VideoFile" type="file" accept="video/*" onchange="window.__MW_LOCK__.p3LoadVideo(this)" />
-      <input id="mwP3Caption" placeholder="Caption overlay..." />
-      <input id="mwP3Trim" placeholder="Trim range (e.g. 00:00 - 00:20)" />
-      <select id="mwP3Aspect">
-        <option value="16:9">16:9 Landscape</option>
-        <option value="9:16">9:16 TikTok / Reels</option>
-        <option value="1:1">1:1 Square</option>
-      </select>
-    </div>
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
       <button class="btn btn-primary" onclick="window.__MW_LOCK__.p3ApplyVideo()">Apply Studio Meta</button>
       <button class="btn" onclick="window.__MW_LOCK__.p3ExportProject()">Export JSON</button>
@@ -952,55 +910,8 @@
      out.innerHTML = `<span style="color:var(--ok);font-weight:700;">PRE-CHECK PASSED:</span> ${file.name}`;
       };
   window.__AMW_MEDIA_GUARD_LOCK__ = 'LOCKED_OK';
-})();
-</script>
-    
-
-<template id="mwPart4Template">
-  <div class="mw-p4-wrap">
-    <h3>Booking, Lori Booking & Multi-Currency Rate Engine</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
-      <input id="mwP4ClientName" placeholder="Customer / Company Name" />
-      <input id="mwP4Phone" placeholder="Contact Phone / WhatsApp" />
-      <input id="mwP4Origin" placeholder="Pickup City / Country" />
-      <input id="mwP4Destination" placeholder="Drop-off City / Country" />
-      <select id="mwP4ServiceType">
-        <option value="Standard Booking">Standard Booking</option>
-        <option value="Lori Booking">Lori Booking</option>
-        <option value="Container Dispatch">Container Dispatch</option>
-        <option value="Express Freight">Express Freight</option>
-      </select>
-      <input id="mwP4DistanceKm" type="number" min="1" placeholder="Distance (KM)" />
-      <input id="mwP4WeightTon" type="number" min="0" step="0.5" placeholder="Load Weight (Tons)" />
-      <input id="mwP4SearchLog" placeholder="Search saved bookings..." oninput="window.__MW_LOCK__.p4RenderBookings()" />
-    </div>
-
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-      <button class="btn btn-primary" onclick="window.__MW_LOCK__.p4CreateBooking()">Confirm & Calculate Rate</button>
-      <button class="btn" onclick="window.__MW_LOCK__.p4ShareBookings()">Share Summary</button>
-      <button class="btn" onclick="window.__MW_LOCK__.p4ExportBookings()">Download JSON</button>
-    </div>
-
-    <div class="out" id="mwP4RatePreview">Region billing active. Rates adapt automatically to selected country currency.</div>
-    <div class="out" id="mwP4BookingList">No bookings recorded yet.</div>
-
-    <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
-
-    <h3>Global Social & Popular Apps Hub</h3>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;">
-      <input id="mwP4AppSearch" placeholder="Search social or regional apps..." oninput="window.__MW_LOCK__.p4RenderApps()" />
-      <select id="mwP4AppRegion" onchange="window.__MW_LOCK__.p4RenderApps()">
-        <option value="all">All Regions</option>
-        <option value="global">Global Core</option>
-        <option value="americas">Americas</option>
-        <option value="europe">Europe</option>
-        <option value="mena">Middle East & Africa</option>
-        <option value="asia">Asia Pacific</option>
-      </select>
-    </div>
-    <div id="mwP4AppsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:10px;"></div>
-  </div>
-</template>
+ })();        
+ </script>    
 
 <script>
 (function () {
