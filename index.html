@@ -2246,3 +2246,22 @@ n.forEach(x=>x.remove());
 })();                   
   </script>
 
+<script>
+(function(){
+if(document.getElementById('amw-fix2'))return;
+let x=document.createElement('div');x.id='amw-fix2';x.style.display='none';document.body.appendChild(x);
+document.body.style.paddingBottom='90px';
+let seen=new Set();
+document.querySelectorAll('section,div').forEach(e=>{
+let t=(e.innerText||'').trim();
+if(t.startsWith('MW Studio Hub v2.2')&&t.length<500){
+if(seen.has('hub'))e.remove();else seen.add('hub');
+}
+if(!t&&e.offsetHeight>180&&!e.querySelector('input,button,video,audio,canvas,img'))e.remove();
+});
+let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n=[];
+while(w.nextNode()){if(/\$\{|textContent|document\.|__MW_LOCK__/.test(w.currentNode.textContent))n.push(w.currentNode)}
+n.forEach(t=>t.remove());
+})();
+</script>
+  
