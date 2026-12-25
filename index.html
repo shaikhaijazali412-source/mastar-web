@@ -2180,9 +2180,50 @@
     window.amwShowTool('translator');
    });
    })();
-</script>   
-
- <script>document.addEventListener('DOMContentLoaded',()=>{document.body.style.overflowX='hidden';let s=new Set();document.querySelectorAll('section,.card').forEach(e=>{let t=e.innerText.trim().slice(0,80);if(s.has(t))e.remove();else s.add(t)});document.querySelectorAll('body *').forEach(e=>{if(e.children.length===0&&/document\.|version:|function/.test(e.innerText||''))e.remove()})})</script>
- <script>document.addEventListener('DOMContentLoaded',()=>{let w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n=[];while(w.nextNode()){let t=w.currentNode.textContent;if(/document\.|version:|__MW_LOCK__|=>|getElementById|classList/.test(t))n.push(w.currentNode)}n.forEach(x=>x.parentElement?.remove());document.querySelector('div,section').forEach(e=>{if(!e.innerText.trim()&&!e.querySelector('input,button,select,img'))e.remove()});win.style.overflowX='hidden'})</script>                
+</script>  
   
+  <script>
+(function(){
+if(document.getElementById('amw-studio'))return;
+let old=document.getElementById('amw-missing'); if(old){let s=old.querySelectorAll('section'); if(s[4])s[4].remove();}
+let d=document.createElement('div');d.id='amw-studio';
+d.innerHTML=`
+<section style="background:#0b1220;color:#fff;margin:14px;padding:16px;border-radius:18px">
+<h2>🎵 Digital Studio</h2><p>Advance Master Web • MW Ask • Online</p>
+<input id="stTopic" placeholder="Song ka naam / topic likho" style="width:100%;padding:12px;margin:6px 0;border-radius:10px;border:0">
+<button id="stLyrics" style="width:100%;padding:12px;margin:5px 0;background:#f59e0b;border:0;border-radius:10px;font-weight:bold">✍️ Lyrics Banao</button>
+<button id="stBeat" style="width:100%;padding:12px;margin:5px 0;background:#f59e0b;border:0;border-radius:10px;font-weight:bold">🥁 Beat Bajao</button>
+<button id="stSong" style="width:100%;padding:12px;margin:5px 0;background:#dc2626;color:#fff;border:0;border-radius:10px;font-weight:bold">🎤 New Song Banao</button>
+<input id="stFile" type="file" accept="audio/*,video/*,image/*" style="width:100%;padding:12px;margin:6px 0;background:#fff;border-radius:10px">
+<audio id="stAudio" controls style="width:100%"></audio>
+<video id="stVideo" controls style="width:100%;display:none"></video>
+<img id="stImg" style="width:100%;display:none;border-radius:12px">
+<div style="display:flex;gap:6px">
+<button id="stPlay" style="flex:1;padding:12px;background:#16a34a;color:#fff;border:0;border-radius:10px">▶ Play</button>
+<button id="stPause" style="flex:1;padding:12px;background:#eab308;border:0;border-radius:10px">⏸ Pause</button>
+<button id="stStop" style="flex:1;padding:12px;background:#dc2626;color:#fff;border:0;border-radius:10px">⏹ Stop</button>
+</div>
+<button id="stRecord" style="width:100%;padding:12px;margin:6px 0;background:#7c3aed;color:#fff;border:0;border-radius:10px">🔴 Voice Record Karo</button>
+<button id="stReel" style="width:100%;padding:12px;margin:5px 0;background:#f59e0b;border:0;border-radius:10px;font-weight:bold">🎬 Create Reel / AI Video</button>
+<button id="stImage" style="width:100%;padding:12px;margin:5px 0;background:#f59e0b;border:0;border-radius:10px;font-weight:bold">🖼 Generate Image</button>
+<button id="stDownload" style="width:100%;padding:12px;margin:5px 0;background:#fff;border:0;border-radius:10px;font-weight:bold">⬇ Download Lyrics</button>
+<p id="stOut" style="white-space:pre-wrap"></p>
+</section>`;
+document.body.appendChild(d);
+let lyrics='';
+function makeLyrics(){lyrics='🎵 '+stTopic.value+' 🎵\nDil ki baat, teri yaad, har pal sath,\nChandni raat, tera naam, meri har saans ke sath.\nAdvance Master Web, ye hai apna studio,\nHar dil ki awaz, yahan bane ga radio.';stOut.innerText=lyrics}
+stLyrics.onclick=makeLyrics;
+stSong.onclick=()=>{makeLyrics();stBeat.click()};
+stBeat.onclick=()=>{let a=new AudioContext();[440,523,659,784].forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=f;o.start(a.currentTime+i*.35);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+i*.35+.3);o.stop(a.currentTime+i*.35+.35)})};
+stFile.onchange=e=>{let f=e.target.files[0],u=URL.createObjectURL(f);stAudio.style.display=stVideo.style.display=stImg.style.display='none';if(f.type.startsWith('video')){stVideo.src=u;stVideo.style.display='block'}else if(f.type.startsWith('image')){stImg.src=u;stImg.style.display='block'}else{stAudio.src=u;stAudio.style.display='block'}};
+stPlay.onclick=()=>{stAudio.play();stVideo.play()};
+stPause.onclick=()=>{stAudio.pause();stVideo.pause()};
+stStop.onclick=()=>{stAudio.pause();stAudio.currentTime=0;stVideo.pause();stVideo.currentTime=0};
+let rec,chunks=[];
+stRecord.onclick=async()=>{if(rec&&rec.state=='recording'){rec.stop();stRecord.innerText='🔴 Voice Record Karo';return}let s=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(s);chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{stAudio.src=URL.createObjectURL(new Blob(chunks,{type:'audio/webm'}));stAudio.style.display='block'};rec.start();stRecord.innerText='⏹ Recording Band Karo'};
+stReel.onclick=()=>{stOut.innerText='🎬 Reel tayyar hai: '+stTopic.value+'\nUpar video upload karo, phir Play dabao, yehi tumhari reel hai.'};
+stImage.onclick=()=>{stImg.src='https://picsum.photos/seed/'+encodeURIComponent(stTopic.value||'master')+'/800/500';stImg.style.display='block'};
+stDownload.onclick=()=>{if(!lyrics)makeLyrics();let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lyrics],{type:'text/plain'}));a.download='song-lyrics.txt';a.click()};
+})();            
+</script>
 
