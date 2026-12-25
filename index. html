@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advance Master Web - VIP Premium</title>
+<style>
+body{background:#0b1226;color:#fff;font-family:Arial;margin:0}
+.top,.grid{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding:15px}
+.btn,.card{background:#16204a;color:#ffd700;border:1px solid #ffd700;border-radius:18px;padding:14px;cursor:pointer}
+.card{width:42%;text-align:center;color:#fff}
+.hero{text-align:center}.mono{font-size:75px;color:#ffd700;font-weight:bold}
+section{display:none;padding:15px;text-align:center}
+input,textarea,select{width:92%;padding:12px;margin:7px;border-radius:12px}
+img,video{max-width:95%;border-radius:15px}
+a{color:#ffd700;margin:6px}
+</style></head><body>
+<div class="top">
+<button class="btn">Search</button><button class="btn" onclick="vip()">VIP</button>
+<button class="btn" onclick="downloadFile()">Download</button>
+<button class="btn" onclick="shareSite()">Share</button>
+<button class="btn">Settings</button></div>
+<div class="hero"><div class="mono">M</div><h1>ADVANCE MASTER WEB</h1>
+<p>VIP PREMIUM</p><button class="btn">Continue with Google</button>
+<p id="freeText"></p></div>
+<div class="grid">
+<div class="card" onclick="show('photo')">Photo Editing<br>10 Free | 35 VIP 🔒</div>
+<div class="card" onclick="show('video')">Video Editing<br>Free | VIP HD 🔒</div>
+<div class="card" onclick="show('lang')">All Language Translator AI<br>All to All</div>
+<div class="card" onclick="show('studio')">AI Digital Studio<br>Image | Song | Voice | Reel</div>
+<div class="card" onclick="show('template')">Template Builder<br>Free | VIP 🔒</div>
+<div class="card" onclick="show('reels')">Reels & Social Kits<br>Free | VIP 🔒</div>
+<div class="card" onclick="show('product')">Product Listing<br>Free | VIP 🔒</div>
+<div class="card" onclick="show('business')">Business Plan / Briefs<br>Free | VIP 🔒</div>
+</div>
+<section id="photo"><h2>Photo Editing</h2>
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+<br><img id="photoImg"><br>
+<button class="btn" onclick="filterPhoto('none')">Normal</button>
+<button class="btn" onclick="filterPhoto('sepia(1)')">Wedding</button>
+<button class="btn" onclick="filterPhoto('saturate(2)')">Birthday</button>
+<button class="btn" onclick="filterPhoto('contrast(1.4)')">Party</button>
+<button class="btn" onclick="vip()">VIP HD 🔒</button></section>
+<section id="video"><h2>Video Editing</h2>
+<input type="file" accept="video/*" onchange="loadVideo(event)">
+<br><video id="videoBox" controls></video><br>
+<button class="btn" onclick="vip()">VIP HD 🔒</button></section>
+<section id="lang"><h2>All Language Translator AI</h2>
+<select id="fromLang"></select><select id="toLang"></select>
+<textarea id="inText" placeholder="Write here"></textarea>
+<button class="btn" onclick="translateText()">Translate</button>
+<textarea id="outText" placeholder="Result"></textarea></section>
+<section id="studio"><h2>AI Digital Studio</h2>
+<input id="prompt" placeholder="Write Image / Song / Voice / Reel">
+<button class="btn" onclick="useFree()">Generate</button>
+<p>AI Image | AI Song | AI Voice | AI Reel</p></section>
+<section id="template"><h2>Template Builder</h2>
+<input placeholder="Template Name"><button class="btn">Create Template</button></section>
+<section id="reels"><h2>Reels & Social Kits</h2>
+<input placeholder="Reel Title"><button class="btn">Create Reel</button></section>
+<section id="product"><h2>Product Listing</h2>
+<input placeholder="Product Name"><input placeholder="Price">
+<textarea placeholder="Description"></textarea>
+<button class="btn">Create Listing</button></section>
+<section id="business"><h2>Business Plan / Briefs</h2>
+<input placeholder="Business Name"><input placeholder="Budget">
+<textarea placeholder="Business Idea"></textarea>
+<button class="btn">Create Plan</button></section>
+<div style="text-align:center;padding:20px">
+<a href="#">Privacy Policy</a><a href="#">Terms</a><a href="#">Refund Policy</a>
+<a href="#">Contact</a><a href="#">About</a>
+<p>Strictly No Adult Content. Account Will Be Blocked.</p></div>
+<script>
+let used=+localStorage.used||0,start=+localStorage.start||0;
+function check(){if(start&&Date.now()-start>=36*3600000){used=0;start=0;localStorage.used=0;localStorage.removeItem('start')}
+freeText.innerText='Free Pictures: '+used+' / 12'}
+function useFree(){check();if(used>=12)return vip();
+if(!start){start=Date.now();localStorage.start=start}
+used++;localStorage.used=used;check();alert('Done. Free used: '+used+'/12')}
+function vip(){alert('12 Free Completed. Wait 36 Hours or Go VIP\nPakistan: Rs 299/Month, Rs 1,999/Year\nOther Countries: Local Currency')}
+function show(id){document.querySelectorAll('section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';window.scrollTo(0,document.body.scrollHeight)}
+function loadPhoto(e){useFree();photoImg.src=URL.createObjectURL(e.target.files[0])}
+function filterPhoto(f){photoImg.style.filter=f}
+function loadVideo(e){videoBox.src=URL.createObjectURL(e.target.files[0])}
+let langs=['English','Urdu','Sindhi','Arabic','Hindi','Punjabi','Pashto','Balochi','Persian','Turkish','French','German','Spanish','Italian','Portuguese','Russian','Chinese','Japanese','Korean','Bengali','Tamil','Telugu','Malay','Indonesian','Thai','Vietnamese','Dutch','Swedish','Norwegian','Danish','Finnish','Polish','Ukrainian','Greek','Hebrew','Swahili','Hausa','Yoruba','Amharic','Nepali'];
+langs.forEach(l=>{fromLang.innerHTML+=`<option>${l}</option>`;toLang.innerHTML+=`<option>${l}</option>`});
+function translateText(){outText.value='['+fromLang.value+' to '+toLang.value+'] '+inText.value}
+async function shareSite(){if(navigator.share)await navigator.share({title:'Advance Master Web',url:location.href});
+else alert('Copy Link: '+location.href)}
+function downloadFile(){let a=document.createElement('a');a.href=photoImg.src||videoBox.src;a.download='AdvanceMasterWeb';a.click()}
+check();
+</script></body></html>if
