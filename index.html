@@ -440,6 +440,7 @@
 <script>
 (function () {
   const lock = window.__MW_LOCK__;
+  
   if (!lock || lock.__p2Mounted) return;
   lock.__p2Mounted = true;
 
@@ -457,6 +458,7 @@
   ];
   const BLOCKED = ['nsfw','xxx','porn','nude','explicit','adult','onlyfans'];
   lock.state.aiHistory = Array.isArray(lock.state.aiHistory) ? lock.state.aiHistory : [];
+  
   function flagged(text) {
     const t = String(text || '').toLowerCase();
     return BLOCKED.some(w => t.includes(w));
@@ -475,11 +477,15 @@
     const mode = document.getElementById('mwP2AiMode').value;
     const prompt = document.getElementById('mwP2AiPrompt').value.trim();
     const out = document.getElementById('mwP2AiOut');
-    if (!prompt) { out.textContent = 'Please enter a prompt first.'; return; }
+    if (!prompt) { out.textContent = 'Please enter a prompt first.';                         
+     return;                  
+     }
+    
     if (flagged(prompt)) {
       out.innerHTML = '<span style="color:var(--danger);font-weight:700;">REJECTED:</span> Policy violation detected. Adult/explicit prompts are blocked.';
       return;
     }
+    
     const curr = lock.state.region ? lock.state.region.currency : 'USD';
     const result = `[${mode.toUpperCase()} | ${curr}] Brief generated for: "${prompt}". Connect your AI image/text API endpoint for live rendering.`;
     out.textContent = result;
@@ -581,7 +587,8 @@
 <script>
 (function () {
   const lock = window.__MW_LOCK__;
-  if (!lock || lock.__p3Mounted) return;
+  if (!lock || lock.__p3Mounted)        
+  return;
   lock.__p3Mounted = true;
 
   const slot = document.getElementById('mwSlotP3');
