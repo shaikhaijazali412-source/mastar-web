@@ -2264,4 +2264,23 @@ while(w.nextNode()){if(/\$\{|textContent|document\.|__MW_LOCK__/.test(w.currentN
 n.forEach(t=>t.remove());
 })();
 </script>
-  
+
+ <script>
+(function(){
+if(document.getElementById('amw-fix3'))return;
+let x=document.createElement('div');x.id='amw-fix3';x.style.display='none';document.body.appendChild(x);
+document.querySelectorAll('meta[name=viewport]').forEach(m=>m.content='width=device-width,initial-scale=1,maximum-scale=1');
+let s=document.createElement('style');
+s.innerHTML=`
+html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+body *{max-width:100%!important;box-sizing:border-box!important}
+div,section,main{grid-template-columns:1fr!important;flex-wrap:wrap!important}
+img{max-height:320px!important;object-fit:cover!important}
+#amw-studio button{font-size:16px!important;text-align:center!important}
+`;
+document.head.appendChild(s);
+document.querySelectorAll('div,section').forEach(e=>{
+if(!(e.innerText||'').trim()&&e.offsetHeight>120&&!e.querySelector('input,button,video,audio,canvas,img'))e.style.display='none';
+});
+})();
+</script>
