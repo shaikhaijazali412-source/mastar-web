@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
+checkcharset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Advance Master Web - VIP Premium</title>
 <style>
@@ -88,4 +87,6 @@ async function shareSite(){if(navigator.share)await navigator.share({title:'Adva
 else alert('Copy Link: '+location.href)}
 function downloadFile(){let a=document.createElement('a');a.href=photoImg.src||videoBox.src;a.download='AdvanceMasterWeb';a.click()}
 check();
-</script></body></html>if
+</script></body></html>
+
+
