@@ -2209,30 +2209,54 @@
         }
       }
     }
-    if (topBox && !window.__AMW_TOP_MATCH_LOCK__) {
-      window.__AMW_TOP_MATCH_LOCK__ = true;
-      moveByText(topBox, ["Reels & Social Kits", "Ask any question", "1-Page Business Briefs"]);
-    }
-    if (botBox && !window.__AMW_BOT_MATCH_LOCK__) {
-      window.__AMW_BOT_MATCH_LOCK__ = true;
-      moveByText(botBox, ["MW Studio Hub", "Photo Filter Settings", "Video & Sound"]);
-    }
+    // AMW safe lock: topBox moveByText disabled to prevent duplicate shifts
+    // if (topBox && !window.__AMW_TOP_MATCH_LOCK__) {
+    //   window.__AMW_TOP_MATCH_LOCK__ = true;
+    //   moveByText(topBox, ["Reels & Social Kits", "Ask any question", "1-Page Business Briefs"]);
+    // }
+        // AMW safe lock: moveByText disables duplicate DOM shifts
+    // if (botBox && !window.__AMW_BOT_MATCH_LOCK__) {
+    //   window.__AMW_BOT_MATCH_LOCK__ = true;
+    //   moveByText(botBox, ["MW Studio Hub", "Photo Filter Settings", "Video & Sound"]);
+    // }
   } catch (_) {}
   window[M] = "MATCHED_OK";
 })();
 </script>
-
-
-  <script>
+  
+<script>
+/* === AMW Safe Tool & Lock Controller === */
 (function () {
-  if (window.__AMW_DEDUP_LINK_LOCK_V1__) return;
-  Object.defineProperty(window, "__AMW_DEDUP_LINK_LOCK_V1__", {
-    value: "LOCKED_OK",
-    writable: false,
-    configurable: false
-  });
-  var s = document.createElement("script");
-  s.src = "dedup-lock.js";
-  document.body.appendChild(s);
-})();
-  </script>  
+  // 1. ڊپليڪيٽ هيڊر يا خالي بلاڪ کي محفوظ نموني لڪايو
+  function hideDuplicatesAndRaw() {
+    const headers = document.querySelectorAll('header, .amw-top-bar');
+    if (headers.length > 1) {
+      // صرف پهريون اصلي هيڊر رکو، باقي لڪايو
+      for (let i = 1; i < headers.length; i++) {
+        headers[i].style.setProperty('display', 'none', 'important');
+      }
+    }
+  }
+
+  // 2. سڀني 6 ٽولز کي ونڊو لاڪ کان آزاد ڪري سوئچ ڪرڻ
+  window.amwShowTool = function (toolName) {
+    const tools = document.querySelectorAll('[data-amw-tool]');
+    tools.forEach((el) => {
+      if (el.getAttribute('data-amw-tool') === toolName) {
+        el.classList.add('amw-active-tool');
+        el.style.setProperty('display', 'block', 'important');
+      } else {
+        el.classList.remove('amw-active-tool');
+        el.style.setProperty('display', 'none', 'important');
+      }
+    });
+  };
+
+  // صفحو لوڊ ٿيڻ تي لاڳو ڪريو
+  document.addEventListener('DOMContentLoaded', function () {
+    hideDuplicatesAndRaw();
+    // ڊيفالٽ طور AI & Translator ٽول ظاهر رکو (توهان بدلائي سگهو ٿا)
+    window.amwShowTool('translator');
+   });
+   })();
+</script>   
