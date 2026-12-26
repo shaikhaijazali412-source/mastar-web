@@ -344,6 +344,86 @@ langInput.value='';
 langOutput.value='';
 }
 </script>
+</body>
+</html>
+
+<div class="wrap" id="tplTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">TEMPLATE BUILDER</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<div class="tools">
+<button class="btn gold" onclick="setTpl('Wedding','#f5d76e')">Wedding</button>
+<button class="btn" onclick="setTpl('Birthday','#ff69b4')">Birthday</button>
+<button class="btn" onclick="setTpl('Business','#00cfff')">Business</button>
+<button class="btn" onclick="setTpl('Sale','#ff4444')">Sale</button>
+<button class="btn" onclick="alert('Ye VIP Template hai. VIP Rs 299 / Month')">VIP Template</button>
+</div>
+<input id="tplName" placeholder="Naam likho, maslan Ahmed" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="tplMsg" placeholder="Message likho, maslan Mubarak Ho" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<div class="tools">
+<button class="btn gold" onclick="drawTpl()">Card Banao</button>
+<button class="btn" onclick="downloadTpl()">Download Card</button>
+</div>
+<canvas id="tplCanvas" width="700" height="500" style="max-width:100%;border-radius:16px;background:#111"></canvas>
+</div>
+</div>
+<script>
+let tplType='Wedding';
+let tplColor='#f5d76e';
+function setTpl(type,color){
+tplType=type;
+tplColor=color;
+drawTpl();
+}
+function drawTpl(){
+let c=tplCanvas;
+let x=c.getContext('2d');
+x.fillStyle='#0a0a0a';
+x.fillRect(0,0,c.width,c.height);
+x.strokeStyle=tplColor;
+x.lineWidth=8;
+x.strokeRect(20,20,c.width-40,c.height-40);
+x.lineWidth=2;
+x.strokeRect(40,40,c.width-80,c.height-80);
+x.textAlign='center';
+x.fillStyle=tplColor;
+x.font='bold 42px Arial';
+x.fillText(tplType.toUpperCase(),c.width/2,130);
+x.fillStyle='#ffffff';
+x.font='bold 54px Arial';
+x.fillText(tplName.value||'Your Name',c.width/2,250);
+x.fillStyle=tplColor;
+x.font='30px Arial';
+x.fillText(tplMsg.value||'Mubarak Ho',c.width/2,330);
+x.fillStyle='#cccccc';
+x.font='20px Arial';
+x.fillText('ADVANCE MASTER WEB',c.width/2,430);
+}
+function downloadTpl(){
+drawTpl();
+let a=document.createElement('a');
+a.href=tplCanvas.toDataURL('image/png');
+a.download='AdvanceMasterWeb-'+tplType+'-Card.png';
+a.click();
+}
+drawTpl();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
