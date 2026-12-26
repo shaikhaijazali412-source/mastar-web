@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photo Editing - Advance Master Web</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#050505;color:#fff;font-family:Arial}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px;background:#0d0d0d;border-bottom:1px solid #d4af37}
+.btn{background:linear-gradient(145deg,#1a1a1a,#000);color:#f5d76e;border:1px solid #d4af37;border-radius:14px;padding:12px 16px;cursor:pointer;font-weight:bold}
+.btn:active{transform:scale(.97)}
+.gold{background:linear-gradient(145deg,#f5d76e,#b8860b);color:#000}
+.hero{text-align:center;padding:18px}
+.hero h1{color:#f5d76e;letter-spacing:3px;margin:5px}
+.hero p{color:#ccc}
+.wrap{max-width:1000px;margin:auto;padding:14px}
+.stage{background:linear-gradient(145deg,#151515,#050505);border:1px solid #d4af37;border-radius:22px;padding:16px;text-align:center;box-shadow:0 0 25px rgba(212,175,55,.25)}
+canvas{max-width:100%;border-radius:16px;background:#222}
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0}
+.sliders{background:#111;border:1px solid #444;border-radius:18px;padding:14px;margin:12px 0;text-align:left}
+.sliders label{color:#f5d76e;font-weight:bold}
+input[type=range]{width:100%}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
+.fcard{background:linear-gradient(145deg,#1c1c1c,#070707);border:1px solid #555;border-radius:16px;padding:14px 6px;text-align:center;cursor:pointer}
+.fcard b{color:#f5d76e;display:block;margin-bottom:6px}
+.fcard span{font-size:12px;color:#0f0}
+.fcard.vip span{color:#f5d76e}
+.fcard:hover{border-color:#f5d76e}
+.bottom{text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<div class="top">
+<button class="btn">Search</button>
+<button class="btn gold">VIP</button>
+<button class="btn" onclick="downloadPhoto()">Download</button>
+<button class="btn" onclick="shareSite()">Share</button>
+<button class="btn">Settings</button>
+<button class="btn">Google Login</button>
+</div>
+<div class="hero">
+<h1>PHOTO EDITING</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<p id="freeText"></p>
+</div>
+<div class="wrap">
+<div class="stage">
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+<br><br>
+<canvas id="cv" width="700" height="500"></canvas>
+<div class="tools">
+<button class="btn" onclick="rotatePhoto()">Rotate</button>
+<button class="btn" onclick="flipPhoto()">Flip</button>
+<button class="btn" onclick="resetPhoto()">Reset</button>
+<button class="btn gold" onclick="downloadPhoto()">Download HD</button>
+</div>
+</div>
+<div class="sliders">
+<label>Brightness</label>
+<input type="range" id="bright" min="50" max="180" value="100" oninput="draw()">
+<label>Contrast</label>
+<input type="range" id="contrast" min="50" max="180" value="100" oninput="draw()">
+<label>Colour</label>
+<input type="range" id="colour" min="0" max="220" value="100" oninput="draw()">
+</div>
+<div class="tabs">
+<button class="btn gold">All</button>
+<button class="btn">Wedding</button>
+<button class="btn">Birthday</button>
+<button class="btn">Party</button>
+<button class="btn">HD</button>
+</div>
+<h3 style="color:#f5d76e;text-align:center">45 Filters - 10 Free / 35 VIP</h3>
+<div class="grid" id="filterGrid"></div>
+<div class="bottom">
+<button class="btn gold" onclick="alert('VIP Rs 299 / Month')">Upgrade VIP</button>
+<p>Strictly No Adult Content. Account Will Be Blocked.</p>
+</div>
+</div>
+<script>
+let img=new Image();
+let loaded=false;
+let angle=0;
+let flip=1;
+let currentFilter='';
+let used=+localStorage.used||0;
+let start=+localStorage.start||0;
+function checkFree(){
+if(start&&Date.now()-start>=36*3600000){used=0;start=0;localStorage.used=0;localStorage.removeItem('start')}
+freeText.innerText='Free Pictures: '+used+' / 12';
+}
+function useFree(){
+checkFree();
+if(used>=12){alert('12 Free khatam. VIP lo ya 36 ghante wait karo');return false}
+if(!start){start=Date.now();localStorage.start=start}
+used++;localStorage.used=used;checkFree();return true;
+}
+function loadPhoto(e){
+if(!e.target.files[0])return;
+if(!useFree())return;
+img.onload=function(){loaded=true;angle=0;flip=1;draw()};
+img.src=URL.createObjectURL(e.target.files[0]);
+}
+function draw(){
+let c=document.getElementById('cv');
+let x=c.getContext('2d');
+x.clearRect(0,0,c.width,c.height);
+if(!loaded){
+x.fillStyle='#222';x.fillRect(0,0,c.width,c.height);
+x.fillStyle='#f5d76e';x.font='28px Arial';x.textAlign='center';
+x.fillText('Photo Select Karo',c.width/2,c.height/2);
+return;
+}
+x.save();
+x.translate(c.width/2,c.height/2);
+x.rotate(angle*Math.PI/180);
+x.scale(flip,1);
+x.filter=currentFilter+' brightness('+bright.value+'%) contrast('+contrast.value+'%) saturate('+colour.value+'%)';
+let w=c.width,h=c.height;
+if(angle==90||angle==270){w=c.height;h=c.width}
+x.drawImage(img,-w/2,-h/2,w,h);
+x.restore();
+}
+function rotatePhoto(){angle=(angle+90)%360;draw()}
+function flipPhoto(){flip=flip*-1;draw()}
+function resetPhoto(){
+angle=0;flip=1;currentFilter='';
+bright.value=100;contrast.value=100;colour.value=100;draw();
+}
+let names=['Normal','Golden','Bright','Vivid','Soft','Black White','Warm','Cool','Vintage','Glow'];
+let vals=['','sepia(.6)','brightness(1.2)','saturate(1.8)','contrast(.85) brightness(1.1)','grayscale(1)','sepia(.4) saturate(1.4)','hue-rotate(20deg)','sepia(.8) contrast(1.1)','brightness(1.15) saturate(1.3)'];
+for(let i=1;i<=45;i++){
+let d=document.createElement('div');
+d.className='fcard'+(i>10?' vip':'');
+let n=i<=10?names[i-1]:'VIP Filter '+i;
+d.innerHTML='<b>'+n+'</b><span>'+(i<=10?'FREE':'VIP LOCK')+'</span>';
+d.onclick=function(){
+if(i>10){alert('Ye VIP Filter hai. VIP Rs 299 / Month');return}
+currentFilter=vals[i-1];draw();
+};
+filterGrid.appendChild(d);
+}
+function downloadPhoto(){
+if(!loaded){alert('Pehle Photo select karo');return}
+let a=document.createElement('a');
+a.href=document.getElementById('cv').toDataURL('image/png');
+a.download='AdvanceMasterWeb-Photo.png';
+a.click();
+}
+async function shareSite(){
+if(navigator.share)await navigator.share({title:'Advance Master Web',url:location.href});
+else{await navigator.clipboard.writeText(location.href);alert('Link Copied')}
+}
+checkFree();
+draw();
+</script>
+</body>
+</html>
