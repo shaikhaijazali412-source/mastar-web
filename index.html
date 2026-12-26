@@ -512,7 +512,66 @@ makeProduct();
 </script>
 
 
-
+<div class="wrap" id="businessTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">BUSINESS TOOL</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<input id="bizName" placeholder="Business naam, maslan Ahmed Mobile Shop" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="bizWork" placeholder="Kaam, maslan Mobile Repairing" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="bizPhone" placeholder="WhatsApp number, maslan 03001234567" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="bizCity" placeholder="City, maslan Karachi" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="bizItem" placeholder="Bill item, maslan Screen Change" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="bizAmount" type="number" placeholder="Bill amount Rs" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<div class="tools">
+<button class="btn gold" onclick="makeBusiness()">Card + Bill Banao</button>
+<button class="btn" onclick="downloadBusiness()">Download Card</button>
+<button class="btn" onclick="copyBusiness()">WhatsApp Text Copy</button>
+</div>
+<canvas id="bizCanvas" width="800" height="500" style="max-width:100%;border-radius:16px;background:#111"></canvas>
+</div>
+</div>
+<script>
+function makeBusiness(){
+let c=bizCanvas;
+let x=c.getContext('2d');
+x.fillStyle='#0a0a0a';
+x.fillRect(0,0,c.width,c.height);
+x.strokeStyle='#f5d76e';
+x.lineWidth=6;
+x.strokeRect(20,20,c.width-40,c.height-40);
+x.textAlign='center';
+x.fillStyle='#f5d76e';
+x.font='bold 44px Arial';
+x.fillText(bizName.value||'Your Business',c.width/2,110);
+x.fillStyle='#ffffff';
+x.font='32px Arial';
+x.fillText(bizWork.value||'Your Work',c.width/2,175);
+x.font='28px Arial';
+x.fillText('WhatsApp: '+(bizPhone.value||'0300-0000000'),c.width/2,245);
+x.fillText(bizCity.value||'Karachi',c.width/2,300);
+if(bizItem.value||bizAmount.value){
+x.fillStyle='#f5d76e';
+x.font='bold 30px Arial';
+x.fillText('Bill: '+(bizItem.value||'Item')+' = Rs '+(bizAmount.value||0),c.width/2,380);
+}
+x.fillStyle='#cccccc';
+x.font='20px Arial';
+x.fillText('ADVANCE MASTER WEB',c.width/2,450);
+}
+function downloadBusiness(){
+makeBusiness();
+let a=document.createElement('a');
+a.href=bizCanvas.toDataURL('image/png');
+a.download='AdvanceMasterWeb-Business-Card.png';
+a.click();
+}
+function copyBusiness(){
+let text='🏢 '+(bizName.value||'Business')+'\n'+(bizWork.value||'')+'\nWhatsApp: '+(bizPhone.value||'')+'\nCity: '+(bizCity.value||'')+'\nBill: '+(bizItem.value||'')+' Rs '+(bizAmount.value||0);
+navigator.clipboard.writeText(text);
+alert('Business text copy ho gaya');
+}
+makeBusiness();
+</script>
 
 
 
