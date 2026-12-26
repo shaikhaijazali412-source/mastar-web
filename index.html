@@ -754,7 +754,41 @@ stage.appendChild(b);
 });
 </script>
 
-
+<script>
+if(!document.getElementById('amwMonogram')){
+let m=document.createElement('div');
+m.id='amwMonogram';
+m.innerHTML='<div style="text-align:center;padding:22px 10px;background:radial-gradient(circle,#3a2a00,#000);border:2px solid gold;border-radius:18px;margin:10px"><div style="width:110px;height:110px;margin:auto;border:4px solid gold;border-radius:50%;display:flex;align-items:center;justify-content:center;color:gold;font-size:34px;font-weight:900;box-shadow:0 0 25px gold">AMW</div><div style="color:gold;font-size:28px;font-weight:900;letter-spacing:2px;margin-top:12px">ADVANCE MASTER WEB</div><div style="color:#fff;font-weight:700;margin-top:6px">PART 1 &nbsp; ★ &nbsp; VIP FINSI &nbsp; ★ &nbsp; VIP PREMIUM</div></div>';
+document.body.prepend(m);
+let h=document.createElement('div');
+h.innerText='ADVANCE MASTER WEB';
+h.style.cssText='text-align:center;font-size:34px;font-weight:900;letter-spacing:2px;margin:12px 5px;background:linear-gradient(90deg,gold,orange,#fff,gold);-webkit-background-clip:text;color:transparent';
+m.after(h);
+}
+let words={
+'Poster Banao':'Create Poster','Photo Nikalo':'Capture Photo',
+'Download Karo':'Download','Share Karo':'Share','Shuru Karo':'Start',
+'Agla':'Next','Pichla':'Previous','Wapas':'Back','Band Karo':'Close',
+'Kholo':'Open','Banao':'Create','Nikalo':'Capture','Chuno':'Choose',
+'Lagao':'Apply','Bhejo':'Send','Likho':'Write','Naam Likho':'Write Name',
+'Tasveer':'Photo','Awaz':'Voice','Bolo':'Speak','Suno':'Listen',
+'پوسٹر بناؤ':'Create Poster','فوٹو نکالو':'Capture Photo',
+'ڈاؤن لوڈ کرو':'Download','شروع کرو':'Start','اگلا':'Next',
+'پیچھے':'Back','بند کرو':'Close','بھیجو':'Send','لکھو':'Write'
+};
+function englishAll(){
+document.querySelectorAll('button,option,h1,h2,h3,p,label,span,div,a').forEach(function(e){
+if(e.children.length==0){
+for(let k in words){if(e.innerText&&e.innerText.includes(k))e.innerText=e.innerText.split(k).join(words[k]);}
+}
+});
+document.querySelectorAll('input,textarea').forEach(function(e){
+for(let k in words){if(e.placeholder&&e.placeholder.includes(k))e.placeholder=e.placeholder.split(k).join(words[k]);}
+});
+}
+englishAll();
+setInterval(englishAll,1000);
+</script>
 
 
 
