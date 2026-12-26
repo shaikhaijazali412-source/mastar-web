@@ -613,6 +613,81 @@ aiIdea.value='💡 AI Idea for '+t+':\n1. Golden black poster banao\n2. Short vi
 </script>
 
 
+<div id="topMenu" style="position:fixed;top:0;left:0;right:0;z-index:9999;background:#000;border-bottom:2px solid #f5d76e;padding:10px;text-align:center">
+<button class="btn gold" onclick="goTool('PHOTO')">Photo</button>
+<button class="btn" onclick="goTool('VIDEO')">Video</button>
+<button class="btn" onclick="goTool('TRANSLATOR')">Translator</button>
+<button class="btn" onclick="goTool('TEMPLATE')">Template</button>
+<button class="btn" onclick="goTool('REELS')">Reels</button>
+<button class="btn" onclick="goTool('PRODUCT')">Product</button>
+<button class="btn" onclick="goTool('BUSINESS')">Business</button>
+<button class="btn" onclick="goTool('AI STUDIO')">AI Studio</button>
+<button class="btn gold" onclick="shareSite()">Share</button>
+</div>
+<div style="height:90px"></div>
+<script>
+function goTool(name){
+let all=document.querySelectorAll('h1');
+for(let h of all){
+if(h.innerText.toUpperCase().includes(name)){
+h.scrollIntoView({behavior:'smooth'});
+return;
+}
+}
+alert(name+' tool nahi mila');
+}
+async function shareSite(){
+let data={title:'ADVANCE MASTER WEB',text:'ADVANCE MASTER WEB - 8 Premium Tools',url:location.href};
+if(navigator.share){
+await navigator.share(data);
+}else{
+await navigator.clipboard.writeText(data.text+' '+data.url);
+alert('Link copy ho gaya, jahan chaho share kar do');
+}
+}
+</script>
+
+<div class="wrap" id="socialVip">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">SOCIAL + VIP</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<div class="tools">
+<a class="btn gold" href="https://wa.me/923000000000" target="_blank">WhatsApp</a>
+<a class="btn" href="https://facebook.com" target="_blank">Facebook</a>
+<a class="btn" href="https://youtube.com" target="_blank">YouTube</a>
+<a class="btn" href="https://tiktok.com" target="_blank">TikTok</a>
+</div>
+<h2 style="color:#f5d76e">VIP Rs 299 / Month</h2>
+<p id="vipStatus">VIP abhi OFF hai</p>
+<input id="vipCode" placeholder="VIP code likho" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<div class="tools">
+<button class="btn gold" onclick="unlockVip()">VIP ON Karo</button>
+<button class="btn" onclick="buyVip()">VIP Kharido</button>
+</div>
+</div>
+</div>
+<script>
+function checkVip(){
+if(localStorage.getItem('amwVip')=='yes'){
+vipStatus.innerText='👑 VIP ACTIVE hai';
+vipStatus.style.color='#f5d76e';
+}
+}
+function unlockVip(){
+if(vipCode.value.trim()=='AMW299'){
+localStorage.setItem('amwVip','yes');
+checkVip();
+alert('VIP ON ho gaya');
+}else{
+alert('Code galat hai');
+}
+}
+function buyVip(){
+window.open('https://wa.me/923000000000?text='+encodeURIComponent('Mujhe ADVANCE MASTER WEB VIP Rs 299 chahiye'),'_blank');
+}
+checkVip();
+</script>
+
 
 
 
