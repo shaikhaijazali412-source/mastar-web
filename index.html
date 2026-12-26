@@ -446,6 +446,71 @@ alert('Caption copy ho gaya');
 </script>
 
 
+<div class="wrap" id="productTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">PRODUCT TOOL</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<input type="file" id="prodFile" accept="image/*" style="width:100%;padding:14px;border-radius:14px;background:#222;color:#fff;margin:6px 0">
+<input id="prodName" placeholder="Product naam, maslan Smart Watch" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="prodPrice" type="number" placeholder="New Price Rs" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<input id="prodOld" type="number" placeholder="Old Price Rs" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<div class="tools">
+<button class="btn gold" onclick="makeProduct()">Poster Banao</button>
+<button class="btn" onclick="downloadProduct()">Download Poster</button>
+<button class="btn" onclick="copyProduct()">WhatsApp Text Copy</button>
+</div>
+<canvas id="prodCanvas" width="700" height="800" style="max-width:100%;border-radius:16px;background:#111"></canvas>
+</div>
+</div>
+<script>
+let prodImg=null;
+prodFile.onchange=function(){
+let f=this.files[0];
+if(!f)return;
+let img=new Image();
+img.onload=function(){prodImg=img;makeProduct();};
+img.src=URL.createObjectURL(f);
+};
+function makeProduct(){
+let c=prodCanvas;
+let x=c.getContext('2d');
+x.fillStyle='#0a0a0a';
+x.fillRect(0,0,c.width,c.height);
+if(prodImg){x.drawImage(prodImg,50,50,600,450);}
+x.textAlign='center';
+x.fillStyle='#ffffff';
+x.font='bold 44px Arial';
+x.fillText(prodName.value||'Product Name',c.width/2,580);
+let price=+prodPrice.value||0;
+let old=+prodOld.value||0;
+x.fillStyle='#f5d76e';
+x.font='bold 48px Arial';
+x.fillText('Rs '+price,c.width/2,650);
+if(old>price&&price>0){
+let off=Math.round((old-price)/old*100);
+x.fillStyle='#ff4444';
+x.font='bold 32px Arial';
+x.fillText('Old Rs '+old+'  |  '+off+'% OFF',c.width/2,705);
+}
+x.fillStyle='#cccccc';
+x.font='20px Arial';
+x.fillText('ADVANCE MASTER WEB',c.width/2,760);
+}
+function downloadProduct(){
+makeProduct();
+let a=document.createElement('a');
+a.href=prodCanvas.toDataURL('image/png');
+a.download='AdvanceMasterWeb-Product.png';
+a.click();
+}
+function copyProduct(){
+let text='🛍️ '+(prodName.value||'Product')+'\nPrice: Rs '+(prodPrice.value||0)+'\nOrder ke liye message karo.\nADVANCE MASTER WEB';
+navigator.clipboard.writeText(text);
+alert('WhatsApp text copy ho gaya');
+}
+makeProduct();
+</script>
+
 
 
 
