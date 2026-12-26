@@ -573,6 +573,45 @@ alert('Business text copy ho gaya');
 makeBusiness();
 </script>
 
+<div class="wrap" id="aiTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">AI STUDIO</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<input id="aiPrompt" placeholder="AI ko bolo, maslan golden lion logo" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<div class="tools">
+<button class="btn" onclick="setAiStyle('logo, golden, black background')">Logo</button>
+<button class="btn" onclick="setAiStyle('poster, premium, golden')">Poster</button>
+<button class="btn" onclick="setAiStyle('realistic photo, hd')">Photo</button>
+<button class="btn" onclick="alert('Ye VIP AI hai. VIP Rs 299 / Month')">VIP AI</button>
+</div>
+<div class="tools">
+<button class="btn gold" onclick="makeAiImage()">AI Image Banao</button>
+<button class="btn" onclick="makeAiIdea()">AI Idea Do</button>
+</div>
+<p id="aiStatus"></p>
+<img id="aiImage" style="max-width:100%;border-radius:16px;background:#111">
+<textarea id="aiIdea" rows="4" placeholder="Yahan AI idea ayega" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin-top:10px"></textarea>
+</div>
+</div>
+<script>
+let aiStyle='premium, golden, black background';
+function setAiStyle(s){
+aiStyle=s;
+aiStatus.innerText='Style select ho gaya: '+s;
+}
+function makeAiImage(){
+let p=(aiPrompt.value.trim()||'golden lion')+', '+aiStyle;
+aiStatus.innerText='AI image ban rahi hai, thora wait karo...';
+aiImage.onload=function(){aiStatus.innerText='AI image ban gayi';};
+aiImage.onerror=function(){aiStatus.innerText='Net slow hai, dobara dabao';};
+aiImage.src='https://image.pollinations.ai/prompt/'+encodeURIComponent(p)+'?width=1024&height=1024&seed='+Date.now();
+}
+function makeAiIdea(){
+let t=aiPrompt.value.trim()||'Business';
+aiIdea.value='💡 AI Idea for '+t+':\n1. Golden black poster banao\n2. Short video reel lagao\n3. WhatsApp status pe daily offer do\n4. Customer ko VIP discount do\nADVANCE MASTER WEB';
+}
+</script>
+
 
 
 
