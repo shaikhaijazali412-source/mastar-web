@@ -158,3 +158,194 @@ draw();
 </script>
 </body>
 </html>
+
+
+<script>
+let groupBox=document.createElement('div');
+groupBox.className='tabs';
+filterGrid.parentNode.insertBefore(groupBox,filterGrid);
+let groups=[
+['FREE 1-10',1,10],
+['VIP 11-20',11,20],
+['VIP 21-30',21,30],
+['VIP 31-40',31,40],
+['VIP 41-45',41,45]
+];
+function showGroup(start,end){
+filterGrid.innerHTML='';
+for(let i=start;i<=end;i++){
+let d=document.createElement('div');
+d.className='fcard'+(i>10?' vip':'');
+let n=i<=10?names[i-1]:'VIP Filter '+i;
+d.innerHTML='<b>'+n+'</b><span>'+(i<=10?'FREE':'VIP LOCK')+'</span>';
+d.onclick=function(){
+if(i>10){alert('Ye VIP Filter hai. VIP Rs 299 / Month');return}
+currentFilter=vals[i-1];draw();
+};
+filterGrid.appendChild(d);
+}
+}
+groups.forEach(function(g){
+let b=document.createElement('button');
+b.className='btn gold';
+b.innerText=g[0];
+b.onclick=function(){showGroup(g[1],g[2])};
+groupBox.appendChild(b);
+});
+showGroup(1,10);
+  </script>
+
+<div class="wrap" id="videoTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">VIDEO EDITING</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<input type="file" accept="video/*" onchange="loadVideo(event)">
+<br><br>
+<video id="vd" controls style="max-width:100%;border-radius:16px;background:#222"></video>
+<div class="tools">
+<button class="btn" onclick="vd.play()">Play</button>
+<button class="btn" onclick="vd.pause()">Pause</button>
+<button class="btn" onclick="rotateVideo()">Rotate</button>
+<button class="btn" onclick="videoPhoto()">Photo Nikalo</button>
+</div>
+<div class="tools">
+<button class="btn" onclick="setSpeed(0.5)">Slow 0.5</button>
+<button class="btn gold" onclick="setSpeed(1)">Normal</button>
+<button class="btn" onclick="setSpeed(1.5)">Fast 1.5</button>
+<button class="btn" onclick="setSpeed(2)">Fast 2</button>
+</div>
+<div class="tools">
+<button class="btn" onclick="videoFilter('')">Normal</button>
+<button class="btn" onclick="videoFilter('sepia(.6)')">Golden</button>
+<button class="btn" onclick="videoFilter('grayscale(1)')">Black White</button>
+<button class="btn" onclick="videoFilter('saturate(1.8)')">Vivid</button>
+<button class="btn" onclick="alert('Ye VIP Filter hai. VIP Rs 299 / Month')">VIP Filter</button>
+</div>
+<div class="sliders">
+<label>Awaz Volume</label>
+<input type="range" min="0" max="100" value="100" oninput="vd.volume=this.value/100">
+<label>Video Aage Peeche</label>
+<input type="range" id="seekBar" min="0" max="100" value="0" oninput="seekVideo(this.value)">
+</div>
+</div>
+</div>
+<script>
+let vAngle=0;
+function loadVideo(e){
+if(!e.target.files[0])return;
+vd.src=URL.createObjectURL(e.target.files[0]);
+vd.play();
+}
+function setSpeed(s){vd.playbackRate=s}
+function rotateVideo(){
+vAngle=(vAngle+90)%360;
+vd.style.transform='rotate('+vAngle+'deg)';
+}
+function videoFilter(f){vd.style.filter=f}
+function seekVideo(v){
+if(vd.duration)vd.currentTime=vd.duration*v/100;
+}
+vd.ontimeupdate=function(){
+if(vd.duration)seekBar.value=vd.currentTime/vd.duration*100;
+};
+function videoPhoto(){
+if(!vd.src){alert('Pehle Video select karo');return}
+let c=document.createElement('canvas');
+c.width=vd.videoWidth;c.height=vd.videoHeight;
+let x=c.getContext('2d');
+x.filter=vd.style.filter;
+x.drawImage(vd,0,0);
+let a=document.createElement('a');
+a.href=c.toDataURL('image/png');
+a.download='AdvanceMasterWeb-VideoPhoto.png';
+a.click();
+}
+</script>
+
+<div class="wrap" id="langTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">LANGUAGE TRANSLATOR</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<div class="tools">
+<select id="langFrom" class="btn">
+<option value="en">English</option>
+<option value="ur">Urdu</option>
+<option value="sd">Sindhi</option>
+<option value="ar">Arabic</option>
+<option value="hi">Hindi</option>
+<option value="ps">Pashto</option>
+<option value="pa">Punjabi</option>
+<option value="fa">Persian</option>
+<option value="tr">Turkish</option>
+<option value="zh">Chinese</option>
+</select>
+<button class="btn gold" onclick="swapLang()">⇄ Swap</button>
+<select id="langTo" class="btn">
+<option value="ur">Urdu</option>
+<option value="en">English</option>
+<option value="sd">Sindhi</option>
+<option value="ar">Arabic</option>
+<option value="hi">Hindi</option>
+<option value="ps">Pashto</option>
+<option value="pa">Punjabi</option>
+<option value="fa">Persian</option>
+<option value="tr">Turkish</option>
+<option value="zh">Chinese</option>
+</select>
+</div>
+<textarea id="langInput" rows="5" placeholder="Yahan likho..." style="width:100%;border-radius:16px;padding:14px;font-size:18px"></textarea>
+<br><br>
+<button class="btn gold" onclick="doTranslate()" style="width:100%;padding:16px;font-size:18px">TRANSLATE</button>
+<br><br>
+<textarea id="langOutput" rows="5" placeholder="Tarjuma yahan aayega..." readonly style="width:100%;border-radius:16px;padding:14px;font-size:18px"></textarea>
+<div class="tools">
+<button class="btn" onclick="copyLang()">Copy</button>
+<button class="btn" onclick="speakLang()">Voice Suno</button>
+<button class="btn" onclick="clearLang()">Clear</button>
+</div>
+<p style="color:#f5d76e">Popular: English - Urdu - Sindhi - Arabic</p>
+</div>
+</div>
+<script>
+function swapLang(){
+let a=langFrom.value;
+langFrom.value=langTo.value;
+langTo.value=a;
+let t=langInput.value;
+langInput.value=langOutput.value;
+langOutput.value=t;
+}
+async function doTranslate(){
+let text=langInput.value.trim();
+if(!text){alert('Pehle kuch likho');return}
+langOutput.value='Tarjuma ho raha hai...';
+try{
+let url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+langFrom.value+'|'+langTo.value;
+let r=await fetch(url);
+let d=await r.json();
+langOutput.value=d.responseData.translatedText;
+}catch(e){
+langOutput.value='Internet check karo, phir dobara Translate dabao';
+}
+}
+async function copyLang(){
+if(!langOutput.value){alert('Pehle Translate karo');return}
+await navigator.clipboard.writeText(langOutput.value);
+alert('Copy ho gaya');
+}
+function speakLang(){
+if(!langOutput.value){alert('Pehle Translate karo');return}
+let s=new SpeechSynthesisUtterance(langOutput.value);
+s.lang=langTo.value;
+speechSynthesis.speak(s);
+}
+function clearLang(){
+langInput.value='';
+langOutput.value='';
+}
+</script>
+
+
+
+
+
