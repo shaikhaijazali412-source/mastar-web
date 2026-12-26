@@ -790,7 +790,52 @@ englishAll();
 setInterval(englishAll,1000);
 </script>
 
-
+<script>
+window.addEventListener('load',function(){
+if(!document.getElementById('amwMonogram')){
+let m=document.createElement('div');
+m.id='amwMonogram';
+m.style.cssText='text-align:center;margin:12px;position:relative;z-index:999';
+m.innerHTML='<img src="monogram.jpg" style="width:100%;max-width:700px;border-radius:18px;border:2px solid gold;box-shadow:0 0 30px gold">';
+document.body.prepend(m);
+let h=document.createElement('div');
+h.innerText='ADVANCE MASTER WEB';
+h.style.cssText='text-align:center;font-size:36px;font-weight:900;letter-spacing:2px;margin:14px 5px;color:gold;text-shadow:0 0 18px gold';
+m.after(h);
+}
+let words=[
+['Naam likho','Write name'],['Message likho','Write message'],
+['Yahan caption banega','Caption will appear here'],
+['Yahan AI idea ayega','AI idea will appear here'],
+['Tarjuma yahan aayega','Translation will appear here'],
+['Mubarak Ho','Congratulations'],['Business naam','Business name'],
+['AI ko bolo','Tell AI'],['AI Idea Do','Give AI Idea'],
+['Topic likho','Write topic'],['Yahan likho','Write here'],
+['Poster Banao','Create Poster'],['Photo Nikalo','Capture Photo'],
+['Copy Karo','Copy'],['Download Karo','Download'],
+['maslan','e.g.'],['naam','name'],['Kaam','Work'],
+['likho','write'],['yahan','here'],['Tarjuma','Translation'],
+['aayega','will appear'],['ayega','will appear'],
+['banega','will appear'],['bolo','tell'],['Karo',''],
+['Banao','Create'],['Nikalo','Capture'],['Bhejo','Send']
+];
+function fix(t){
+if(!t)return t;
+words.forEach(function(w){t=t.split(w[0]).join(w[1]);});
+words.forEach(function(w){t=t.split(w[0].toLowerCase()).join(w[1]);});
+return t;
+}
+function englishAll(){
+let walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let n;while(n=walk.nextNode()){n.nodeValue=fix(n.nodeValue);}
+document.querySelectorAll('input,textarea').forEach(function(e){
+if(e.placeholder)e.placeholder=fix(e.placeholder);
+});
+}
+englishAll();
+setInterval(englishAll,800);
+});
+  </script>
 
 
 
