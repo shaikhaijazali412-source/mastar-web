@@ -971,6 +971,24 @@ else{document.addEventListener('DOMContentLoaded',startAMW);}
 </script>
 
 
+<!-- AMW FIX LOCK START -->
+<script>
+window.addEventListener('load',function(){
+document.body.style.overflowX='hidden';
+document.documentElement.style.overflowX='hidden';
+let m=document.getElementById('amwMonogram');
+if(m){
+m.style.cssText='text-align:center;margin:8px;overflow:hidden;box-sizing:border-box;max-width:100%';
+let img=m.querySelector('img');
+if(img)img.style.cssText='width:100%;height:auto;display:block;border-radius:18px;border:2px solid gold;box-shadow:0 0 30px gold;box-sizing:border-box';
+let h=m.nextElementSibling;
+if(h)h.style.cssText='text-align:center;font-size:26px;font-weight:900;letter-spacing:1px;margin:12px 5px;color:gold;text-shadow:0 0 18px gold;word-wrap:break-word;max-width:100%';
+}
+});
+</script>
+
+
+<!-- AMW FIX LOCK END -->
 // AMW LOCK START - SECURITY
 let gate=document.createElement('div');
 gate.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
