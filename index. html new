@@ -213,5 +213,98 @@ let a=document.createElement('a');a.href=src;a.download='AdvanceMasterWeb';a.cli
 }
 check();
 </script>
-</body>
-</html> 
+
+
+<!-- BAKAYA HISSA START -->
+<div style="max-width:900px;margin:auto;padding:16px;text-align:center">
+<h2>Dashboard</h2>
+<button class="btn" onclick="xShow('xDash')">Dashboard</button>
+<button class="btn" onclick="xShow('xCountry')">Country</button>
+<button class="btn" onclick="xShow('xCard')">Card Payment</button>
+<button class="btn" onclick="xShow('xVerify')">Google Verification</button>
+</div>
+<section id="xDash">
+<h2>My Dashboard</h2>
+<div class="result" id="xDashResult"></div>
+<button class="btn" onclick="xDashboard()">Refresh Dashboard</button>
+</section>
+<section id="xCountry">
+<h2>Select Country</h2>
+<select id="xCountryName" onchange="xCountryChange()">
+<option>Pakistan</option>
+<option>India</option>
+<option>Bangladesh</option>
+<option>UAE</option>
+<option>Saudi Arabia</option>
+<option>UK</option>
+<option>USA</option>
+<option>Other Country</option>
+</select>
+<div class="result" id="xCountryResult">Pakistan: VIP Rs 299 / Month, Rs 1,999 / Year</div>
+</section>
+<section id="xCard">
+<h2>Card Payment - VIP</h2>
+<select id="xPlan">
+<option>Monthly</option>
+<option>Yearly</option>
+</select>
+<input id="xCardName" placeholder="Card Holder Name">
+<input id="xCardNo" placeholder="Card Number" maxlength="19">
+<input id="xCardDate" placeholder="MM / YY" maxlength="7">
+<input id="xCardCvv" placeholder="CVV" maxlength="4" type="password">
+<button class="btn" onclick="xPay()">Pay Now</button>
+<div class="result" id="xPayResult">Asal payment ke liye payment company jodni padegi.</div>
+</section>
+<section id="xVerify">
+<h2>Google Verification</h2>
+<div class="result">Only Google Account
+No OTP
+No CNIC / NIC
+No Mobile Number</div>
+<button class="btn" onclick="xVerifyGoogle()">Verify with Google</button>
+<div class="result" id="xVerifyResult">Not Verified</div>
+</section>
+<script>
+function xShow(id){
+document.querySelectorAll('section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+document.getElementById(id).scrollIntoView();
+if(id=='xDash')xDashboard();
+}
+function xDashboard(){
+let u=localStorage.used||0;
+xDashResult.innerText='Free Used: '+u+' / 12\nCountry: '+(localStorage.xCountry||'Pakistan')+'\nGoogle: '+(localStorage.xGoogle||'Not Verified')+'\nVIP: '+(localStorage.xVip||'Free User');
+}
+function xCountryChange(){
+localStorage.xCountry=xCountryName.value;
+if(xCountryName.value=='Pakistan'){
+xCountryResult.innerText='Pakistan: VIP Rs 299 / Month, Rs 1,999 / Year';
+}else{
+xCountryResult.innerText=xCountryName.value+': VIP Local Currency me hoga';
+}
+}
+function xPay(){
+if(!xCardName.value||xCardNo.value.length<12){
+xPayResult.innerText='Card Name aur Card Number sahi likho';
+return;
+}
+xPayResult.innerText='Payment page ready hai. Asal paisa lene ke liye payment company jodni padegi.';
+}
+function xVerifyGoogle(){
+localStorage.xGoogle='Verified';
+xVerifyResult.innerText='Google Verified';
+userText.innerText='Google Verified';
+}
+</script>
+<!-- BAKAYA HISSA END -->
+
+
+
+
+
+
+
+
+
+
+
