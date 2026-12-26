@@ -80,6 +80,7 @@ input[type=range]{width:100%}
 </div>
 </div>
 <script>
+  
 let img=new Image();
 let loaded=false;
 let angle=0;
@@ -408,10 +409,41 @@ a.click();
 }
 drawTpl();
 </script>
+</body>
+</html>
 
 
-
-
+<div class="wrap" id="reelsTool">
+<div class="stage">
+<h1 style="color:#f5d76e;letter-spacing:3px">REELS TOOL</h1>
+<p>ADVANCE MASTER WEB - VIP PREMIUM</p>
+<input type="file" id="reelsFile" accept="video/*" style="width:100%;padding:14px;border-radius:14px;background:#222;color:#fff;margin:6px 0">
+<video id="reelsVideo" controls style="width:100%;max-width:340px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#111"></video>
+<input id="reelsTopic" placeholder="Topic likho, maslan Gym, Funny, Business" style="width:100%;padding:14px;border-radius:14px;font-size:18px;margin:6px 0">
+<div class="tools">
+<button class="btn gold" onclick="makeReelsCaption()">Caption + Hashtag Banao</button>
+<button class="btn" onclick="copyReelsCaption()">Copy Karo</button>
+<button class="btn" onclick="alert('Ye VIP Feature hai. VIP Rs 299 / Month')">VIP Trending</button>
+</div>
+<textarea id="reelsCaption" rows="6" placeholder="Yahan caption banega" style="width:100%;padding:14px;border-radius:14px;font-size:18px"></textarea>
+</div>
+</div>
+<script>
+reelsFile.onchange=function(){
+let f=this.files[0];
+if(f){reelsVideo.src=URL.createObjectURL(f);}
+};
+function makeReelsCaption(){
+let t=reelsTopic.value.trim()||'Viral';
+let tag=t.replaceAll(' ','');
+reelsCaption.value='🔥 '+t+' | Ye Reel miss mat karna!\nFollow karo ADVANCE MASTER WEB ko daily new content ke liye.\n\n#'+tag+' #viral #reels #trending #fyp #pakistan #advancemasterweb #shorts';
+}
+function copyReelsCaption(){
+if(!reelsCaption.value){makeReelsCaption();}
+navigator.clipboard.writeText(reelsCaption.value);
+alert('Caption copy ho gaya');
+}
+</script>
 
 
 
