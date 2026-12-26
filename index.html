@@ -837,5 +837,158 @@ setInterval(englishAll,800);
 });
   </script>
 
+<script>
+try{localStorage.clear();sessionStorage.clear();}catch(e){}
+window.addEventListener('load',function(){
+if(!document.getElementById('amwMonogram')){
+let m=document.createElement('div');
+m.id='amwMonogram';
+m.style.cssText='text-align:center;margin:12px;position:relative;z-index:999';
+m.innerHTML='<img src="monogram.jpg" style="width:100%;max-width:700px;border-radius:18px;border:2px solid gold;box-shadow:0 0 30px gold">';
+document.body.prepend(m);
+let h=document.createElement('div');
+h.innerText='ADVANCE MASTER WEB';
+h.style.cssText='text-align:center;font-size:36px;font-weight:900;letter-spacing:2px;margin:14px 5px;color:gold;text-shadow:0 0 18px gold';
+m.after(h);
+let note=document.createElement('div');
+note.innerText='NOTE: Government documents are strictly prohibited on this website. Do not create any government document here. Your data is not saved and is auto-deleted.';
+note.style.cssText='text-align:center;color:#fff;background:#7a0000;border:2px solid gold;border-radius:12px;padding:12px;margin:10px;font-weight:700';
+h.after(note);
+}
+let words=[
+['Naam likho','Write name'],['Message likho','Write message'],
+['Yahan caption banega','Caption will appear here'],
+['Yahan AI idea ayega','AI idea will appear here'],
+['Tarjuma yahan aayega','Translation will appear here'],
+['Mubarak Ho','Congratulations'],['Business naam','Business name'],
+['AI ko bolo','Tell AI'],['AI Idea Do','Give AI Idea'],
+['Topic likho','Write topic'],['Yahan likho','Write here'],
+['Poster Banao','Create Poster'],['Photo Nikalo','Capture Photo'],
+['Copy Karo','Copy'],['Download Karo','Download'],
+['maslan','e.g.'],['naam','name'],['Kaam','Work'],
+['likho','write'],['yahan','here'],['Tarjuma','Translation'],
+['aayega','will appear'],['ayega','will appear'],
+['banega','will appear'],['bolo','tell'],['Karo',''],
+['Banao','Create'],['Nikalo','Capture'],['Bhejo','Send']
+];
+function fix(t){
+if(!t)return t;
+words.forEach(function(w){t=t.split(w[0]).join(w[1]);});
+words.forEach(function(w){t=t.split(w[0].toLowerCase()).join(w[1]);});
+return t;
+}
+function englishAll(){
+let walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let n;while(n=walk.nextNode()){n.nodeValue=fix(n.nodeValue);}
+document.querySelectorAll('input,textarea').forEach(function(e){
+if(e.placeholder)e.placeholder=fix(e.placeholder);
+});
+}
+englishAll();
+setInterval(englishAll,800);
+setInterval(function(){
+try{localStorage.clear();sessionStorage.clear();}catch(e){}
+if(window.caches){caches.keys().then(function(k){k.forEach(function(x){caches.delete(x);});});}
+},60000);
+});
+</script>
 
+<script>
+try{localStorage.clear();sessionStorage.clear();}catch(e){}
+let words=[
+['Naam likho','Write name'],['Message likho','Write message'],
+['Yahan caption banega','Caption will appear here'],
+['Yahan AI idea ayega','AI idea will appear here'],
+['Tarjuma yahan aayega','Translation will appear here'],
+['Mubarak Ho','Congratulations'],['Business naam','Business name'],
+['AI ko bolo','Tell AI'],['AI Idea Do','Give AI Idea'],
+['Topic likho','Write topic'],['Yahan likho','Write here'],
+['Poster Banao','Create Poster'],['Photo Nikalo','Capture Photo'],
+['Copy Karo','Copy'],['Download Karo','Download'],
+['Share Karo','Share'],['Shuru Karo','Start'],['Band Karo','Close'],
+['Pakistan',''],['Sindh',''],['maslan','e.g.'],['naam','name'],
+['Kaam','Work'],['likho','write'],['yahan','here'],
+['Tarjuma','Translation'],['aayega','will appear'],['ayega','will appear'],
+['banega','will appear'],['bolo','tell'],['Karo',''],['Banao','Create'],
+['Nikalo','Capture'],['Bhejo','Send'],['Chuno','Choose'],['Lagao','Apply'],
+['Agla','Next'],['Wapas','Back'],['Kholo','Open'],['Tasveer','Photo'],
+['Awaz','Voice'],['Suno','Listen'],['Sada','Simple'],['Neela','Blue'],
+['Hara','Green'],['Gulabi','Pink'],['Sunahra','Golden'],['Kala','Black'],
+['Safed','White'],['Lal','Red'],['Peela','Yellow'],['Chhota','Small'],
+['Bara','Large'],['Darmiyana','Medium']
+];
+function fix(t){
+if(!t)return t;
+words.forEach(function(w){t=t.split(w[0]).join(w[1]);});
+words.forEach(function(w){t=t.split(w[0].toLowerCase()).join(w[1]);});
+return t;
+}
+function englishAll(){
+let walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+let n;while(n=walk.nextNode()){let v=fix(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}
+document.querySelectorAll('input,textarea').forEach(function(e){
+if(e.placeholder)e.placeholder=fix(e.placeholder);
+});
+}
+function startAMW(){
+if(!document.body||document.getElementById('amwMonogram'))return;
+let m=document.createElement('div');
+m.id='amwMonogram';
+m.style.cssText='text-align:center;margin:12px;min-height:200px';
+m.innerHTML='<img src="monogram.jpg" style="width:100%;max-width:700px;border-radius:18px;border:2px solid gold;box-shadow:0 0 30px gold">';
+document.body.prepend(m);
+let h=document.createElement('div');
+h.innerText='ADVANCE MASTER WEB';
+h.style.cssText='text-align:center;font-size:36px;font-weight:900;letter-spacing:2px;margin:14px 5px;color:gold;text-shadow:0 0 18px gold';
+m.after(h);
+let note=document.createElement('div');
+note.innerHTML='SECURITY HIGH ALERT<br>NOTE: Government documents are strictly prohibited on this website. Do not create any government document in AI, Photo Editing or Video Editing. Your data is not saved and is auto-deleted.<br><br>Need help or a suggestion? Contact our Team.';
+note.style.cssText='text-align:center;color:#fff;background:#7a0000;border:2px solid gold;border-radius:12px;padding:12px;margin:10px;font-weight:700';
+h.after(note);
+let gate=document.createElement('div');
+gate.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
+gate.innerHTML='<div style="background:#111;border:2px solid gold;border-radius:16px;padding:24px;color:#fff;text-align:center;max-width:420px"><h2 style="color:gold">SECURITY VERIFICATION</h2><p>Government documents are strictly prohibited here.</p><label><input type="checkbox" id="amwCheck"> I confirm this is not a government document</label><br><br><button id="amwGo" style="background:gold;border:0;padding:12px 28px;border-radius:10px;font-weight:900">Continue</button></div>';
+document.body.appendChild(gate);
+document.getElementById('amwGo').onclick=function(){
+if(document.getElementById('amwCheck').checked){gate.remove();}
+else{alert('Please tick the verification box first.');}
+};
+document.addEventListener('input',function(e){
+let v=(e.target.value||'').toLowerCase();
+let bad=['cnic','passport','id card','driving license','government document','nadra'];
+for(let i=0;i<bad.length;i++){
+if(v.includes(bad[i])){
+alert('SECURITY ALERT: Government documents are strictly prohibited here.');
+e.target.value='';break;
+}
+}
+});
+englishAll();
+new MutationObserver(function(){englishAll();}).observe(document.body,{childList:true,subtree:true});
+}
+if(document.body){startAMW();}
+else{document.addEventListener('DOMContentLoaded',startAMW);}
+</script>
+
+
+// AMW LOCK START - SECURITY
+let gate=document.createElement('div');
+gate.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px';
+gate.innerHTML='<div style="background:#111;border:2px solid gold;border-radius:16px;padding:24px;color:#fff;text-align:center;max-width:420px"><h2 style="color:gold">SECURITY VERIFICATION</h2><p>Government documents are strictly prohibited here.</p><label><input type="checkbox" id="amwCheck"> I confirm this is not a government document</label><br><br><button id="amwGo" style="background:gold;border:0;padding:12px 28px;border-radius:10px;font-weight:900">Continue</button></div>';
+document.body.appendChild(gate);
+document.getElementById('amwGo').onclick=function(){
+if(document.getElementById('amwCheck').checked){gate.remove();}
+else{alert('Please tick the verification box first.');}
+};
+document.addEventListener('input',function(e){
+let v=(e.target.value||'').toLowerCase();
+let bad=['cnic','passport','id card','driving license','government document','nadra'];
+for(let i=0;i<bad.length;i++){
+if(v.includes(bad[i])){
+alert('SECURITY ALERT: Government documents are strictly prohibited here.');
+e.target.value='';break;
+}
+}
+});
+// AMW LOCK END - SECURITY
 
