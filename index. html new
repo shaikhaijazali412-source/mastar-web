@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>   
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advance Master Web - VIP Premium</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1226;color:#fff;font-family:Arial}
+.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px}
+.btn,.card{background:#16204a;color:#ffd700;border:1px solid #ffd700;border-radius:16px;padding:13px;cursor:pointer}
+.hero{text-align:center;padding:10px}
+.mono{font-size:78px;color:#ffd700;font-weight:bold;line-height:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;max-width:900px;margin:auto}
+.card{text-align:center;color:#fff}
+.card b{color:#ffd700}
+section{display:none;max-width:900px;margin:auto;padding:16px;text-align:center}
+input,textarea,select{width:94%;padding:13px;margin:7px;border-radius:12px;border:1px solid #ffd700;background:#111a38;color:#fff}
+img,video{max-width:96%;border-radius:15px;margin:10px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.footer{text-align:center;padding:22px}
+.footer a{color:#ffd700;margin:7px;cursor:pointer}
+.result{background:#16204a;border:1px solid #ffd700;border-radius:15px;padding:15px;margin:12px;white-space:pre-wrap;text-align:left;min-height:50px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="top">
+<button class="btn" onclick="searchTool()">Search</button>
+<button class="btn" onclick="show('vipPage')">VIP</button>
+<button class="btn" onclick="downloadFile()">Download</button>
+<button class="btn" onclick="shareSite()">Share</button>
+<button class="btn" onclick="show('settings')">Settings</button>
+</div>
+<div class="hero">
+<div class="mono">M</div>
+<h1>ADVANCE MASTER WEB</h1>
+<p>VIP PREMIUM</p>
+<button class="btn" onclick="googleLogin()">Continue with Google</button>
+<p id="userText">Google Only - No OTP / No CNIC</p>
+<p id="freeText"></p>
+</div>
+<div class="grid">
+<div class="card" onclick="show('photo')"><b>1. Photo Editing</b><br>10 Free | 35 VIP</div>
+<div class="card" onclick="show('video')"><b>2. Video Editing</b><br>10 Free | 35 VIP</div>
+<div class="card" onclick="show('lang')"><b>3. All Language Translator AI</b><br>All to All</div>
+<div class="card" onclick="show('studio')"><b>4. AI Digital Studio</b><br>Image | Song | Voice | Reel</div>
+<div class="card" onclick="show('template')"><b>5. Template Builder</b><br>Free | VIP</div>
+<div class="card" onclick="show('reels')"><b>6. Reels and Social Kits</b><br>Free | VIP</div>
+<div class="card" onclick="show('product')"><b>7. Product Listing</b><br>Free | VIP</div>
+<div class="card" onclick="show('business')"><b>8. Business Plan / Briefs</b><br>Free | VIP</div>
+</div>
+<section id="photo">
+<h2>Photo Editing</h2>
+<input type="file" accept="image/*" onchange="loadPhoto(event)">
+<br><img id="photoImg">
+<div class="filters" id="photoFilters"></div>
+<button class="btn" onclick="downloadFile()">Download Photo</button>
+<button class="btn" onclick="shareSite()">Share</button>
+</section>
+<section id="video">
+<h2>Video Editing</h2>
+<input type="file" accept="video/*" onchange="loadVideo(event)">
+<br><video id="videoBox" controls></video>
+<div class="filters" id="videoFilters"></div>
+<button class="btn" onclick="show('vipPage')">Export HD MP4 VIP</button>
+<button class="btn" onclick="shareSite()">Share</button>
+</section>
+<section id="lang">
+<h2>All Language Translator AI</h2>
+<select id="fromLang"></select>
+<select id="toLang"></select>
+<textarea id="inText" placeholder="Write here in any language"></textarea>
+<button class="btn" onclick="translateText()">Translate</button>
+<button class="btn" onclick="speakText()">Voice</button>
+<textarea id="outText" placeholder="Result"></textarea>
+</section>
+<section id="studio">
+<h2>AI Digital Studio</h2>
+<select id="studioType">
+<option>AI Image</option><option>AI Song</option>
+<option>AI Voice</option><option>AI Reel</option>
+</select>
+<textarea id="studioPrompt" placeholder="Write your idea"></textarea>
+<button class="btn" onclick="generateStudio()">Generate</button>
+<div class="result" id="studioResult">Ready</div>
+</section>
+<section id="template">
+<h2>Template Builder</h2>
+<input id="tplName" placeholder="Template / Shop / Page Name">
+<select id="tplType">
+<option>Wedding</option><option>Birthday</option>
+<option>Business</option><option>Shop</option><option>Party</option>
+</select>
+<button class="btn" onclick="makeResult('tplResult',tplName.value+' - '+tplType.value+' Template Ready')">Create Template</button>
+<div class="result" id="tplResult"></div>
+</section>
+<section id="reels">
+<h2>Reels and Social Kits</h2>
+<input id="reelTitle" placeholder="Reel Title">
+<select>
+<option>TikTok</option><option>YouTube</option>
+<option>Facebook</option><option>Instagram</option>
+<option>WhatsApp</option>
+</select>
+<button class="btn" onclick="makeResult('reelResult','Reel Ready: '+reelTitle.value)">Create Reel Kit</button>
+<div class="result" id="reelResult"></div>
+</section>
+<section id="product">
+<h2>Product Listing</h2>
+<input id="pName" placeholder="Product Name">
+<input id="pPrice" placeholder="Price">
+<textarea id="pDesc" placeholder="Description"></textarea>
+<button class="btn" onclick="makeResult('pResult',pName.value+' Price: '+pPrice.value+' '+pDesc.value)">Create Listing</button>
+<div class="result" id="pResult"></div>
+</section>
+<section id="business">
+<h2>Business Plan / Briefs</h2>
+<input id="bName" placeholder="Business Name">
+<input id="bBudget" placeholder="Budget">
+<textarea id="bIdea" placeholder="Business Idea"></textarea>
+<button class="btn" onclick="makeResult('bResult','Business: '+bName.value+' Budget: '+bBudget.value+' Plan: '+bIdea.value)">Create Plan</button>
+<div class="result" id="bResult"></div>
+</section>
+<section id="vipPage">
+<h2>VIP Premium</h2>
+<div class="result">Pakistan: Monthly Rs 299, Yearly Rs 1,999
+Other Countries: Local Currency Payment
+VIP: 35 Photo + 35 Video Effects, HD Export, All Tools VIP, No 12 Free Limit, No 36 Hours Wait</div>
+<button class="btn" onclick="alert('VIP Monthly Rs 299')">Buy Monthly</button>
+<button class="btn" onclick="alert('VIP Yearly Rs 1,999')">Buy Yearly</button>
+</section>
+<section id="settings">
+<h2>Settings</h2>
+<button class="btn" onclick="googleLogin()">Continue with Google</button>
+<button class="btn" onclick="show('vipPage')">VIP Premium</button>
+<button class="btn" onclick="shareSite()">Share Website</button>
+<div class="result">Photo 10 Free / 35 VIP, Video 10 Free / 35 VIP, Free Pictures 12, Wait 36 Hours, Pakistan VIP Rs 299/Month Rs 1,999/Year, Other Countries Local Currency, Strictly No Adult Content. Account Will Be Blocked.</div>
+</section>
+<section id="privacy"><h2>Privacy Policy</h2><div class="result">Advance Master Web respects your privacy. Google login is used only for account access. We do not sell your personal data.</div></section>
+<section id="terms"><h2>Terms</h2><div class="result">Use legally. Strictly No Adult Content. Account Will Be Blocked. Free limit 12 pictures, then wait 36 hours or go VIP.</div></section>
+<section id="refund"><h2>Refund Policy</h2><div class="result">Refund only if VIP service does not work after payment. Contact with payment proof.</div></section>
+<section id="contact"><h2>Contact</h2><div class="result">Contact Advance Master Web Support for VIP, Payment and Account help.</div></section>
+<section id="about"><h2>About</h2><div class="result">Advance Master Web - VIP Premium. 8 Tools in One Website.</div></section>
+<div class="footer">
+<a onclick="show('privacy')">Privacy Policy</a>
+<a onclick="show('terms')">Terms</a>
+<a onclick="show('refund')">Refund Policy</a>
+<a onclick="show('contact')">Contact</a>
+<a onclick="show('about')">About</a>
+<p>Strictly No Adult Content. Account Will Be Blocked.</p>
+</div>
+<script>
+let used=+localStorage.used||0;
+let start=+localStorage.start||0;
+function check(){
+if(start&&Date.now()-start>=36*3600000){used=0;start=0;localStorage.used=0;localStorage.removeItem('start')}
+freeText.innerText='Free Pictures: '+used+' / 12';
+}
+function useFree(){
+check();
+if(used>=12){show('vipPage');return false}
+if(!start){start=Date.now();localStorage.start=start}
+used++;localStorage.used=used;check();return true;
+}
+function googleLogin(){userText.innerText='Google Connected';alert('Continue with Google')}
+function show(id){
+document.querySelectorAll('section').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+document.getElementById(id).scrollIntoView();
+}
+function searchTool(){
+let q=window.prompt('Search Tool');if(!q)return;q=q.toLowerCase();
+if(q.includes('photo'))show('photo');
+else if(q.includes('video'))show('video');
+else if(q.includes('lang'))show('lang');
+else if(q.includes('studio'))show('studio');
+else if(q.includes('template'))show('template');
+else if(q.includes('reel'))show('reels');
+else if(q.includes('product'))show('product');
+else if(q.includes('business'))show('business');
+else if(q.includes('vip'))show('vipPage');
+else alert('Tool Not Found');
+}
+function loadPhoto(e){if(useFree())photoImg.src=URL.createObjectURL(e.target.files[0])}
+function loadVideo(e){videoBox.src=URL.createObjectURL(e.target.files[0])}
+let effects=['none','sepia(1)','saturate(2)','contrast(1.4)','brightness(1.3)','grayscale(1)','hue-rotate(90deg)','invert(1)','blur(1px)','sepia(.5) saturate(1.5)'];
+function makeFilters(box,target){
+for(let i=1;i<=45;i++){
+let b=document.createElement('button');
+b.className='btn';
+b.innerText=(i<=10?'FREE ':'VIP ')+i;
+b.onclick=()=>{if(i>10)return show('vipPage');target.style.filter=effects[i-1]};
+box.appendChild(b);
+}
+}
+makeFilters(photoFilters,photoImg);
+makeFilters(videoFilters,videoBox);
+let langs=['English','Urdu','Sindhi','Arabic','Hindi','Punjabi','Pashto','Balochi','Persian','Turkish','French','German','Spanish','Italian','Portuguese','Russian','Chinese','Japanese','Korean','Bengali','Tamil','Telugu','Malay','Indonesian','Thai','Vietnamese','Dutch','Swedish','Norwegian','Danish','Finnish','Polish','Ukrainian','Greek','Hebrew','Swahili','Hausa','Yoruba','Amharic','Nepali','Saraiki'];
+langs.forEach(l=>{fromLang.innerHTML+='<option>'+l+'</option>';toLang.innerHTML+='<option>'+l+'</option>'});
+function translateText(){outText.value='['+fromLang.value+' to '+toLang.value+'] '+inText.value}
+function speakText(){speechSynthesis.speak(new SpeechSynthesisUtterance(outText.value||inText.value))}
+function generateStudio(){if(useFree())studioResult.innerText=studioType.value+' Ready: '+studioPrompt.value}
+function makeResult(id,text){if(useFree())document.getElementById(id).innerText=text}
+async function shareSite(){
+if(navigator.share)await navigator.share({title:'Advance Master Web',url:location.href});
+else{await navigator.clipboard.writeText(location.href);alert('Link Copied')}
+}
+function downloadFile(){
+let src=photoImg.src||videoBox.src;
+if(!src)return alert('First Photo ya Video select karo');
+let a=document.createElement('a');a.href=src;a.download='AdvanceMasterWeb';a.click();
+}
+check();
+</script>
+</body>
+</html> 
